@@ -90,7 +90,7 @@ enable;
           display_strings := ['#SkrTime', Gametime] ^ ['#LeninResourcesBarrels', oil, BarrelsToTransport] ^ ['#LeninResourcesCrates', crates, CansToTransport];
 
 
-         if crates >= 2000 and not CratesGathered then
+         if crates >= CansToGather and not CratesGathered and not YakotichEscaped then
          begin
               DialogueOn;
               Say(Mietek,'DMietek-Crates-01');
@@ -98,7 +98,7 @@ enable;
               DialogueOff;
          end;
 
-         if oil >= 3000 and not OilGathered then
+         if oil >= OilToGather and not OilGathered and not YakotichEscaped then
          begin
               DialogueOn;
               Say(Mietek,'DMietek-Barrels-01');
@@ -106,26 +106,25 @@ enable;
               DialogueOff;
          end;
 
-         if crates >= CansToTransport and not CratesGatheredExtra then
+         if crates >= CansToTransport and not CratesGatheredExtra and not YakotichEscaped then
             CratesGatheredExtra := True;
 
-         if crates >= CansToTransport and not OilGatheredExtra then
+         if oil >= BarrelsToTransport and not OilGatheredExtra and not YakotichEscaped then
             OilGatheredExtra := True;
 
          if CratesGathered and OilGathered then
-            ChangeMissionObjectives('Ob3Out');
+            if Difficulty = 1 then
+               ChangeMissionObjectives('Ob3aOut') else
+            if Difficulty = 2 then
+               ChangeMissionObjectives('Ob3bOut') else
+            if Difficulty = 3 then
+               ChangeMissionObjectives('Ob3cOut');
 
          if OilGatheredExtra and CratesGatheredExtra then
          begin
               display_strings := ['#SkrTime', Gametime];
-              AddExperience_NoLimit(FilterAllUnits([f_side, 3]),2,1500);
-
-              if Difficulty = 1 then
-                 ChangeMissionObjectives('Ob3aOut') else
-              if Difficulty = 2 then
-                 ChangeMissionObjectives('Ob3bOut') else
-              if Difficulty = 3 then
-                 ChangeMissionObjectives('Ob3cOut');
+              AddExperience_NoLimit(FilterAllUnits([[f_side, 3], [f_type, unit_human]]),2,1500);
+              ChangeMissionObjectives('Ob3Out');
          end;
      end;
 End;
@@ -146,7 +145,7 @@ begin
      Wait(0$1);
      until BukovEscaped;
      ComMoveXY(veh, 70, 101);
-     veh := [];
+     SetSide(veh, 6);
 end;
 
 Export Function BerezovTransports;
@@ -176,4 +175,26 @@ begin
        veh := FilterAllUnits([[[f_not, [f_side, 3]], [f_type, unit_vehicle]]]);
        SetFuel(veh, 99);
 End;
+
+
+Every 0$1 Trigger Not BukovEscaped and not BerezovEscaped do
+var units;
+begin
+
+     enable;
+     units:= FilterAllUnits([[f_or, [f_side, 4], [f_side, 7]], [f_not, [f_type, unit_building]]]);
+     SetLives(units, 1000);
+
+end;
+
+
+
+
+
+
+
+
+
+
+
 

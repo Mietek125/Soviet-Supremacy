@@ -57,6 +57,7 @@ GAMEINIT
     WAV 3 2 RuPriC
     WAV 3 2 RuPriD
     WAV 3 2 RuPriE
+	WAV 3 2 RuPriF
     WAV 3 3 RuPruA
     WAV 3 3 RuPruB
     WAV 3 3 RuPruC

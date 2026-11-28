@@ -3,8 +3,9 @@ var tmp, veh;
 Begin;
 
       RevealFogArea(3, MapRevealed);
-      SetSpecResearch(Lab, 999, false);
+      SetSpecResearch(RuLab, 999, false);
       SetSpecResearch(Workshop, 999, false);
+      CenterOnXY(100,2);
 
       InGameOn;
       Wait(0$2);
@@ -44,7 +45,7 @@ Begin;
       tmp := FilterAllUnits([[F_type, unit_human], [f_side, 3]]) diff [Yakotich, Mietek, Maxim];
 
       ComExitBuilding(tmp);
-      ComCancel([Lab, Workshop]);
+      ComCancel([RuLab, Workshop]);
       AddComMoveToArea(tmp, Gathering);
       AddComTurnUnit(tmp, Yakotich);
 
@@ -60,7 +61,7 @@ Begin;
                        '1',
                        5,
                        5,
-                       [sel_change_class, Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky, sel_changeable, sel_change_class] ^
+                       [sel_change_class, Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky, sel_change_class] ^
                        [sel_not_hired, sel_not_changeable, sel_dont_change_class] ^
                        [sel_changeable, sel_change_class] ^ OtherTeam,
                        [[class_engineer, 1], [class_scientistic, 1], [class_mechanic, 0], [class_soldier, 0]]

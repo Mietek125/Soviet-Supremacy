@@ -68,7 +68,8 @@ begin
      DialogueOff;
 End;
 
-
+Every 0$1 Trigger not BerezovEscaped do
+     SetLives(FilterAllUnits([[f_or, [f_side, 7], [f_side, 8]]]), 1000);
 
 
 

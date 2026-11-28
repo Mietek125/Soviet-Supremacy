@@ -1,4 +1,4 @@
-Every 0$45 + 0$20 trigger StartEnded do
+Every 0$30 + 0$20 trigger StartEnded do
 var i, tmp;
 begin
 enable;
@@ -8,6 +8,27 @@ wait(rand(0$1, 0$11));
 tmp := [CratesArea1, CratesArea2, CratesArea3];
 i := tmp[rand(1, Count(tmp))];
 
-if GetListOfCratesInArea(i) < 5 then
+if GetListOfCratesInArea(i) < 10 then
    CreateCratesArea(rand(1, 5), i, true);
 End;
+
+Every 1$30 do
+var i;
+begin
+
+enable;
+
+for i = 1 to 3 do
+CreateCratesAnywhere(5, True);
+
+end;
+
+Every 2$0 do
+var i;
+begin
+
+enable;
+
+CreateCratesArea(5, LeninCratesSend, True);
+
+end;

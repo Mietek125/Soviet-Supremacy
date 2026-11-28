@@ -377,7 +377,7 @@ Begin
 
 end;
 
-Every 0$1 Trigger American_Attack = True And FilterAllUnits([[f_side, 4], [f_class, 1]]) = 0 do
+Every 0$1 Trigger American_Attack = True And FilterAllUnits([[f_side, 4]]) = 0 do
 begin
 
      InGameOn;

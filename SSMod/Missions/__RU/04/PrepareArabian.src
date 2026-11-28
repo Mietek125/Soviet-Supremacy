@@ -61,8 +61,9 @@ begin
 
      BergkampTeam := FilterAllUnits([f_side, 8]);
 
+     DoNotAttack(8, FilterAllUnits([[f_side, 7], [f_not, [f_type, unit_building]]]));
      ComAttackUnit(BergkampTeam, gatlingbunk);
-     AddComMoveXY(BergkampTeam, 90, 47);
+     AddComAgressiveMove(BergkampTeam, 90, 47);
 
 end;
 

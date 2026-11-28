@@ -134,22 +134,22 @@ GAMEINIT
        LEVEL  1  1
        LEVEL  2  2
        LEVEL  3  3	
-	   LEVEL  4  5
-	   LEVEL  5  5
+	     LEVEL  4  4
+	     LEVEL  5  5
        TECH 57 58 59
-	   TECHEX 4 96
-	   TECHEX 5 97
+	     TECHEX 4 96
+	     TECHEX 5 97
        UVP LOS 
      UPGRADE 27
        LEVEL  0  0 
        LEVEL  1  3
        LEVEL  2  6 
        LEVEL  3  9 
-	   LEVEL  4  12
-	   LEVEL  5  15
+	     LEVEL  4  10
+	     LEVEL  5  12
        TECH 57 58 59
-	   TECHEX 4 96
-	   TECHEX 5 97
+	     TECHEX 4 96
+	     TECHEX 5 97
        UVP UBP 
      UPGRADE 28
        LEVEL  0  100 
@@ -378,5 +378,27 @@ GAMEINIT
 	     LEVEL  3  -25
        TECH 59 96 97	  
        UVP UBP 	   
-  END_OF_UPGRADES
+     UPGRADE 101
+       LEVEL  0  0
+       LEVEL  3  120
+       TECH 51 52 53
+       UVP UBP            
+     UPGRADE 102
+       LEVEL  0  0
+       LEVEL  3  1
+       TECH 51 52 53      
+       UVP UBP     
+     UPGRADE 103
+       LEVEL  0  0
+       LEVEL  2  120
+       LEVEL  3  150
+       TECH 60 61 62
+       UVP UBP     
+     UPGRADE 104
+       LEVEL  0  0
+       LEVEL  2  2
+       LEVEL  3  3
+       TECH 60 61 62     
+       UVP UBP     
+  END_OF_UPGRADES 
 END_OF_GAMEINIT

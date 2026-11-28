@@ -191,7 +191,7 @@ HEXES
   LINE 88 44 283
     t4vK t2vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vKsG vLsO r6vLsR r6vIsR r6vDsp r6v7sq r6v7 r6v5sO r6v5sW r6v5sb r6v4sT v4 v4 v3sC v3 v3s8 v4 v4 v3sB v3sA v4sA v5sA v6 v6 v5sB v5 v5 v5 v5 v5 v5 v4sC v3sB v3sB v3 rAv3 rAv3 rAv3 rAv3 v3s9 v4 v4f#48 v3s8f#48 r6v3sGf#48 r6v5f#48 r6v5sA r6v5sQf#48 r6v8f#48 r6v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8sGf#48 r6v8sWf#48 r6v9sef#48 r6vDsWf#48 r6vHsef#48 r6vLsDf#48 r6vLf#48 r6vJsLf#48 r6vIsLf#48 r6vIsDf#48 r6vI vHsD vFsK r6vF r6vEsD r6vDsj r6vCsr r6vBsr r6v7sr r6v5sr v3sL v3sD v3 v3 v3s9 v4 v4 v3sD v3s8 v4 v4s9 v5 v5 v5s8 v5sD v4sC v4 v4 v4s9 v5 v4sC v4 v4s9 v5 v5 v5 v5s8 v5s8 v5s8 v6sH v8sP r6vBsn vHsP vKsH vMsA vMsA r6vLsJ r6vIsSf4 vFsSf4 vEsCf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vE vE vE vE vE vE vE vE vEf4 vE vE r6vCsL r6vBsT r6v8sb r6v8sb r6v8sb r6v3sj r6v3 v3 v3 v3s8 v3sB v3 v3sA v3sA v4sA v5 v3sK v3 v3 v3 v3 v3sA r6v3sI r6v3sQ r6v6 r6v6 r6v3sT v3sD v3sD v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3sA v4sI r6v4sg r6v4so r6v5so r6v7so r6v7sp r6v5sp r6v4sZ v3sh v3sA v4 v3sB t2v3 t4v3
   LINE 89 45 284
-    t4vK t2vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vK vK vK vK vK vK vKs9S r7vL r7vLsJ r7vLsJ r6vJsJ r6vDsq r6v7sq r6v5sK v3sL v3sL v3sL v3sD v3s8 v4 v3sC v3 v3s9 v4 v4 v4sA v4sA v5s9 v6 v6 v6 v5sC v5 v4sD v4s8 v4s8 v5 v4sC v4 v4 v3sC v3 rAv3 rAv3 rAv3 rAv3 v3s8f#48 v4f#48 v3sDf#48 r6v3sOf#48 r6v5sAf#48 r6v5sAf#48 r6v6sIf#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8s8f#48 r6v9sWf#48 r6vCsef#48 r6vHsWf#48 r6vLf#48 r6vGsjf#48 r6vGsTf#48 r6vGsGf#48 r6vHs8f#48 vHsD vH r6vFsK r6vAsj r6v8sr r6v7sr r6v6sr r6v5sr v4sT v3sL v3 v3 v3 v3s9 v4 v4 v3sD v3 v3s8 v4 v4s9 v5 v5 v5 v5 v4sC v4 v4 v4sH v4sH v4 v4s9 v5 v5 v5 v4sD v4s8 v4s8 v5sH v7s9 v8sX r6vCsn vIsX vMs9 vN vN r6vLsK vHsa vFsK vEsCf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEfC vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vE vE vE vE vE vE vE vE vEf8 vE vE r6vBsT r6vAsL r6v6sj r6v4sb r6v3sj r6v3sj v3 v3 v3 v3sA v4 v3sB v3sA v4 v4sA v5 v3sK v3 v3 v3 v3sQ r6v3sY r6v4sQ v5sI r6v6sA r6v6sB r6v3sS v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3sA v4sI r6v6so r6v9sY r6vAso r6vBso r6vDsY r6vBsp r6v8sp r6v8sJ r6v4sh v4sR v4 v3sB t2v3 t4v3
+    t4vK t2vK vK vK vK vK vK vK vK vK vK vK vK vK vK vK vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vK vK vK vK vK vK vKs9 r7vL r7vLsJ r7vLsJ r6vJsJ r6vDsq r6v7sq r6v5sK v3sL v3sL v3sL v3sD v3s8 v4 v3sC v3 v3s9 v4 v4 v4sA v4sA v5s9 v6 v6 v6 v5sC v5 v4sD v4s8 v4s8 v5 v4sC v4 v4 v3sC v3 rAv3 rAv3 rAv3 rAv3 v3s8f#48 v4f#48 v3sDf#48 r6v3sOf#48 r6v5sAf#48 r6v5sAf#48 r6v6sIf#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8s8f#48 r6v9sWf#48 r6vCsef#48 r6vHsWf#48 r6vLf#48 r6vGsjf#48 r6vGsTf#48 r6vGsGf#48 r6vHs8f#48 vHsD vH r6vFsK r6vAsj r6v8sr r6v7sr r6v6sr r6v5sr v4sT v3sL v3 v3 v3 v3s9 v4 v4 v3sD v3 v3s8 v4 v4s9 v5 v5 v5 v5 v4sC v4 v4 v4sH v4sH v4 v4s9 v5 v5 v5 v4sD v4s8 v4s8 v5sH v7s9 v8sX r6vCsn vIsX vMs9 vN vN r6vLsK vHsa vFsK vEsCf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEfC vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vE vE vE vE vE vE vE vE vEf8 vE vE r6vBsT r6vAsL r6v6sj r6v4sb r6v3sj r6v3sj v3 v3 v3 v3sA v4 v3sB v3sA v4 v4sA v5 v3sK v3 v3 v3 v3sQ r6v3sY r6v4sQ v5sI r6v6sA r6v6sB r6v3sS v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3sA v4sI r6v6so r6v9sY r6vAso r6vBso r6vDsY r6vBsp r6v8sp r6v8sJ r6v4sh v4sR v4 v3sB t2v3 t4v3
   LINE 90 45 284
     t4vK t2vK vK vK vK vK vK vK vK vK vK vK vK vK vK vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vK vK vK vK vK vK vKs9 r7vLsH r7vN r7vLsJ r6vHsa r6vBsq r6v5sq r6v3sK v3 v3 v3 v3 v3s8 v3s8 v3 v3sA v4sA v4sA v4sA v5 v5 v5s8 v5s8 v5s8 v5s8 v5 v4sC v4 v4 v4s9 v5 v4sC v4 v3sC v3 v3 v3 rAv3 rAv3 rAv3f#48 v3s8f#48 v3sDf#48 r6v3sTf#48 r6v6f#48 r6v6f#48 r6v6sI v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8f#48 v8s8f#48 v9sPf#48 r6vCsef#48 r6vFsmf#48 r6vGsjf#48 r6vFsDf#48 r6vFs8f#48 r6vGs8f#48 r7vGs8 r6vGsD r6vEsT r6vAsj r6v5sj r6v4sb r6v3sb v3sT v3sL v3sD v3 v3 v3 v3 v3s9 v4sA v3sIf#48 v3f#48 v3f#48 v3s9f#48 v4f#48 v4s9f#48 v5f#48 v5 v5 v4sC v4 v4 v4sH v6 v4sJ v4 v4s9 v5 v5 v4sC v4 v4 v4sH v6sH v8sH r6vAsf r6vFsf vKsH vMs9 vN r6vLsK r6vIsS vGsK vFsC vEsC vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vEf4 vE vE vE vE vE vE vE vE vE vE vE r6vBsS r6vAsC r6v5sj v4sL v3sD v3 v3 v3 v3sA v3sA v4 v4 v4sA v4sA v4sA v5 v3sK v3 v3 v3 r6v3sg r6v6sI r7v7sB r7v7 r6v7 r6v7 r6v3sa v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3sA v4sI r6v6so r6vCso r6vDso r6vGsg r6vHso r6vHsp r6vEsp r6vAsp r6v9sp r6v7sp r6v4sR v4 t2v3sB t4v3
   LINE 91 46 285
@@ -227,7 +227,7 @@ HEXES
   LINE 106 53 292
     t4vK t2vK vK vK vK vK vK vK vK vK vKf8 vKf#88 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vK vKsI r7vIsa r7vFsS r7vCsS r7v9sS r7v6sS r7v3sS rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3s9f#48 v4sG v5sD v5 v4sC v4 v4 v4s9 v5sH v6s9 v6sB v6sB r6v6 r6v6sf vBsH vDs9 vEsX vIs8 r6vIsO r6vL r6vL r6vJsJ r6vHsJ vH vEsS vE vE vE vE vE vE vE vE vE vE vE vE vE vE vE vE vE vE r6vAsb r6v4sr v3sD v3 v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 v3 v3 v3 v3s8 v4 v4 v4 v3sD v3sD v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v1sL v1sG v3 v3 v3 v3 v3 v3 v3 v3sP v6sH r6v8sm r6vCsL r6v6sq v3sS v3 v3 v3 t2v3 t4v3
   LINE 107 54 293
-    t4vK t2vK vK vKf#48 vK vK vK vK vK vK vKf8 vKf8 vKf#88 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vKsY r7vMsI r7vIsp r7vCsq r7v9sS r7v6sS r7v3sS rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3 v3s9 v4s8 v4sD v4sD v4 v4 v4s9 v5sH v7 v7 v7 r6v6sC r6v6 r6v6sf vBsH vDsH vFsP vI r6vIsO r6vL r6vL r6vJsK vHsK vFsK vEsC vE vE vE vE vE vE vE vE vE vE vE vE vE vEf4 vE vE v9sj r6v8sr r6v4sr v3sC v3 v3sA v3sA v3sA v3sA v3sB v3 v3 v3 rAv3 rAv3 rAv3 v3 v3 v3 v3s8 v4 v4 v3sD v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 sT sT r8s8h3 sO sO v3 v3 v3 v3 v3 v3 v3sO r6v6sG r6v6sm r6v6sr v3sS v3 v3 v3 v3 t2v3 t4v3
+    t4vK t2vK vK vKf#C8 vK vK vK vK vK vK vKf8 vKf8 vKf#88 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vKsY r7vMsI r7vIsp r7vCsq r7v9sS r7v6sS r7v3sS rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3 v3s9 v4s8 v4sD v4sD v4 v4 v4s9 v5sH v7 v7 v7 r6v6sC r6v6 r6v6sf vBsH vDsH vFsP vI r6vIsO r6vL r6vL r6vJsK vHsK vFsK vEsC vE vE vE vE vE vE vE vE vE vE vE vE vE vEf4 vE vE v9sj r6v8sr r6v4sr v3sC v3 v3sA v3sA v3sA v3sA v3sB v3 v3 v3 rAv3 rAv3 rAv3 v3 v3 v3 v3s8 v4 v4 v3sD v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 sT sT r8s8h3 sO sO v3 v3 v3 v3 v3 v3 v3sO r6v6sG r6v6sm r6v6sr v3sS v3 v3 v3 v3 t2v3 t4v3
   LINE 108 54 293
     t4vK t2vK vK vK vK vK vK vK vK vK vK vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vKf8 vK vK vK vK vK vK vK vKsg r7vOsA r7vOsB r6vIsp r6vCsq r6v6sq r7v3sS v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3sA v3sB v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3f#48 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3f#48 v3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 rAv3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3f#48 v3s9f#48 v4 v4 v4 v4 v4 v4 v4s8 v5sG v6s8 v6s8 v6sD r6v6 r6v6sH v8sP vBsH vDsH vFsP vI vIsP vL vJsK vJ vGsS vFsC vEsC vE vE vE vE vE vE vE vE vE vE vE vE vE vE vE r6v8sr r6v5sb r6v3sj v3sD v3s9 v3sA v4 v4 v4 v4 v3sB v3 v3 v3 rAv3 rAv3 rAv3 v3 v3 v3 v3s8 v3s8 v3sD v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 r8sTh2 r8sTh2 r8h3 r8h3 r8h3 r8 sP v3 v3 v3 v3 v3 v3 v3sO v3sO v3sO v3sT v3 v3 v3 sT t2sT t4sT
   LINE 109 55 294
@@ -7837,26 +7837,26 @@ END_OF_ATTITUDES
 
 TECHS
   PARAMS 200 9
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
+  F F F F T F F T F T F F T F F F T F T F F T F F F T F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F F T F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F F T T T F F T F F F T F T F F T F F F T F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F F T T T F F T F F F T F T F F T F F F T F T F F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F F T T T F F T F F F T T T F F T F F T F F
   F F F T F F T F F F T T T F F T F F F T F T F F T F F T F F
   F F F T F F T F F F T T T F F T F F F T F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
@@ -7866,33 +7866,47 @@ TECHS
   F F F T F F T F F F T F T F F T F F T F F F T F T F F F T F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F F T F T F F T F F F T F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F F T F T F F T F F T F F F T T T F F F T T
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T F T F F T F F F T T F T T T F F F T F
+  F F F T F F T F F F T F F T F T F F F T T F T T F T F F T F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T F T F F T F F F T T F T T T F F F T T
-  F F F T F F T F F F T F T F F T F F F T F F T F T F F F T F
+  F F F F T T F T T F T F F F F F T T F T T F T T F T T F T T
+  F F F F T F T F F F T F T F F T F F F T F F T F F T F F T F
+  F F F F T F F T T T F F T F F F T F T F F T F F T F F T F F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
+  F F F F T T T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T T T F F T F F F T T F T T T F F T F F
-  F F F T F F T F F F T T T F F T F F F T T F T T T F F T F F
-  F F F T F F T F F F T T F T T T F F F T F F T T T F F T F F
-  F F F T F F T F F F T F F T F T F F F T F F T F T F F F T F
+  F F F F T T F T T T F F T F F F T T T F F T F F F T T T F F
+  F F F F T T F T T F T T F T T F T T F T T F T T F T T T F F
+  F F F F T T F T T F T T F T T F T T F T T F T T F T T T F F
+  F F F F T F F T F F T T F T T F T F F T F F T T F T F T F F
+  F F F F T F F T F F T F F T T F T F F T F F T F F T F F T F
   F F F T F F T F F T F F F T F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T F T F F T F F F T F F T F T F F F T F
-  F F F T F F T F F F T F T F F T F F F T F F T F T F F F T F
+  F F F F T F F T F F T F T F F F T F F T F F T F F T F F T F
+  F F F F T F F T F F T F T F F F T F F T F F T F F T F F T F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F F T F T F F T F F F T F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F F T F F T F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F F T F T F F T F F F T F T F F T F F F T F T F F
+  F F F F T F F T F T F F T F F F T F T F F T F F F T F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F F T F T F F T F F F T F T F F T F F F T F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T F T T F T T F T T F T T F T T F T T F T T F T T
+  F F F T F F F T T T F F T F F T F F T F F T F F F T F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
@@ -7904,29 +7918,15 @@ TECHS
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T T F T T T F F F T T F T T T F F F T T
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T T F T F T F F F T F F T F T F F F T F
-  F F F T F F T F F F T T F T F T F F F T F F T F T F F F T F
-  F F F T F F T F F F T T F T F T F F F T F F T F T F F F T F
+  F F F T F F F T T F T T F T F T F F F T F F T F F T T F T F
+  F F F T F F F T T F T T F T F T F F F T F F T F F T T F T F
+  F F F T F F F T T F T T F T F T F F F T F F T F F T T F T F
+  F F F T F F F T T F T F T F F T F F F T F T F F T F F T F F
   F F F T F F T F F F T F T F F T F F F T F T F F T F F T F F
-  F F F T F F T F F F T F T F F T F F F T F T F F T F F T F F
+  F F F F T F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
-  F F F T F F T F F F T T F T T T F F F T T F T T T F F F T T
+  F F F F T T F T T F T T F T T F T T F T T F T T F T T F T T
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
@@ -8227,26 +8227,26 @@ END_OF_BASES
 RANDOMS
   MICROLOGIC 2 0 1
   RANDOM_SEED 1 -1273370618
-  RANDOM_SEED 2 -137439603
-  RANDOM_SEED 3 1872777671
+  RANDOM_SEED 2 1800903607
+  RANDOM_SEED 3 2002744387
   RANDOM_SEED 4 898151057
   RANDOM_SEED 5 -18222789
   RANDOM_SEED 6 1882865670
-  RANDOM_SEED 7 -333531457
+  RANDOM_SEED 7 497066155
   RANDOM_SEED 8 1751026996
   RANDOM_SEED 9 -1051396069
-  RANDOM_SEED 10 -979396628
+  RANDOM_SEED 10 -2059107074
   RANDOM_SEED 11 -443074555
   RANDOM_SEED 12 911650
   RANDOM_SEED 13 975979706
   RANDOM_SEED 14 378023
-  RANDOM_SEED 15 -1588778972
+  RANDOM_SEED 15 -29449750
   RANDOM_SEED 16 907772
   RANDOM_SEED 17 -652005513
   RANDOM_SEED 18 1234038047
   RANDOM_SEED 19 797399756
   RANDOM_SEED 20 1221242998
-  RANDOM_SEED 21 2052623780
+  RANDOM_SEED 21 1424721940
   RANDOM_SEED 22 1828787413
   WIND_TIME 782845 782873 782934
   WIND_STRENGTH 36.7606167791381 52.0 53.3803083895691
@@ -8468,7 +8468,7 @@ NEW_UNITS
     DEFINITION
       IDENT PompaArmor
       POS 57 107 1
-      SIDE 9
+      SIDE 7
       NATION 3
       HP 1000
       BUILDING
@@ -8487,33 +8487,6 @@ NEW_UNITS
       SELECTION 0 0 0 0
       DRAW 98 1886 0
       FROM_TO_POS 57 107 0 57 107 0
-      FROM_TO_XY 0 0 0 0
-      LAST_ACTION 0
-      BUILDING
-    END_OF_GAME_STATE
-  UNIT 99 BUILDING
-    DEFINITION
-      IDENT BerezovA3
-      POS 60 113 1
-      SIDE 7
-      NATION 3
-      HP 1000
-      BUILDING
-        TYPE 66 LEVEL 1 BASE 0
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 T 1 1
-      MOVE 60 113 1 6 F
-      UNITMODE F 60 113
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 24 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 98 1994 0
-      FROM_TO_POS 60 113 0 60 113 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
@@ -9393,7 +9366,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -75005771
     END_OF_DEFINITION
     GAME_STATE
@@ -9434,7 +9407,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 289361915
     END_OF_DEFINITION
     GAME_STATE
@@ -9516,7 +9489,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED -410878217
     END_OF_DEFINITION
     GAME_STATE
@@ -9598,7 +9571,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -88864973
     END_OF_DEFINITION
     GAME_STATE
@@ -9639,7 +9612,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 1301022985
     END_OF_DEFINITION
     GAME_STATE
@@ -9680,7 +9653,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -164264785
     END_OF_DEFINITION
     GAME_STATE
@@ -9762,7 +9735,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED 1185928043
     END_OF_DEFINITION
     GAME_STATE
@@ -9803,7 +9776,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -2088256127
     END_OF_DEFINITION
     GAME_STATE
@@ -9844,7 +9817,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 894373735
     END_OF_DEFINITION
     GAME_STATE
@@ -9926,7 +9899,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 73727775
     END_OF_DEFINITION
     GAME_STATE
@@ -9967,7 +9940,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 1972273813
     END_OF_DEFINITION
     GAME_STATE
@@ -10090,7 +10063,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -658426921
     END_OF_DEFINITION
     GAME_STATE
@@ -10132,7 +10105,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 14
         SPEAKER A
-        VOICE 15
+        VOICE 13
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -10174,7 +10147,7 @@ NEW_UNITS
         COLOR_CODE 1BMYO
         FACE 3
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -10361,33 +10334,6 @@ NEW_UNITS
       BUILDING
         TURRET_WEAPON 46
         USER_INTERFACE 1 1 1 1
-    END_OF_GAME_STATE
-  UNIT 349 BUILDING
-    DEFINITION
-      IDENT BerezovA2
-      POS 67 113 5
-      SIDE 7
-      NATION 3
-      HP 1000
-      BUILDING
-        TYPE 66 LEVEL 10 BASE 0
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 T 1 1
-      MOVE 67 113 5 6 F
-      UNITMODE F 67 113
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 12 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 294 1994 0
-      FROM_TO_POS 67 113 0 67 113 0
-      FROM_TO_XY 0 0 0 0
-      LAST_ACTION 0
-      BUILDING
     END_OF_GAME_STATE
   UNIT 350 BUILDING
     DEFINITION
@@ -11791,7 +11737,7 @@ NEW_UNITS
         TYPE 85 LEVEL 20 BASE 7
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 31 T 125 1
+      ACTION 31 T 179 1
       MOVE 344 232 4 6 F
       UNITMODE F 344 232
       STATE 4 24
@@ -11817,7 +11763,7 @@ NEW_UNITS
         TYPE 85 LEVEL 20 BASE 7
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 31 T 125 1
+      ACTION 31 T 179 1
       MOVE 343 235 4 6 F
       UNITMODE F 343 235
       STATE 4 24
@@ -11843,7 +11789,7 @@ NEW_UNITS
         TYPE 85 LEVEL 20 BASE 7
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 31 T 125 1
+      ACTION 31 T 179 1
       MOVE 344 227 4 6 F
       UNITMODE F 344 227
       STATE 4 24
@@ -11869,7 +11815,7 @@ NEW_UNITS
         TYPE 85 LEVEL 20 BASE 7
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 31 T 125 1
+      ACTION 31 T 179 1
       MOVE 348 230 4 6 F
       UNITMODE F 348 230
       STATE 4 24
@@ -11895,7 +11841,7 @@ NEW_UNITS
         TYPE 85 LEVEL 20 BASE 7
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 31 T 125 1
+      ACTION 31 T 179 1
       MOVE 348 237 4 6 F
       UNITMODE F 348 237
       STATE 4 24
@@ -12581,7 +12527,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 15
+        VOICE 13
         RANDOM_SEED 364498371
     END_OF_DEFINITION
     GAME_STATE
@@ -12715,7 +12661,7 @@ NEW_UNITS
         COLOR_CODE 1BMY
         FACE 0
         SPEAKER A
-        VOICE 15
+        VOICE 13
         RANDOM_SEED -32330184
     END_OF_DEFINITION
     GAME_STATE
@@ -12756,7 +12702,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 13
+        VOICE 11
         RANDOM_SEED -536426719
     END_OF_DEFINITION
     GAME_STATE
@@ -12797,7 +12743,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 13
+        VOICE 15
         RANDOM_SEED 1250797774
     END_OF_DEFINITION
     GAME_STATE
@@ -12931,7 +12877,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 11
+        VOICE 15
         RANDOM_SEED 2104602319
     END_OF_DEFINITION
     GAME_STATE
@@ -13013,7 +12959,7 @@ NEW_UNITS
         COLOR_CODE 1BMYO
         FACE 0
         SPEAKER A
-        VOICE 11
+        VOICE 13
         RANDOM_SEED 1610940493
     END_OF_DEFINITION
     GAME_STATE
@@ -13899,7 +13845,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 25
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -14004,33 +13950,6 @@ NEW_UNITS
         INSIDE 623
         ANIM_LEGS T
         ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 633 BUILDING
-    DEFINITION
-      IDENT BerezovA1
-      POS 66 107 4
-      SIDE 7
-      NATION 3
-      HP 1000
-      BUILDING
-        TYPE 66 LEVEL 10 BASE 0
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 T 1 1
-      MOVE 66 107 4 6 F
-      UNITMODE F 66 107
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 6 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 350 1886 0
-      FROM_TO_POS 66 107 0 66 107 0
-      FROM_TO_XY 0 0 0 0
-      LAST_ACTION 0
-      BUILDING
     END_OF_GAME_STATE
   UNIT 643 HUMAN
     DEFINITION
@@ -14202,67 +14121,7 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 138 28 2
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 2
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -7 -10
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 139 31 2
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -9 0
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 132 37 5
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 3 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -3 -8
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 141 29 1
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -2 -4
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 142 27 2
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 2 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -4 -8
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 140 35 1
+      POS 122 18 1
       SIDE 0
       NATION 1
       HP 200
@@ -14270,19 +14129,7 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 -8 -9
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 128 28 5
-      SIDE 0
-      NATION 1
-      HP 200
-      CRATE
-        SIZE 1 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -9 -10
+    CRATERS 2 -6 0
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
@@ -14298,7 +14145,19 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 122 18 1
+      POS 128 28 5
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 1 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -9 -10
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 140 35 1
       SIDE 0
       NATION 1
       HP 200
@@ -14306,7 +14165,67 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 -6 0
+    CRATERS 2 -8 -9
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 142 27 2
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 2 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -4 -8
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 141 29 1
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -2 -4
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 132 37 5
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 3 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -3 -8
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 139 31 2
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -9 0
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 138 28 2
+      SIDE 0
+      NATION 1
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 2
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -7 -10
     END_OF_GAME_STATE
 END_OF_NEW_UNITS
 
@@ -14363,7 +14282,7 @@ SIDE 9 10
 END_OF_DEBRIEFING
 
 AREAS
-  ACTIVE 4
+  ACTIVE 19
   LAST 64
   AREA 1
     NAME #SND#frogs.wav
@@ -15639,30 +15558,16 @@ AREAS
     COLOR 0E1AFF
     VISIBLE
     SHORTCUT 2
-    LINES 0 0 48 23
-    ++++++++++--------------------------------------
-    -++++++++++++-----------------------------------
-    -++++++++++++++++-------------------------------
-    --+++++++++++++++++-----------------------------
-    --+++++++++++++++++++---------------------------
-    ---++++++++++++++++++++-------------------------
-    ------+++++++++++++++++++-----------------------
-    ----------+++++++++++++++++---------------------
-    --------------+++++++++++++++-------------------
-    ------------------+++++++++++++-----------------
-    ---------------------++++++++++++---------------
-    -----------------------++++++++++++-------------
-    -------------------------++++++++++++-----------
-    ---------------------------++++++++++++---------
-    -----------------------------++++++++++++-------
-    -------------------------------++++++++++++-----
-    ---------------------------------++++++++++++---
-    -----------------------------------+++++++++++--
-    -------------------------------------++++++++++-
-    ---------------------------------------+++++++++
-    -----------------------------------------+++++++
-    --------------------------------------------++++
-    ----------------------------------------------++
+    LINES 41 17 47 9
+    +++++++++--------------------------------------
+    +++++++++++++----------------------------------
+    +++++++++++++++++----------+++++++-++++++------
+    ++++++++++++++++++++++++++++++++++++++++++++---
+    +++++++++++++++++++++++++++++++++++++++++++++--
+    -++++++++++++++++++++++++++++++++++++++++++++++
+    --+++++++++++++++++++++++++++++++++++++++++++++
+    ----+++++++++++++++++++++++++++++++++++++++++++
+    ------------------+----+----+---+----------+---
   AREA 21
     NAME OmarAttack
     COLOR FF1DCC
@@ -15873,23 +15778,6 @@ SEXTRA
   255
   1
     98
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    99
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -16842,23 +16730,6 @@ SEXTRA
   255
   1
     343
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    349
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -19046,23 +18917,6 @@ SEXTRA
       0 0
     6
       0
-    7
-      F
-
-  255
-  1
-    633
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
     7
       F
 

@@ -628,7 +628,7 @@ GAMEINIT
       OIL 0
       SIBERIUM 0
       CANS 0
-      TIME 140
+      TIME 120
       POWER 0
       ATTACK 0
       DEFENSE 80
@@ -645,11 +645,11 @@ GAMEINIT
       KIND 1
       OIL 0
       SIBERIUM 0
-      CANS 20
-      TIME 55
+      CANS 15
+      TIME 50
       POWER 0
       ATTACK 0
-      DEFENSE 135
+      DEFENSE 140
       HUMANS 6
       OBSTACLE 0
       SHAPE 19   -2 -2  -1 -2  0 -2  -2 -1  -1 -1  0 -1  1 -1  -2 0  -1 0  0 0  1 0  2 0  -1 1  0 1  1 1  2 1  0 2  1 2  2 2
@@ -668,7 +668,7 @@ GAMEINIT
       POWER 0
       ATTACK 0
       DEFENSE 85
-      HUMANS 5
+      HUMANS 6
       OBSTACLE 0
       SHAPE 19   -2 -2  -1 -2  0 -2  -2 -1  -1 -1  0 -1  1 -1  -2 0  -1 0  0 0  1 0  2 0  -1 1  0 1  1 1  2 1  0 2  1 2  2 2
       FLEK_TYPE 2
@@ -686,8 +686,8 @@ GAMEINIT
       TIME 30
       POWER 0
       ATTACK 0
-      DEFENSE 110
-      HUMANS 5
+      DEFENSE 115
+      HUMANS 6
       OBSTACLE 0
       SHAPE 19   -2 -2  -1 -2  0 -2  -2 -1  -1 -1  0 -1  1 -1  -2 0  -1 0  0 0  1 0  2 0  -1 1  0 1  1 1  2 1  0 2  1 2  2 2
       FLEK_TYPE 2
@@ -862,7 +862,7 @@ GAMEINIT
       KIND 6
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 55
       POWER 0
       ATTACK 0
@@ -880,7 +880,7 @@ GAMEINIT
       KIND 7
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 55
       POWER 20
       ATTACK 0
@@ -897,7 +897,7 @@ GAMEINIT
       KIND 8
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 55
       POWER 30
       ATTACK 0
@@ -914,7 +914,7 @@ GAMEINIT
       KIND 9
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 55
       POWER 0
       ATTACK 0
@@ -931,7 +931,7 @@ GAMEINIT
       KIND 10
       OIL 0
       SIBERIUM 0
-      CANS 45
+      CANS 40
       TIME 55
       POWER 20
       ATTACK 0
@@ -965,7 +965,7 @@ GAMEINIT
       KIND 13
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 110
       POWER 20
       ATTACK 0
@@ -982,7 +982,7 @@ GAMEINIT
       KIND 15
       OIL 0
       SIBERIUM 0
-      CANS 20
+      CANS 15
       TIME 55
       POWER 20
       ATTACK 0
@@ -1017,7 +1017,7 @@ GAMEINIT
       KIND 27
       OIL 0
       SIBERIUM 0
-      CANS 30
+      CANS 25
       TIME 45
       POWER -15
       ATTACK 0
@@ -1035,7 +1035,7 @@ GAMEINIT
       KIND 28
       OIL 0
       SIBERIUM 25
-      CANS 30
+      CANS 25
       TIME 110
       POWER -30
       ATTACK 0
@@ -1092,7 +1092,7 @@ GAMEINIT
       TIME 30
       POWER 0
       ATTACK 0
-      DEFENSE 35
+      DEFENSE 40
       HUMANS 1
       OBSTACLE 1
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
@@ -1109,7 +1109,7 @@ GAMEINIT
       TIME 55
       POWER 15
       ATTACK 0
-      DEFENSE 45
+      DEFENSE 55
       HUMANS 1
       OBSTACLE 1
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1

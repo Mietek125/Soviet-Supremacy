@@ -60,7 +60,7 @@ export Debug; //tests only!
 Export PrevMissionPrefix, MissionPrefix;
 Export StartEnded, BerezovEscaped, BukovEscaped, GaydarEscaped,
 BukovConvoysActive, CratesGathered, YakotichEscaped, SeenComputer,
-OilGathered, CratesGatheredExtra, OilGatheredExtra;
+OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather;
 
 
 Function Init;
@@ -70,8 +70,10 @@ SetAttitude(9,3,1,True);
 SetAttitude(9,4,1,True);
 SetAttitude(9,6,1,True);
 
-CansToTransport := [2500, 3000, 3500][Difficulty];
-BarrelsToTransport := [3500, 4000, 5000][Difficulty];
+OilToGather := [2500, 3000, 3000][Difficulty];
+CansToGather := [1500, 1750, 2000][Difficulty];
+CansToTransport := 2500;
+BarrelsToTransport := 4000;
 
 PrevMissionPrefix := '03_';
 MissionPrefix := '04_';

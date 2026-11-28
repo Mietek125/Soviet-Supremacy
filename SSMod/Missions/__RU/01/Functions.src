@@ -67,7 +67,12 @@ begin
      result := FilterUnitsInArea(area, [f_side, side]);
 end;
 
+   {
+Every 0$1 do
+begin
 
+     if Difficulty = 1 do
+     Hc_agressivity
 
 
 

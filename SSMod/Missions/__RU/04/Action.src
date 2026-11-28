@@ -228,11 +228,11 @@ begin
      repeat;
      Wait(0$1);
      until
-     IsInArea(BerezovBaseArea, ru);
+     not IsInArea(BerezovBaseArea, ru);
 end;
 
-Every 0$1 Trigger GameTime > 25$0 and not FilterUnitsInArea(BerezovBaseArea,[f_side, 3]) do
-var gatlingsold;
+Every 0$1 Trigger GameTime > 25$0 and FilterUnitsInArea(BerezovBaseArea,[f_side, 3]) = 0 do
+var gatlingsold, WhiteShit;
 begin
 
      InGameOn;
@@ -262,14 +262,17 @@ begin
 
      SayRadio(Platonov, 'DPlat-04-04');
 
-     Wait(0$25);
+     Wait(0$20);
 
-     SetSide(FilterAllUnits([[f_side, 7], [f_type, unit_building]]) diff [BerezovA1, BerezovA2, BerezovA3], 8);
+     SetSide(FilterAllUnits([[f_side, 7], [f_type, unit_building]]) diff PompaArmor, 8);
 
-     CenterOnUnits(Yakotich);
+     CenterOnUnits(YakotichBase);
 
-     Say(Platonov, 'DPlat-04-05');   
-     Say(Platonov, 'DPlat-04-06');
+     WhiteShit := FilterAllUnits([[f_side, 8], [f_not, [f_lives, 250]]]);
+     SetLives(WhiteShit, 251);
+
+     SayRadio(Platonov, 'DPlat-04-05');
+     SayRadio(Platonov, 'DPlat-04-06');
      Say(Yakotich, 'DYak-04-07');
      Say(Yakotich, 'DYak-04-08');
      Say(Mietek, 'DMietek-04-09');
@@ -281,11 +284,7 @@ begin
 
      BerezovEscaped := True;
 
-     ComEnterUnit(BerezovTeam, BerezovA1);
-     Wait(0$30);
-     ComEnterUnit(BerezovTeam, BerezovA2);
-     Wait(0$10);
-     ComEnterUnit(BerezovTeam, BerezovA3);
+     SetSide(BerezovTeam, 6);
 
 end;
 
@@ -305,7 +304,7 @@ begin
      Say(Kostyliev, 'DBog-05-07');
      Say(Yakotich, 'DYak-05-08');
      Say(Yakotich, 'DYak-05-09');
-     Say(Platonov, 'DPlat-05-10');
+     SayRadio(Platonov, 'DPlat-05-10');
 
      ChangeMissionObjectives('Ob4Out');
 
@@ -338,7 +337,7 @@ begin
      AddComMoveXY(Bukov, 82, 114);
      AddComExitVehicle(Bukov);
 
-     SetSide([Bukov, BukovCivilians], 6);
+     SetSide(BukovCivilians, 6);
      ComEnterUnit(Bukov, MorozovBase);
 
      for i in BukovCivilians do
@@ -351,9 +350,14 @@ begin
      if tmp[1] then
           ComEnterUnit(i, tmp[1]);
      end;
+
+     Wait(3$0);
+     SetSide(Bukov,6);
+     AddComEnterUnit(Bukov, MorozovBase);
+
 end;
 
-Every 0$1 Trigger GameTime > 29$0 do
+Every 0$1 Trigger GameTime >= 29$0 do
 begin
 
      PlaceUnitArea([Pompa, Radenko, Petrov, Konajev, Mielnik], PompaSpawn, False);
@@ -363,13 +367,12 @@ begin
 end;
 
 Every 0$1 Trigger IsInArea(Radenko, RadenkoEscape) do
-RemoveUnit(Radenko);
+      RemoveUnit(Radenko);
 
 Every 0$1 Trigger GameTime > 31$0 do
-begin
+     BukovEscaped := True;
 
 
-end;
 
 
 

@@ -1,5 +1,5 @@
 VARIABLES 0
-CHARACTERS 107
+CHARACTERS 108
   Abdul 1
     DEFINE
       NAME Abdul
@@ -1176,5 +1176,16 @@ CHARACTERS 107
       CHAR @ 0 0
       RANDSEED 0
       VOICE 1 GALLERY BattleModTwarze 3
+    END_OF_DEFINE
+  Spirin 1
+    DEFINE
+      NAME Spirin
+      HUMAN 1 4 3
+      ATTR 11 10
+      SKILLS 0 24150 1 27210 2 267030 3 353580
+      LAST_MISSION 4
+      CHAR @ 0 0
+      RANDSEED 0
+      VOICE 1 GALLERY ru 54
     END_OF_DEFINE
 END
