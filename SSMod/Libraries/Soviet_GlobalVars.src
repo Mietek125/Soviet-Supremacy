@@ -3,8 +3,7 @@ ru_static_crane, ru_minesweeper, us_calliope_rocketry, us_siberite_gun, us_salvo
 Export ar_heavy_hovercraft, ru_minesweeper_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
 tech_StaticCrane, tech_CalliopeRocketry, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
-tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun,
-tech_NobleEquipment;
+tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun;
 Export b_AdvancedTechExt, b_HovercraftExt, b_RemoteTurret, b_MiningFacility;
 
 Export Function InitGlobalVariables;
@@ -54,7 +53,6 @@ tech_MultiBarrels             := 88;
 tech_RemoteControlledTurrets  := 95;
 tech_Miner                    := 102;
 tech_ReinforcedPumps          := 104;
-tech_NobleEquipment           := 200;
 //ru technologies
 tech_StaticCrane              := 91;
 tech_RussianRadar             := 94;
