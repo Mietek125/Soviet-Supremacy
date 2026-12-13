@@ -23,6 +23,16 @@ BUILDING
 		return RESULT_FALSE;
 	end;
 
+	-- POPRAWKA (Claude): Oficer tylko dla postaci z tagiem 502 (tablica officerList w SAIL).
+	if (class_officer ~= nil) and (NEWCLASS == class_officer) and not canBeOfficer(HUMAN) then
+		return RESULT_FALSE;
+	end;
+
+	-- POPRAWKA (Claude): Szejk tylko dla Arabow (NATION 2).
+	if (NEWCLASS == class_noble) and not canBeSheikNation(HUMAN) then
+		return RESULT_FALSE;
+	end;
+
 	if NEWCLASS > 21 then -- Non Altar Units
 		return RESULT_TRUE;
 	end;
@@ -117,8 +127,67 @@ end;
 -- POPRAWKA (Claude): ukrycie przycisku. Ujemne ID to sposob z commpanel.lua SoS
 -- (tak chowane byly przyciski ulepszenia labu), STATE = HIDDEN dla pewnosci.
 BUTTON_SPECIALCLASSSWITCH = 309; -- POPRAWKA (Claude): "SpecialClassSwitch" w CommButtons.dat (komenda LUA_CUSTOM)
+BUTTON_LAPSER_OFF = 311; -- "LapserOff" w CommButtons.dat (wylacz pole spowalniacza, SAIL 104)
+BUTTON_LAPSER_ON  = 312; -- "LapserOn" w CommButtons.dat (wlacz pole spowalniacza, SAIL 105)
 
 -- Budynek zaznaczony "z zewnatrz" i nikogo w nim nie ma.
+-- POPRAWKA (Claude): czy ktorakolwiek klasa specjalna (snajper, mozdzierz, bazooka,
+-- saper, szejk, oficer) jest dostepna dla postaci w budynku. Jesli nie, przycisk
+-- podstrony klas specjalnych (309) jest ukrywany.
+function canUseSpecialClass(H, STATE)
+    if (H == nil) or ((H.ACTIVITY ~= nil) and (H.ACTIVITY == act_change_class)) then
+        return false;
+    end;
+
+    local SIDE = getStateSide(STATE);
+
+    -- klasy oryginalne: ta sama logika co przy zwyklej zmianie klasy
+    for _, CLS in ipairs({class_sniper, class_mortarer, class_bazooker}) do
+        if (H.CLASS ~= CLS) then
+            local R = canChangeProfession(H, STATE.CURUNIT, CLS);
+            if (R ~= nil) and (R ~= RESULT_FALSE) and (R ~= RESULT_IGNORE) then
+                return true;
+            end;
+        end;
+    end;
+
+    -- Saper: tech 42
+    if (H.CLASS ~= class_sapper) and isTechResearched(SPECIAL_MOD_CLASS_TECH[class_sapper], SIDE) then
+        return true;
+    end;
+
+    -- Szejk: NATION 2 + tag 500
+    if (H.CLASS ~= class_noble) and canBeSheikNation(H) then
+        return true;
+    end;
+
+    -- Oficer: tag 502
+    if (class_officer ~= nil) and (H.CLASS ~= class_officer) and canBeOfficer(H) then
+        return true;
+    end;
+
+    return false;
+end;
+
+function anySpecialClassAvailable(STATE)
+    -- zaznaczona konkretna postac w budynku
+    if (STATE.CURHUMAN ~= nil) then
+        return canUseSpecialClass(STATE.CURHUMAN, STATE);
+    end;
+
+    -- zaznaczony sam budynek: wystarczy, ze ktokolwiek w srodku moze
+    local U = STATE.CURUNIT;
+    if (U ~= nil) and (U.INSIDE ~= nil) and (U.INSIDECOUNT ~= nil) then
+        for u = 1, U.INSIDECOUNT do
+            if canUseSpecialClass(U.INSIDE[u], STATE) then
+                return true;
+            end;
+        end;
+    end;
+
+    return false;
+end;
+
 function isEmptyBuilding(STATE)
     local U = STATE.CURUNIT;
     if (U == nil) or U.ISINSIDE or (not U.ISBUILDING) then
@@ -126,6 +195,42 @@ function isEmptyBuilding(STATE)
     end;
 
     return (U.INSIDECOUNT ~= nil) and (U.INSIDECOUNT <= 0);
+end;
+
+-- POPRAWKA (Claude): w Szejka moze sie zmienic tylko Arab (NATION 2).
+-- Plci (SEX) panel Lua nie dostaje od silnika, dlatego uzywamy tagu z SAIL.
+SHEIK_NATION = 2;
+
+-- Kto jest szejkiem, definiuje mapa w SAIL (Libraries/Soviet_ClassLogic.src,
+-- tablica sheikList / AddSheik): wpisane postacie dostaja tag 500 (TAG_SHEIK).
+-- Jesli silnik nie poda ID postaci, sprawdzamy tylko nacje.
+function canBeSheikNation(HUMAN)
+    if (HUMAN == nil) or (HUMAN.NATION ~= SHEIK_NATION) then
+        return false;
+    end;
+
+    if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= TAG_SHEIK) then
+        return false;
+    end;
+
+    return true;
+end;
+
+-- POPRAWKA (Claude): klasa Oficera (people.txt CLASS 31, przycisk CP_Officer = 313).
+class_officer     = 31;  -- "Officer" (CLASS 31) w people.txt
+BUTTON_CP_OFFICER = 313; -- "CP_Officer" w CommButtons.dat (komenda PROF_CUSTOM, klasa 31)
+
+-- Oficerem moze zostac tylko postac z tagiem 502 (tablica officerList w SAIL).
+function canBeOfficer(HUMAN)
+    if (HUMAN == nil) then
+        return false;
+    end;
+
+    if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= TAG_OFFICER) then
+        return false;
+    end;
+
+    return true;
 end;
 
 function isAlreadyClassOrChanging(STATE, CLASS)
@@ -159,6 +264,13 @@ function getButtons(BUTTONS,STATE,PAGEID)
                     end;
                 end;
 
+                -- Spowalniacz czasu Lua (bron 106): przy wylaczonym polu (aktywny atak 2)
+                -- zamiast LapserOff pokazujemy LapserOn. Przelacza SAIL (Soviet_LapserToggle).
+                if (BUT.ID == BUTTON_LAPSER_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
+                    BUTTONS[b][h] = GET_BUTTON(BUTTON_LAPSER_ON);
+                    BUT           = BUTTONS[b][h];
+                end;
+
                 if BUT.ID >= 0 then
                     -- Handle State HERE!
 
@@ -167,12 +279,14 @@ function getButtons(BUTTONS,STATE,PAGEID)
                     -- wiec BUTTON_OVERRIDES ich nie dotyka. Ukrywamy je tutaj, gdy
                     -- postac nie moze zmienic klasy (juz jest ta klasa, brak tagu/techu).
                     -- Ukrywamy TYLKO gdy postac juz jest ta klasa albo wlasnie sie przebiera.
-                    -- Technologie (TECHREQ 42/200) dla przyciskow ze stron sprawdza sama gra.
+                    -- Technologie (TECHREQ 42) dla przyciskow ze stron sprawdza sama gra.
                     if (BUT.ID == BUTTON_CP_SAPPER) and isAlreadyClassOrChanging(STATE, class_sapper) then
                         hideButton(BUT);
-                    elseif (BUT.ID == BUTTON_CP_SHEIK) and isAlreadyClassOrChanging(STATE, class_noble) then
+                    elseif (BUT.ID == BUTTON_CP_SHEIK) and (isAlreadyClassOrChanging(STATE, class_noble) or not canBeSheikNation(STATE.CURHUMAN)) then
                         hideButton(BUT);
-                    elseif (BUT.ID == BUTTON_SPECIALCLASSSWITCH) and isEmptyBuilding(STATE) then
+                    elseif (BUTTON_CP_OFFICER ~= nil) and (BUT.ID == BUTTON_CP_OFFICER) and (isAlreadyClassOrChanging(STATE, class_officer) or not canBeOfficer(STATE.CURHUMAN)) then
+                        hideButton(BUT);
+                    elseif (BUT.ID == BUTTON_SPECIALCLASSSWITCH) and (isEmptyBuilding(STATE) or not anySpecialClassAvailable(STATE)) then
                         -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
                         -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
                         hideButton(BUT);
@@ -748,6 +862,7 @@ COMMAND_CP_SAPPER			 = 245;
 
 TAG_SHEIK = 500;
 TAG_SAPPER = 501;
+TAG_OFFICER = 502; -- POPRAWKA (Claude): nadawany przez SAIL (Soviet_ClassLogic.src, officerList)
 
 -- [[OVERRIDES]] --
 
@@ -802,11 +917,10 @@ end;
 
 -- POPRAWKA (Claude): technologie wymagane dla klas specjalnych moda.
 -- Sa tez zapisane jako TECHREQ przy przyciskach w CommButtons.dat
--- (CP_Sapper = 42, CP_Sheikh = 200), ale gdy Lua podmienia przycisk,
+-- (CP_Sapper = 42), ale gdy Lua podmienia przycisk,
 -- gra sama tego nie sprawdza, wiec robimy to tutaj.
--- Tech 200 (Szejk) jest niebadalny - wlacza go SAIL w misji, gdy pojawi sie szejk.
+-- Szejk nie ma technologii - decyduje tylko NATION 2 + tag 500 (Soviet_ClassLogic.src).
 SPECIAL_MOD_CLASS_TECH = {};
-SPECIAL_MOD_CLASS_TECH[11] = 200; -- Szejk (class_noble)
 SPECIAL_MOD_CLASS_TECH[30] = 42;  -- Saper (class_sapper)
 
 SPECIAL_MOD_CLASS_TAG = {};
@@ -829,7 +943,7 @@ end;
 -- Wspolne warunki dla klas specjalnych (Szejk, Saper):
 --  * postac ma odpowiedni tag (jesli znamy jej ID),
 --  * postac NIE jest juz ta klasa i wlasnie sie nie przebiera,
---  * technologia jest zbadana przez strone budynku.
+--  * technologia (jesli klasa ja ma) jest zbadana przez strone budynku.
 function canBecomeSpecialModClass(HUMAN, SIDE, NEWCLASS)
 	if (HUMAN == nil) then
 		return false;
@@ -859,7 +973,7 @@ function getStateSide(STATE)
 end;
 
 function canChangeToSheik(STATE)
-	return isCurHumanInside(STATE) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_noble);
+	return isCurHumanInside(STATE) and canBeSheikNation(STATE.CURHUMAN) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_noble);
 end;
 
 function canChangeToSapper(STATE)
