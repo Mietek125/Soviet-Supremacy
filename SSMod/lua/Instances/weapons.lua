@@ -257,12 +257,6 @@ SETTING_TIMEMINE_DAMAGE  = {[1]=250,[2]=250,[3]=150};
 -- Mina spowalniajaca: bazowy zasieg i czas (skalowane UPGRADE 37 Tau-rad: 100/150/200 %)
 SETTING_TIMEMINE_RANGE    = 5;
 SETTING_TIMEMINE_DURATION = 200;
--- true = mina podtrzymuje spowolnienie przez caly czas trwania particli
-SETTING_TIMEMINE_USE_FIELD = true;
--- co ile tickow pole czasu odnawia spowolnienie
-SETTING_TIMEFIELD_REFRESH  = 10;
-WEAPONTYPE_LUA_TIMEFIELD   = 235;
-TIMEFIELDS = {};
 
 -- Radiacja z broni Lua: ID -> zasieg (musi zgadzac sie z weapontypeextra.txt)
 SETTING_CUSTOM_CONTAM_RANGE  = {[102]=3,[103]=4,[104]=5};
@@ -282,6 +276,20 @@ SETTING_RADIATION_EXCLAMATION     = 50;
 SETTING_RADIATION_EXCL_COOLDOWN   = 525; -- ticki (15 s) na jedna postac
 SAILCUSTOM_RADIATION_EXCLAMATION  = 7101; -- numer zdarzenia dla On SailEventCustom
 RADIATION_EXCL_LAST = {};
+
+-- Mina usypiajaca (233, przycisk PlaceSoporificCharge): usypia ludzi i kierowcow pojazdow
+-- w promieniu SETTING_SLEEPMINE_RANGE na czas z ulepszenia 47 (jak amunicja usypiajaca snajpera).
+-- Samo usypianie robi SAIL (ForceSleep w Soviet_WeaponsLogic.src, zdarzenie 7102).
+SETTING_SLEEPMINE_DAMAGE   = {[1]=250,[2]=250,[3]=150}; -- wybuch jak mina teleportacyjna/spowalniajaca (0/0/0 = sam gaz)
+SETTING_SLEEPMINE_RANGE    = 4;
+-- Czas snu jak przy usypiajacej amunicji snajpera: UPGRADE 47 (upgr_SoporoficDuration,
+-- technologie broni 1-3: 2 / 4 / 6 / 8 s) x mnoznik ponizej.
+SETTING_SLEEPMINE_DURATION_MULT = 1;
+SETTING_SLEEPMINE_DURATION_DEF  = 2; -- sekundy, gdy nie da sie odczytac ulepszenia
+SETTING_SLEEPMINE_FRIENDLY = true; -- true = usypia wszystkich, takze wlasna strone; false = wszystkich poza wlasna strona
+SAILCUSTOM_SLEEP_UNIT      = 7102; -- numer zdarzenia dla On SailEventCustom
+SAILCUSTOM_SLEEP_GAS       = 7103; -- dym (particle) + dzwiek wybuchu miny usypiajacej
+
 
 function debugLog(TEXT)
 	if SETTING_DEBUG_LUAWEAPONS then
@@ -1653,8 +1661,9 @@ function SpecWeap_Contamination_Custom:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 		vzd  = unit.DISTANCE;
 		if (vzd <= range) and (math.mod(unit.ID+OW_GET_TICK(),SETTING_CONTAMINATION_PERIOD) == 0) then
 			T = OW_GET_UNIT(unit.ID);
-			-- ludzie w budynkach/pojazdach sa oslonieci (jak w oryginalnej radiacji)
-			if (T ~= nil) and ((T.TYP ~= TYPE_HUMAN) or (T.INSIDE_UNIT == nil)) then
+			-- radiacja rani tylko ludzi stojacych na zewnatrz (pojazdy i budynki nie dostaja
+			-- obrazen od radiacji, ludzie w budynkach/pojazdach sa oslonieci jak w oryginale)
+			if (T ~= nil) and (T.TYP == TYPE_HUMAN) and (T.INSIDE_UNIT == nil) then
 				if (vzd == 0) then
 					vzd = 1;
 				end;
@@ -1795,11 +1804,14 @@ end;
 
 --[[
  NOWE MINY - MINA SPOWALNIAJACA (232)
- Problem: particle (specjalny atak 21 TIMESLOWDOWN) trwaja "duration" tickow,
- a samo spowolnienie z OW_REGISTER_TIMESHIFTING konczy sie duzo wczesniej.
- Rozwiazanie: mina rejestruje dodatkowo luowy atak specjalny "pole czasu"
- (-235), ktory przez caly czas trwania particli co kilka tickow odnawia
- spowolnienie. Pole konczy sie razem z particlami.
+ Dziala jak bazooka czasowa:
+  - OW_REGISTER_SPECIAL_ATTACK(duration, 21, ...) = samo spowolnienie, trwa "duration" tickow,
+  - OW_REGISTER_TIMESHIFTING(X,Y,range)            = iskierki (particle), czas trwania ustala silnik.
+ Kazde wywolanie OW_REGISTER_TIMESHIFTING dokłada nowe iskierki, dlatego wywolujemy je TYLKO RAZ
+ (wczesniejsze "odswiezanie" co 10 tickow powodowalo niekonczace sie particle).
+ Oryginalny blad (spowolnienie krotsze niz particle): mina brala ulepszenie Tau-rad z UNIT.SIDE,
+ a mina nie ma strzelca => duration ~0. Teraz strona jest odczytywana bezpiecznie.
+ Jesli spowolnienie dalej konczy sie przed iskierkami, zwieksz SETTING_TIMEMINE_DURATION.
 --]]
 
 SpecWeap_TimeMine = SpecialWeapon.make();
@@ -1819,51 +1831,54 @@ function SpecWeap_TimeMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 
 	debugLog('TIMEMINE side='..tostring(side)..' upg='..tostring(upgrade)..' duration='..duration..' range='..range);
 
-	-- particle (i pierwsze spowolnienie) - tak samo jak bazooka czasowa
 	OW_REGISTER_SPECIAL_ATTACK(duration,WEAPONTYPE_TIMESLOWDOWN,X,Y,0,range);
 	OW_REGISTER_TIMESHIFTING(X,Y,range);
-
-	-- pole czasu, ktore podtrzymuje spowolnienie tak dlugo jak particle
-	if SETTING_TIMEMINE_USE_FIELD then
-		local tick = OW_GET_TICK();
-		TIMEFIELDS[X..':'..Y] = {RANGE=range, STARTTICK=tick, LASTREFRESH=tick, ENDTICK=tick+duration-SETTING_TIMEFIELD_REFRESH};
-		OW_REGISTER_SPECIAL_ATTACK_EX(duration,-WEAPONTYPE_LUA_TIMEFIELD,X,Y,6,0,{[1]=0,[2]=0,[3]=0});
-	end;
 
 	OW_SET_SPECIAL_ATTACK_TIME(0);
 end;
 
 --[[
- POLE CZASU (-235) - podtrzymuje spowolnienie miny spowalniajacej
+ NOWE MINY - MINA USYPIAJACA (233)
+ Wybuch gazu bez obrazen (domyslnie). Kazda nieprzyjazna jednostka w zasiegu
+ dostaje zdarzenie 7102 -> SAIL usypia czlowieka (albo kierowce pojazdu)
+ przez ForceSleep i budzi go po czasie z ulepszenia 47 (2/4/6/8 s).
 --]]
 
-SpecWeap_TimeField = SpecialWeapon.make();
+SpecWeap_SleepMine = SpecialWeapon.make();
 
-function SpecWeap_TimeField:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-	local key   = X..':'..Y;
-	local field = TIMEFIELDS[key];
-	local tick  = OW_GET_TICK();
+function SpecWeap_SleepMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	local side, unitid = getShooterSideAndId();
 
-	-- Brak stanu (np. po wczytaniu zapisu) albo minal termin => konczymy pole.
-	-- Koniec liczony z OW_GET_TICK(), a nie z TIME, zeby pole nie moglo trwac w nieskonczonosc.
-	if (field == nil) or (tick >= field.ENDTICK) or (tick < field.STARTTICK) then
-		debugLog('TIMEFIELD '..key..' koniec, tick='..tick..' TIME='..tostring(TIME));
-		TIMEFIELDS[key] = nil;
-		OW_SET_SPECIAL_ATTACK_TIME(0);
-		return;
+	if (SETTING_SLEEPMINE_DAMAGE[1] > 0) or (SETTING_SLEEPMINE_DAMAGE[2] > 0) or (SETTING_SLEEPMINE_DAMAGE[3] > 0) then
+		customMineExplosion(X, Y, SETTING_SLEEPMINE_DAMAGE, side, unitid, DAMAGE);
+	else
+		OW_DRAW_EXPLOSION(X,Y,6,EXPLOSION_TIME_BAZOOKA_IMPACT,1,0);
 	end;
 
-	if (tick - field.LASTREFRESH) >= SETTING_TIMEFIELD_REFRESH then
-		field.LASTREFRESH = tick;
-		debugLog('TIMEFIELD '..key..' odswiezenie, tick='..tick..' do='..field.ENDTICK..' TIME='..tostring(TIME));
-		OW_REGISTER_TIMESHIFTING(X,Y,field.RANGE);
+	-- dym nad mina i w 3 losowych miejscach + dzwiek (robi SAIL: AddParticleCloud_XY / PlaySoundXY)
+	OW_SAILEVENT7(SAILEVENT_SAILEVENTCUSTOM,SAILCUSTOM_SLEEP_GAS,X,Y,side,0,0,0);
+
+	local seconds = OW_GET_UPGRADE_VALUE(UPG_SOPOROFICDURATION,side);
+	if (seconds == nil) or (seconds <= 0) then
+		seconds = SETTING_SLEEPMINE_DURATION_DEF;
+	end;
+	local duration = math.floor(seconds*35*SETTING_SLEEPMINE_DURATION_MULT);
+
+	local units = OW_GET_UNITS_WITHIN_RANGE(SETTING_SLEEPMINE_RANGE,X,Y);
+	local T;
+
+	for i=1,units.COUNT do
+		T = OW_GET_UNIT(units.UNITS[i].ID);
+
+		if (T ~= nil) and ((T.TYP == TYPE_HUMAN) or (T.TYP == TYPE_VEHICLE)) then
+			if SETTING_SLEEPMINE_FRIENDLY or (side == 0) or (T.SIDE ~= side) then
+				debugLog('SLEEPMINE side='..tostring(side)..' target='..T.ID);
+				OW_SAILEVENT7(SAILEVENT_SAILEVENTCUSTOM,SAILCUSTOM_SLEEP_UNIT,T.ID,duration,side,0,0,0);
+			end;
+		end;
 	end;
 
-	TIME = TIME-1;
-	if TIME < 1 then
-		TIME = 1; -- o koncu decyduje ENDTICK
-	end;
-	OW_SET_SPECIAL_ATTACK_TIME(TIME);
+	OW_SET_SPECIAL_ATTACK_TIME(0);
 end;
 
 --[[
@@ -2205,9 +2220,8 @@ WeaponList[204] = Weap_Artillery;
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;
 WeaponList[232] = SpecWeap_TimeMine;
-WeaponList[235] = SpecWeap_TimeField; -- pole czasu miny spowalniajacej (rejestrowane jako -235)
-WeaponList[233] = SpecWeap_SleepMine; -- UWAGA: jeszcze nie zdefiniowana (nil => zwykle odliczanie czasu)
-WeaponList[234] = SpecWeap_AutoMine;  -- UWAGA: jeszcze nie zdefiniowana (nil => zwykle odliczanie czasu)
+WeaponList[233] = SpecWeap_SleepMine; -- mina usypiajaca (PlaceSoporificCharge)
+-- 234 = mina zblizeniowa (PlaceProximityMine) - usunieta, do zrobienia od nowa
 
 
 ---------------------------

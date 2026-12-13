@@ -1792,8 +1792,6 @@ GAMEINIT
         PRODUCED_IN 19
         TECHNOLOGY 100		
         WEAPON_TYPE  95 
-		DENY_CHASSIS 21 22 23 24
-        DENY_CHASSIS_HINT 477
         NAME "E('Devastator' gun)C('Devastator' gun)"
         NATION Russian
         SYMBOL w-r-devastator

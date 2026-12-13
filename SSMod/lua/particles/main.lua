@@ -278,3 +278,83 @@ function GHOST.fade(UID)
 	local CLOUD = GHOST.LIST[UID+1];
 	CLOUD.FADEOUT = true;
 end;
+
+------------------------| SSMod: GAZ USYPIAJACY |------------------------
+-- Dym miny usypiajacej (Soviet_WeaponsLogic.src: AddParticleCloud_XY(x, y, ilosc, 'SLEEPGAS')).
+-- Klebki dymu (ohen/obl0-2 z particles.txt) pojawiaja sie wokol punktu, powoli
+-- unosza sie i rozplywaja. Kazdy klebek pojawia sie TYLKO RAZ (jeden wyrzut gazu,
+-- pod dzwiek wybuchu), a SAIL usuwa chmure pozniej przez DeleteParticleCloud(id, true).
+-- UWAGA: NIE wolac tu CLOUD_KILL - usuwanie chmury w trakcie tick wywala gre
+-- ("List index out of bounds" w S_CustomParticles), gdy kilka chmur konczy sie naraz.
+
+SLEEPGAS = {LIST={}};
+SLEEPGAS_SPREAD = 70;  -- rozrzut klebkow wokol punktu (piksele)
+SLEEPGAS_RISE   = 3;   -- o ile klebek wznosi sie na klatke animacji
+SLEEPGAS_LIFE   = 3;   -- sekundy wypuszczania dymu
+
+function SLEEPGAS.add(UID,X,Y,COUNT)
+	local CLOUD = {PARTICLES={}, C = COUNT, FADEOUT = false, AGE = 0};
+
+	for i = 1,COUNT do
+		CLOUD.PARTICLES[i] = {TIME=-(i-1)/35}; -- pierwszy klebek od razu, kolejne co tick
+	end;
+
+	SLEEPGAS.LIST[UID+1] = CLOUD;
+end;
+
+function SLEEPGAS.tick(UID,X,Y,PARTICLES)
+	local CLOUD = SLEEPGAS.LIST[UID+1];
+	local P = nil;
+
+	if CLOUD == nil then
+		return;
+	end;
+
+	CLOUD.AGE = CLOUD.AGE + CONST_TIME;
+	if CLOUD.AGE >= SLEEPGAS_LIFE then
+		CLOUD.FADEOUT = true;
+	end;
+
+	for I = 1,CLOUD.C do
+		P = CLOUD.PARTICLES[I];
+		if not PARTICLES[I].VIS then
+			if (not CLOUD.FADEOUT) and (not P.DONE) then
+				if P.TIME < 0 then
+					P.TIME = P.TIME + CONST_TIME;
+				else
+					SET_TEX(UID,I,'ohen/obl'..(math.random(3)-1));
+					SET_VIS(UID,I,true);
+					SET_X(UID,I,X+math.random(SLEEPGAS_SPREAD*2)-SLEEPGAS_SPREAD);
+					SET_Y(UID,I,Y+math.random(SLEEPGAS_SPREAD*2)-SLEEPGAS_SPREAD);
+					SET_Z(UID,I,10);
+					SET_FRAME(UID,I,1);
+					P.TIME = 0;
+				end;
+			end;
+		else
+			P.TIME = P.TIME + CONST_TIME;
+
+			if P.TIME >= CONST_ANIMTIME then
+				P.TIME = P.TIME - CONST_ANIMTIME;
+				PARTICLES[I].FRAME = PARTICLES[I].FRAME + 1;
+
+				if PARTICLES[I].FRAME > 15 then
+					PARTICLES[I].FRAME = 1;
+					SET_VIS(UID,I,false);
+					P.DONE = true; -- klebek zgasl, nie odradzaj go
+				else
+					SET_FRAME(UID,I,PARTICLES[I].FRAME);
+					PARTICLES[I].Z = PARTICLES[I].Z + SLEEPGAS_RISE;
+					SET_Z(UID,I,PARTICLES[I].Z);
+				end;
+			end;
+		end;
+	end;
+end;
+
+function SLEEPGAS.fade(UID)
+	local CLOUD = SLEEPGAS.LIST[UID+1];
+	if CLOUD ~= nil then
+		CLOUD.FADEOUT = true;
+	end;
+end;
