@@ -1,0 +1,1135 @@
+// ===================================================================
+// AI Amerykanow w misji RU 03
+// - strona 4 (ekipa Sikorskiego, Owsiejenko): rozbudowa wg Side4Buildings po PlayerGotControl
+// - strona 1 (baza Delta): zaloga od startu, rozbudowa wg Side1Buildings ok. 15 min po PlayerGotControl,
+//   posilki spoza mapy, fale zdalnie sterowanych pojazdow, buldozer karczujacy las,
+//   zdalna komora transportowa zbierajaca skrzynie
+// VanHouten siedzi caly czas w skladzie Delta - zaden skrypt go nie rusza.
+// ===================================================================
+
+Export amForces, ovsForces;
+Export amBuildStarted, ovsBuildStarted, amReinforcementsSent;
+Export amAttackReserve, amAttackVehicles, amBulldozer, amBulldozerDone, amCargo;
+Export amZones, ovsZones;
+Export amPatrols, amOtherVehicles, amSpecialSquad;
+
+Export Function InitAmericanAI;
+var i, un, skill, b, tmp;
+begin
+amForces := [];
+ovsForces := [];
+amBuildStarted := false;
+ovsBuildStarted := false;
+amReinforcementsSent := false;
+amAttackReserve := [];
+amAttackVehicles := [];
+amBulldozer := 0;
+amBulldozerDone := false;
+amCargo := 0;
+amPatrols := [];
+amOtherVehicles := [];
+amSpecialSquad := [];
+
+// strefy baz: [x, y, promien]
+amZones := [[58, 66, 24], [84, 88, 12]];
+ovsZones := [[126, 123, 13], [106, 87, 7]];
+
+// technologie potrzebne AI
+for i in [tech_tech1, tech_tech2, tech_gun, tech_gatling, tech_advchassis, tech_remcont, tech_radar, tech_oileng, tech_oilpow,
+          tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer] do
+    begin
+    SetTech(i, 1, state_researched);
+    SetTech(i, 4, state_researched);
+    end;
+
+SetResourceVisibility(136, 123, 4);
+
+// surowce na start
+AmAI_AddCans([800, 1000, 1200, 1400][Difficulty]);
+AmAI_AddOil(300);
+
+// ---------- zaloga bazy strony 1 ----------
+uc_side := 1;
+uc_nation := nation_american;
+skill := [4, 5, 5, 6][Difficulty];
+
+// VanHouten - zawsze w skladzie, poza wszystkimi skryptami
+PlaceHumanInUnit(VanHouten, Delta);
+
+// zolnierze w kazdej wiezyczce / bunkrze
+for b in FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork], [f_btype, b_turret]]]) do
+    if IsEmpty(b) then
+       begin
+       InitHc;
+       PrepareSoldier(Rand(1, 2), skill);
+       un := CreateHuman;
+       PlaceUnitInBunker(un, b);
+       amForces := Join(amForces, un);
+       end;
+
+// zolnierze w koszarach
+for b in FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
+    for i := 1 to [1, 2, 2, 3][Difficulty] do
+        begin
+        InitHc;
+        PrepareSoldier(Rand(1, 2), skill);
+        un := CreateHuman;
+        PlaceHumanInUnit(un, b);
+        amForces := Join(amForces, un);
+        end;
+
+// mechanicy w fabryce
+for i := 1 to [3, 4, 4, 5][Difficulty] do
+    begin
+    InitHc;
+    PrepareMechanic(Rand(1, 2), skill);
+    un := CreateHuman;
+    PlaceHumanInUnit(un, usFac);
+    amForces := Join(amForces, un);
+    end;
+
+// mechanicy w wiezy kontrolnej (sterowanie zdalnymi pojazdami)
+for i := 1 to 3 do
+    begin
+    InitHc;
+    PrepareMechanic(Rand(1, 2), skill + 2);
+    un := CreateHuman;
+    PlaceHumanInUnit(un, usCt);
+    amForces := Join(amForces, un);
+    end;
+
+// naukowcy w laboratorium
+for i := 1 to [2, 2, 3, 3][Difficulty] do
+    begin
+    InitHc;
+    PrepareScientist(Rand(1, 2), skill);
+    un := CreateHuman;
+    PlaceHumanInUnit(un, usLab);
+    amForces := Join(amForces, un);
+    end;
+
+// inzynierowie: Steve, Naoma, Magdalene + dodatkowi
+tmp := [Steve, Naoma, Magdalene];
+
+for un in tmp do
+    begin
+    SetClass(un, class_engineer);
+    PlaceHumanInUnit(un, Delta);
+    amForces := Join(amForces, un);
+    end;
+
+for i := 1 to [1, 1, 2, 2][Difficulty] do
+    begin
+    InitHc;
+    PrepareEngineer(Rand(1, 2), skill);
+    un := CreateHuman;
+    PlaceHumanInUnit(un, Delta);
+    amForces := Join(amForces, un);
+    end;
+End;
+
+// ===================================================================
+// Funkcje pomocnicze
+// ===================================================================
+
+// jednostki strony w strefach bazy (zones = [[x, y, r], ...])
+Function AmAI_InZones(side, zones, filter);
+var z;
+begin
+result := [];
+
+for z in zones do
+    result := result union FilterAllUnits([[f_side, side], [f_distxy, z[1], z[2], z[3]], filter]);
+End;
+
+// surowce dla strony 1: do bazy fabryki (usFac) i do Delty
+Function AmAI_AddCans(n);
+begin
+if IsOk(usFac) and GetSide(usFac) = 1 and GetBase(usFac) then
+   AddResourceType(GetBase(usFac), mat_cans, n);
+
+if IsOk(Delta) and GetSide(Delta) = 1 and GetBase(Delta) <> GetBase(usFac) then
+   AddResourceType(GetBase(Delta), mat_cans, n);
+End;
+
+Function AmAI_AddOil(n);
+begin
+if IsOk(usFac) and GetSide(usFac) = 1 and GetBase(usFac) then
+   AddResourceType(GetBase(usFac), mat_oil, n);
+
+if IsOk(Delta) and GetSide(Delta) = 1 and GetBase(Delta) <> GetBase(usFac) then
+   AddResourceType(GetBase(Delta), mat_oil, n);
+End;
+
+Function AmAI_EnemyInZones(side, zones);
+var z;
+begin
+result := [];
+
+for z in zones do
+    result := result union FilterAllUnits([[f_side, 3], [f_ok], [f_distxy, z[1], z[2], z[3]]]);
+End;
+
+// pierwszy budynek z listy, ktorego jeszcze nie ma; [] jesli nic do zrobienia
+// workshop, ktory juz stoi, jest ulepszany do fabryki
+Function AmAI_NextBuilding(side, list, depot);
+var e, b, extensions;
+begin
+result := [];
+extensions := [b_ext_noncombat, b_ext_track, b_ext_radar, b_ext_radio, b_ext_gun];
+
+for e in list do
+    begin
+    b := HexInfo(e[2], e[3]);
+
+    if b > 0 then
+       begin
+       if GetType(b) = unit_building and GetSide(b) = side and IsOk(b) then
+          if e[1] = b_workshop and GetBType(b) = b_workshop then
+             if BuildingStatus(b) = bs_idle and CanBeBuiltOnlyResources(depot, b_factory) then
+                ComUpgrade(b);
+
+       continue;
+       end;
+
+    // drzewo na miejscu budowy - czeka na buldozer, bierze nastepny budynek
+    if IsEnvironment(e[2], e[3]) then
+       continue;
+
+    // rozszerzenie wymaga fabryki obok
+    if e[1] in extensions then
+       if not FilterAllUnits([[f_side, side], [f_btype, b_factory], [f_distxy, e[2], e[3], 6]]) then
+          continue;
+
+    result := e;
+    exit;
+    end;
+End;
+
+// czy budynek stoi na pozycji z listy budowy
+Function AmAI_InBuildList(b, list);
+var e;
+begin
+result := false;
+
+for e in list do
+    if GetX(b) = e[2] and GetY(b) = e[3] then
+       begin
+       result := true;
+       exit;
+       end;
+End;
+
+// punkt przed skladem (tu czekaja zolnierze bez miejsca)
+Function AmAI_DepotPoint(depot);
+begin
+result := [ShiftX(GetX(depot), GetDir(depot), 4), ShiftY(GetY(depot), GetDir(depot), 4)];
+End;
+
+// ===================================================================
+// Wspolny skrypt bazy (strona 1 i strona 4)
+// ===================================================================
+Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac;
+begin
+if not IsOk(depot) or GetSide(depot) <> side then
+   exit;
+
+forces := UnitFilter(forces, [f_ok]);
+
+if not forces then
+   exit;
+
+enemy := AmAI_EnemyInZones(side, zones);
+damaged := AmAI_InZones(side, zones, [[f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
+undone := AmAI_InZones(side, zones, [[f_type, unit_building], [f_constructed]]);
+towers := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_turret], [f_btype, b_breastwork]]]);
+emptyTowers := UnitFilter(towers, [f_empty]);
+barracks := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+labs := AmAI_InZones(side, zones, [[f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
+facs := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
+ct := FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_control_tower]]);
+hurt := UnitFilter(forces, [[f_not, [f_inside]], [f_not, [f_lives, 1000]]]);
+engNo := 0;
+wantedB := [];
+
+// zolnierze: idacy do wiezyczki (max 1 naraz) i wolno stojacy
+soldiers := UnitFilter(forces, [[f_not, [f_class, class_engineer]], [f_not, [f_class, class_scientistic]], [f_not, [f_class, class_mechanic]]]);
+walking := UnitFilter(soldiers, [[f_not, [f_inside]], [f_tag, tTower]]);
+freeOutside := UnitFilter(soldiers, [[f_not, [f_inside]], [f_lives, 1000], [f_not, [f_tag, tTower]]]);
+
+if canBuild then
+   wantedB := AmAI_NextBuilding(side, buildList, depot);
+
+// bron na nowych wiezyczkach: ciezkie (HG) lub podwojne dzialo (DG)
+// tylko bunkry/wiezyczki z listy budowy (bez okopow i bunkrow z mapy), max 4 proby na wiezyczke
+for i in UnitFilter(towers, [[f_bweapon, 0], [f_or, [f_btype, b_bunker], [f_btype, b_turret]]]) do
+    begin
+    if not AmAI_InBuildList(i, buildList) or GetTag(i) >= 4 then
+       continue;
+
+    fac := UnitFilter(facs, [f_ok]);
+
+    if fac then
+       begin
+       fac := NearestUnitToUnit(fac, i);
+
+       if BuildingStatus(fac) = bs_idle then
+          begin
+          SetTag(i, GetTag(i) + 1);
+
+          // na zmiane: HG, DG (gdyby HG nie dalo sie postawic)
+          if GetTag(i) mod 2 = 1 then
+             weapon := us_heavy_gun
+          else
+             weapon := us_double_gun;
+
+          ComPlaceWeapon(i, weapon);
+          break;
+          end;
+       end;
+    end;
+
+for i in forces do
+    begin
+    // ---------- inzynier ----------
+    if GetClass(i) = class_engineer then
+       begin
+       if GetLives(i) < 700 and GetTag(i) <> tHeal then
+          begin
+          SetTag(i, tHeal);
+          ComMoveXY(i, healXY[1], healXY[2]);
+          continue;
+          end;
+
+       if GetTag(i) = tHeal then
+          begin
+          if GetLives(i) = 1000 then
+             SetTag(i, 0);
+
+          continue;
+          end;
+
+       if HasTask(i) then
+          continue;
+
+       if damaged then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i)
+          else
+             ComRepairBuilding(i, NearestUnitToUnit(damaged, i));
+
+          continue;
+          end;
+
+       if undone and not enemy then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i)
+          else
+             ComComplete(i, undone[1]);
+
+          continue;
+          end;
+
+       engNo := engNo + 1;
+
+       // budowa ma pierwszenstwo; skrzynie zbiera tylko pierwszy inzynier
+       // (pozostali dopiero, gdy nie ma czego budowac)
+       hasBuild := false;
+
+       if canBuild and not enemy and wantedB then
+          if CanBeBuiltOnlyResources(depot, wantedB[1]) then
+             hasBuild := true;
+
+       cr := [];
+
+       if cratesArea and (engNo = 1 or not hasBuild) then
+          cr := GetListOfCratesInArea(cratesArea);
+
+       if cr and not enemy then
+          if not FilterAllUnits([[f_side, 3], [f_ok], [f_distxy, cr[1], cr[2], 12]]) and ValidHex(cr[1], cr[2]) then
+             begin
+             if IsInUnit(i) then
+                ComExitBuilding(i)
+             else
+                ComCollect(i, cr[1], cr[2]);
+
+             continue;
+             end;
+
+       if hasBuild then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i)
+          else
+             ComBuild(i, wantedB[1], wantedB[2], wantedB[3], wantedB[4]);
+
+          continue;
+          end;
+
+       if not IsInUnit(i) then
+          ComEnterUnit(i, depot);
+
+       continue;
+       end;
+
+    // ---------- naukowiec ----------
+    if GetClass(i) = class_scientistic then
+       begin
+       if hurt diff i then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i)
+          else if not HasTask(i) then
+             ComHeal(i, NearestUnitToUnit(hurt diff i, i));
+
+          continue;
+          end;
+
+       if not IsInUnit(i) and not HasTask(i) then
+          if labs then
+             ComEnterUnit(i, labs[1])
+          else
+             ComEnterUnit(i, depot);
+
+       continue;
+       end;
+
+    // ---------- mechanik ----------
+    if GetClass(i) = class_mechanic then
+       begin
+       if IsInUnit(i) or HasTask(i) then
+          continue;
+
+       tmp := UnitFilter(facs, [f_not, [f_full]]);
+
+       if tmp then
+          ComEnterUnit(i, NearestUnitToUnit(tmp, i))
+       else
+          begin
+          tmp := UnitFilter(ct, [f_not, [f_full]]);
+
+          if tmp then
+             ComEnterUnit(i, tmp[1]);
+          end;
+
+       continue;
+       end;
+
+    // ---------- zolnierz (i pozostale klasy bojowe) ----------
+    if enemy then
+       begin
+       if not IsInUnit(i) and not HasTask(i) then
+          ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+
+       continue;
+       end;
+
+    // ranny - idzie do punktu leczenia
+    if not IsInUnit(i) and GetLives(i) < 1000 then
+       begin
+       SetTag(i, 0);
+
+       if GetDistUnitXY(i, healXY[1], healXY[2]) > 4 and not HasTask(i) then
+          ComMoveXY(i, healXY[1], healXY[2]);
+
+       continue;
+       end;
+
+    // w budynku
+    if IsInUnit(i) then
+       begin
+       if GetTag(i) = tTower then
+          SetTag(i, 0);
+
+       // z koszar do wolnej wiezyczki tylko, gdy nikt nie stoi wolno i nikt inny juz nie idzie
+       if GetBType(IsInUnit(i)) in [b_armoury, b_barracks] and emptyTowers and not walking and not freeOutside then
+          begin
+          tmp := NearestUnitToUnit(emptyTowers, i);
+          SetTag(i, tTower);
+          ComExitBuilding(i);
+          AddComEnterUnit(i, tmp);
+          emptyTowers := emptyTowers diff tmp;
+          walking := true;
+          end;
+
+       continue;
+       end;
+
+    // idzie do wiezyczki
+    if GetTag(i) = tTower then
+       begin
+       if not HasTask(i) then
+          SetTag(i, 0);
+
+       continue;
+       end;
+
+    if HasTask(i) then
+       continue;
+
+    // na zewnatrz: wiezyczka (pojedynczo) -> koszary -> czeka przed skladem
+    if emptyTowers and not walking then
+       begin
+       tmp := NearestUnitToUnit(emptyTowers, i);
+       SetTag(i, tTower);
+       ComEnterUnit(i, tmp);
+       emptyTowers := emptyTowers diff tmp;
+       walking := true;
+       freeOutside := freeOutside diff i;
+       end
+    else if barracks then
+       begin
+       ComEnterUnit(i, NearestUnitToUnit(barracks, i));
+       freeOutside := freeOutside diff i;
+       end
+    else
+       begin
+       p := AmAI_DepotPoint(depot);
+
+       if GetDistUnitXY(i, p[1], p[2]) > 4 then
+          begin
+          ComMoveXY(i, p[1], p[2]);
+          AddComFree(i);
+          end;
+       end;
+    end;
+End;
+
+// ===================================================================
+// Glowne petle AI
+// ===================================================================
+
+// strona 4 - Owsiejenko
+Every 0$1 trigger PlayerGotControl do
+begin
+enable;
+
+if not ovsBuildStarted then
+   begin
+   ovsBuildStarted := true;
+   ovsForces := UnitFilter(SikorskyCrew, [f_ok]);
+   SetClass(Lynch, class_soldier);
+   AddResourceType(GetBase(Ovsyenko), mat_cans, [100, 200, 300, 400][Difficulty]);
+   end;
+
+if GetSide(Ovsyenko) <> 4 then
+   exit;
+
+AmAI_BaseScript(4, Ovsyenko, ovsForces, ovsZones, CratesOvs, Side4Buildings, true, [128, 122]);
+End;
+
+// strona 1 - Delta (od startu: obrona, naprawa, leczenie, skrzynie; budowa po 15 min)
+Every 0$1 trigger MissionStarted do
+begin
+enable;
+
+// gdy jest zdalna komora, inzynierowie nie nosza skrzyn
+if IsOk(amCargo) then
+   AmAI_BaseScript(1, Delta, amForces, amZones, 0, Side1Buildings, amBuildStarted, [55, 68])
+else
+   AmAI_BaseScript(1, Delta, amForces, amZones, CratesAm, Side1Buildings, amBuildStarted, [55, 68]);
+End;
+
+// postawienie czlowieka na krawedzi mapy (57,111); 0 jesli sie nie udalo
+Function AmAI_SpawnAtEdge(un);
+var p, tries;
+begin
+result := 0;
+SetDir(un, 1);
+tries := 0;
+
+repeat
+ for p in [[57, 111], [59, 112], [55, 110], [60, 110]] do
+     if PlaceUnitXY(un, p[1], p[2], false) then
+        begin
+        result := un;
+        exit;
+        end;
+
+ wait(0$1);
+ tries := tries + 1;
+until tries > 60;
+End;
+
+// start rozbudowy strony 1 i posilki spoza mapy
+Every 0$1 trigger PlayerGotControl do
+var i, un, count, points, p, placed, tries, e;
+begin
+wait(15$00);
+
+amBuildStarted := true;
+AmAI_AddCans([300, 400, 500, 600][Difficulty]);
+
+// tyle zolnierzy, ile wiezyczek/bunkrow na liscie + 2/3/4 do koszar
+count := [2, 3, 4, 4][Difficulty];
+
+for e in Side1Buildings do
+    if e[1] in [b_bunker, b_turret, b_breastwork] then
+       count := count + 1;
+
+points := [[57, 111], [59, 112], [55, 110], [60, 110]];
+
+for i := 1 to count do
+    begin
+    uc_side := 1;
+    uc_nation := nation_american;
+
+    InitHc;
+    PrepareSoldier(Rand(1, 2), [4, 5, 5, 6][Difficulty]);
+    un := CreateHuman;
+    SetDir(un, 1);
+
+    placed := false;
+    tries := 0;
+
+    repeat
+     for p in points do
+         if PlaceUnitXY(un, p[1], p[2], false) then
+            begin
+            placed := true;
+            break;
+            end;
+
+     if not placed then
+        wait(0$1);
+
+     tries := tries + 1;
+    until placed or tries > 60;
+
+    if not placed then
+       continue;
+
+    ComMoveXY(un, 80, 88);
+    amForces := Join(amForces, un);
+
+    wait(0$2);
+    end;
+
+// mechanicy do nowej fabryki na poludniu
+for i := 1 to [2, 3, 4, 4][Difficulty] do
+    begin
+    uc_side := 1;
+    uc_nation := nation_american;
+
+    InitHc;
+    PrepareMechanic(Rand(1, 2), [4, 5, 5, 6][Difficulty]);
+    un := AmAI_SpawnAtEdge(CreateHuman);
+
+    if not un then
+       continue;
+
+    ComMoveXY(un, 80, 88);
+    amForces := Join(amForces, un);
+
+    wait(0$2);
+    end;
+
+amReinforcementsSent := true;
+End;
+
+// strona 4: po zbudowaniu koszar przychodzi 3 zolnierzy (niezaleznie od trudnosci)
+Every 0$2 trigger GetSide(Ovsyenko) = 4 and AmAI_InZones(4, ovsZones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
+var i, un;
+begin
+for i := 1 to 3 do
+    begin
+    uc_side := 4;
+    uc_nation := nation_american;
+
+    InitHc;
+    PrepareSoldier(Rand(1, 2), [4, 5, 5, 6][Difficulty]);
+    un := AmAI_SpawnAtEdge(CreateHuman);
+
+    if not un then
+       continue;
+
+    ComMoveXY(un, 125, 122);
+    ovsForces := Join(ovsForces, un);
+
+    wait(0$3);
+    end;
+End;
+
+// ===================================================================
+// Fabryka strony 1: buldozer, komora zdalna, pojazdy szturmowe
+// ===================================================================
+Function AmAI_WaveSize;
+begin
+// po zbudowaniu fabryki na poludniu atak jest wiekszy
+if FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_distxy, 80, 85, 4]]) then
+   result := [5, 7, 8, 8][Difficulty]
+else
+   result := [3, 4, 5, 5][Difficulty];
+End;
+
+// buduje w pierwszej fabryce strony 1, ktora moze to zrobic
+Function AmAI_TryConstruct(chassis, engine, control, weapon);
+var fac;
+begin
+result := false;
+
+// bez CanBeConstructed (zwracalo falsz mimo rozszerzen) - po prostu zlecamy budowe
+for fac in FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_factory], [f_btype, b_workshop]], [f_ok]]) do
+    if BuildingStatus(fac) = bs_idle then
+       begin
+       ComConstruct(fac, chassis, engine, control, weapon);
+       result := true;
+       exit;
+       end;
+End;
+
+Every 0$3 trigger PlayerGotControl and FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_factory], [f_btype, b_workshop]], [f_ok]]) do
+var i, veh, w, weapons;
+begin
+enable;
+
+// przypisanie nowych pojazdow strony 1
+for veh in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok]]) do
+    begin
+    if veh in amAttackReserve or veh in amAttackVehicles or veh in amOtherVehicles or veh = amBulldozer or veh = amCargo then
+       continue;
+
+    if GetWeapon(veh) = us_bulldozer then
+       amBulldozer := veh
+    else if GetWeapon(veh) = us_cargo_bay then
+       amCargo := veh
+    else
+       begin
+       amAttackReserve := Join(amAttackReserve, veh);
+       ComMoveXY(veh, 56, 76);
+       end;
+    end;
+
+// 1. buldozer (ciezkie podwozie, zdalny) do karczowania lasu
+if not IsOk(amBulldozer) and not amBulldozerDone then
+   begin
+   AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, us_bulldozer);
+   exit;
+   end;
+
+// 2. zdalna komora transportowa do zbierania skrzyn
+if not IsOk(amCargo) then
+   begin
+   AmAI_TryConstruct(us_medium_tracked, engine_combustion, control_remote, us_cargo_bay);
+   exit;
+   end;
+
+// 3. pojazdy szturmowe (ciezkie podwozie, zdalne sterowanie, losowa bron)
+if Count(UnitFilter(amAttackReserve, [f_ok])) >= AmAI_WaveSize then
+   exit;
+
+weapons := [us_heavy_gun, us_double_gun, us_gatling_gun];
+w := weapons[Rand(1, 3)];
+
+AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, w);
+End;
+
+// podlaczanie zdalnych pojazdow do mechanika w wiezy kontrolnej
+Every 0$1 trigger FilterAllUnits([[f_side, 1], [f_control, control_remote], [f_ok], [f_not, [f_linked]]]) do
+var i;
+begin
+enable;
+
+for i in FilterAllUnits([[f_side, 1], [f_control, control_remote], [f_ok], [f_not, [f_linked]]]) do
+    Connect(i);
+End;
+
+// paliwo dla pojazdow AI (zeby nie stawaly w polu)
+Every 0$5 trigger FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_engine, engine_combustion]]) do
+var i;
+begin
+enable;
+
+for i in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_engine, engine_combustion]]) do
+    if GetFuel(i) < 20 then
+       SetFuel(i, 50);
+End;
+
+// ===================================================================
+// Ataki: pierwszy w 8 minucie, potem co 5 minut
+// ===================================================================
+Every 0$1 trigger PlayerGotControl do
+var tmp, i;
+begin
+wait(8$00);
+
+repeat
+ tmp := UnitFilter(amAttackReserve, [f_ok]);
+
+ if tmp then
+    begin
+    for i in tmp do
+        SetTag(i, 0);
+
+    amAttackVehicles := amAttackVehicles union tmp;
+    amAttackReserve := amAttackReserve diff tmp;
+    end;
+
+ // doplata na kolejna fale
+ if IsOk(Delta) and GetSide(Delta) = 1 then
+    AmAI_AddCans([150, 200, 250, 300][Difficulty]);
+
+ wait(5$00);
+until not IsOk(usFac) or GetSide(usFac) <> 1 or EndOfMission;
+End;
+
+Every 0$1 trigger amAttackVehicles do
+var i, toBase, toOvs;
+begin
+enable;
+
+amAttackVehicles := UnitFilter(amAttackVehicles, [[f_ok], [f_side, 1]]);
+
+if not amAttackVehicles then
+   exit;
+
+toBase := [];
+toOvs := [];
+
+for i in amAttackVehicles do
+    if GetSide(Ovsyenko) = 3 and i mod 2 = 0 then
+       toOvs := Join(toOvs, i)
+    else
+       toBase := Join(toBase, i);
+
+if toBase then
+   AgressiveMove(toBase, [[78, 127], [92, 145], [93, 152], [101, 172], [136, 181], [152, 207], [170, 220]]);
+
+if toOvs then
+   AgressiveMove(toOvs, [[87, 109], [102, 116], [115, 123], [125, 122]]);
+End;
+
+// ===================================================================
+// Zdalna komora transportowa - zbiera skrzynie z CratesAm
+// ===================================================================
+Every 0$2 trigger IsOk(amCargo) do
+var cr;
+begin
+enable;
+
+if HasTask(amCargo) or not IsOk(Delta) or GetSide(Delta) <> 1 then
+   exit;
+
+cr := GetListOfCratesInArea(CratesAm);
+
+if GetCargo(amCargo, mat_cans) >= 80 or (not cr and GetCargo(amCargo, mat_cans) > 0) then
+   begin
+   ComMoveUnit(amCargo, Delta);
+   AddComGive(amCargo, Delta);
+   exit;
+   end;
+
+if cr then
+   if not FilterAllUnits([[f_side, 3], [f_ok], [f_distxy, cr[1], cr[2], 10]]) then
+      begin
+      ComCollect(amCargo, cr[1], cr[2]);
+      exit;
+      end;
+
+if GetDistUnitXY(amCargo, 60, 76) > 5 then
+   ComMoveXY(amCargo, 60, 76);
+End;
+
+// ===================================================================
+// Buldozer: karczuje miejsca budowy strony 4, las na polnoc od Owsiejenki,
+// miejsca budowy strony 1, reszte lasu wokol Owsiejenki; potem jedzie do fabryki do rozebrania
+// ===================================================================
+
+// czeka az buldozer skonczy rozkazy (max 'limit' sekund, potem przerywa - zeby sie nie zacial)
+Function AmAI_WaitBulldozer(bulldozer, limit);
+var t;
+begin
+t := 0;
+
+repeat
+ wait(0$1);
+ t := t + 1;
+until not HasTask(bulldozer) or not IsOk(bulldozer) or t >= limit;
+
+if IsOk(bulldozer) and HasTask(bulldozer) then
+   ComStop(bulldozer);
+End;
+
+// karczuje drzewa w prostokacie x1..x2, y1..y2 (wezykiem, po 8 drzew)
+Function AmAI_CutRect(bulldozer, x1, y1, x2, y2);
+var x, y, n, yy;
+begin
+n := 0;
+
+for x := x1 to x2 do
+    for yy := y1 to y2 do
+        begin
+        if not IsOk(bulldozer) then
+           exit;
+
+        if x mod 2 = 0 then
+           y := yy
+        else
+           y := y2 - (yy - y1);
+
+        if not ValidHex(x, y) then
+           continue;
+
+        if not IsEnvironment(x, y) or not IsEnvironmentDestroyable(x, y) then
+           continue;
+
+        if HexInfo(x, y) > 0 then
+           continue;
+
+        AddComMoveXY(bulldozer, x, y);
+        n := n + 1;
+
+        if n >= 8 then
+           begin
+           AmAI_WaitBulldozer(bulldozer, 25);
+           n := 0;
+           end;
+        end;
+
+if n then
+   AmAI_WaitBulldozer(bulldozer, 25);
+End;
+
+Function AmAI_CutAround(bulldozer, x, y, r);
+begin
+AmAI_CutRect(bulldozer, x - r, y - r, x + r, y + r);
+End;
+
+Every 0$1 trigger IsOk(amBulldozer) and not amBulldozerDone do
+var e, fac;
+begin
+if GetSide(Ovsyenko) = 4 then
+   begin
+   // miejsca budowy strony 4
+   for e in Side4Buildings do
+       AmAI_CutAround(amBulldozer, e[2], e[3], 5);
+
+   // las na polnoc od Owsiejenki (miedzy warsztatem a kopalnia)
+   AmAI_CutRect(amBulldozer, 104, 92, 136, 112);
+   end;
+
+// miejsca budowy strony 1
+for e in Side1Buildings do
+    AmAI_CutAround(amBulldozer, e[2], e[3], 4);
+
+// reszta lasu wokol Owsiejenki
+if GetSide(Ovsyenko) = 4 then
+   AmAI_CutRect(amBulldozer, 108, 104, 140, 136);
+
+// jesli buldozer zginal, fabryka zrobi nowy i karczowanie ruszy od poczatku
+if not IsOk(amBulldozer) then
+   begin
+   enable;
+   exit;
+   end;
+
+amBulldozerDone := true;
+
+// rozebranie w fabryce
+fac := FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok]]);
+
+if fac then
+   ComRecycle(amBulldozer, NearestUnitToUnit(fac, amBulldozer));
+End;
+
+// ===================================================================
+// Patrole po prawej stronie mapy (zagajniki) - od PlayerGotControl
+// amPatrols = [[jednostki, trasa, indeks], ...]
+// ===================================================================
+
+// stawia jednostke na (x, y) albo na pierwszym wolnym heksie obok
+Function AmAI_PlaceNear(un, x, y);
+var dx, dy;
+begin
+result := false;
+
+for dx := 0 to 3 do
+    for dy := 0 to 3 do
+        if PlaceUnitXY(un, x + dx, y + dy, false) then
+           begin
+           result := true;
+           exit;
+           end;
+End;
+
+Function AmAI_AddPatrol(units, route);
+begin
+amPatrols := Join(amPatrols, [units, route, 1]);
+End;
+
+Every 0$1 trigger PlayerGotControl do
+var i, j, un, veh, group, routes, skill, fullRoute, p;
+begin
+routes := [
+   // polnoc
+   [[101, 12], [120, 30], [130, 50], [130, 70], [110, 50], [120, 30]],
+   // srodek
+   [[130, 70], [130, 90], [140, 110], [150, 130], [161, 130], [140, 110]],
+   // poludnie
+   [[150, 130], [160, 150], [170, 170], [190, 190], [198, 205], [180, 190], [171, 150]]
+];
+
+skill := [3, 4, 5, 6][Difficulty];
+
+// piechota: 3 patrole
+for i := 1 to 3 do
+    begin
+    group := [];
+
+    for j := 1 to [2, 3, 3, 4][Difficulty] do
+        begin
+        uc_side := 1;
+        uc_nation := nation_american;
+
+        InitHc;
+        PrepareSoldier(Rand(1, 2), skill);
+        un := CreateHuman;
+
+        if AmAI_PlaceNear(un, routes[i][1][1], routes[i][1][2]) then
+           group := Join(group, un);
+        end;
+
+    if group then
+       AmAI_AddPatrol(group, routes[i]);
+    end;
+
+// zdalne srednie pojazdy z DG i gatlingami - kazdy jezdzi po calej prawej stronie
+fullRoute := [];
+
+for j := 1 to 3 do
+    for p in routes[j] do
+        fullRoute := Join(fullRoute, p);
+
+for i := 1 to [2, 3, 3, 4][Difficulty] do
+    begin
+    uc_side := 1;
+    uc_nation := nation_american;
+
+    PrepareVehicle(us_medium_tracked, engine_combustion, control_remote, [us_double_gun, us_gatling_gun][Rand(1, 2)], 100);
+    veh := CreateVehicle;
+
+    j := ((i - 1) mod 3) + 1;
+
+    if AmAI_PlaceNear(veh, routes[j][2][1], routes[j][2][2]) then
+       begin
+       amOtherVehicles := Join(amOtherVehicles, veh);
+       AmAI_AddPatrol([veh], fullRoute);
+       end;
+    end;
+End;
+
+Every 0$2 trigger amPatrols do
+var i, units, route, idx, p, leader, enemy;
+begin
+enable;
+
+for i := Count(amPatrols) downto 1 do
+    begin
+    units := UnitFilter(amPatrols[i][1], [[f_ok], [f_side, 1]]);
+
+    if not units then
+       begin
+       amPatrols := Delete(amPatrols, i);
+       continue;
+       end;
+
+    route := amPatrols[i][2];
+    idx := amPatrols[i][3];
+    p := route[idx];
+    leader := units[1];
+
+    // wrog w poblizu - walcza
+    enemy := FilterAllUnits([[f_side, 3], [f_ok], [f_dist, leader, 9]]);
+
+    if enemy then
+       begin
+       ComAttackUnit(UnitFilter(units, [f_not, [f_hastask]]), NearestUnitToUnit(enemy, leader));
+       continue;
+       end;
+
+    // doszli - nastepny punkt trasy
+    if GetDistUnitXY(leader, p[1], p[2]) <= 4 then
+       begin
+       idx := idx + 1;
+
+       if idx > Count(route) then
+          idx := 1;
+
+       amPatrols := Replace(amPatrols, i, [units, route, idx]);
+       p := route[idx];
+       ComAgressiveMove(units, p[1], p[2]);
+       continue;
+       end;
+
+    amPatrols := Replace(amPatrols, i, [units, route, idx]);
+
+    if not HasTask(leader) then
+       ComAgressiveMove(units, p[1], p[2]);
+    end;
+End;
+
+// ===================================================================
+// Oddzial specjalny (tylko trudny): po 30 minutach gry, od polnocy, reczne pojazdy
+// (wyrzutnie rakiet i ciezkie dziala), mechanicy na wysokim poziomie
+// atakuja wszystko az do poludniowego konca mapy
+// ===================================================================
+Every 0$1 trigger MissionStarted and Difficulty >= 3 do
+var i, veh, un, points, placed, p;
+begin
+wait(30$00);
+
+points := [[80, 4], [84, 4], [88, 5], [92, 5], [96, 5], [100, 5], [76, 4], [72, 4]];
+
+for i := 1 to 6 do
+    begin
+    uc_side := 1;
+    uc_nation := nation_american;
+
+    if i mod 2 = 1 then
+       PrepareVehicle(us_heavy_tracked, engine_combustion, control_manual, us_heavy_gun, 100)
+    else
+       PrepareVehicle(us_heavy_tracked, engine_combustion, control_manual, us_rocket_launcher, 100);
+
+    veh := CreateVehicle;
+    SetDir(veh, 3);
+
+    placed := false;
+
+    repeat
+     for p in points do
+         if PlaceUnitXY(veh, p[1], p[2], false) then
+            begin
+            placed := true;
+            break;
+            end;
+
+     if not placed then
+        wait(0$2);
+    until placed;
+
+    InitHc;
+    PrepareMechanic(Rand(1, 2), Rand(5, 7));
+    un := CreateHuman;
+    PlaceHumanInUnit(un, veh);
+
+    amOtherVehicles := Join(amOtherVehicles, veh);
+    amSpecialSquad := Join(amSpecialSquad, veh);
+
+    wait(0$2);
+    end;
+End;
+
+Every 0$1 trigger amSpecialSquad do
+begin
+enable;
+
+amSpecialSquad := UnitFilter(amSpecialSquad, [[f_ok], [f_side, 1]]);
+
+if not amSpecialSquad then
+   exit;
+
+AgressiveMove(amSpecialSquad, [[90, 25], [105, 60], [115, 95], [125, 122], [140, 150], [160, 190], [173, 222], [175, 236]]);
+End;

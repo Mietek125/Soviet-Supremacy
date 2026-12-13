@@ -8,3 +8,9 @@ begin
      end;
   end;
 end;
+
+// Waypoint fabryki (biblioteka Soviet_WeaponsLogic)
+On VehicleConstructed(vehicle, factory) do
+begin
+Soviet_VehicleConstructed(vehicle, factory);
+End;

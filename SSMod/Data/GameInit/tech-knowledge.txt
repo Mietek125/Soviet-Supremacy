@@ -1,0 +1,143 @@
+co daje podstawa 1:
+- zwiększa wydobycie ropy o ~25%
+- zmniejsza zużycie akumulatorów o 33%
+- zwiększa prędkość akumulatorów o 10%
+- zwiększa poziom budynków o 2
+- zwiększa moc elektrowni słonecznych o 5
+
+co daje podstawa 2:
+- zmniejsza zużycie ropy w pojazdach o 30%
+- zwiększa prędkość akumulatorów o 20% (łącznie 30%)
+- zwiększa prędkość spalinówek o 20%
+- zwiększa prędkość budowania budynków o 30%
+- zwiększa poziom budynków o 1
+- zwiększa moc elektrowni słonecznych o 5
+
+co daje podstawa 3:
+- zmniejsza zużycie akumulatorów o 15% (łącznie około 45%)
+- zwiększa prędkość spalinówek o 10% (łącznie 30%)
+- zwiększa poziom budynków o 1 (łącznie 4)
+- zwiększa prędkość produkcji pojazdów o 30%
+- zwiększa moc elektrowni słonecznych o 5 (łącznie 15)
+
+co daje uzbro 1:
+- zwiększa zasięg broni ręcznej (pistolety i karabiny) o 2
+- zwiększa obrażenia broni recznej o 40%
+- zwiększa prędkość ataku karabinów maszynowych o 100%
+- zwiększa czas trwania uśpienia snajpera o 2 (100%)
+- zwiększa moc samozniszczenia o 100%
+- zwiększa obrażenia lekkich działek amerykańskich i gatlingów wszystkich nacji na ludzi o 10%
+
+co daje uzbro 2:
+- zwiększa obrażenia dział o 20%
+- zwiększa zasięg rakiet o 2
+- zwiększa siłę materiałów wybuchowych o 15%
+- zwiększa zasięg widzenia bazookera o 2
+- zwiększa celność moździerza o 1
+- zwiększa zasięg widzenia snajpera o 2
+- zwiększa czas trwania uśpienia snajpera o 2 (100%)
+- zwiększa zasięg miotaczy ognia (RU i AR) oraz amerykańskiego CKMa o 2
+- zwiększa obrażenia miotaczy ognia (RU i AR) oraz amerykańskiego CKMa na istoty ludzkie o 15%, na pojazdy o 10% oraz budynki o 30%
+- zwiększa zasięg granatnika samobieżnego o 1
+- zwiększa zasięg działa automatycznego o 2
+
+co daje uzbro 3:
+- zmniejsza "czas celowania" ciężkich dział o 30% (chyba chodzi o prędkość obrotu na wieżyczce)
+- zwiększa "siłę behemota" o 40%
+- zwiększa siłę materiałów wybuchowych o 25% (łącznie 40%)
+- zwiększa pancerz zaawansowanych podwozi o 30%
+- zwiększa czas trwania uśpienia snajpera o 2 (100%) (łącznie 300%)
+- zwiększa moc samozniszczenia o 133% (łącznie 233%)
+- zwiększa obrażenia miotaczy ognia (RU i AR) oraz amerykańskiego CKMa na istoty ludzkie o 15% oraz budynki o 30% (łącznie 25%-10%-60%)
+- zwiększa obrażenia lekkich działek amerykańskich i gatlingów wszystkich nacji na ludzi o 35% (łącznie 45%) oraz na pojazdy o 65%
+- zwiększa zasięg lekkich działek amerykańskich i gatlingów wszystkich nacji o 2
+- zwiększa zmniejsza szansę pudła lekkich działek amerykańskich i rakiet wszystkich nacji o 2
+- zwiększa zasięg granatnika samobieżnego o 1 (łącznie 2)
+- zwiększa obrażenia działa automatycznego o 30%
+- zwiększa zasięg działa automatycznego o 1 (łacznie 3)
+co daje opto 1:
+- zwiększa zasięg widzenia ludzi o 2
+- zwiększa zasięg radarów o 2
+- zmniejsza karę do sterowania zdalnych pojazdów o 2 (1 lvl mecha)
+- zwiększa zasięg widzenia zdalnie sterowanych pojazdów o 1
+
+co daje opto 2:
+- zwiększa zasięg radarów o 2
+- zwiększa zasięg widzenia zdalnie sterowanych pojazdów o 1 (łącznie 2)
+- zwiększa obrażenia laserów o 30%
+- zwiększa zasięg kamer o 3
+- zwiększa zasięg laserów o 1
+- zwiększa obrażenia zielonego lasera o 20%
+- zwiększa zasięg podwójnego lasera o 1
+
+co daje opto 3:
+- zwiększa zasięg radarów o 2 (łącznie o 6)
+- zmniejsza karę do sterowania zdalnych pojazdów o 2 (1 lvl mecha) (łącznie 2 lvl mecha), czyli wyrównuje do ręcznie sterowanych
+- zamienia kamery w "radary" i zwiększają ich zasięg o 3 (łącznie 6)
+- zwiększa zasięg laserów o 1 (łącznie 2)
+- zwiększa obrażenia zielonego lasera o 40% (łącznie 60%)
+- zwiększa zasięg zielonych laserów o 1 (kumuluje się z poprzednim ulepszeniem zasięgu) (łącznie 4)
+co daje komp 1:
+- zwiększa zasięg widzenia sterowania komputerowego o 1
+- zwiększa poziom komputera o 3
+
+co daje komp 2:
+- zwiększa zasięg widzenia sterowania komputerowego o 1 (łącznie 2)
+- zwiększa poziom komputera o 3
+- zwiększa prędkość zaawansowanego podwozia o 10%
+- zmniejsza czas hakowania o 50%
+
+co daje komp 3:
+- zwiększa poziom komputera o 3 (łącznie 9)
+- zwiększa prędkość zaawansowanego podwozia o 10% (łącznie 20%)
+- zmniejsza czas hakowania o 20% (łącznie 70%)
+co daje bio 1:
+- zmniejsza potrzebny czas na oswajanie o 40%
+- zwiększa poziom kierowcy małpoluda o 3
+- zwiększa moc stymulantów o 10%
+- zwiększa prędkość leczenia o ~30%
+
+co daje bio 2:
+- zmniejsza potrzebny czas na oswajanie o 10%
+- zwiększa poziom kierowcy małpoluda o 3
+- zwiększa moc stymulantów o 10%
+- biodetekcja wykrywa istoty żywe w pojazdach
+- zwiększa prędkość leczenia o ~10%
+
+co daje bio 3:
+- zmniejsza potrzebny czas na oswajanie o 10% (łącznie 60%)
+- zwiększa poziom kierowcy małpoluda o 3 (łącznie 9)
+- zwiększa moc stymulantów o 30% (łącznie 50%)
+- biodetekcja wykrywa istoty żywe w budynkach
+- zwiększa prędkość leczenia o ~10% (łącznie około 50%)
+co daje czaso 1:
+- zmniejsza prędkość wykrwawiania się o 10% (sam tech zmniejsza o 60%)
+- zwiększa moc spowolnienia bazookera o 50%
+- zwiększa zasięg teleportacji bazookera o 50%
+
+co daje czaso 2:
+- zwiększa moc spowolnienia bazookera o 50% (łącznie 100%)
+- zwiększa zasięg teleportacji bazookera o 50% (łącznie 100%)
+- zwiększa moc spowalniacza o 50%
+- zwiększa zasięg teleportacji do magazynu o 10
+
+co daje czaso 3:
+- zmniejsza prędkość wykrwawiania się o 10% (łącznie 20%)
+- zwiększa moc spowalniacza o 50% (łącznie 100%)
+- zmniejsza czas ładowania teleportu o 2 (100%)
+co daje syb 1:
+- zwiększa prędkość silnika syberytowego o 10%
+- zwiększa prędkość wydobycia syberytu o 40%
+- zwiększa moc elektrowni syberytowej o 10
+
+co daje syb 2:
+- zwiększa prędkość silnika syberytowego o 10%
+- zwiększa moc elektrowni syberytowej o 15
+
+co daje syb 3:
+- zwiększa prędkość silnika syberytowego o 10% (łącznie 30%)
+- zwiększa prędkość wydobycia syberytu o 40% (łącznie 80%)
+- zwiększa moc elektrowni syberytowej o 30 (łącznie 55)
+- zwiększa prędkość budowy bomby syberytowej o 20%
+- zwiększa siłę skażenia bomby syberytowej o 100%
+- zwiększa zasięg bomby syberytowej o 200%

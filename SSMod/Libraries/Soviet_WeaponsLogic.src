@@ -1,6 +1,5 @@
 // Sowiecka Supremacja
 // Soviet_WeaponsLogic - logika SAIL broni i funkcji z issue #28
-// (dawniej Soviet_WeaponsEvents.src)
 //
 // Czesc kodu przeniesiona z Sand of Siberia (SOS_WeaponsLogic.src / SOS_LuaScript.src, autor: Serpent)
 // i dopasowana do SSMod (ID broni z Soviet_GlobalVars, prefiks Soviet_ zamiast SOS_).
@@ -17,6 +16,7 @@
 //  - karczowanie drzew buldozerem (255) i wypalanie drzew miotaczem (258)
 //  - bomba biologiczna (ar_bio_bomb): skazenie po zniszczeniu / kamikaze
 //  - wykrywanie min radarem USA (CommPanelCommand p1 = 103)
+//  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 106, atak 1 <-> 2)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
 //
 // PODPIECIE W MAPIE:
@@ -39,6 +39,8 @@
 // 7102 = SailEventCustom: uspienie jednostki (mina usypiajaca 233)
 // 7103 = SailEventCustom: dym i dzwiek wybuchu miny usypiajacej
 // 103  = CommPanelCommand p1: wykrywacz min (przycisk MineDetector)
+// 104  = CommPanelCommand p1: wylacz spowalniacz czasu (przycisk LapserOff)
+// 105  = CommPanelCommand p1: wlacz spowalniacz czasu (przycisk LapserOn)
 // 502  = tag jednostki: radar w trakcie skanowania min
 
 Export soviet_factoryWaypoints;
@@ -837,6 +839,58 @@ for i in scaners do
     end;
 End;
 
+// ===================================================================
+// Przelacznik spowalniacza czasu (bron 106, spowalniacz Lua)
+// ===================================================================
+// Pole spowolnienia, ktore stawia sam silnik, dziala tylko dla broni nr 49
+// i nie da sie go wylaczyc jednej jednostce. Dlatego spowalniacz z fabryki
+// to bron 106: bron Lua (weapons.lua, Weap_TimeLapserLua) z dwoma atakami:
+//  - atak 1 (LUA_ID 205): pole wlaczone, Lua co kilkanascie tickow stawia
+//    strefe spowolnienia czasu wokol pojazdu,
+//  - atak 2 (LUA_ID 206): pole wylaczone, nic nie robi.
+// Przycisk zmienia tylko aktywny atak (SetUnitAttackType), a commpanel.lua
+// pokazuje LapserOff albo LapserOn zaleznie od aktywnego ataku.
+// 104 = CommPanelCommand p1: wylacz spowalniacz (atak 2)
+// 105 = CommPanelCommand p1: wlacz spowalniacz (atak 1)
+Export Function Soviet_LapserToggle(units, turnOn);
+var i;
+begin
+for i in units do
+    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 106 then
+       begin
+       if turnOn then
+          SetUnitAttackType(i, 1)
+       else
+          SetUnitAttackType(i, 2);
+       end;
+End;
+
+// Dzwiek zaznaczonego spowalniacza. Silnik gra Effects\Vehicles\Select\TimeLapser.wav
+// tylko broni 49, wiec dla broni 106 gramy kopie z Sound\TimeLapserSelect.wav w petli,
+// dopoki jakis spowalniacz 106 jest zaznaczony. Zaznaczenie jest tylko u gracza na tym
+// komputerze, a blok niczego w grze nie zmienia (sam dzwiek).
+Export soviet_lapserSound, soviet_lapserSoundOn;
+
+Every 10 do
+var sel;
+begin
+enable;
+
+sel := IsSelected(FilterAllUnits([f_weapon, 106]));
+
+if sel and not soviet_lapserSoundOn then
+   begin
+   soviet_lapserSound := PlaySoundXYLoop(-1, -1, 'TimeLapserSelect');
+   soviet_lapserSoundOn := true;
+   end
+else
+   if not sel and soviet_lapserSoundOn then
+      begin
+      StopSound(soviet_lapserSound);
+      soviet_lapserSoundOn := false;
+      end;
+End;
+
 Export Function Soviet_CommPanelCommand(units, p1, p2, p3, p4, p5);
 begin
 if not units then
@@ -844,6 +898,12 @@ if not units then
 
 if p1 = 103 then
    Soviet_DetectMine(units);
+
+if p1 = 104 then
+   Soviet_LapserToggle(units, false);
+
+if p1 = 105 then
+   Soviet_LapserToggle(units, true);
 End;
 
 // ===================================================================

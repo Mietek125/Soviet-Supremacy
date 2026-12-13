@@ -19,6 +19,7 @@ begin
 
      InitRussian;
      InitAmericans;
+     InitAmericanAI;
      InitAction;
 
      DebugMode; 
@@ -90,7 +91,7 @@ Side6Buildings := [[b_workshop, 165, 222, 0],
                   [b_bunker, 166, 203, 3],
                   [b_oil_power, 150, 213, 3]];
 
-Side1Buildings := [[b_bunker, 73, 92, 0],
+Side1Buildings := [[b_bunker, 74, 92, 0],
                   [b_bunker, 80, 93, 0],
                   [b_bunker, 84, 94, 3],
                   [b_armoury, 91, 96, 5],

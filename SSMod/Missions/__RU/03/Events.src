@@ -1,7 +1,7 @@
 On Contact(side1, side2) do
 begin
 
-     if GetSide(side1) = 3 and GetSide(side2) = 6 then
+     if side1 = 3 and side2 = 6 then
      begin
 
      CenterOnUnits(Mietek);
@@ -44,6 +44,7 @@ end;
 
 On VehicleConstructed(veh, f) do
 begin
+Soviet_VehicleConstructed(veh, f); // waypoint fabryki (Soviet_WeaponsLogic)
 
      if GetSide(veh) = 3 and GetWeapon(veh) = ru_rocket_launcher and not FirstRocket then
      begin

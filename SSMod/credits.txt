@@ -65,14 +65,15 @@ Szymon "Platonov" Z.
 Jacek "Jacok" H.
 Adam "Prażanin" O.
 Maciej "Zębatka" D.
+"Hector"
 
 :C>T TID_Credits_Voice_Actors
 Stojan Jakoticz - Adam "Prażanin" O.
 Danił Ryniakow - Daniel "Mietek" R.
 Władimir Smirnowski - Kacper "PanSiwy" P.
-Bogdan Kostyliew - 
-Maksim Borowicz - 
-Tatiana Krukowicz - 
+Bogdan Kostyliew - Michał "Rahol" K.
+Maksim Borowicz - Maciej "Zębatka" D.
+Tatiana Krukowicz - "Akima"
 Pozostali - ElevenLabs 
 Oryginalne postaci - ElevenLabs
 

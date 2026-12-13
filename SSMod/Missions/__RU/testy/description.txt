@@ -2,6 +2,7 @@ MISSION
   MAP map.txt
   TEXTS texts.txt
   SOURCES sources.txt
+  LIBRARYSOURCES librarysources.txt
   CAMPAIGN 3 0
   AUTOR Vlada
   DISABLED_INPUT_OUTPUT "" ""

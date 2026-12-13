@@ -16,9 +16,28 @@ begin
           begin
                SibInDepot := GetResourceType(depot, 3);
                SetResourceType(depot, 3, SibInDepot + 1);
+               AddExperience(miners, 2, 20);
           end;
      end;
 end;
+
+Every 0$1 Trigger FilterAllUnits([[f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
+var soldiers, barracks, i, j, tmp;
+begin
+
+     enable;
+
+     barracks := FilterAllUnits([[f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+     for i in barracks do
+     begin
+          soldiers := UnitsInside(i);
+
+          for j in soldiers do
+          begin
+              AddExperience(soldiers, 1, 10);
+          end;
+      end;
+End;
 
 Export Function PrepareSolBun(skill, b);
 var un, dir;
@@ -114,7 +133,7 @@ if not units then
 
 result := UnitFilter(units, [f_ok]);
 side := GetSide(units[1]);
-ignoreCratesWeapon := [ar_selfpropelled_bomb{, ar_bio_bomb}, ru_time_lapser];
+ignoreCratesWeapon := [ar_selfpropelled_bomb{, ar_bio_bomb}, ru_time_lapser, 106]; // 106 = spowalniacz Lua
 
 if not result then
    exit;
@@ -134,7 +153,7 @@ for i in result do
 
        if nearEnemy then
           begin
-          if GetWeapon(i) = ru_time_lapser then
+          if GetWeapon(i) in [ru_time_lapser, 106] then
              ComMoveUnit(i, NearestUnitToUnit(nearEnemy, i))
           else
              ComAttackUnit(i, NearestUnitToUnit(nearEnemy, i));
@@ -147,7 +166,7 @@ for i in result do
     else
        if enemy then
           begin
-          if GetWeapon(i) = ru_time_lapser then
+          if GetWeapon(i) in [ru_time_lapser, 106] then
              ComMoveUnit(i, NearestUnitToUnit(enemy, i))
           else
              ComAttackUnit(i, NearestUnitToUnit(enemy, i));
@@ -300,4 +319,43 @@ if result > 1 then
    end;
 
 ComLinkTo(vehicle, mech);
+End;
+
+Export function ResAllTechs(side, lab, nation);
+var i;
+begin
+for i = 1 to 100 do
+    if GetTech(i, side) = state_enabled and TechNationAvailable(i, nation) then
+       AddComResearch(lab, i);
+End;
+
+// --- z SOS_Functions ---
+Export Function ComComplete(units, b);
+var i;
+begin
+if not units then
+   exit;
+
+for i in units do
+    if BuildingStatus(b) = bs_build then
+       SetTaskList(i, [['h', GetX(b), GetY(b), b, 0, 0, 0]]);
+End;
+
+Export function CanBeBuiltOnlyResources(depot, btype);
+var pom, cost;
+begin
+if btype = b_depot then
+   begin
+   result := true;
+   exit;
+   end;
+
+pom := GetBase(depot);
+cost := CostOfBuilding(btype, GetNation(depot));
+
+result := (
+   GetResourceType(pom, mat_cans) >= cost[1] and
+   GetResourceType(pom, mat_oil) >= cost[2] and
+   GetResourceType(pom, mat_siberit) >= cost[3]
+);
 End;

@@ -1227,8 +1227,6 @@ GAMEINIT
           EFF 0 0 0
           ANIM  0  18  0 
         END_OF_ATTACK
-        PRODUCED_IN 21 
-        TECHNOLOGY 31 
       WEAPON_TYPE  53 
         NAME "E(Bulldozer)C(Bulldozer)"
         NATION Russian
@@ -1669,7 +1667,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  2  9 
           FREQUENCY  40  60 
-          DAMAGE 80 35 60
+          DAMAGE 40 17 30
           EFF 80 35 60
           ANIM  1  32  3
           ATTACKGROUND 
@@ -1965,6 +1963,39 @@ GAMEINIT
         PRODUCED_IN 44
         TECHNOLOGY 98
 		CUSTOMLASER 4
+      WEAPON_TYPE  106 
+        NAME "E(Time lapser)C(Time lapser)"
+        NATION Russian
+        SYMBOL w-r-lapser
+        OIL 0
+        SIBERIUM 15
+        CANS 25
+        TIME 50
+        SOUND_NAME timeLapser
+        SOUND_TYPE 1
+        SEL_XY 0 0
+        ROTATE_TYPE Firm
+        SIGHT 9
+        WEIGHT  2  3 
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 205
+        END_OF_ATTACK
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 206
+        END_OF_ATTACK
+        PRODUCED_IN 21 
+        TECHNOLOGY 31 
+        COMMBUTTONPAGE 91
 	END_OF_WEAPONS
   END_OF_VEHICLES
 END_OF_GAMEINIT

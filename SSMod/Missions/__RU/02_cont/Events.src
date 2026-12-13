@@ -11,6 +11,7 @@ end;
 
 On VehicleConstructed(vehicle, building) Do
 begin
+Soviet_VehicleConstructed(vehicle, building); // waypoint fabryki (Soviet_WeaponsLogic)
 
      if not GunBuilt and GetWeapon(vehicle) = 44 then
      begin

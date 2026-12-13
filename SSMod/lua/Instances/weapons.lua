@@ -2000,13 +2000,15 @@ Weap_Bazooka_Example.getAmount    = Weap_Bazooka.getAmount;
 Weap_Bazooka_Example.doIdle       = Weap_Bazooka.doIdle;
 
 function Weap_Bazooka_Example:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
-	local Proj = UNIT.NATION;
+	-- UNIT.NATION: 1 = USA, 2 = Arabowie, 3 = Rosja.
+	-- Pociski bazooki w custom_projectiles.txt: 4 / 5 / 6, czyli nacja + 3.
+	local Proj = UNIT.NATION + 3;
 
 	if (Proj < 4) or (Proj > 6) then
 		Proj = 5;
 	end;
 
-	OW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, UNIT.NATION, UNIT.SIDE, 10, 1, 0);
+	OW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, Proj, UNIT.SIDE, 10, 1, 0);
 end;
 
 --[[
@@ -2163,6 +2165,192 @@ function Weap_RocketLauncher_Example_AHEAD:doAttack(TIME, X, Y, DIRECTION, DAMAG
 end;
 
 
+--[[
+ Spowalniacz czasu jako bron Lua (bron 106 w vehicles.txt, dwa ataki):
+   atak 1, LUA_ID 205 = Weap_TimeLapserLua    -> pole wlaczone
+   atak 2, LUA_ID 206 = Weap_TimeLapserLuaOff -> pole wylaczone
+ Przycisk na karcie komend (SAIL Soviet_LapserToggle) przelacza tylko aktywny atak.
+
+ Wlasne pole spowalniacza silnik stawia tylko broni nr 49, wiec tutaj liczymy je
+ w Lua tak samo jak silnik (Umikroutils Place_TimeLapser / Place_TimeShifting /
+ Unit_can_process_tick, odczytane z OwarOGL_SGUI_DEBUG.exe):
+   - sila spowalniacza S = ulepszenie 38 (Lapser: 100/150/200) * TIMELAPSER_MAXLIMIT / 100,
+   - na heksie w odleglosci 2..45 (MAXRANGE ataku; sam spowalniacz i heksy tuz obok
+     nic od niego nie dostaja) dodaje round(S * 73960 / RVZD^2), czyli S*10/odleglosc^2,
+   - wartosci od wszystkich spowalniaczy sie SUMUJA,
+   - jednostka na heksie z suma >= TIMELAPSER_MINLIMIT zwalnia o TIMELAPSER_INTENSITY (stale).
+ Spowolnienie zadajemy strefa spowolnienia czasu o promieniu 0 na kazdym takim heksie
+ (atak specjalny 21 + OW_REGISTER_TIMESHIFTING). Jej sila w silniku to
+ TIMESHIFTING_STRENGTH * pozostaly_czas / (TIMESHIFTING_DURATION * ulepszenie 37 / 100),
+ wiec czas strefy dobieramy tak, by srednio dawala TIMELAPSER_INTENSITY.
+ Kazdy wlaczony spowalniacz wpisuje sie do LAPSER_REG, a heks rejestruje tylko ten
+ spowalniacz, ktory daje na nim najwiecej (remis: nizszy numer), zeby nie dublowac stref.
+ Roznice wobec oryginalu: pole odswiezane co SETTING_LAPSER_REFRESH tickow i po
+ wylaczeniu/odjechaniu gasnie jeszcze, dopoki sila strefy nie spadnie ponizej
+ TIMESHIFTING_MINLIMIT (przy 50 ok. 3 s, przy 450 ok. 0,7 s); spowalniacze 49
+ (stare, z silnika) nie sumuja sie z tymi.
+--]]
+SETTING_LAPSER_MAXLIMIT    = 1000; -- TIMELAPSER_MAXLIMIT z game.txt
+SETTING_LAPSER_MINLIMIT    = 150;  -- TIMELAPSER_MINLIMIT z game.txt
+SETTING_LAPSER_INTENSITY   = 500;  -- TIMELAPSER_INTENSITY z game.txt
+SETTING_LAPSER_TS_STRENGTH = 900;  -- TIMESHIFTING_STRENGTH z game.txt
+SETTING_LAPSER_TS_DURATION = 200;  -- TIMESHIFTING_DURATION z game.txt
+SETTING_LAPSER_TS_MINLIMIT = 450;  -- TIMESHIFTING_MINLIMIT z game.txt (strefa slabsza niz to juz nie spowalnia)
+SETTING_LAPSER_MAXRANGE    = 45;   -- MINMAX_RANGE ataku spowalniacza (oryginal: 1 45)
+SETTING_LAPSER_REFRESH     = 25;   -- co ile tickow stawiac nowe strefy
+
+LAPSER_LAST_TICK = {}; -- ID -> tick ostatniego odswiezenia
+LAPSER_REG       = {}; -- ID -> {X, Y, S, TICK} wlaczonych spowalniaczy
+
+function lapserIsSet(V)
+	return (V ~= nil) and (V ~= false) and (V ~= 0);
+end;
+
+-- Odpowiednik warunku z silnika (unit_ready_plus2): jest kto steruje i jest paliwo.
+function lapserReady(U)
+	if U.TYP ~= TYPE_VEHICLE then
+		return true;
+	end;
+
+	if lapserIsSet(U.OUT_OF_FUEL) then
+		return false;
+	end;
+
+	if U.CONTROLLER == 3 then -- komputer
+		return true;
+	elseif U.CONTROLLER == 2 then -- zdalne
+		return lapserIsSet(U.REMOTEDRIVER);
+	end;
+
+	return lapserIsSet(U.DRIVER);
+end;
+
+-- Wklad jednego spowalniacza (S w XS,YS) na heksie X,Y, jak w Place_TimeShifting.
+function lapserValue(L, X, Y)
+	local d = OW_DISTANCE(L.X, L.Y, X, Y);
+	if (d < 2) or (d > SETTING_LAPSER_MAXRANGE) then
+		return 0;
+	end;
+
+	local r = RVZD[X-L.X][Y-L.Y];
+	if (r == nil) or (r <= 0) then
+		return 0;
+	end;
+
+	return math.floor(L.S*73960/(r*r) + 0.5);
+end;
+
+function lapserForget(ID)
+	LAPSER_REG[ID]       = nil;
+	LAPSER_LAST_TICK[ID] = nil;
+end;
+
+Weap_TimeLapserLua = BasicWeapon.make();
+
+function Weap_TimeLapserLua:doShoot(ATTACKTARGET, X, Y)
+	UNIT.SHOOTING_PHASE = 0; -- spowalniacz nie strzela
+end;
+
+function Weap_TimeLapserLua:doFireWeapon(ATTACKTARGET, X, Y, FIRST)
+end;
+
+function Weap_TimeLapserLua:doProcessActivity()
+	local tick = OW_GET_TICK();
+	local id   = UNIT.ID;
+	local last = LAPSER_LAST_TICK[id];
+
+	if (last ~= nil) and (tick >= last) and (tick - last < SETTING_LAPSER_REFRESH) then
+		return false;
+	end;
+
+	if not lapserReady(UNIT) then
+		lapserForget(id);
+		return false;
+	end;
+
+	LAPSER_LAST_TICK[id] = tick;
+
+	local upg38 = OW_GET_UPGRADE_VALUE(UPG_LAPSER,UNIT.SIDE);
+	if (upg38 == nil) or (upg38 <= 0) then
+		upg38 = 100;
+	end;
+
+	local me = {ID=id, X=UNIT.XS, Y=UNIT.YS, S=math.floor(upg38*SETTING_LAPSER_MAXLIMIT/100), TICK=tick};
+	LAPSER_REG[id] = me;
+
+	-- inne wlaczone spowalniacze w zasiegu (wpisy starsze niz 2 odswiezenia sa nieaktualne)
+	local others = {};
+	local n = 1;
+	for oid, L in pairs(LAPSER_REG) do
+		if (oid ~= id) and ((tick < L.TICK) or (tick - L.TICK > 2*SETTING_LAPSER_REFRESH)) then
+			LAPSER_REG[oid] = nil;
+		elseif (oid ~= id) and (OW_DISTANCE(L.X, L.Y, me.X, me.Y) <= 2*SETTING_LAPSER_MAXRANGE) then
+			table.insert(others, L);
+			n = n + 1;
+		end;
+	end;
+
+	-- heks rejestruje ten, kto daje na nim najwiecej, wiec przy sumie >= MINLIMIT
+	-- i n spowalniaczach nasz wklad musi byc >= MINLIMIT/n: S*10/d^2 >= MINLIMIT/n
+	local radius = math.floor(math.sqrt(me.S*10*n/SETTING_LAPSER_MINLIMIT)) + 1;
+	if radius > SETTING_LAPSER_MAXRANGE then
+		radius = SETTING_LAPSER_MAXRANGE;
+	end;
+
+	local upg37 = OW_GET_UPGRADE_VALUE(UPG_TAURAD,UNIT.SIDE);
+	if (upg37 == nil) or (upg37 <= 0) then
+		upg37 = 100;
+	end;
+
+	-- sila strefy maleje liniowo z czasem: sila(t) = STRENGTH*t/(DURATION*upg37/100).
+	-- t0 daje INTENSITY, tmin daje MINLIMIT. Srednio (od D do D-REFRESH) ma wyjsc INTENSITY,
+	-- ale tuz przed odswiezeniem strefa nie moze spasc ponizej MINLIMIT.
+	local tick1 = SETTING_LAPSER_TS_DURATION*upg37/100/SETTING_LAPSER_TS_STRENGTH;
+	local t0   = SETTING_LAPSER_INTENSITY*tick1;
+	local tmin = SETTING_LAPSER_TS_MINLIMIT*tick1;
+	local duration = math.floor(t0 + SETTING_LAPSER_REFRESH/2 + 0.5);
+	if duration < math.ceil(tmin) + SETTING_LAPSER_REFRESH + 1 then
+		duration = math.ceil(tmin) + SETTING_LAPSER_REFRESH + 1;
+	end;
+
+	local x, y, v, best, sum, ov, k, L;
+	for dx = -radius, radius do
+		for dy = -radius, radius do
+			x = me.X + dx;
+			y = me.Y + dy;
+			v = lapserValue(me, x, y);
+			if (v > 0) and OW_VALID_HEX(x, y) then
+				sum  = v;
+				best = true;
+				for k = 1, table.getn(others) do
+					L  = others[k];
+					ov = lapserValue(L, x, y);
+					sum = sum + ov;
+					if (ov > v) or ((ov == v) and (L.ID < id)) then
+						best = false;
+					end;
+				end;
+
+				if best and (sum >= SETTING_LAPSER_MINLIMIT) then
+					OW_REGISTER_SPECIAL_ATTACK(duration,WEAPONTYPE_TIMESLOWDOWN,x,y,0,0);
+					OW_REGISTER_TIMESHIFTING(x,y,0);
+				end;
+			end;
+		end;
+	end;
+
+	return false;
+end;
+
+Weap_TimeLapserLuaOff = BasicWeapon.make();
+Weap_TimeLapserLuaOff.doShoot      = Weap_TimeLapserLua.doShoot;
+Weap_TimeLapserLuaOff.doFireWeapon = Weap_TimeLapserLua.doFireWeapon;
+
+function Weap_TimeLapserLuaOff:doProcessActivity()
+	lapserForget(UNIT.ID);
+	return false;
+end;
+
 ---------------------------
 --     WEAPON INDEX      --
 ---------------------------
@@ -2216,6 +2404,8 @@ WeaponList[201] = Weap_RocketLauncher_Example_AHEAD;
 WeaponList[202] = Weap_Bazooka_Example;
 WeaponList[203] = Weap_SibFlame;
 WeaponList[204] = Weap_Artillery;
+WeaponList[205] = Weap_TimeLapserLua;    -- spowalniacz czasu, pole wlaczone (bron 106, atak 1)
+WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (bron 106, atak 2)
 
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;

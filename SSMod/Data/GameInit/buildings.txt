@@ -1707,6 +1707,26 @@ GAMEINIT
       IDENT a-bunker
       TECHNOLOGY 32
 	  COMMBUTTONPAGE 85
+    BUILDING  99 
+      NAME "E(Am. criogenic ext)C(Am. criogenic ext)"
+      NATION 1
+      KIND 47
+      OIL 0
+      SIBERIUM 0
+      CANS 20
+      TIME 100
+      POWER 10
+      ATTACK 0
+      DEFENSE 35
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      ISEXTENSION
+      ICON 2FE_Solar
+      IDENT u-silo
+      TECHNOLOGY 87	  	  
     BUILDING  100 
       NAME "E(Ru. Alaskite Mining Facility)C(Ru. Alaskite mining facility)"
       NATION 3

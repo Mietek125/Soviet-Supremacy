@@ -15,7 +15,7 @@ IT_LR_SiberiteGun = 93;
 IT_LR_RussianRadar = 94;
 IT_LR_RemoteTurret = 95;
 IT_LR_Comp4 = 96;
-IT_LR_Comp5 = 97; -- POPRAWKA (Claude): bylo drugie "IT_LR_Comp4 = 97", przez co Comp5 byl nil, a Comp4 mial zla ikone w kolejce labu
+IT_LR_Comp5 = 97;
 IT_LR_SalvoGun = 98;
 IT_LR_IonLaser = 99;
 IT_LR_MineSweeper = 100;

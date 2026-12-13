@@ -19,6 +19,7 @@ end;
 
 On VehicleConstructed(veh, fac) do
 Begin
+Soviet_VehicleConstructed(veh, fac); // waypoint fabryki (Soviet_WeaponsLogic)
 
      if GetSide(veh) = 4 and GetWeapon(veh) = Ru_Big_Cargo_Bay then
         BukovTransports;

@@ -27,3 +27,16 @@ Side6Buildings := [[b_workshop, 88, 16, 0],
                   [b_oil_power, 150, 213, 3]];
 
 end;
+
+// Waypoint fabryki (biblioteka Soviet_WeaponsLogic)
+On VehicleConstructed(vehicle, factory) do
+begin
+Soviet_VehicleConstructed(vehicle, factory);
+End;
+
+Every 0$1 do
+begin
+
+AddSheik(Abdul);
+
+end;

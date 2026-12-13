@@ -1,103 +1,7013 @@
-// every 0 0$10 trigger FilterAllUnits ( [ f_btype , b_siberite_mine ] ) do var depot , mine , miners , SibInDepot , i , j , tmp ;
-   0: LD_INT 30
-   2: PUSH
-   3: LD_INT 30
-   5: PUSH
-   6: EMPTY
-   7: LIST
-   8: LIST
-   9: PPUSH
-  10: CALL_OW 69
-  14: IFFALSE 167
-  16: GO 18
-  18: DISABLE
-  19: LD_INT 0
-  21: PPUSH
-  22: PPUSH
-  23: PPUSH
-  24: PPUSH
-  25: PPUSH
-  26: PPUSH
-  27: PPUSH
-// begin enable ;
-  28: ENABLE
-// mine := FilterAllUnits ( [ f_btype , b_siberite_mine ] ) ;
-  29: LD_ADDR_VAR 0 2
-  33: PUSH
-  34: LD_INT 30
-  36: PUSH
-  37: LD_INT 30
-  39: PUSH
-  40: EMPTY
-  41: LIST
-  42: LIST
-  43: PPUSH
-  44: CALL_OW 69
-  48: ST_TO_ADDR
-// for i in mine do
-  49: LD_ADDR_VAR 0 5
-  53: PUSH
-  54: LD_VAR 0 2
-  58: PUSH
-  59: FOR_IN
-  60: IFFALSE 165
-// begin miners := UnitsInside ( i ) ;
-  62: LD_ADDR_VAR 0 3
-  66: PUSH
-  67: LD_VAR 0 5
-  71: PPUSH
-  72: CALL_OW 313
-  76: ST_TO_ADDR
-// depot := GetBase ( i ) ;
-  77: LD_ADDR_VAR 0 1
-  81: PUSH
-  82: LD_VAR 0 5
-  86: PPUSH
-  87: CALL_OW 274
-  91: ST_TO_ADDR
-// for j in miners do
-  92: LD_ADDR_VAR 0 6
-  96: PUSH
-  97: LD_VAR 0 3
+// starting begin init ;
+   0: CALL 5 0 0
+// end ;
+   4: END
+// export MissionStarted ; export Side6Buildings ; export function init ; begin
+   5: LD_INT 0
+   7: PPUSH
+// MissionStarted := true ;
+   8: LD_ADDR_EXP 1
+  12: PUSH
+  13: LD_INT 1
+  15: ST_TO_ADDR
+// Side6Buildings := [ [ b_workshop , 88 , 16 , 0 ] , [ b_lab , 95 , 10 , 5 ] , [ b_oil_mine , 187 , 219 , 3 ] , [ b_oil_power , 187 , 223 , 3 ] , [ b_oil_power , 184 , 210 , 3 ] , [ b_armoury , 152 , 204 , 2 ] , [ b_armoury , 178 , 207 , 3 ] , [ b_bunker , 157 , 204 , 2 ] , [ b_bunker , 159 , 202 , 2 ] , [ b_bunker , 173 , 209 , 3 ] , [ b_bunker , 166 , 203 , 3 ] , [ b_oil_power , 150 , 213 , 3 ] ] ;
+  16: LD_ADDR_EXP 2
+  20: PUSH
+  21: LD_INT 2
+  23: PUSH
+  24: LD_INT 88
+  26: PUSH
+  27: LD_INT 16
+  29: PUSH
+  30: LD_INT 0
+  32: PUSH
+  33: EMPTY
+  34: LIST
+  35: LIST
+  36: LIST
+  37: LIST
+  38: PUSH
+  39: LD_INT 6
+  41: PUSH
+  42: LD_INT 95
+  44: PUSH
+  45: LD_INT 10
+  47: PUSH
+  48: LD_INT 5
+  50: PUSH
+  51: EMPTY
+  52: LIST
+  53: LIST
+  54: LIST
+  55: LIST
+  56: PUSH
+  57: LD_INT 29
+  59: PUSH
+  60: LD_INT 187
+  62: PUSH
+  63: LD_INT 219
+  65: PUSH
+  66: LD_INT 3
+  68: PUSH
+  69: EMPTY
+  70: LIST
+  71: LIST
+  72: LIST
+  73: LIST
+  74: PUSH
+  75: LD_INT 26
+  77: PUSH
+  78: LD_INT 187
+  80: PUSH
+  81: LD_INT 223
+  83: PUSH
+  84: LD_INT 3
+  86: PUSH
+  87: EMPTY
+  88: LIST
+  89: LIST
+  90: LIST
+  91: LIST
+  92: PUSH
+  93: LD_INT 26
+  95: PUSH
+  96: LD_INT 184
+  98: PUSH
+  99: LD_INT 210
  101: PUSH
- 102: FOR_IN
- 103: IFFALSE 161
+ 102: LD_INT 3
+ 104: PUSH
+ 105: EMPTY
+ 106: LIST
+ 107: LIST
+ 108: LIST
+ 109: LIST
+ 110: PUSH
+ 111: LD_INT 4
+ 113: PUSH
+ 114: LD_INT 152
+ 116: PUSH
+ 117: LD_INT 204
+ 119: PUSH
+ 120: LD_INT 2
+ 122: PUSH
+ 123: EMPTY
+ 124: LIST
+ 125: LIST
+ 126: LIST
+ 127: LIST
+ 128: PUSH
+ 129: LD_INT 4
+ 131: PUSH
+ 132: LD_INT 178
+ 134: PUSH
+ 135: LD_INT 207
+ 137: PUSH
+ 138: LD_INT 3
+ 140: PUSH
+ 141: EMPTY
+ 142: LIST
+ 143: LIST
+ 144: LIST
+ 145: LIST
+ 146: PUSH
+ 147: LD_INT 32
+ 149: PUSH
+ 150: LD_INT 157
+ 152: PUSH
+ 153: LD_INT 204
+ 155: PUSH
+ 156: LD_INT 2
+ 158: PUSH
+ 159: EMPTY
+ 160: LIST
+ 161: LIST
+ 162: LIST
+ 163: LIST
+ 164: PUSH
+ 165: LD_INT 32
+ 167: PUSH
+ 168: LD_INT 159
+ 170: PUSH
+ 171: LD_INT 202
+ 173: PUSH
+ 174: LD_INT 2
+ 176: PUSH
+ 177: EMPTY
+ 178: LIST
+ 179: LIST
+ 180: LIST
+ 181: LIST
+ 182: PUSH
+ 183: LD_INT 32
+ 185: PUSH
+ 186: LD_INT 173
+ 188: PUSH
+ 189: LD_INT 209
+ 191: PUSH
+ 192: LD_INT 3
+ 194: PUSH
+ 195: EMPTY
+ 196: LIST
+ 197: LIST
+ 198: LIST
+ 199: LIST
+ 200: PUSH
+ 201: LD_INT 32
+ 203: PUSH
+ 204: LD_INT 166
+ 206: PUSH
+ 207: LD_INT 203
+ 209: PUSH
+ 210: LD_INT 3
+ 212: PUSH
+ 213: EMPTY
+ 214: LIST
+ 215: LIST
+ 216: LIST
+ 217: LIST
+ 218: PUSH
+ 219: LD_INT 26
+ 221: PUSH
+ 222: LD_INT 150
+ 224: PUSH
+ 225: LD_INT 213
+ 227: PUSH
+ 228: LD_INT 3
+ 230: PUSH
+ 231: EMPTY
+ 232: LIST
+ 233: LIST
+ 234: LIST
+ 235: LIST
+ 236: PUSH
+ 237: EMPTY
+ 238: LIST
+ 239: LIST
+ 240: LIST
+ 241: LIST
+ 242: LIST
+ 243: LIST
+ 244: LIST
+ 245: LIST
+ 246: LIST
+ 247: LIST
+ 248: LIST
+ 249: LIST
+ 250: ST_TO_ADDR
+// end ;
+ 251: LD_VAR 0 1
+ 255: RET
+// on VehicleConstructed ( vehicle , factory ) do begin Soviet_VehicleConstructed ( vehicle , factory ) ;
+ 256: LD_VAR 0 1
+ 260: PPUSH
+ 261: LD_VAR 0 2
+ 265: PPUSH
+ 266: CALL 4845 0 2
+// end ;
+ 270: PPOPN 2
+ 272: END
+// every 0 0$1 do
+ 273: GO 275
+ 275: DISABLE
+// begin AddSheik ( Abdul ) ;
+ 276: LD_INT 3487
+ 278: PPUSH
+ 279: CALL 11915 0 1
+// end ; end_of_file
+ 283: END
+// export ru_radar , ru_big_cargo_bay , us_hack , us_artillery , ar_bio_bomb , ar_mortar , ar_crane , ar_miner , ru_flamethrower , ar_heavy_gun , ru_static_crane , ru_minesweeper , us_calliope_rocketry , us_siberite_gun , us_salvo_gun , us_ion_laser , ru_devastator_gun ; export ar_heavy_hovercraft , ru_minesweeper_chassis ; export tech_Artillery , tech_RadMat , tech_BasicTools , tech_Cargo , tech_Track , tech_Crane , tech_Bulldozer , tech_Hovercraft , tech_MultiBarrels , tech_ManualBunker , tech_StaticCrane , tech_CalliopeRocketry , tech_SiberiteGun , tech_RussianRadar , tech_RemoteControlledTurrets , tech_ComputerUpgrade4 , tech_ComputerUpgrade5 , tech_SalvoGun , tech_IonLaser , tech_Minesweeper , tech_MineDetector , tech_Miner , tech_PowerOptimizer , tech_ReinforcedPumps , tech_SiberiteOreProcessing , tech_DevastatorGun , tech_NobleEquipment ; export b_AdvancedTechExt , b_HovercraftExt , b_RemoteTurret , b_MiningFacility ; export function InitGlobalVariables ; begin
+ 284: LD_INT 0
+ 286: PPUSH
+// ar_miner := 81 ;
+ 287: LD_ADDR_EXP 10
+ 291: PUSH
+ 292: LD_INT 81
+ 294: ST_TO_ADDR
+// ar_crane := 82 ;
+ 295: LD_ADDR_EXP 9
+ 299: PUSH
+ 300: LD_INT 82
+ 302: ST_TO_ADDR
+// ar_bio_bomb := 83 ;
+ 303: LD_ADDR_EXP 7
+ 307: PUSH
+ 308: LD_INT 83
+ 310: ST_TO_ADDR
+// ar_mortar := 84 ;
+ 311: LD_ADDR_EXP 8
+ 315: PUSH
+ 316: LD_INT 84
+ 318: ST_TO_ADDR
+// ar_heavy_gun := 85 ;
+ 319: LD_ADDR_EXP 12
+ 323: PUSH
+ 324: LD_INT 85
+ 326: ST_TO_ADDR
+// ru_big_cargo_bay := 90 ;
+ 327: LD_ADDR_EXP 4
+ 331: PUSH
+ 332: LD_INT 90
+ 334: ST_TO_ADDR
+// ru_flamethrower := 91 ;
+ 335: LD_ADDR_EXP 11
+ 339: PUSH
+ 340: LD_INT 91
+ 342: ST_TO_ADDR
+// ru_radar := 92 ;
+ 343: LD_ADDR_EXP 3
+ 347: PUSH
+ 348: LD_INT 92
+ 350: ST_TO_ADDR
+// ru_static_crane := 93 ;
+ 351: LD_ADDR_EXP 13
+ 355: PUSH
+ 356: LD_INT 93
+ 358: ST_TO_ADDR
+// ru_minesweeper := 94 ;
+ 359: LD_ADDR_EXP 14
+ 363: PUSH
+ 364: LD_INT 94
+ 366: ST_TO_ADDR
+// ru_devastator_gun := 95 ;
+ 367: LD_ADDR_EXP 19
+ 371: PUSH
+ 372: LD_INT 95
+ 374: ST_TO_ADDR
+// us_artillery := 100 ;
+ 375: LD_ADDR_EXP 6
+ 379: PUSH
+ 380: LD_INT 100
+ 382: ST_TO_ADDR
+// us_hack := 101 ;
+ 383: LD_ADDR_EXP 5
+ 387: PUSH
+ 388: LD_INT 101
+ 390: ST_TO_ADDR
+// us_calliope_rocketry := 102 ;
+ 391: LD_ADDR_EXP 15
+ 395: PUSH
+ 396: LD_INT 102
+ 398: ST_TO_ADDR
+// us_siberite_gun := 103 ;
+ 399: LD_ADDR_EXP 16
+ 403: PUSH
+ 404: LD_INT 103
+ 406: ST_TO_ADDR
+// us_salvo_gun := 104 ;
+ 407: LD_ADDR_EXP 17
+ 411: PUSH
+ 412: LD_INT 104
+ 414: ST_TO_ADDR
+// us_ion_laser := 105 ;
+ 415: LD_ADDR_EXP 18
+ 419: PUSH
+ 420: LD_INT 105
+ 422: ST_TO_ADDR
+// ar_heavy_hovercraft := 32 ;
+ 423: LD_ADDR_EXP 20
+ 427: PUSH
+ 428: LD_INT 32
+ 430: ST_TO_ADDR
+// ru_minesweeper_chassis := 33 ;
+ 431: LD_ADDR_EXP 21
+ 435: PUSH
+ 436: LD_INT 33
+ 438: ST_TO_ADDR
+// tech_BasicTools := 82 ;
+ 439: LD_ADDR_EXP 24
+ 443: PUSH
+ 444: LD_INT 82
+ 446: ST_TO_ADDR
+// tech_Cargo := 83 ;
+ 447: LD_ADDR_EXP 25
+ 451: PUSH
+ 452: LD_INT 83
+ 454: ST_TO_ADDR
+// tech_Track := 84 ;
+ 455: LD_ADDR_EXP 26
+ 459: PUSH
+ 460: LD_INT 84
+ 462: ST_TO_ADDR
+// tech_Crane := 85 ;
+ 463: LD_ADDR_EXP 27
+ 467: PUSH
+ 468: LD_INT 85
+ 470: ST_TO_ADDR
+// tech_Bulldozer := 86 ;
+ 471: LD_ADDR_EXP 28
+ 475: PUSH
+ 476: LD_INT 86
+ 478: ST_TO_ADDR
+// tech_Hovercraft := 87 ;
+ 479: LD_ADDR_EXP 29
+ 483: PUSH
+ 484: LD_INT 87
+ 486: ST_TO_ADDR
+// tech_ManualBunker := 90 ;
+ 487: LD_ADDR_EXP 31
+ 491: PUSH
+ 492: LD_INT 90
+ 494: ST_TO_ADDR
+// tech_ComputerUpgrade4 := 96 ;
+ 495: LD_ADDR_EXP 37
+ 499: PUSH
+ 500: LD_INT 96
+ 502: ST_TO_ADDR
+// tech_ComputerUpgrade5 := 97 ;
+ 503: LD_ADDR_EXP 38
+ 507: PUSH
+ 508: LD_INT 97
+ 510: ST_TO_ADDR
+// tech_RadMat := 81 ;
+ 511: LD_ADDR_EXP 23
+ 515: PUSH
+ 516: LD_INT 81
+ 518: ST_TO_ADDR
+// tech_MultiBarrels := 88 ;
+ 519: LD_ADDR_EXP 30
+ 523: PUSH
+ 524: LD_INT 88
+ 526: ST_TO_ADDR
+// tech_RemoteControlledTurrets := 95 ;
+ 527: LD_ADDR_EXP 36
+ 531: PUSH
+ 532: LD_INT 95
+ 534: ST_TO_ADDR
+// tech_Miner := 102 ;
+ 535: LD_ADDR_EXP 43
+ 539: PUSH
+ 540: LD_INT 102
+ 542: ST_TO_ADDR
+// tech_ReinforcedPumps := 104 ;
+ 543: LD_ADDR_EXP 45
+ 547: PUSH
+ 548: LD_INT 104
+ 550: ST_TO_ADDR
+// tech_NobleEquipment := 200 ;
+ 551: LD_ADDR_EXP 48
+ 555: PUSH
+ 556: LD_INT 200
+ 558: ST_TO_ADDR
+// tech_StaticCrane := 91 ;
+ 559: LD_ADDR_EXP 32
+ 563: PUSH
+ 564: LD_INT 91
+ 566: ST_TO_ADDR
+// tech_RussianRadar := 94 ;
+ 567: LD_ADDR_EXP 35
+ 571: PUSH
+ 572: LD_INT 94
+ 574: ST_TO_ADDR
+// tech_Minesweeper := 100 ;
+ 575: LD_ADDR_EXP 41
+ 579: PUSH
+ 580: LD_INT 100
+ 582: ST_TO_ADDR
+// tech_SiberiteOreProcessing := 105 ;
+ 583: LD_ADDR_EXP 46
+ 587: PUSH
+ 588: LD_INT 105
+ 590: ST_TO_ADDR
+// tech_DevastatorGun := 106 ;
+ 591: LD_ADDR_EXP 47
+ 595: PUSH
+ 596: LD_INT 106
+ 598: ST_TO_ADDR
+// tech_Artillery := 80 ;
+ 599: LD_ADDR_EXP 22
+ 603: PUSH
+ 604: LD_INT 80
+ 606: ST_TO_ADDR
+// tech_CalliopeRocketry := 92 ;
+ 607: LD_ADDR_EXP 33
+ 611: PUSH
+ 612: LD_INT 92
+ 614: ST_TO_ADDR
+// tech_SiberiteGun := 93 ;
+ 615: LD_ADDR_EXP 34
+ 619: PUSH
+ 620: LD_INT 93
+ 622: ST_TO_ADDR
+// tech_SalvoGun := 98 ;
+ 623: LD_ADDR_EXP 39
+ 627: PUSH
+ 628: LD_INT 98
+ 630: ST_TO_ADDR
+// tech_IonLaser := 99 ;
+ 631: LD_ADDR_EXP 40
+ 635: PUSH
+ 636: LD_INT 99
+ 638: ST_TO_ADDR
+// tech_MineDetector := 101 ;
+ 639: LD_ADDR_EXP 42
+ 643: PUSH
+ 644: LD_INT 101
+ 646: ST_TO_ADDR
+// tech_PowerOptimizer := 103 ;
+ 647: LD_ADDR_EXP 44
+ 651: PUSH
+ 652: LD_INT 103
+ 654: ST_TO_ADDR
+// b_HovercraftExt := 45 ;
+ 655: LD_ADDR_EXP 50
+ 659: PUSH
+ 660: LD_INT 45
+ 662: ST_TO_ADDR
+// b_RemoteTurret := 46 ;
+ 663: LD_ADDR_EXP 51
+ 667: PUSH
+ 668: LD_INT 46
+ 670: ST_TO_ADDR
+// b_MiningFacility := 47 ;
+ 671: LD_ADDR_EXP 52
+ 675: PUSH
+ 676: LD_INT 47
+ 678: ST_TO_ADDR
+// b_AdvancedTechExt := 44 ;
+ 679: LD_ADDR_EXP 49
+ 683: PUSH
+ 684: LD_INT 44
+ 686: ST_TO_ADDR
+// end ;
+ 687: LD_VAR 0 1
+ 691: RET
+// every 1 do
+ 692: GO 694
+ 694: DISABLE
+// InitGlobalVariables ; end_of_file
+ 695: CALL 284 0 0
+ 699: END
+// every 0 0$10 trigger FilterAllUnits ( [ f_btype , b_siberite_mine ] ) do var depot , mine , miners , SibInDepot , i , j , tmp ;
+ 700: LD_INT 30
+ 702: PUSH
+ 703: LD_INT 30
+ 705: PUSH
+ 706: EMPTY
+ 707: LIST
+ 708: LIST
+ 709: PPUSH
+ 710: CALL_OW 69
+ 714: IFFALSE 882
+ 716: GO 718
+ 718: DISABLE
+ 719: LD_INT 0
+ 721: PPUSH
+ 722: PPUSH
+ 723: PPUSH
+ 724: PPUSH
+ 725: PPUSH
+ 726: PPUSH
+ 727: PPUSH
+// begin enable ;
+ 728: ENABLE
+// mine := FilterAllUnits ( [ f_btype , b_siberite_mine ] ) ;
+ 729: LD_ADDR_VAR 0 2
+ 733: PUSH
+ 734: LD_INT 30
+ 736: PUSH
+ 737: LD_INT 30
+ 739: PUSH
+ 740: EMPTY
+ 741: LIST
+ 742: LIST
+ 743: PPUSH
+ 744: CALL_OW 69
+ 748: ST_TO_ADDR
+// for i in mine do
+ 749: LD_ADDR_VAR 0 5
+ 753: PUSH
+ 754: LD_VAR 0 2
+ 758: PUSH
+ 759: FOR_IN
+ 760: IFFALSE 880
+// begin miners := UnitsInside ( i ) ;
+ 762: LD_ADDR_VAR 0 3
+ 766: PUSH
+ 767: LD_VAR 0 5
+ 771: PPUSH
+ 772: CALL_OW 313
+ 776: ST_TO_ADDR
+// depot := GetBase ( i ) ;
+ 777: LD_ADDR_VAR 0 1
+ 781: PUSH
+ 782: LD_VAR 0 5
+ 786: PPUSH
+ 787: CALL_OW 274
+ 791: ST_TO_ADDR
+// for j in miners do
+ 792: LD_ADDR_VAR 0 6
+ 796: PUSH
+ 797: LD_VAR 0 3
+ 801: PUSH
+ 802: FOR_IN
+ 803: IFFALSE 876
 // if GetClass ( j ) = class_engineer then
- 105: LD_VAR 0 6
- 109: PPUSH
- 110: CALL_OW 257
- 114: PUSH
- 115: LD_INT 2
- 117: EQUAL
- 118: IFFALSE 159
+ 805: LD_VAR 0 6
+ 809: PPUSH
+ 810: CALL_OW 257
+ 814: PUSH
+ 815: LD_INT 2
+ 817: EQUAL
+ 818: IFFALSE 874
 // begin SibInDepot := GetResourceType ( depot , 3 ) ;
- 120: LD_ADDR_VAR 0 4
- 124: PUSH
- 125: LD_VAR 0 1
- 129: PPUSH
- 130: LD_INT 3
- 132: PPUSH
- 133: CALL_OW 275
- 137: ST_TO_ADDR
+ 820: LD_ADDR_VAR 0 4
+ 824: PUSH
+ 825: LD_VAR 0 1
+ 829: PPUSH
+ 830: LD_INT 3
+ 832: PPUSH
+ 833: CALL_OW 275
+ 837: ST_TO_ADDR
 // SetResourceType ( depot , 3 , SibInDepot + 1 ) ;
- 138: LD_VAR 0 1
- 142: PPUSH
- 143: LD_INT 3
- 145: PPUSH
- 146: LD_VAR 0 4
- 150: PUSH
- 151: LD_INT 1
- 153: PLUS
- 154: PPUSH
- 155: CALL_OW 277
+ 838: LD_VAR 0 1
+ 842: PPUSH
+ 843: LD_INT 3
+ 845: PPUSH
+ 846: LD_VAR 0 4
+ 850: PUSH
+ 851: LD_INT 1
+ 853: PLUS
+ 854: PPUSH
+ 855: CALL_OW 277
+// AddExperience ( miners , 2 , 20 ) ;
+ 859: LD_VAR 0 3
+ 863: PPUSH
+ 864: LD_INT 2
+ 866: PPUSH
+ 867: LD_INT 20
+ 869: PPUSH
+ 870: CALL_OW 492
 // end ;
- 159: GO 102
- 161: POP
- 162: POP
+ 874: GO 802
+ 876: POP
+ 877: POP
 // end ;
- 163: GO 59
- 165: POP
- 166: POP
+ 878: GO 759
+ 880: POP
+ 881: POP
 // end ;
- 167: PPOPN 7
- 169: END
+ 882: PPOPN 7
+ 884: END
+// every 0 0$1 trigger FilterAllUnits ( [ [ f_or , [ f_btype , b_armoury ] , [ f_btype , b_barracks ] ] ] ) do var soldiers , barracks , i , j , tmp ;
+ 885: LD_INT 2
+ 887: PUSH
+ 888: LD_INT 30
+ 890: PUSH
+ 891: LD_INT 4
+ 893: PUSH
+ 894: EMPTY
+ 895: LIST
+ 896: LIST
+ 897: PUSH
+ 898: LD_INT 30
+ 900: PUSH
+ 901: LD_INT 5
+ 903: PUSH
+ 904: EMPTY
+ 905: LIST
+ 906: LIST
+ 907: PUSH
+ 908: EMPTY
+ 909: LIST
+ 910: LIST
+ 911: LIST
+ 912: PUSH
+ 913: EMPTY
+ 914: LIST
+ 915: PPUSH
+ 916: CALL_OW 69
+ 920: IFFALSE 1038
+ 922: GO 924
+ 924: DISABLE
+ 925: LD_INT 0
+ 927: PPUSH
+ 928: PPUSH
+ 929: PPUSH
+ 930: PPUSH
+ 931: PPUSH
+// begin enable ;
+ 932: ENABLE
+// barracks := FilterAllUnits ( [ [ f_or , [ f_btype , b_armoury ] , [ f_btype , b_barracks ] ] ] ) ;
+ 933: LD_ADDR_VAR 0 2
+ 937: PUSH
+ 938: LD_INT 2
+ 940: PUSH
+ 941: LD_INT 30
+ 943: PUSH
+ 944: LD_INT 4
+ 946: PUSH
+ 947: EMPTY
+ 948: LIST
+ 949: LIST
+ 950: PUSH
+ 951: LD_INT 30
+ 953: PUSH
+ 954: LD_INT 5
+ 956: PUSH
+ 957: EMPTY
+ 958: LIST
+ 959: LIST
+ 960: PUSH
+ 961: EMPTY
+ 962: LIST
+ 963: LIST
+ 964: LIST
+ 965: PUSH
+ 966: EMPTY
+ 967: LIST
+ 968: PPUSH
+ 969: CALL_OW 69
+ 973: ST_TO_ADDR
+// for i in barracks do
+ 974: LD_ADDR_VAR 0 3
+ 978: PUSH
+ 979: LD_VAR 0 2
+ 983: PUSH
+ 984: FOR_IN
+ 985: IFFALSE 1036
+// begin soldiers := UnitsInside ( i ) ;
+ 987: LD_ADDR_VAR 0 1
+ 991: PUSH
+ 992: LD_VAR 0 3
+ 996: PPUSH
+ 997: CALL_OW 313
+1001: ST_TO_ADDR
+// for j in soldiers do
+1002: LD_ADDR_VAR 0 4
+1006: PUSH
+1007: LD_VAR 0 1
+1011: PUSH
+1012: FOR_IN
+1013: IFFALSE 1032
+// begin AddExperience ( soldiers , 1 , 10 ) ;
+1015: LD_VAR 0 1
+1019: PPUSH
+1020: LD_INT 1
+1022: PPUSH
+1023: LD_INT 10
+1025: PPUSH
+1026: CALL_OW 492
+// end ;
+1030: GO 1012
+1032: POP
+1033: POP
+// end ;
+1034: GO 984
+1036: POP
+1037: POP
+// end ;
+1038: PPOPN 5
+1040: END
+// export function PrepareSolBun ( skill , b ) ; var un , dir ; begin
+1041: LD_INT 0
+1043: PPUSH
+1044: PPUSH
+1045: PPUSH
+// uc_side := GetSide ( b ) ;
+1046: LD_ADDR_OWVAR 20
+1050: PUSH
+1051: LD_VAR 0 2
+1055: PPUSH
+1056: CALL_OW 255
+1060: ST_TO_ADDR
+// uc_nation := GetNation ( b ) ;
+1061: LD_ADDR_OWVAR 21
+1065: PUSH
+1066: LD_VAR 0 2
+1070: PPUSH
+1071: CALL_OW 248
+1075: ST_TO_ADDR
+// dir := GetDir ( b ) - 3 ;
+1076: LD_ADDR_VAR 0 5
+1080: PUSH
+1081: LD_VAR 0 2
+1085: PPUSH
+1086: CALL_OW 254
+1090: PUSH
+1091: LD_INT 3
+1093: MINUS
+1094: ST_TO_ADDR
+// if dir < 0 then
+1095: LD_VAR 0 5
+1099: PUSH
+1100: LD_INT 0
+1102: LESS
+1103: IFFALSE 1119
+// dir := 6 + dir ;
+1105: LD_ADDR_VAR 0 5
+1109: PUSH
+1110: LD_INT 6
+1112: PUSH
+1113: LD_VAR 0 5
+1117: PLUS
+1118: ST_TO_ADDR
+// un := CreateHuman ;
+1119: LD_ADDR_VAR 0 4
+1123: PUSH
+1124: CALL_OW 44
+1128: ST_TO_ADDR
+// SetDir ( un , dir ) ;
+1129: LD_VAR 0 4
+1133: PPUSH
+1134: LD_VAR 0 5
+1138: PPUSH
+1139: CALL_OW 233
+// PlaceHumanInUnit ( un , b ) ;
+1143: LD_VAR 0 4
+1147: PPUSH
+1148: LD_VAR 0 2
+1152: PPUSH
+1153: CALL_OW 52
+// end ;
+1157: LD_VAR 0 3
+1161: RET
+// export function PrepareUnit ( ident , exist_mode , prefix ) ; var unit ; begin
+1162: LD_INT 0
+1164: PPUSH
+1165: PPUSH
+// if exist_mode then
+1166: LD_VAR 0 2
+1170: IFFALSE 1195
+// unit := CreateCharacter ( prefix & ident ) else
+1172: LD_ADDR_VAR 0 5
+1176: PUSH
+1177: LD_VAR 0 3
+1181: PUSH
+1182: LD_VAR 0 1
+1186: STR
+1187: PPUSH
+1188: CALL_OW 34
+1192: ST_TO_ADDR
+1193: GO 1210
+// unit := NewCharacter ( ident ) ;
+1195: LD_ADDR_VAR 0 5
+1199: PUSH
+1200: LD_VAR 0 1
+1204: PPUSH
+1205: CALL_OW 25
+1209: ST_TO_ADDR
+// result := unit ;
+1210: LD_ADDR_VAR 0 4
+1214: PUSH
+1215: LD_VAR 0 5
+1219: ST_TO_ADDR
+// end ;
+1220: LD_VAR 0 4
+1224: RET
+// export function PlaceUnitInBunker ( un , b ) ; var dir ; begin
+1225: LD_INT 0
+1227: PPUSH
+1228: PPUSH
+// dir := GetDir ( b ) ;
+1229: LD_ADDR_VAR 0 4
+1233: PUSH
+1234: LD_VAR 0 2
+1238: PPUSH
+1239: CALL_OW 254
+1243: ST_TO_ADDR
+// if dir < 3 then
+1244: LD_VAR 0 4
+1248: PUSH
+1249: LD_INT 3
+1251: LESS
+1252: IFFALSE 1270
+// dir := dir + 3 else
+1254: LD_ADDR_VAR 0 4
+1258: PUSH
+1259: LD_VAR 0 4
+1263: PUSH
+1264: LD_INT 3
+1266: PLUS
+1267: ST_TO_ADDR
+1268: GO 1284
+// dir := dir - 3 ;
+1270: LD_ADDR_VAR 0 4
+1274: PUSH
+1275: LD_VAR 0 4
+1279: PUSH
+1280: LD_INT 3
+1282: MINUS
+1283: ST_TO_ADDR
+// SetDir ( un , dir ) ;
+1284: LD_VAR 0 1
+1288: PPUSH
+1289: LD_VAR 0 4
+1293: PPUSH
+1294: CALL_OW 233
+// PlaceHumanInUnit ( un , b ) ;
+1298: LD_VAR 0 1
+1302: PPUSH
+1303: LD_VAR 0 2
+1307: PPUSH
+1308: CALL_OW 52
+// end ;
+1312: LD_VAR 0 3
+1316: RET
+// export function GetCountOfBuildingsInBase ( base , btype ) ; var i , tmp ; begin
+1317: LD_INT 0
+1319: PPUSH
+1320: PPUSH
+1321: PPUSH
+// result := 0 ;
+1322: LD_ADDR_VAR 0 3
+1326: PUSH
+1327: LD_INT 0
+1329: ST_TO_ADDR
+// tmp := FilterAllUnits ( [ f_btype , btype ] ) ;
+1330: LD_ADDR_VAR 0 5
+1334: PUSH
+1335: LD_INT 30
+1337: PUSH
+1338: LD_VAR 0 2
+1342: PUSH
+1343: EMPTY
+1344: LIST
+1345: LIST
+1346: PPUSH
+1347: CALL_OW 69
+1351: ST_TO_ADDR
+// if not base or not tmp then
+1352: LD_VAR 0 1
+1356: NOT
+1357: IFTRUE 1366
+1359: PUSH
+1360: LD_VAR 0 5
+1364: NOT
+1365: OR
+1366: IFFALSE 1370
+// exit ;
+1368: GO 1418
+// for i in tmp do
+1370: LD_ADDR_VAR 0 4
+1374: PUSH
+1375: LD_VAR 0 5
+1379: PUSH
+1380: FOR_IN
+1381: IFFALSE 1416
+// if GetBase ( i ) = base then
+1383: LD_VAR 0 4
+1387: PPUSH
+1388: CALL_OW 274
+1392: PUSH
+1393: LD_VAR 0 1
+1397: EQUAL
+1398: IFFALSE 1414
+// result := result + 1 ;
+1400: LD_ADDR_VAR 0 3
+1404: PUSH
+1405: LD_VAR 0 3
+1409: PUSH
+1410: LD_INT 1
+1412: PLUS
+1413: ST_TO_ADDR
+1414: GO 1380
+1416: POP
+1417: POP
+// end ;
+1418: LD_VAR 0 3
+1422: RET
+// export function GetCratesNearbyXY ( x , y , r ) ; var _x , _y , min_y , min_x , max_x , max_y ; begin
+1423: LD_INT 0
+1425: PPUSH
+1426: PPUSH
+1427: PPUSH
+1428: PPUSH
+1429: PPUSH
+1430: PPUSH
+1431: PPUSH
+// result := [ ] ;
+1432: LD_ADDR_VAR 0 4
+1436: PUSH
+1437: EMPTY
+1438: ST_TO_ADDR
+// if x - r < 0 then
+1439: LD_VAR 0 1
+1443: PUSH
+1444: LD_VAR 0 3
+1448: MINUS
+1449: PUSH
+1450: LD_INT 0
+1452: LESS
+1453: IFFALSE 1465
+// min_x := 0 else
+1455: LD_ADDR_VAR 0 8
+1459: PUSH
+1460: LD_INT 0
+1462: ST_TO_ADDR
+1463: GO 1481
+// min_x := x - r ;
+1465: LD_ADDR_VAR 0 8
+1469: PUSH
+1470: LD_VAR 0 1
+1474: PUSH
+1475: LD_VAR 0 3
+1479: MINUS
+1480: ST_TO_ADDR
+// if y - r < 0 then
+1481: LD_VAR 0 2
+1485: PUSH
+1486: LD_VAR 0 3
+1490: MINUS
+1491: PUSH
+1492: LD_INT 0
+1494: LESS
+1495: IFFALSE 1507
+// min_y := 0 else
+1497: LD_ADDR_VAR 0 7
+1501: PUSH
+1502: LD_INT 0
+1504: ST_TO_ADDR
+1505: GO 1523
+// min_y := y - r ;
+1507: LD_ADDR_VAR 0 7
+1511: PUSH
+1512: LD_VAR 0 2
+1516: PUSH
+1517: LD_VAR 0 3
+1521: MINUS
+1522: ST_TO_ADDR
+// max_x := x + r ;
+1523: LD_ADDR_VAR 0 9
+1527: PUSH
+1528: LD_VAR 0 1
+1532: PUSH
+1533: LD_VAR 0 3
+1537: PLUS
+1538: ST_TO_ADDR
+// max_y := y + r ;
+1539: LD_ADDR_VAR 0 10
+1543: PUSH
+1544: LD_VAR 0 2
+1548: PUSH
+1549: LD_VAR 0 3
+1553: PLUS
+1554: ST_TO_ADDR
+// for _x = min_x to max_x do
+1555: LD_ADDR_VAR 0 5
+1559: PUSH
+1560: DOUBLE
+1561: LD_VAR 0 8
+1565: DEC
+1566: ST_TO_ADDR
+1567: LD_VAR 0 9
+1571: PUSH
+1572: FOR_TO
+1573: IFFALSE 1674
+// for _y = min_y to max_y do
+1575: LD_ADDR_VAR 0 6
+1579: PUSH
+1580: DOUBLE
+1581: LD_VAR 0 7
+1585: DEC
+1586: ST_TO_ADDR
+1587: LD_VAR 0 10
+1591: PUSH
+1592: FOR_TO
+1593: IFFALSE 1670
+// begin if not ValidHex ( _x , _y ) then
+1595: LD_VAR 0 5
+1599: PPUSH
+1600: LD_VAR 0 6
+1604: PPUSH
+1605: CALL_OW 488
+1609: NOT
+1610: IFFALSE 1614
+// continue ;
+1612: GO 1592
+// if GetResourceTypeXY ( _x , _y ) then
+1614: LD_VAR 0 5
+1618: PPUSH
+1619: LD_VAR 0 6
+1623: PPUSH
+1624: CALL_OW 283
+1628: IFFALSE 1668
+// result := Replace ( result , result + 1 , [ _x , _y ] ) ;
+1630: LD_ADDR_VAR 0 4
+1634: PUSH
+1635: LD_VAR 0 4
+1639: PPUSH
+1640: LD_VAR 0 4
+1644: PUSH
+1645: LD_INT 1
+1647: PLUS
+1648: PPUSH
+1649: LD_VAR 0 5
+1653: PUSH
+1654: LD_VAR 0 6
+1658: PUSH
+1659: EMPTY
+1660: LIST
+1661: LIST
+1662: PPUSH
+1663: CALL_OW 1
+1667: ST_TO_ADDR
+// end ;
+1668: GO 1592
+1670: POP
+1671: POP
+1672: GO 1572
+1674: POP
+1675: POP
+// end ;
+1676: LD_VAR 0 4
+1680: RET
+// export function AgressiveMove ( units , path ) ; var i , enemy , nearEnemy , cr , side , tag , ignoreCratesWeapon ; begin
+1681: LD_INT 0
+1683: PPUSH
+1684: PPUSH
+1685: PPUSH
+1686: PPUSH
+1687: PPUSH
+1688: PPUSH
+1689: PPUSH
+1690: PPUSH
+// if not units then
+1691: LD_VAR 0 1
+1695: NOT
+1696: IFFALSE 1700
+// exit ;
+1698: GO 2242
+// result := UnitFilter ( units , [ f_ok ] ) ;
+1700: LD_ADDR_VAR 0 3
+1704: PUSH
+1705: LD_VAR 0 1
+1709: PPUSH
+1710: LD_INT 50
+1712: PUSH
+1713: EMPTY
+1714: LIST
+1715: PPUSH
+1716: CALL_OW 72
+1720: ST_TO_ADDR
+// side := GetSide ( units [ 1 ] ) ;
+1721: LD_ADDR_VAR 0 8
+1725: PUSH
+1726: LD_VAR 0 1
+1730: PUSH
+1731: LD_INT 1
+1733: ARRAY
+1734: PPUSH
+1735: CALL_OW 255
+1739: ST_TO_ADDR
+// ignoreCratesWeapon := [ ar_selfpropelled_bomb , ru_time_lapser , 106 ] ;
+1740: LD_ADDR_VAR 0 10
+1744: PUSH
+1745: LD_INT 29
+1747: PUSH
+1748: LD_INT 49
+1750: PUSH
+1751: LD_INT 106
+1753: PUSH
+1754: EMPTY
+1755: LIST
+1756: LIST
+1757: LIST
+1758: ST_TO_ADDR
+// if not result then
+1759: LD_VAR 0 3
+1763: NOT
+1764: IFFALSE 1768
+// exit ;
+1766: GO 2242
+// enemy := FilterAllUnits ( [ f_enemy , side ] ) ;
+1768: LD_ADDR_VAR 0 5
+1772: PUSH
+1773: LD_INT 81
+1775: PUSH
+1776: LD_VAR 0 8
+1780: PUSH
+1781: EMPTY
+1782: LIST
+1783: LIST
+1784: PPUSH
+1785: CALL_OW 69
+1789: ST_TO_ADDR
+// for i in result do
+1790: LD_ADDR_VAR 0 4
+1794: PUSH
+1795: LD_VAR 0 3
+1799: PUSH
+1800: FOR_IN
+1801: IFFALSE 2240
+// begin tag := GetTag ( i ) + 1 ;
+1803: LD_ADDR_VAR 0 9
+1807: PUSH
+1808: LD_VAR 0 4
+1812: PPUSH
+1813: CALL_OW 110
+1817: PUSH
+1818: LD_INT 1
+1820: PLUS
+1821: ST_TO_ADDR
+// cr := GetCratesNearbyXY ( GetX ( i ) , GetY ( i ) , 6 ) ;
+1822: LD_ADDR_VAR 0 7
+1826: PUSH
+1827: LD_VAR 0 4
+1831: PPUSH
+1832: CALL_OW 250
+1836: PPUSH
+1837: LD_VAR 0 4
+1841: PPUSH
+1842: CALL_OW 251
+1846: PPUSH
+1847: LD_INT 6
+1849: PPUSH
+1850: CALL 1423 0 3
+1854: ST_TO_ADDR
+// if GetType ( i ) = unit_vehicle and cr and not GetWeapon ( i ) in ignoreCratesWeapon then
+1855: LD_VAR 0 4
+1859: PPUSH
+1860: CALL_OW 247
+1864: PUSH
+1865: LD_INT 2
+1867: EQUAL
+1868: IFFALSE 1876
+1870: PUSH
+1871: LD_VAR 0 7
+1875: AND
+1876: IFFALSE 1896
+1878: PUSH
+1879: LD_VAR 0 4
+1883: PPUSH
+1884: CALL_OW 264
+1888: PUSH
+1889: LD_VAR 0 10
+1893: IN
+1894: NOT
+1895: AND
+1896: IFFALSE 1935
+// ComAttackPlace ( i , cr [ 1 ] [ 1 ] , cr [ 1 ] [ 2 ] ) else
+1898: LD_VAR 0 4
+1902: PPUSH
+1903: LD_VAR 0 7
+1907: PUSH
+1908: LD_INT 1
+1910: ARRAY
+1911: PUSH
+1912: LD_INT 1
+1914: ARRAY
+1915: PPUSH
+1916: LD_VAR 0 7
+1920: PUSH
+1921: LD_INT 1
+1923: ARRAY
+1924: PUSH
+1925: LD_INT 2
+1927: ARRAY
+1928: PPUSH
+1929: CALL_OW 116
+1933: GO 2238
+// if path > tag then
+1935: LD_VAR 0 2
+1939: PUSH
+1940: LD_VAR 0 9
+1944: GREATER
+1945: IFFALSE 2160
+// begin nearEnemy := UnitFilter ( enemy , [ f_dist , i , 8 ] ) ;
+1947: LD_ADDR_VAR 0 6
+1951: PUSH
+1952: LD_VAR 0 5
+1956: PPUSH
+1957: LD_INT 91
+1959: PUSH
+1960: LD_VAR 0 4
+1964: PUSH
+1965: LD_INT 8
+1967: PUSH
+1968: EMPTY
+1969: LIST
+1970: LIST
+1971: LIST
+1972: PPUSH
+1973: CALL_OW 72
+1977: ST_TO_ADDR
+// if nearEnemy then
+1978: LD_VAR 0 6
+1982: IFFALSE 2058
+// begin if GetWeapon ( i ) in [ ru_time_lapser , 106 ] then
+1984: LD_VAR 0 4
+1988: PPUSH
+1989: CALL_OW 264
+1993: PUSH
+1994: LD_INT 49
+1996: PUSH
+1997: LD_INT 106
+1999: PUSH
+2000: EMPTY
+2001: LIST
+2002: LIST
+2003: IN
+2004: IFFALSE 2032
+// ComMoveUnit ( i , NearestUnitToUnit ( nearEnemy , i ) ) else
+2006: LD_VAR 0 4
+2010: PPUSH
+2011: LD_VAR 0 6
+2015: PPUSH
+2016: LD_VAR 0 4
+2020: PPUSH
+2021: CALL_OW 74
+2025: PPUSH
+2026: CALL_OW 112
+2030: GO 2056
+// ComAttackUnit ( i , NearestUnitToUnit ( nearEnemy , i ) ) ;
+2032: LD_VAR 0 4
+2036: PPUSH
+2037: LD_VAR 0 6
+2041: PPUSH
+2042: LD_VAR 0 4
+2046: PPUSH
+2047: CALL_OW 74
+2051: PPUSH
+2052: CALL_OW 115
+// end else
+2056: GO 2158
+// if GetDistUnitXY ( i , path [ tag ] [ 1 ] , path [ tag ] [ 2 ] ) > 6 then
+2058: LD_VAR 0 4
+2062: PPUSH
+2063: LD_VAR 0 2
+2067: PUSH
+2068: LD_VAR 0 9
+2072: ARRAY
+2073: PUSH
+2074: LD_INT 1
+2076: ARRAY
+2077: PPUSH
+2078: LD_VAR 0 2
+2082: PUSH
+2083: LD_VAR 0 9
+2087: ARRAY
+2088: PUSH
+2089: LD_INT 2
+2091: ARRAY
+2092: PPUSH
+2093: CALL_OW 297
+2097: PUSH
+2098: LD_INT 6
+2100: GREATER
+2101: IFFALSE 2144
+// ComAgressiveMove ( i , path [ tag ] [ 1 ] , path [ tag ] [ 2 ] ) else
+2103: LD_VAR 0 4
+2107: PPUSH
+2108: LD_VAR 0 2
+2112: PUSH
+2113: LD_VAR 0 9
+2117: ARRAY
+2118: PUSH
+2119: LD_INT 1
+2121: ARRAY
+2122: PPUSH
+2123: LD_VAR 0 2
+2127: PUSH
+2128: LD_VAR 0 9
+2132: ARRAY
+2133: PUSH
+2134: LD_INT 2
+2136: ARRAY
+2137: PPUSH
+2138: CALL_OW 114
+2142: GO 2158
+// SetTag ( i , tag ) ;
+2144: LD_VAR 0 4
+2148: PPUSH
+2149: LD_VAR 0 9
+2153: PPUSH
+2154: CALL_OW 109
+// end else
+2158: GO 2238
+// if enemy then
+2160: LD_VAR 0 5
+2164: IFFALSE 2238
+// begin if GetWeapon ( i ) in [ ru_time_lapser , 106 ] then
+2166: LD_VAR 0 4
+2170: PPUSH
+2171: CALL_OW 264
+2175: PUSH
+2176: LD_INT 49
+2178: PUSH
+2179: LD_INT 106
+2181: PUSH
+2182: EMPTY
+2183: LIST
+2184: LIST
+2185: IN
+2186: IFFALSE 2214
+// ComMoveUnit ( i , NearestUnitToUnit ( enemy , i ) ) else
+2188: LD_VAR 0 4
+2192: PPUSH
+2193: LD_VAR 0 5
+2197: PPUSH
+2198: LD_VAR 0 4
+2202: PPUSH
+2203: CALL_OW 74
+2207: PPUSH
+2208: CALL_OW 112
+2212: GO 2238
+// ComAttackUnit ( i , NearestUnitToUnit ( enemy , i ) ) ;
+2214: LD_VAR 0 4
+2218: PPUSH
+2219: LD_VAR 0 5
+2223: PPUSH
+2224: LD_VAR 0 4
+2228: PPUSH
+2229: CALL_OW 74
+2233: PPUSH
+2234: CALL_OW 115
+// end ; end ;
+2238: GO 1800
+2240: POP
+2241: POP
+// end ;
+2242: LD_VAR 0 3
+2246: RET
+// export function AddComRepairVehicleAndReturn ( driver ) ; var vehicle ; begin
+2247: LD_INT 0
+2249: PPUSH
+2250: PPUSH
+// if not driver or not IsInUnit ( driver ) then
+2251: LD_VAR 0 1
+2255: NOT
+2256: IFTRUE 2270
+2258: PUSH
+2259: LD_VAR 0 1
+2263: PPUSH
+2264: CALL_OW 310
+2268: NOT
+2269: OR
+2270: IFFALSE 2274
+// exit ;
+2272: GO 2364
+// vehicle := IsInUnit ( driver ) ;
+2274: LD_ADDR_VAR 0 3
+2278: PUSH
+2279: LD_VAR 0 1
+2283: PPUSH
+2284: CALL_OW 310
+2288: ST_TO_ADDR
+// AddTaskList ( driver , [ [ \ , 0 , 0 , 0 , 0 , 0 , 0 ] , [ E , 0 , 0 , vehicle , 0 , 0 , 0 ] ] ) ;
+2289: LD_VAR 0 1
+2293: PPUSH
+2294: LD_STRING \
+2296: PUSH
+2297: LD_INT 0
+2299: PUSH
+2300: LD_INT 0
+2302: PUSH
+2303: LD_INT 0
+2305: PUSH
+2306: LD_INT 0
+2308: PUSH
+2309: LD_INT 0
+2311: PUSH
+2312: LD_INT 0
+2314: PUSH
+2315: EMPTY
+2316: LIST
+2317: LIST
+2318: LIST
+2319: LIST
+2320: LIST
+2321: LIST
+2322: LIST
+2323: PUSH
+2324: LD_STRING E
+2326: PUSH
+2327: LD_INT 0
+2329: PUSH
+2330: LD_INT 0
+2332: PUSH
+2333: LD_VAR 0 3
+2337: PUSH
+2338: LD_INT 0
+2340: PUSH
+2341: LD_INT 0
+2343: PUSH
+2344: LD_INT 0
+2346: PUSH
+2347: EMPTY
+2348: LIST
+2349: LIST
+2350: LIST
+2351: LIST
+2352: LIST
+2353: LIST
+2354: LIST
+2355: PUSH
+2356: EMPTY
+2357: LIST
+2358: LIST
+2359: PPUSH
+2360: CALL_OW 447
+// end ;
+2364: LD_VAR 0 2
+2368: RET
+// export function RespawnInside ( side , nation , build , skill , class , count ) ; var i , un ; begin
+2369: LD_INT 0
+2371: PPUSH
+2372: PPUSH
+2373: PPUSH
+// for i = 1 to count do
+2374: LD_ADDR_VAR 0 8
+2378: PUSH
+2379: DOUBLE
+2380: LD_INT 1
+2382: DEC
+2383: ST_TO_ADDR
+2384: LD_VAR 0 6
+2388: PUSH
+2389: FOR_TO
+2390: IFFALSE 2471
+// begin uc_side = side ;
+2392: LD_ADDR_OWVAR 20
+2396: PUSH
+2397: LD_VAR 0 1
+2401: ST_TO_ADDR
+// uc_nation = nation ;
+2402: LD_ADDR_OWVAR 21
+2406: PUSH
+2407: LD_VAR 0 2
+2411: ST_TO_ADDR
+// hc_gallery =  ;
+2412: LD_ADDR_OWVAR 33
+2416: PUSH
+2417: LD_STRING 
+2419: ST_TO_ADDR
+// hc_name =  ;
+2420: LD_ADDR_OWVAR 26
+2424: PUSH
+2425: LD_STRING 
+2427: ST_TO_ADDR
+// PrepareHuman ( false , class , skill ) ;
+2428: LD_INT 0
+2430: PPUSH
+2431: LD_VAR 0 5
+2435: PPUSH
+2436: LD_VAR 0 4
+2440: PPUSH
+2441: CALL_OW 380
+// un = CreateHuman ;
+2445: LD_ADDR_VAR 0 9
+2449: PUSH
+2450: CALL_OW 44
+2454: ST_TO_ADDR
+// PlaceHumanInUnit ( un , build ) ;
+2455: LD_VAR 0 9
+2459: PPUSH
+2460: LD_VAR 0 3
+2464: PPUSH
+2465: CALL_OW 52
+// end ;
+2469: GO 2389
+2471: POP
+2472: POP
+// end ;
+2473: LD_VAR 0 7
+2477: RET
+// export function PrepareVehicle ( chassis , engine , control , weapon , fuel ) ; begin
+2478: LD_INT 0
+2480: PPUSH
+// vc_chassis := chassis ;
+2481: LD_ADDR_OWVAR 37
+2485: PUSH
+2486: LD_VAR 0 1
+2490: ST_TO_ADDR
+// vc_engine := engine ;
+2491: LD_ADDR_OWVAR 39
+2495: PUSH
+2496: LD_VAR 0 2
+2500: ST_TO_ADDR
+// vc_control := control ;
+2501: LD_ADDR_OWVAR 38
+2505: PUSH
+2506: LD_VAR 0 3
+2510: ST_TO_ADDR
+// vc_weapon := weapon ;
+2511: LD_ADDR_OWVAR 40
+2515: PUSH
+2516: LD_VAR 0 4
+2520: ST_TO_ADDR
+// vc_fuel_battery := fuel ;
+2521: LD_ADDR_OWVAR 41
+2525: PUSH
+2526: LD_VAR 0 5
+2530: ST_TO_ADDR
+// end ;
+2531: LD_VAR 0 6
+2535: RET
+// export function PrepareBase ( side , nation , area , skill , w , l , a , e ) ; var i , j , btype , t , h ; begin
+2536: LD_INT 0
+2538: PPUSH
+2539: PPUSH
+2540: PPUSH
+2541: PPUSH
+2542: PPUSH
+2543: PPUSH
+// uc_side = side ;
+2544: LD_ADDR_OWVAR 20
+2548: PUSH
+2549: LD_VAR 0 1
+2553: ST_TO_ADDR
+// uc_nation = nation ;
+2554: LD_ADDR_OWVAR 21
+2558: PUSH
+2559: LD_VAR 0 2
+2563: ST_TO_ADDR
+// Hc_Sex = rand ( 1 , 2 ) ;
+2564: LD_ADDR_OWVAR 27
+2568: PUSH
+2569: LD_INT 1
+2571: PPUSH
+2572: LD_INT 2
+2574: PPUSH
+2575: CALL_OW 12
+2579: ST_TO_ADDR
+// for i in FilterUnitsInArea ( area , [ [ f_side , side ] , [ f_type , unit_building ] , [ f_not , [ f_btype , b_control_tower ] ] ] ) do
+2580: LD_ADDR_VAR 0 10
+2584: PUSH
+2585: LD_VAR 0 3
+2589: PPUSH
+2590: LD_INT 22
+2592: PUSH
+2593: LD_VAR 0 1
+2597: PUSH
+2598: EMPTY
+2599: LIST
+2600: LIST
+2601: PUSH
+2602: LD_INT 21
+2604: PUSH
+2605: LD_INT 3
+2607: PUSH
+2608: EMPTY
+2609: LIST
+2610: LIST
+2611: PUSH
+2612: LD_INT 3
+2614: PUSH
+2615: LD_INT 30
+2617: PUSH
+2618: LD_INT 36
+2620: PUSH
+2621: EMPTY
+2622: LIST
+2623: LIST
+2624: PUSH
+2625: EMPTY
+2626: LIST
+2627: LIST
+2628: PUSH
+2629: EMPTY
+2630: LIST
+2631: LIST
+2632: LIST
+2633: PPUSH
+2634: CALL_OW 70
+2638: PUSH
+2639: FOR_IN
+2640: IFFALSE 3142
+// begin btype := 0 ;
+2642: LD_ADDR_VAR 0 12
+2646: PUSH
+2647: LD_INT 0
+2649: ST_TO_ADDR
+// case GetBType ( i ) of b_depot , b_warehouse :
+2650: LD_VAR 0 10
+2654: PPUSH
+2655: CALL_OW 266
+2659: PUSH
+2660: LD_INT 0
+2662: DOUBLE
+2663: EQUAL
+2664: IFTRUE 2674
+2666: LD_INT 1
+2668: DOUBLE
+2669: EQUAL
+2670: IFTRUE 2674
+2672: GO 2685
+2674: POP
+// btype := 1 ; b_armoury , b_barracks :
+2675: LD_ADDR_VAR 0 12
+2679: PUSH
+2680: LD_INT 1
+2682: ST_TO_ADDR
+2683: GO 2792
+2685: LD_INT 4
+2687: DOUBLE
+2688: EQUAL
+2689: IFTRUE 2699
+2691: LD_INT 5
+2693: DOUBLE
+2694: EQUAL
+2695: IFTRUE 2699
+2697: GO 2710
+2699: POP
+// btype := 2 ; b_lab , b_lab_half , b_lab_full :
+2700: LD_ADDR_VAR 0 12
+2704: PUSH
+2705: LD_INT 2
+2707: ST_TO_ADDR
+2708: GO 2792
+2710: LD_INT 6
+2712: DOUBLE
+2713: EQUAL
+2714: IFTRUE 2730
+2716: LD_INT 7
+2718: DOUBLE
+2719: EQUAL
+2720: IFTRUE 2730
+2722: LD_INT 8
+2724: DOUBLE
+2725: EQUAL
+2726: IFTRUE 2730
+2728: GO 2741
+2730: POP
+// btype := 3 ; b_workshop , b_factory :
+2731: LD_ADDR_VAR 0 12
+2735: PUSH
+2736: LD_INT 3
+2738: ST_TO_ADDR
+2739: GO 2792
+2741: LD_INT 2
+2743: DOUBLE
+2744: EQUAL
+2745: IFTRUE 2755
+2747: LD_INT 3
+2749: DOUBLE
+2750: EQUAL
+2751: IFTRUE 2755
+2753: GO 2766
+2755: POP
+// btype := 4 ; b_breastwork , b_bunker :
+2756: LD_ADDR_VAR 0 12
+2760: PUSH
+2761: LD_INT 4
+2763: ST_TO_ADDR
+2764: GO 2792
+2766: LD_INT 31
+2768: DOUBLE
+2769: EQUAL
+2770: IFTRUE 2780
+2772: LD_INT 32
+2774: DOUBLE
+2775: EQUAL
+2776: IFTRUE 2780
+2778: GO 2791
+2780: POP
+// btype := 5 ; end ;
+2781: LD_ADDR_VAR 0 12
+2785: PUSH
+2786: LD_INT 5
+2788: ST_TO_ADDR
+2789: GO 2792
+2791: POP
+// t := [ e , a , l , w , 1 ] [ btype ] ;
+2792: LD_ADDR_VAR 0 13
+2796: PUSH
+2797: LD_VAR 0 8
+2801: PUSH
+2802: LD_VAR 0 7
+2806: PUSH
+2807: LD_VAR 0 6
+2811: PUSH
+2812: LD_VAR 0 5
+2816: PUSH
+2817: LD_INT 1
+2819: PUSH
+2820: EMPTY
+2821: LIST
+2822: LIST
+2823: LIST
+2824: LIST
+2825: LIST
+2826: PUSH
+2827: LD_VAR 0 12
+2831: ARRAY
+2832: ST_TO_ADDR
+// for j = 1 to t do
+2833: LD_ADDR_VAR 0 11
+2837: PUSH
+2838: DOUBLE
+2839: LD_INT 1
+2841: DEC
+2842: ST_TO_ADDR
+2843: LD_VAR 0 13
+2847: PUSH
+2848: FOR_TO
+2849: IFFALSE 3138
+// begin InitHc ;
+2851: CALL_OW 19
+// case btype of 1 :
+2855: LD_VAR 0 12
+2859: PUSH
+2860: LD_INT 1
+2862: DOUBLE
+2863: EQUAL
+2864: IFTRUE 2868
+2866: GO 2891
+2868: POP
+// PrepareEngineer ( Rand ( 1 , 2 ) , skill ) ; 2 :
+2869: LD_INT 1
+2871: PPUSH
+2872: LD_INT 2
+2874: PPUSH
+2875: CALL_OW 12
+2879: PPUSH
+2880: LD_VAR 0 4
+2884: PPUSH
+2885: CALL_OW 382
+2889: GO 3016
+2891: LD_INT 2
+2893: DOUBLE
+2894: EQUAL
+2895: IFTRUE 2899
+2897: GO 2922
+2899: POP
+// PrepareSoldier ( Rand ( 1 , 2 ) , skill ) ; 3 :
+2900: LD_INT 1
+2902: PPUSH
+2903: LD_INT 2
+2905: PPUSH
+2906: CALL_OW 12
+2910: PPUSH
+2911: LD_VAR 0 4
+2915: PPUSH
+2916: CALL_OW 381
+2920: GO 3016
+2922: LD_INT 3
+2924: DOUBLE
+2925: EQUAL
+2926: IFTRUE 2930
+2928: GO 2953
+2930: POP
+// PrepareScientist ( Rand ( 1 , 2 ) , skill ) ; 4 :
+2931: LD_INT 1
+2933: PPUSH
+2934: LD_INT 2
+2936: PPUSH
+2937: CALL_OW 12
+2941: PPUSH
+2942: LD_VAR 0 4
+2946: PPUSH
+2947: CALL_OW 384
+2951: GO 3016
+2953: LD_INT 4
+2955: DOUBLE
+2956: EQUAL
+2957: IFTRUE 2961
+2959: GO 2984
+2961: POP
+// PrepareMechanic ( Rand ( 1 , 2 ) , skill ) ; 5 :
+2962: LD_INT 1
+2964: PPUSH
+2965: LD_INT 2
+2967: PPUSH
+2968: CALL_OW 12
+2972: PPUSH
+2973: LD_VAR 0 4
+2977: PPUSH
+2978: CALL_OW 383
+2982: GO 3016
+2984: LD_INT 5
+2986: DOUBLE
+2987: EQUAL
+2988: IFTRUE 2992
+2990: GO 3015
+2992: POP
+// PrepareSoldier ( Rand ( 1 , 2 ) , skill ) ; end ;
+2993: LD_INT 1
+2995: PPUSH
+2996: LD_INT 2
+2998: PPUSH
+2999: CALL_OW 12
+3003: PPUSH
+3004: LD_VAR 0 4
+3008: PPUSH
+3009: CALL_OW 381
+3013: GO 3016
+3015: POP
+// h = CreateHuman ;
+3016: LD_ADDR_VAR 0 14
+3020: PUSH
+3021: CALL_OW 44
+3025: ST_TO_ADDR
+// if btype = 1 then
+3026: LD_VAR 0 12
+3030: PUSH
+3031: LD_INT 1
+3033: EQUAL
+3034: IFFALSE 3122
+// PlaceUnitXY ( h , ShiftX ( GetX ( i ) , GetDir ( i ) , Rand ( 3 , 6 ) ) , ShiftY ( GetY ( i ) , GetDir ( i ) , Rand ( 3 , 6 ) ) , false ) else
+3036: LD_VAR 0 14
+3040: PPUSH
+3041: LD_VAR 0 10
+3045: PPUSH
+3046: CALL_OW 250
+3050: PPUSH
+3051: LD_VAR 0 10
+3055: PPUSH
+3056: CALL_OW 254
+3060: PPUSH
+3061: LD_INT 3
+3063: PPUSH
+3064: LD_INT 6
+3066: PPUSH
+3067: CALL_OW 12
+3071: PPUSH
+3072: CALL_OW 272
+3076: PPUSH
+3077: LD_VAR 0 10
+3081: PPUSH
+3082: CALL_OW 251
+3086: PPUSH
+3087: LD_VAR 0 10
+3091: PPUSH
+3092: CALL_OW 254
+3096: PPUSH
+3097: LD_INT 3
+3099: PPUSH
+3100: LD_INT 6
+3102: PPUSH
+3103: CALL_OW 12
+3107: PPUSH
+3108: CALL_OW 273
+3112: PPUSH
+3113: LD_INT 0
+3115: PPUSH
+3116: CALL_OW 48
+3120: GO 3136
+// PlaceHumanInUnit ( h , i ) ;
+3122: LD_VAR 0 14
+3126: PPUSH
+3127: LD_VAR 0 10
+3131: PPUSH
+3132: CALL_OW 52
+// end ;
+3136: GO 2848
+3138: POP
+3139: POP
+// end ;
+3140: GO 2639
+3142: POP
+3143: POP
+// end ;
+3144: LD_VAR 0 9
+3148: RET
+// export function Count ( array ) ; begin
+3149: LD_INT 0
+3151: PPUSH
+// result := array + 0 ;
+3152: LD_ADDR_VAR 0 2
+3156: PUSH
+3157: LD_VAR 0 1
+3161: PUSH
+3162: LD_INT 0
+3164: PLUS
+3165: ST_TO_ADDR
+// end ;
+3166: LD_VAR 0 2
+3170: RET
+// export function Join ( array , element ) ; begin
+3171: LD_INT 0
+3173: PPUSH
+// result := Replace ( array , array + 1 , element ) ;
+3174: LD_ADDR_VAR 0 3
+3178: PUSH
+3179: LD_VAR 0 1
+3183: PPUSH
+3184: LD_VAR 0 1
+3188: PUSH
+3189: LD_INT 1
+3191: PLUS
+3192: PPUSH
+3193: LD_VAR 0 2
+3197: PPUSH
+3198: CALL_OW 1
+3202: ST_TO_ADDR
+// end ;
+3203: LD_VAR 0 3
+3207: RET
+// export function IsEmpty ( building ) ; begin
+3208: LD_INT 0
+3210: PPUSH
+// if not building then
+3211: LD_VAR 0 1
+3215: NOT
+3216: IFFALSE 3220
+// exit ;
+3218: GO 3263
+// result := building in FilterAllUnits ( [ [ f_side , GetSide ( building ) ] , [ f_empty ] ] ) ;
+3220: LD_ADDR_VAR 0 2
+3224: PUSH
+3225: LD_VAR 0 1
+3229: PUSH
+3230: LD_INT 22
+3232: PUSH
+3233: LD_VAR 0 1
+3237: PPUSH
+3238: CALL_OW 255
+3242: PUSH
+3243: EMPTY
+3244: LIST
+3245: LIST
+3246: PUSH
+3247: LD_INT 58
+3249: PUSH
+3250: EMPTY
+3251: LIST
+3252: PUSH
+3253: EMPTY
+3254: LIST
+3255: LIST
+3256: PPUSH
+3257: CALL_OW 69
+3261: IN
+3262: ST_TO_ADDR
+// end ;
+3263: LD_VAR 0 2
+3267: RET
+// export function IsNotFull ( building ) ; var places ; begin
+3268: LD_INT 0
+3270: PPUSH
+3271: PPUSH
+// if not building then
+3272: LD_VAR 0 1
+3276: NOT
+3277: IFFALSE 3281
+// exit ;
+3279: GO 3309
+// result := UnitFilter ( building , [ f_not , [ f_full ] ] ) ;
+3281: LD_ADDR_VAR 0 2
+3285: PUSH
+3286: LD_VAR 0 1
+3290: PPUSH
+3291: LD_INT 3
+3293: PUSH
+3294: LD_INT 62
+3296: PUSH
+3297: EMPTY
+3298: LIST
+3299: PUSH
+3300: EMPTY
+3301: LIST
+3302: LIST
+3303: PPUSH
+3304: CALL_OW 72
+3308: ST_TO_ADDR
+// end ;
+3309: LD_VAR 0 2
+3313: RET
+// export function Connect ( vehicle ) ; var i , t , mech , tmp , j ; begin
+3314: LD_INT 0
+3316: PPUSH
+3317: PPUSH
+3318: PPUSH
+3319: PPUSH
+3320: PPUSH
+3321: PPUSH
+// if not vehicle or GetControl ( vehicle ) <> control_remote then
+3322: LD_VAR 0 1
+3326: NOT
+3327: IFTRUE 3344
+3329: PUSH
+3330: LD_VAR 0 1
+3334: PPUSH
+3335: CALL_OW 263
+3339: PUSH
+3340: LD_INT 2
+3342: NONEQUAL
+3343: OR
+3344: IFFALSE 3348
+// exit ;
+3346: GO 3664
+// tmp := FilterAllUnits ( [ [ f_side , GetSide ( vehicle ) ] , [ f_or , [ f_btype , b_control_tower ] , [ f_weapon , ar_control_tower ] ] ] ) ;
+3348: LD_ADDR_VAR 0 6
+3352: PUSH
+3353: LD_INT 22
+3355: PUSH
+3356: LD_VAR 0 1
+3360: PPUSH
+3361: CALL_OW 255
+3365: PUSH
+3366: EMPTY
+3367: LIST
+3368: LIST
+3369: PUSH
+3370: LD_INT 2
+3372: PUSH
+3373: LD_INT 30
+3375: PUSH
+3376: LD_INT 36
+3378: PUSH
+3379: EMPTY
+3380: LIST
+3381: LIST
+3382: PUSH
+3383: LD_INT 34
+3385: PUSH
+3386: LD_INT 31
+3388: PUSH
+3389: EMPTY
+3390: LIST
+3391: LIST
+3392: PUSH
+3393: EMPTY
+3394: LIST
+3395: LIST
+3396: LIST
+3397: PUSH
+3398: EMPTY
+3399: LIST
+3400: LIST
+3401: PPUSH
+3402: CALL_OW 69
+3406: ST_TO_ADDR
+// if not tmp then
+3407: LD_VAR 0 6
+3411: NOT
+3412: IFFALSE 3416
+// exit ;
+3414: GO 3664
+// result := [ ] ;
+3416: LD_ADDR_VAR 0 2
+3420: PUSH
+3421: EMPTY
+3422: ST_TO_ADDR
+// for i in tmp do
+3423: LD_ADDR_VAR 0 3
+3427: PUSH
+3428: LD_VAR 0 6
+3432: PUSH
+3433: FOR_IN
+3434: IFFALSE 3505
+// begin t := UnitsInside ( i ) ;
+3436: LD_ADDR_VAR 0 4
+3440: PUSH
+3441: LD_VAR 0 3
+3445: PPUSH
+3446: CALL_OW 313
+3450: ST_TO_ADDR
+// if t then
+3451: LD_VAR 0 4
+3455: IFFALSE 3503
+// for j in t do
+3457: LD_ADDR_VAR 0 7
+3461: PUSH
+3462: LD_VAR 0 4
+3466: PUSH
+3467: FOR_IN
+3468: IFFALSE 3501
+// result := Replace ( result , result + 1 , j ) ;
+3470: LD_ADDR_VAR 0 2
+3474: PUSH
+3475: LD_VAR 0 2
+3479: PPUSH
+3480: LD_VAR 0 2
+3484: PUSH
+3485: LD_INT 1
+3487: PLUS
+3488: PPUSH
+3489: LD_VAR 0 7
+3493: PPUSH
+3494: CALL_OW 1
+3498: ST_TO_ADDR
+3499: GO 3467
+3501: POP
+3502: POP
+// end ;
+3503: GO 3433
+3505: POP
+3506: POP
+// if not result then
+3507: LD_VAR 0 2
+3511: NOT
+3512: IFFALSE 3516
+// exit ;
+3514: GO 3664
+// mech := result [ 1 ] ;
+3516: LD_ADDR_VAR 0 5
+3520: PUSH
+3521: LD_VAR 0 2
+3525: PUSH
+3526: LD_INT 1
+3528: ARRAY
+3529: ST_TO_ADDR
+// if result > 1 then
+3530: LD_VAR 0 2
+3534: PUSH
+3535: LD_INT 1
+3537: GREATER
+3538: IFFALSE 3650
+// begin for i = 2 to result do
+3540: LD_ADDR_VAR 0 3
+3544: PUSH
+3545: DOUBLE
+3546: LD_INT 2
+3548: DEC
+3549: ST_TO_ADDR
+3550: LD_VAR 0 2
+3554: PUSH
+3555: FOR_TO
+3556: IFFALSE 3648
+// begin t := GetSkill ( result [ i ] , 3 ) - UnitsLinked ( result [ i ] ) ;
+3558: LD_ADDR_VAR 0 4
+3562: PUSH
+3563: LD_VAR 0 2
+3567: PUSH
+3568: LD_VAR 0 3
+3572: ARRAY
+3573: PPUSH
+3574: LD_INT 3
+3576: PPUSH
+3577: CALL_OW 259
+3581: PUSH
+3582: LD_VAR 0 2
+3586: PUSH
+3587: LD_VAR 0 3
+3591: ARRAY
+3592: PPUSH
+3593: CALL_OW 432
+3597: MINUS
+3598: ST_TO_ADDR
+// if t >= ( GetSkill ( mech , 3 ) - UnitsLinked ( mech ) ) then
+3599: LD_VAR 0 4
+3603: PUSH
+3604: LD_VAR 0 5
+3608: PPUSH
+3609: LD_INT 3
+3611: PPUSH
+3612: CALL_OW 259
+3616: PUSH
+3617: LD_VAR 0 5
+3621: PPUSH
+3622: CALL_OW 432
+3626: MINUS
+3627: GREATEREQUAL
+3628: IFFALSE 3646
+// mech := result [ i ] ;
+3630: LD_ADDR_VAR 0 5
+3634: PUSH
+3635: LD_VAR 0 2
+3639: PUSH
+3640: LD_VAR 0 3
+3644: ARRAY
+3645: ST_TO_ADDR
+// end ;
+3646: GO 3555
+3648: POP
+3649: POP
+// end ; ComLinkTo ( vehicle , mech ) ;
+3650: LD_VAR 0 1
+3654: PPUSH
+3655: LD_VAR 0 5
+3659: PPUSH
+3660: CALL_OW 135
+// end ;
+3664: LD_VAR 0 2
+3668: RET
+// export function ResAllTechs ( side , lab , nation ) ; var i ; begin
+3669: LD_INT 0
+3671: PPUSH
+3672: PPUSH
+// for i = 1 to 100 do
+3673: LD_ADDR_VAR 0 5
+3677: PUSH
+3678: DOUBLE
+3679: LD_INT 1
+3681: DEC
+3682: ST_TO_ADDR
+3683: LD_INT 100
+3685: PUSH
+3686: FOR_TO
+3687: IFFALSE 3743
+// if GetTech ( i , side ) = state_enabled and TechNationAvailable ( i , nation ) then
+3689: LD_VAR 0 5
+3693: PPUSH
+3694: LD_VAR 0 1
+3698: PPUSH
+3699: CALL_OW 321
+3703: PUSH
+3704: LD_INT 1
+3706: EQUAL
+3707: IFFALSE 3725
+3709: PUSH
+3710: LD_VAR 0 5
+3714: PPUSH
+3715: LD_VAR 0 3
+3719: PPUSH
+3720: CALL_OW 482
+3724: AND
+3725: IFFALSE 3741
+// AddComResearch ( lab , i ) ;
+3727: LD_VAR 0 2
+3731: PPUSH
+3732: LD_VAR 0 5
+3736: PPUSH
+3737: CALL_OW 184
+3741: GO 3686
+3743: POP
+3744: POP
+// end ; end_of_file
+3745: LD_VAR 0 4
+3749: RET
+// export soviet_factoryWaypoints ; export soviet_initMiner , soviet_minersList , soviet_minerMinesList , soviet_minesLimitPerVehicle ; function SW_IndexOf ( array , value ) ; var i ; begin
+3750: LD_INT 0
+3752: PPUSH
+3753: PPUSH
+// result := 0 ;
+3754: LD_ADDR_VAR 0 3
+3758: PUSH
+3759: LD_INT 0
+3761: ST_TO_ADDR
+// if not array then
+3762: LD_VAR 0 1
+3766: NOT
+3767: IFFALSE 3771
+// exit ;
+3769: GO 3825
+// for i := 1 to array do
+3771: LD_ADDR_VAR 0 4
+3775: PUSH
+3776: DOUBLE
+3777: LD_INT 1
+3779: DEC
+3780: ST_TO_ADDR
+3781: LD_VAR 0 1
+3785: PUSH
+3786: FOR_TO
+3787: IFFALSE 3823
+// if array [ i ] = value then
+3789: LD_VAR 0 1
+3793: PUSH
+3794: LD_VAR 0 4
+3798: ARRAY
+3799: PUSH
+3800: LD_VAR 0 2
+3804: EQUAL
+3805: IFFALSE 3821
+// begin result := i ;
+3807: LD_ADDR_VAR 0 3
+3811: PUSH
+3812: LD_VAR 0 4
+3816: ST_TO_ADDR
+// exit ;
+3817: POP
+3818: POP
+3819: GO 3825
+// end ;
+3821: GO 3786
+3823: POP
+3824: POP
+// end ;
+3825: LD_VAR 0 3
+3829: RET
+// function SW_UnitGoingToXY ( unit , x , y ) ; var task ; begin
+3830: LD_INT 0
+3832: PPUSH
+3833: PPUSH
+// result := false ;
+3834: LD_ADDR_VAR 0 4
+3838: PUSH
+3839: LD_INT 0
+3841: ST_TO_ADDR
+// task := GetTaskList ( unit ) ;
+3842: LD_ADDR_VAR 0 5
+3846: PUSH
+3847: LD_VAR 0 1
+3851: PPUSH
+3852: CALL_OW 437
+3856: ST_TO_ADDR
+// if task then
+3857: LD_VAR 0 5
+3861: IFFALSE 3933
+// if task [ 1 ] [ 1 ] = M and task [ 1 ] [ 2 ] = x and task [ 1 ] [ 3 ] = y then
+3863: LD_VAR 0 5
+3867: PUSH
+3868: LD_INT 1
+3870: ARRAY
+3871: PUSH
+3872: LD_INT 1
+3874: ARRAY
+3875: PUSH
+3876: LD_STRING M
+3878: EQUAL
+3879: IFFALSE 3901
+3881: PUSH
+3882: LD_VAR 0 5
+3886: PUSH
+3887: LD_INT 1
+3889: ARRAY
+3890: PUSH
+3891: LD_INT 2
+3893: ARRAY
+3894: PUSH
+3895: LD_VAR 0 2
+3899: EQUAL
+3900: AND
+3901: IFFALSE 3923
+3903: PUSH
+3904: LD_VAR 0 5
+3908: PUSH
+3909: LD_INT 1
+3911: ARRAY
+3912: PUSH
+3913: LD_INT 3
+3915: ARRAY
+3916: PUSH
+3917: LD_VAR 0 3
+3921: EQUAL
+3922: AND
+3923: IFFALSE 3933
+// result := true ;
+3925: LD_ADDR_VAR 0 4
+3929: PUSH
+3930: LD_INT 1
+3932: ST_TO_ADDR
+// end ;
+3933: LD_VAR 0 4
+3937: RET
+// function SW_SortHexesByDistance ( unit , list ) ; var i , j , d , tmp ; begin
+3938: LD_INT 0
+3940: PPUSH
+3941: PPUSH
+3942: PPUSH
+3943: PPUSH
+3944: PPUSH
+// result := [ ] ;
+3945: LD_ADDR_VAR 0 3
+3949: PUSH
+3950: EMPTY
+3951: ST_TO_ADDR
+// tmp := [ ] ;
+3952: LD_ADDR_VAR 0 7
+3956: PUSH
+3957: EMPTY
+3958: ST_TO_ADDR
+// for i in list do
+3959: LD_ADDR_VAR 0 4
+3963: PUSH
+3964: LD_VAR 0 2
+3968: PUSH
+3969: FOR_IN
+3970: IFFALSE 4183
+// begin d := GetDistUnitXY ( unit , i [ 1 ] , i [ 2 ] ) ;
+3972: LD_ADDR_VAR 0 6
+3976: PUSH
+3977: LD_VAR 0 1
+3981: PPUSH
+3982: LD_VAR 0 4
+3986: PUSH
+3987: LD_INT 1
+3989: ARRAY
+3990: PPUSH
+3991: LD_VAR 0 4
+3995: PUSH
+3996: LD_INT 2
+3998: ARRAY
+3999: PPUSH
+4000: CALL_OW 297
+4004: ST_TO_ADDR
+// if not Count ( tmp ) then
+4005: LD_VAR 0 7
+4009: PPUSH
+4010: CALL 3149 0 1
+4014: NOT
+4015: IFFALSE 4048
+// begin tmp := Join ( tmp , [ i , d ] ) ;
+4017: LD_ADDR_VAR 0 7
+4021: PUSH
+4022: LD_VAR 0 7
+4026: PPUSH
+4027: LD_VAR 0 4
+4031: PUSH
+4032: LD_VAR 0 6
+4036: PUSH
+4037: EMPTY
+4038: LIST
+4039: LIST
+4040: PPUSH
+4041: CALL 3171 0 2
+4045: ST_TO_ADDR
+// continue ;
+4046: GO 3969
+// end ; if tmp [ tmp ] [ 2 ] <= d then
+4048: LD_VAR 0 7
+4052: PUSH
+4053: LD_VAR 0 7
+4057: ARRAY
+4058: PUSH
+4059: LD_INT 2
+4061: ARRAY
+4062: PUSH
+4063: LD_VAR 0 6
+4067: LESSEQUAL
+4068: IFFALSE 4101
+// tmp := Join ( tmp , [ i , d ] ) else
+4070: LD_ADDR_VAR 0 7
+4074: PUSH
+4075: LD_VAR 0 7
+4079: PPUSH
+4080: LD_VAR 0 4
+4084: PUSH
+4085: LD_VAR 0 6
+4089: PUSH
+4090: EMPTY
+4091: LIST
+4092: LIST
+4093: PPUSH
+4094: CALL 3171 0 2
+4098: ST_TO_ADDR
+4099: GO 4181
+// for j := 1 to tmp do
+4101: LD_ADDR_VAR 0 5
+4105: PUSH
+4106: DOUBLE
+4107: LD_INT 1
+4109: DEC
+4110: ST_TO_ADDR
+4111: LD_VAR 0 7
+4115: PUSH
+4116: FOR_TO
+4117: IFFALSE 4179
+// if d < tmp [ j ] [ 2 ] then
+4119: LD_VAR 0 6
+4123: PUSH
+4124: LD_VAR 0 7
+4128: PUSH
+4129: LD_VAR 0 5
+4133: ARRAY
+4134: PUSH
+4135: LD_INT 2
+4137: ARRAY
+4138: LESS
+4139: IFFALSE 4177
+// begin tmp := Insert ( tmp , j , [ i , d ] ) ;
+4141: LD_ADDR_VAR 0 7
+4145: PUSH
+4146: LD_VAR 0 7
+4150: PPUSH
+4151: LD_VAR 0 5
+4155: PPUSH
+4156: LD_VAR 0 4
+4160: PUSH
+4161: LD_VAR 0 6
+4165: PUSH
+4166: EMPTY
+4167: LIST
+4168: LIST
+4169: PPUSH
+4170: CALL_OW 2
+4174: ST_TO_ADDR
+// break ;
+4175: GO 4179
+// end ;
+4177: GO 4116
+4179: POP
+4180: POP
+// end ;
+4181: GO 3969
+4183: POP
+4184: POP
+// for i in tmp do
+4185: LD_ADDR_VAR 0 4
+4189: PUSH
+4190: LD_VAR 0 7
+4194: PUSH
+4195: FOR_IN
+4196: IFFALSE 4224
+// result := Join ( result , i [ 1 ] ) ;
+4198: LD_ADDR_VAR 0 3
+4202: PUSH
+4203: LD_VAR 0 3
+4207: PPUSH
+4208: LD_VAR 0 4
+4212: PUSH
+4213: LD_INT 1
+4215: ARRAY
+4216: PPUSH
+4217: CALL 3171 0 2
+4221: ST_TO_ADDR
+4222: GO 4195
+4224: POP
+4225: POP
+// end ;
+4226: LD_VAR 0 3
+4230: RET
+// function SW_GetDirFromHex ( x1 , y1 , x2 , y2 ) ; var i , _x , _y , tmp , distance , centerDist , centerPoint ; begin
+4231: LD_INT 0
+4233: PPUSH
+4234: PPUSH
+4235: PPUSH
+4236: PPUSH
+4237: PPUSH
+4238: PPUSH
+4239: PPUSH
+4240: PPUSH
+// result := - 1 ;
+4241: LD_ADDR_VAR 0 5
+4245: PUSH
+4246: LD_INT 1
+4248: NEG
+4249: ST_TO_ADDR
+// if not ValidHex ( x1 , y1 ) or not ValidHex ( x2 , y2 ) then
+4250: LD_VAR 0 1
+4254: PPUSH
+4255: LD_VAR 0 2
+4259: PPUSH
+4260: CALL_OW 488
+4264: NOT
+4265: IFTRUE 4284
+4267: PUSH
+4268: LD_VAR 0 3
+4272: PPUSH
+4273: LD_VAR 0 4
+4277: PPUSH
+4278: CALL_OW 488
+4282: NOT
+4283: OR
+4284: IFFALSE 4288
+// exit ;
+4286: GO 4532
+// centerPoint := [ ( x1 + x2 ) div 2 , ( y1 + y2 ) div 2 ] ;
+4288: LD_ADDR_VAR 0 12
+4292: PUSH
+4293: LD_VAR 0 1
+4297: PUSH
+4298: LD_VAR 0 3
+4302: PLUS
+4303: PUSH
+4304: LD_INT 2
+4306: DIV
+4307: PUSH
+4308: LD_VAR 0 2
+4312: PUSH
+4313: LD_VAR 0 4
+4317: PLUS
+4318: PUSH
+4319: LD_INT 2
+4321: DIV
+4322: PUSH
+4323: EMPTY
+4324: LIST
+4325: LIST
+4326: ST_TO_ADDR
+// centerDist := GetDistXY ( x1 , y1 , centerPoint [ 1 ] , centerPoint [ 2 ] ) ;
+4327: LD_ADDR_VAR 0 11
+4331: PUSH
+4332: LD_VAR 0 1
+4336: PPUSH
+4337: LD_VAR 0 2
+4341: PPUSH
+4342: LD_VAR 0 12
+4346: PUSH
+4347: LD_INT 1
+4349: ARRAY
+4350: PPUSH
+4351: LD_VAR 0 12
+4355: PUSH
+4356: LD_INT 2
+4358: ARRAY
+4359: PPUSH
+4360: CALL_OW 298
+4364: ST_TO_ADDR
+// distance := 9999 ;
+4365: LD_ADDR_VAR 0 10
+4369: PUSH
+4370: LD_INT 9999
+4372: ST_TO_ADDR
+// for i := 0 to 5 do
+4373: LD_ADDR_VAR 0 6
+4377: PUSH
+4378: DOUBLE
+4379: LD_INT 0
+4381: DEC
+4382: ST_TO_ADDR
+4383: LD_INT 5
+4385: PUSH
+4386: FOR_TO
+4387: IFFALSE 4530
+// begin _x := ShiftX ( x1 , i , centerDist ) ;
+4389: LD_ADDR_VAR 0 7
+4393: PUSH
+4394: LD_VAR 0 1
+4398: PPUSH
+4399: LD_VAR 0 6
+4403: PPUSH
+4404: LD_VAR 0 11
+4408: PPUSH
+4409: CALL_OW 272
+4413: ST_TO_ADDR
+// _y := ShiftY ( y1 , i , centerDist ) ;
+4414: LD_ADDR_VAR 0 8
+4418: PUSH
+4419: LD_VAR 0 2
+4423: PPUSH
+4424: LD_VAR 0 6
+4428: PPUSH
+4429: LD_VAR 0 11
+4433: PPUSH
+4434: CALL_OW 273
+4438: ST_TO_ADDR
+// if not ValidHex ( _x , _y ) then
+4439: LD_VAR 0 7
+4443: PPUSH
+4444: LD_VAR 0 8
+4448: PPUSH
+4449: CALL_OW 488
+4453: NOT
+4454: IFFALSE 4458
+// continue ;
+4456: GO 4386
+// tmp := GetDistXY ( centerPoint [ 1 ] , centerPoint [ 2 ] , _x , _y ) ;
+4458: LD_ADDR_VAR 0 9
+4462: PUSH
+4463: LD_VAR 0 12
+4467: PUSH
+4468: LD_INT 1
+4470: ARRAY
+4471: PPUSH
+4472: LD_VAR 0 12
+4476: PUSH
+4477: LD_INT 2
+4479: ARRAY
+4480: PPUSH
+4481: LD_VAR 0 7
+4485: PPUSH
+4486: LD_VAR 0 8
+4490: PPUSH
+4491: CALL_OW 298
+4495: ST_TO_ADDR
+// if tmp < distance then
+4496: LD_VAR 0 9
+4500: PUSH
+4501: LD_VAR 0 10
+4505: LESS
+4506: IFFALSE 4528
+// begin result := i ;
+4508: LD_ADDR_VAR 0 5
+4512: PUSH
+4513: LD_VAR 0 6
+4517: ST_TO_ADDR
+// distance := tmp ;
+4518: LD_ADDR_VAR 0 10
+4522: PUSH
+4523: LD_VAR 0 9
+4527: ST_TO_ADDR
+// end ; end ;
+4528: GO 4386
+4530: POP
+4531: POP
+// end ;
+4532: LD_VAR 0 5
+4536: RET
+// function SW_DestroyableEnvInRange ( x , y , r ) ; var min_x , min_y , max_x , max_y , _x , _y ; begin
+4537: LD_INT 0
+4539: PPUSH
+4540: PPUSH
+4541: PPUSH
+4542: PPUSH
+4543: PPUSH
+4544: PPUSH
+4545: PPUSH
+// result := [ ] ;
+4546: LD_ADDR_VAR 0 4
+4550: PUSH
+4551: EMPTY
+4552: ST_TO_ADDR
+// min_x := x - r ;
+4553: LD_ADDR_VAR 0 5
+4557: PUSH
+4558: LD_VAR 0 1
+4562: PUSH
+4563: LD_VAR 0 3
+4567: MINUS
+4568: ST_TO_ADDR
+// min_y := y - r ;
+4569: LD_ADDR_VAR 0 6
+4573: PUSH
+4574: LD_VAR 0 2
+4578: PUSH
+4579: LD_VAR 0 3
+4583: MINUS
+4584: ST_TO_ADDR
+// if min_x < 0 then
+4585: LD_VAR 0 5
+4589: PUSH
+4590: LD_INT 0
+4592: LESS
+4593: IFFALSE 4603
+// min_x := 0 ;
+4595: LD_ADDR_VAR 0 5
+4599: PUSH
+4600: LD_INT 0
+4602: ST_TO_ADDR
+// if min_y < 0 then
+4603: LD_VAR 0 6
+4607: PUSH
+4608: LD_INT 0
+4610: LESS
+4611: IFFALSE 4621
+// min_y := 0 ;
+4613: LD_ADDR_VAR 0 6
+4617: PUSH
+4618: LD_INT 0
+4620: ST_TO_ADDR
+// max_x := x + r ;
+4621: LD_ADDR_VAR 0 7
+4625: PUSH
+4626: LD_VAR 0 1
+4630: PUSH
+4631: LD_VAR 0 3
+4635: PLUS
+4636: ST_TO_ADDR
+// max_y := y + r ;
+4637: LD_ADDR_VAR 0 8
+4641: PUSH
+4642: LD_VAR 0 2
+4646: PUSH
+4647: LD_VAR 0 3
+4651: PLUS
+4652: ST_TO_ADDR
+// for _x := min_x to max_x do
+4653: LD_ADDR_VAR 0 9
+4657: PUSH
+4658: DOUBLE
+4659: LD_VAR 0 5
+4663: DEC
+4664: ST_TO_ADDR
+4665: LD_VAR 0 7
+4669: PUSH
+4670: FOR_TO
+4671: IFFALSE 4790
+// for _y := min_y to max_y do
+4673: LD_ADDR_VAR 0 10
+4677: PUSH
+4678: DOUBLE
+4679: LD_VAR 0 6
+4683: DEC
+4684: ST_TO_ADDR
+4685: LD_VAR 0 8
+4689: PUSH
+4690: FOR_TO
+4691: IFFALSE 4786
+// begin if not ValidHex ( _x , _y ) then
+4693: LD_VAR 0 9
+4697: PPUSH
+4698: LD_VAR 0 10
+4702: PPUSH
+4703: CALL_OW 488
+4707: NOT
+4708: IFFALSE 4712
+// continue ;
+4710: GO 4690
+// if IsEnvironment ( _x , _y ) and IsEnvironmentDestroyable ( _x , _y ) then
+4712: LD_VAR 0 9
+4716: PPUSH
+4717: LD_VAR 0 10
+4721: PPUSH
+4722: CALL_OW 351
+4726: IFFALSE 4744
+4728: PUSH
+4729: LD_VAR 0 9
+4733: PPUSH
+4734: LD_VAR 0 10
+4738: PPUSH
+4739: CALL_OW 554
+4743: AND
+4744: IFFALSE 4784
+// result := Insert ( result , result + 1 , [ _x , _y ] ) ;
+4746: LD_ADDR_VAR 0 4
+4750: PUSH
+4751: LD_VAR 0 4
+4755: PPUSH
+4756: LD_VAR 0 4
+4760: PUSH
+4761: LD_INT 1
+4763: PLUS
+4764: PPUSH
+4765: LD_VAR 0 9
+4769: PUSH
+4770: LD_VAR 0 10
+4774: PUSH
+4775: EMPTY
+4776: LIST
+4777: LIST
+4778: PPUSH
+4779: CALL_OW 2
+4783: ST_TO_ADDR
+// end ;
+4784: GO 4690
+4786: POP
+4787: POP
+4788: GO 4670
+4790: POP
+4791: POP
+// end ;
+4792: LD_VAR 0 4
+4796: RET
+// export function Soviet_MapStart ( ) ; begin
+4797: LD_INT 0
+4799: PPUSH
+// ToLua ( LFC_UNITS_CUSTOM_ICON = {}; ) ;
+4800: LD_STRING LFC_UNITS_CUSTOM_ICON = {};
+4802: PPUSH
+4803: CALL_OW 559
+// ToLua ( LFC_UNITS_GROUPS = {{},{},{},{},{},{},{},{},{},{}}; ) ;
+4807: LD_STRING LFC_UNITS_GROUPS = {{},{},{},{},{},{},{},{},{},{}};
+4809: PPUSH
+4810: CALL_OW 559
+// Soviet_UpdateFactoryWaypoints ;
+4814: CALL 7236 0 0
+// end ;
+4818: LD_VAR 0 1
+4822: RET
+// every 0 0$1 do
+4823: GO 4825
+4825: DISABLE
+// begin enable ;
+4826: ENABLE
+// ToLua ( updateTimer( & tick & ); ) ;
+4827: LD_STRING updateTimer(
+4829: PUSH
+4830: LD_OWVAR 1
+4834: STR
+4835: PUSH
+4836: LD_STRING );
+4838: STR
+4839: PPUSH
+4840: CALL_OW 559
+// end ;
+4844: END
+// export soviet_wpQueue ; export function Soviet_VehicleConstructed ( vehicle , factory ) ; var i ; begin
+4845: LD_INT 0
+4847: PPUSH
+4848: PPUSH
+// if not vehicle or not factory then
+4849: LD_VAR 0 1
+4853: NOT
+4854: IFTRUE 4863
+4856: PUSH
+4857: LD_VAR 0 2
+4861: NOT
+4862: OR
+4863: IFFALSE 4867
+// exit ;
+4865: GO 5013
+// if GetWeapon ( vehicle ) = ar_miner then
+4867: LD_VAR 0 1
+4871: PPUSH
+4872: CALL_OW 264
+4876: PUSH
+4877: LD_EXP 10
+4881: EQUAL
+4882: IFFALSE 4893
+// Soviet_RegisterMiner ( vehicle ) ;
+4884: LD_VAR 0 1
+4888: PPUSH
+4889: CALL 7462 0 1
+// for i := 1 to Count ( soviet_factoryWaypoints ) do
+4893: LD_ADDR_VAR 0 4
+4897: PUSH
+4898: DOUBLE
+4899: LD_INT 1
+4901: DEC
+4902: ST_TO_ADDR
+4903: LD_EXP 53
+4907: PPUSH
+4908: CALL 3149 0 1
+4912: PUSH
+4913: FOR_TO
+4914: IFFALSE 5011
+// if soviet_factoryWaypoints [ i ] [ 2 ] = factory then
+4916: LD_EXP 53
+4920: PUSH
+4921: LD_VAR 0 4
+4925: ARRAY
+4926: PUSH
+4927: LD_INT 2
+4929: ARRAY
+4930: PUSH
+4931: LD_VAR 0 2
+4935: EQUAL
+4936: IFFALSE 5009
+// begin soviet_wpQueue := Join ( soviet_wpQueue , [ vehicle , factory , soviet_factoryWaypoints [ i ] [ 3 ] , soviet_factoryWaypoints [ i ] [ 4 ] , tick ] ) ;
+4938: LD_ADDR_EXP 58
+4942: PUSH
+4943: LD_EXP 58
+4947: PPUSH
+4948: LD_VAR 0 1
+4952: PUSH
+4953: LD_VAR 0 2
+4957: PUSH
+4958: LD_EXP 53
+4962: PUSH
+4963: LD_VAR 0 4
+4967: ARRAY
+4968: PUSH
+4969: LD_INT 3
+4971: ARRAY
+4972: PUSH
+4973: LD_EXP 53
+4977: PUSH
+4978: LD_VAR 0 4
+4982: ARRAY
+4983: PUSH
+4984: LD_INT 4
+4986: ARRAY
+4987: PUSH
+4988: LD_OWVAR 1
+4992: PUSH
+4993: EMPTY
+4994: LIST
+4995: LIST
+4996: LIST
+4997: LIST
+4998: LIST
+4999: PPUSH
+5000: CALL 3171 0 2
+5004: ST_TO_ADDR
+// exit ;
+5005: POP
+5006: POP
+5007: GO 5013
+// end ;
+5009: GO 4913
+5011: POP
+5012: POP
+// end ;
+5013: LD_VAR 0 3
+5017: RET
+// function Soviet_WaypointProcess ( entry ) ; var vehicle , factory , x , y , age , driver , hex ; begin
+5018: LD_INT 0
+5020: PPUSH
+5021: PPUSH
+5022: PPUSH
+5023: PPUSH
+5024: PPUSH
+5025: PPUSH
+5026: PPUSH
+5027: PPUSH
+// result := true ;
+5028: LD_ADDR_VAR 0 2
+5032: PUSH
+5033: LD_INT 1
+5035: ST_TO_ADDR
+// vehicle := entry [ 1 ] ;
+5036: LD_ADDR_VAR 0 3
+5040: PUSH
+5041: LD_VAR 0 1
+5045: PUSH
+5046: LD_INT 1
+5048: ARRAY
+5049: ST_TO_ADDR
+// factory := entry [ 2 ] ;
+5050: LD_ADDR_VAR 0 4
+5054: PUSH
+5055: LD_VAR 0 1
+5059: PUSH
+5060: LD_INT 2
+5062: ARRAY
+5063: ST_TO_ADDR
+// x := entry [ 3 ] ;
+5064: LD_ADDR_VAR 0 5
+5068: PUSH
+5069: LD_VAR 0 1
+5073: PUSH
+5074: LD_INT 3
+5076: ARRAY
+5077: ST_TO_ADDR
+// y := entry [ 4 ] ;
+5078: LD_ADDR_VAR 0 6
+5082: PUSH
+5083: LD_VAR 0 1
+5087: PUSH
+5088: LD_INT 4
+5090: ARRAY
+5091: ST_TO_ADDR
+// age := tick - entry [ 5 ] ;
+5092: LD_ADDR_VAR 0 7
+5096: PUSH
+5097: LD_OWVAR 1
+5101: PUSH
+5102: LD_VAR 0 1
+5106: PUSH
+5107: LD_INT 5
+5109: ARRAY
+5110: MINUS
+5111: ST_TO_ADDR
+// if not IsOk ( vehicle ) or age > 0 0$30 then
+5112: LD_VAR 0 3
+5116: PPUSH
+5117: CALL_OW 302
+5121: NOT
+5122: IFTRUE 5134
+5124: PUSH
+5125: LD_VAR 0 7
+5129: PUSH
+5130: LD_INT 1050
+5132: GREATER
+5133: OR
+5134: IFFALSE 5138
+// exit ;
+5136: GO 5435
+// if GetControl ( vehicle ) = control_manual then
+5138: LD_VAR 0 3
+5142: PPUSH
+5143: CALL_OW 263
+5147: PUSH
+5148: LD_INT 1
+5150: EQUAL
+5151: IFFALSE 5309
+// begin driver := IsDrivenBy ( vehicle ) ;
+5153: LD_ADDR_VAR 0 8
+5157: PUSH
+5158: LD_VAR 0 3
+5162: PPUSH
+5163: CALL_OW 311
+5167: ST_TO_ADDR
+// if not driver then
+5168: LD_VAR 0 8
+5172: NOT
+5173: IFFALSE 5177
+// exit ;
+5175: GO 5435
+// if HasTask ( driver ) then
+5177: LD_VAR 0 8
+5181: PPUSH
+5182: CALL_OW 314
+5186: IFFALSE 5198
+// begin result := false ;
+5188: LD_ADDR_VAR 0 2
+5192: PUSH
+5193: LD_INT 0
+5195: ST_TO_ADDR
+// exit ;
+5196: GO 5435
+// end ; hex := HexInfo ( x , y ) ;
+5198: LD_ADDR_VAR 0 9
+5202: PUSH
+5203: LD_VAR 0 5
+5207: PPUSH
+5208: LD_VAR 0 6
+5212: PPUSH
+5213: CALL_OW 428
+5217: ST_TO_ADDR
+// if hex then
+5218: LD_VAR 0 9
+5222: IFFALSE 5240
+// ComMoveUnit ( driver , hex ) else
+5224: LD_VAR 0 8
+5228: PPUSH
+5229: LD_VAR 0 9
+5233: PPUSH
+5234: CALL_OW 112
+5238: GO 5284
+// if GetDistUnitXY ( vehicle , x , y ) > 0 then
+5240: LD_VAR 0 3
+5244: PPUSH
+5245: LD_VAR 0 5
+5249: PPUSH
+5250: LD_VAR 0 6
+5254: PPUSH
+5255: CALL_OW 297
+5259: PUSH
+5260: LD_INT 0
+5262: GREATER
+5263: IFFALSE 5284
+// ComMoveXY ( driver , x , y ) ;
+5265: LD_VAR 0 8
+5269: PPUSH
+5270: LD_VAR 0 5
+5274: PPUSH
+5275: LD_VAR 0 6
+5279: PPUSH
+5280: CALL_OW 111
+// AddComExitVehicle ( driver ) ;
+5284: LD_VAR 0 8
+5288: PPUSH
+5289: CALL_OW 181
+// AddComEnterUnit ( driver , factory ) ;
+5293: LD_VAR 0 8
+5297: PPUSH
+5298: LD_VAR 0 4
+5302: PPUSH
+5303: CALL_OW 180
+// exit ;
+5307: GO 5435
+// end ; if GetControl ( vehicle ) = control_remote then
+5309: LD_VAR 0 3
+5313: PPUSH
+5314: CALL_OW 263
+5318: PUSH
+5319: LD_INT 2
+5321: EQUAL
+5322: IFFALSE 5396
+// begin if age < 0 0$2 then
+5324: LD_VAR 0 7
+5328: PUSH
+5329: LD_INT 70
+5331: LESS
+5332: IFFALSE 5344
+// begin result := false ;
+5334: LD_ADDR_VAR 0 2
+5338: PUSH
+5339: LD_INT 0
+5341: ST_TO_ADDR
+// exit ;
+5342: GO 5435
+// end ; if not IsControledBy ( vehicle ) then
+5344: LD_VAR 0 3
+5348: PPUSH
+5349: CALL_OW 312
+5353: NOT
+5354: IFFALSE 5375
+// begin Connect ( vehicle ) ;
+5356: LD_VAR 0 3
+5360: PPUSH
+5361: CALL 3314 0 1
+// result := false ;
+5365: LD_ADDR_VAR 0 2
+5369: PUSH
+5370: LD_INT 0
+5372: ST_TO_ADDR
+// exit ;
+5373: GO 5435
+// end ; ComMoveXY ( vehicle , x , y ) ;
+5375: LD_VAR 0 3
+5379: PPUSH
+5380: LD_VAR 0 5
+5384: PPUSH
+5385: LD_VAR 0 6
+5389: PPUSH
+5390: CALL_OW 111
+// exit ;
+5394: GO 5435
+// end ; if age < 0 0$3 then
+5396: LD_VAR 0 7
+5400: PUSH
+5401: LD_INT 105
+5403: LESS
+5404: IFFALSE 5416
+// begin result := false ;
+5406: LD_ADDR_VAR 0 2
+5410: PUSH
+5411: LD_INT 0
+5413: ST_TO_ADDR
+// exit ;
+5414: GO 5435
+// end ; ComMoveXY ( vehicle , x , y ) ;
+5416: LD_VAR 0 3
+5420: PPUSH
+5421: LD_VAR 0 5
+5425: PPUSH
+5426: LD_VAR 0 6
+5430: PPUSH
+5431: CALL_OW 111
+// end ;
+5435: LD_VAR 0 2
+5439: RET
+// every 10 trigger soviet_wpQueue do var i , tmp ;
+5440: LD_EXP 58
+5444: IFFALSE 5520
+5446: GO 5448
+5448: DISABLE
+5449: LD_INT 0
+5451: PPUSH
+5452: PPUSH
+// begin enable ;
+5453: ENABLE
+// tmp := [ ] ;
+5454: LD_ADDR_VAR 0 2
+5458: PUSH
+5459: EMPTY
+5460: ST_TO_ADDR
+// for i in soviet_wpQueue do
+5461: LD_ADDR_VAR 0 1
+5465: PUSH
+5466: LD_EXP 58
+5470: PUSH
+5471: FOR_IN
+5472: IFFALSE 5508
+// if not Soviet_WaypointProcess ( i ) then
+5474: LD_VAR 0 1
+5478: PPUSH
+5479: CALL 5018 0 1
+5483: NOT
+5484: IFFALSE 5506
+// tmp := Join ( tmp , i ) ;
+5486: LD_ADDR_VAR 0 2
+5490: PUSH
+5491: LD_VAR 0 2
+5495: PPUSH
+5496: LD_VAR 0 1
+5500: PPUSH
+5501: CALL 3171 0 2
+5505: ST_TO_ADDR
+5506: GO 5471
+5508: POP
+5509: POP
+// soviet_wpQueue := tmp ;
+5510: LD_ADDR_EXP 58
+5514: PUSH
+5515: LD_VAR 0 2
+5519: ST_TO_ADDR
+// end ;
+5520: PPOPN 2
+5522: END
+// export function Soviet_TargetableSAIL ( cmd , unit , selectedUnit , x , y ) ; begin
+5523: LD_INT 0
+5525: PPUSH
+// if cmd = 250 and GetWeapon ( unit ) = ar_miner then
+5526: LD_VAR 0 1
+5530: PUSH
+5531: LD_INT 250
+5533: EQUAL
+5534: IFFALSE 5553
+5536: PUSH
+5537: LD_VAR 0 2
+5541: PPUSH
+5542: CALL_OW 264
+5546: PUSH
+5547: LD_EXP 10
+5551: EQUAL
+5552: AND
+5553: IFFALSE 5574
+// Soviet_MinerPlaceMine ( unit , x , y ) ;
+5555: LD_VAR 0 2
+5559: PPUSH
+5560: LD_VAR 0 4
+5564: PPUSH
+5565: LD_VAR 0 5
+5569: PPUSH
+5570: CALL 8146 0 3
+// if cmd = 251 and GetWeapon ( unit ) = ar_miner then
+5574: LD_VAR 0 1
+5578: PUSH
+5579: LD_INT 251
+5581: EQUAL
+5582: IFFALSE 5601
+5584: PUSH
+5585: LD_VAR 0 2
+5589: PPUSH
+5590: CALL_OW 264
+5594: PUSH
+5595: LD_EXP 10
+5599: EQUAL
+5600: AND
+5601: IFFALSE 5622
+// Soviet_MinerDetonateMine ( unit , x , y ) ;
+5603: LD_VAR 0 2
+5607: PPUSH
+5608: LD_VAR 0 4
+5612: PPUSH
+5613: LD_VAR 0 5
+5617: PPUSH
+5618: CALL 8584 0 3
+// if cmd = 252 and GetWeapon ( unit ) = ar_miner then
+5622: LD_VAR 0 1
+5626: PUSH
+5627: LD_INT 252
+5629: EQUAL
+5630: IFFALSE 5649
+5632: PUSH
+5633: LD_VAR 0 2
+5637: PPUSH
+5638: CALL_OW 264
+5642: PUSH
+5643: LD_EXP 10
+5647: EQUAL
+5648: AND
+5649: IFFALSE 5670
+// Soviet_MinerCreateMinefield ( unit , x , y ) ;
+5651: LD_VAR 0 2
+5655: PPUSH
+5656: LD_VAR 0 4
+5660: PPUSH
+5661: LD_VAR 0 5
+5665: PPUSH
+5666: CALL 8810 0 3
+// if cmd = 253 and GetClass ( unit ) = class_sniper then
+5670: LD_VAR 0 1
+5674: PUSH
+5675: LD_INT 253
+5677: EQUAL
+5678: IFFALSE 5695
+5680: PUSH
+5681: LD_VAR 0 2
+5685: PPUSH
+5686: CALL_OW 257
+5690: PUSH
+5691: LD_INT 5
+5693: EQUAL
+5694: AND
+5695: IFFALSE 5716
+// Soviet_ComBinocular ( unit , x , y ) ;
+5697: LD_VAR 0 2
+5701: PPUSH
+5702: LD_VAR 0 4
+5706: PPUSH
+5707: LD_VAR 0 5
+5711: PPUSH
+5712: CALL 9208 0 3
+// if cmd = 255 and GetWeapon ( unit ) in [ us_bulldozer , ru_bulldozer ] and ValidHex ( x , y ) then
+5716: LD_VAR 0 1
+5720: PUSH
+5721: LD_INT 255
+5723: EQUAL
+5724: IFFALSE 5748
+5726: PUSH
+5727: LD_VAR 0 2
+5731: PPUSH
+5732: CALL_OW 264
+5736: PUSH
+5737: LD_INT 14
+5739: PUSH
+5740: LD_INT 53
+5742: PUSH
+5743: EMPTY
+5744: LIST
+5745: LIST
+5746: IN
+5747: AND
+5748: IFFALSE 5766
+5750: PUSH
+5751: LD_VAR 0 4
+5755: PPUSH
+5756: LD_VAR 0 5
+5760: PPUSH
+5761: CALL_OW 488
+5765: AND
+5766: IFFALSE 5790
+// Soviet_CutTreeXYR ( unit , x , y , 12 ) ;
+5768: LD_VAR 0 2
+5772: PPUSH
+5773: LD_VAR 0 4
+5777: PPUSH
+5778: LD_VAR 0 5
+5782: PPUSH
+5783: LD_INT 12
+5785: PPUSH
+5786: CALL 6378 0 4
+// if cmd = 256 then
+5790: LD_VAR 0 1
+5794: PUSH
+5795: LD_INT 256
+5797: EQUAL
+5798: IFFALSE 5819
+// Soviet_SetFactoryWaypoint ( unit , x , y ) ;
+5800: LD_VAR 0 2
+5804: PPUSH
+5805: LD_VAR 0 4
+5809: PPUSH
+5810: LD_VAR 0 5
+5814: PPUSH
+5815: CALL 6908 0 3
+// if cmd = 258 then
+5819: LD_VAR 0 1
+5823: PUSH
+5824: LD_INT 258
+5826: EQUAL
+5827: IFFALSE 5851
+// Soviet_BurnTreeXYR ( unit , x , y , 8 ) ;
+5829: LD_VAR 0 2
+5833: PPUSH
+5834: LD_VAR 0 4
+5838: PPUSH
+5839: LD_VAR 0 5
+5843: PPUSH
+5844: LD_INT 8
+5846: PPUSH
+5847: CALL 6557 0 4
+// end ;
+5851: LD_VAR 0 6
+5855: RET
+// export soviet_bioBombs ; function Soviet_BioBombContaminationXY ( x , y , side ) ; var eff , time ; begin
+5856: LD_INT 0
+5858: PPUSH
+5859: PPUSH
+5860: PPUSH
+// if not ValidHex ( x , y ) then
+5861: LD_VAR 0 1
+5865: PPUSH
+5866: LD_VAR 0 2
+5870: PPUSH
+5871: CALL_OW 488
+5875: NOT
+5876: IFFALSE 5880
+// exit ;
+5878: GO 5962
+// if GetTech ( tech_bio3 , side ) = state_researched then
+5880: LD_INT 68
+5882: PPUSH
+5883: LD_VAR 0 3
+5887: PPUSH
+5888: CALL_OW 321
+5892: PUSH
+5893: LD_INT 2
+5895: EQUAL
+5896: IFFALSE 5916
+// begin time := 700 ;
+5898: LD_ADDR_VAR 0 6
+5902: PUSH
+5903: LD_INT 700
+5905: ST_TO_ADDR
+// eff := 3000 ;
+5906: LD_ADDR_VAR 0 5
+5910: PUSH
+5911: LD_INT 3000
+5913: ST_TO_ADDR
+// end else
+5914: GO 5932
+// begin time := 350 ;
+5916: LD_ADDR_VAR 0 6
+5920: PUSH
+5921: LD_INT 350
+5923: ST_TO_ADDR
+// eff := 2700 ;
+5924: LD_ADDR_VAR 0 5
+5928: PUSH
+5929: LD_INT 2700
+5931: ST_TO_ADDR
+// end ; MakeContamination ( x , y , time , eff , 1 , 1 ) ;
+5932: LD_VAR 0 1
+5936: PPUSH
+5937: LD_VAR 0 2
+5941: PPUSH
+5942: LD_VAR 0 6
+5946: PPUSH
+5947: LD_VAR 0 5
+5951: PPUSH
+5952: LD_INT 1
+5954: PPUSH
+5955: LD_INT 1
+5957: PPUSH
+5958: CALL_OW 609
+// end ;
+5962: LD_VAR 0 4
+5966: RET
+// every 3 trigger soviet_bioBombs or FilterAllUnits ( [ f_weapon , ar_bio_bomb ] ) do var i , un , found , tmp ;
+5967: LD_EXP 59
+5971: IFTRUE 5991
+5973: PUSH
+5974: LD_INT 34
+5976: PUSH
+5977: LD_EXP 7
+5981: PUSH
+5982: EMPTY
+5983: LIST
+5984: LIST
+5985: PPUSH
+5986: CALL_OW 69
+5990: OR
+5991: IFFALSE 6375
+5993: GO 5995
+5995: DISABLE
+5996: LD_INT 0
+5998: PPUSH
+5999: PPUSH
+6000: PPUSH
+6001: PPUSH
+// begin enable ;
+6002: ENABLE
+// tmp := [ ] ;
+6003: LD_ADDR_VAR 0 4
+6007: PUSH
+6008: EMPTY
+6009: ST_TO_ADDR
+// for i in soviet_bioBombs do
+6010: LD_ADDR_VAR 0 1
+6014: PUSH
+6015: LD_EXP 59
+6019: PUSH
+6020: FOR_IN
+6021: IFFALSE 6133
+// begin un := i [ 1 ] ;
+6023: LD_ADDR_VAR 0 2
+6027: PUSH
+6028: LD_VAR 0 1
+6032: PUSH
+6033: LD_INT 1
+6035: ARRAY
+6036: ST_TO_ADDR
+// if IsDead ( un ) or GetWeapon ( un ) <> ar_bio_bomb then
+6037: LD_VAR 0 2
+6041: PPUSH
+6042: CALL_OW 301
+6046: IFTRUE 6065
+6048: PUSH
+6049: LD_VAR 0 2
+6053: PPUSH
+6054: CALL_OW 264
+6058: PUSH
+6059: LD_EXP 7
+6063: NONEQUAL
+6064: OR
+6065: IFFALSE 6111
+// begin if IsDead ( un ) then
+6067: LD_VAR 0 2
+6071: PPUSH
+6072: CALL_OW 301
+6076: IFFALSE 6109
+// Soviet_BioBombContaminationXY ( i [ 2 ] , i [ 3 ] , i [ 4 ] ) ;
+6078: LD_VAR 0 1
+6082: PUSH
+6083: LD_INT 2
+6085: ARRAY
+6086: PPUSH
+6087: LD_VAR 0 1
+6091: PUSH
+6092: LD_INT 3
+6094: ARRAY
+6095: PPUSH
+6096: LD_VAR 0 1
+6100: PUSH
+6101: LD_INT 4
+6103: ARRAY
+6104: PPUSH
+6105: CALL 5856 0 3
+// end else
+6109: GO 6131
+// tmp := Join ( tmp , i ) ;
+6111: LD_ADDR_VAR 0 4
+6115: PUSH
+6116: LD_VAR 0 4
+6120: PPUSH
+6121: LD_VAR 0 1
+6125: PPUSH
+6126: CALL 3171 0 2
+6130: ST_TO_ADDR
+// end ;
+6131: GO 6020
+6133: POP
+6134: POP
+// soviet_bioBombs := tmp ;
+6135: LD_ADDR_EXP 59
+6139: PUSH
+6140: LD_VAR 0 4
+6144: ST_TO_ADDR
+// for un in FilterAllUnits ( [ f_weapon , ar_bio_bomb ] ) do
+6145: LD_ADDR_VAR 0 2
+6149: PUSH
+6150: LD_INT 34
+6152: PUSH
+6153: LD_EXP 7
+6157: PUSH
+6158: EMPTY
+6159: LIST
+6160: LIST
+6161: PPUSH
+6162: CALL_OW 69
+6166: PUSH
+6167: FOR_IN
+6168: IFFALSE 6373
+// begin if not IsPlaced ( un ) then
+6170: LD_VAR 0 2
+6174: PPUSH
+6175: CALL_OW 305
+6179: NOT
+6180: IFFALSE 6184
+// continue ;
+6182: GO 6167
+// found := 0 ;
+6184: LD_ADDR_VAR 0 3
+6188: PUSH
+6189: LD_INT 0
+6191: ST_TO_ADDR
+// for i := 1 to soviet_bioBombs do
+6192: LD_ADDR_VAR 0 1
+6196: PUSH
+6197: DOUBLE
+6198: LD_INT 1
+6200: DEC
+6201: ST_TO_ADDR
+6202: LD_EXP 59
+6206: PUSH
+6207: FOR_TO
+6208: IFFALSE 6244
+// if soviet_bioBombs [ i ] [ 1 ] = un then
+6210: LD_EXP 59
+6214: PUSH
+6215: LD_VAR 0 1
+6219: ARRAY
+6220: PUSH
+6221: LD_INT 1
+6223: ARRAY
+6224: PUSH
+6225: LD_VAR 0 2
+6229: EQUAL
+6230: IFFALSE 6242
+// found := i ;
+6232: LD_ADDR_VAR 0 3
+6236: PUSH
+6237: LD_VAR 0 1
+6241: ST_TO_ADDR
+6242: GO 6207
+6244: POP
+6245: POP
+// if found then
+6246: LD_VAR 0 3
+6250: IFFALSE 6315
+// soviet_bioBombs := Replace ( soviet_bioBombs , found , [ un , GetX ( un ) , GetY ( un ) , GetSide ( un ) ] ) else
+6252: LD_ADDR_EXP 59
+6256: PUSH
+6257: LD_EXP 59
+6261: PPUSH
+6262: LD_VAR 0 3
+6266: PPUSH
+6267: LD_VAR 0 2
+6271: PUSH
+6272: LD_VAR 0 2
+6276: PPUSH
+6277: CALL_OW 250
+6281: PUSH
+6282: LD_VAR 0 2
+6286: PPUSH
+6287: CALL_OW 251
+6291: PUSH
+6292: LD_VAR 0 2
+6296: PPUSH
+6297: CALL_OW 255
+6301: PUSH
+6302: EMPTY
+6303: LIST
+6304: LIST
+6305: LIST
+6306: LIST
+6307: PPUSH
+6308: CALL_OW 1
+6312: ST_TO_ADDR
+6313: GO 6371
+// soviet_bioBombs := Join ( soviet_bioBombs , [ un , GetX ( un ) , GetY ( un ) , GetSide ( un ) ] ) ;
+6315: LD_ADDR_EXP 59
+6319: PUSH
+6320: LD_EXP 59
+6324: PPUSH
+6325: LD_VAR 0 2
+6329: PUSH
+6330: LD_VAR 0 2
+6334: PPUSH
+6335: CALL_OW 250
+6339: PUSH
+6340: LD_VAR 0 2
+6344: PPUSH
+6345: CALL_OW 251
+6349: PUSH
+6350: LD_VAR 0 2
+6354: PPUSH
+6355: CALL_OW 255
+6359: PUSH
+6360: EMPTY
+6361: LIST
+6362: LIST
+6363: LIST
+6364: LIST
+6365: PPUSH
+6366: CALL 3171 0 2
+6370: ST_TO_ADDR
+// end ;
+6371: GO 6167
+6373: POP
+6374: POP
+// end ;
+6375: PPOPN 4
+6377: END
+// export function Soviet_CutTreeXYR ( bulldozer , x , y , r ) ; var i , list ; begin
+6378: LD_INT 0
+6380: PPUSH
+6381: PPUSH
+6382: PPUSH
+// if not IsOk ( bulldozer ) or not ValidHex ( x , y ) or not r then
+6383: LD_VAR 0 1
+6387: PPUSH
+6388: CALL_OW 302
+6392: NOT
+6393: IFTRUE 6412
+6395: PUSH
+6396: LD_VAR 0 2
+6400: PPUSH
+6401: LD_VAR 0 3
+6405: PPUSH
+6406: CALL_OW 488
+6410: NOT
+6411: OR
+6412: IFTRUE 6421
+6414: PUSH
+6415: LD_VAR 0 4
+6419: NOT
+6420: OR
+6421: IFFALSE 6425
+// exit ;
+6423: GO 6552
+// if Count ( GetTaskList ( bulldozer ) ) > 10 then
+6425: LD_VAR 0 1
+6429: PPUSH
+6430: CALL_OW 437
+6434: PPUSH
+6435: CALL 3149 0 1
+6439: PUSH
+6440: LD_INT 10
+6442: GREATER
+6443: IFFALSE 6447
+// exit ;
+6445: GO 6552
+// list := SW_DestroyableEnvInRange ( x , y , r ) ;
+6447: LD_ADDR_VAR 0 7
+6451: PUSH
+6452: LD_VAR 0 2
+6456: PPUSH
+6457: LD_VAR 0 3
+6461: PPUSH
+6462: LD_VAR 0 4
+6466: PPUSH
+6467: CALL 4537 0 3
+6471: ST_TO_ADDR
+// if not list then
+6472: LD_VAR 0 7
+6476: NOT
+6477: IFFALSE 6481
+// exit ;
+6479: GO 6552
+// for i in list do
+6481: LD_ADDR_VAR 0 6
+6485: PUSH
+6486: LD_VAR 0 7
+6490: PUSH
+6491: FOR_IN
+6492: IFFALSE 6550
+// AddTaskList ( bulldozer , [ [ M , i [ 1 ] , i [ 2 ] , 0 , 0 , 0 , 0 ] ] ) ;
+6494: LD_VAR 0 1
+6498: PPUSH
+6499: LD_STRING M
+6501: PUSH
+6502: LD_VAR 0 6
+6506: PUSH
+6507: LD_INT 1
+6509: ARRAY
+6510: PUSH
+6511: LD_VAR 0 6
+6515: PUSH
+6516: LD_INT 2
+6518: ARRAY
+6519: PUSH
+6520: LD_INT 0
+6522: PUSH
+6523: LD_INT 0
+6525: PUSH
+6526: LD_INT 0
+6528: PUSH
+6529: LD_INT 0
+6531: PUSH
+6532: EMPTY
+6533: LIST
+6534: LIST
+6535: LIST
+6536: LIST
+6537: LIST
+6538: LIST
+6539: LIST
+6540: PUSH
+6541: EMPTY
+6542: LIST
+6543: PPUSH
+6544: CALL_OW 447
+6548: GO 6491
+6550: POP
+6551: POP
+// end ;
+6552: LD_VAR 0 5
+6556: RET
+// export function Soviet_BurnTreeXYR ( flame , x , y , r ) ; var i , list , task , _x , _y ; begin
+6557: LD_INT 0
+6559: PPUSH
+6560: PPUSH
+6561: PPUSH
+6562: PPUSH
+6563: PPUSH
+6564: PPUSH
+// if not IsOk ( flame ) or not ValidHex ( x , y ) or not r then
+6565: LD_VAR 0 1
+6569: PPUSH
+6570: CALL_OW 302
+6574: NOT
+6575: IFTRUE 6594
+6577: PUSH
+6578: LD_VAR 0 2
+6582: PPUSH
+6583: LD_VAR 0 3
+6587: PPUSH
+6588: CALL_OW 488
+6592: NOT
+6593: OR
+6594: IFTRUE 6603
+6596: PUSH
+6597: LD_VAR 0 4
+6601: NOT
+6602: OR
+6603: IFFALSE 6607
+// exit ;
+6605: GO 6903
+// if Count ( GetTaskList ( flame ) ) > 10 then
+6607: LD_VAR 0 1
+6611: PPUSH
+6612: CALL_OW 437
+6616: PPUSH
+6617: CALL 3149 0 1
+6621: PUSH
+6622: LD_INT 10
+6624: GREATER
+6625: IFFALSE 6629
+// exit ;
+6627: GO 6903
+// list := SW_DestroyableEnvInRange ( x , y , r ) ;
+6629: LD_ADDR_VAR 0 7
+6633: PUSH
+6634: LD_VAR 0 2
+6638: PPUSH
+6639: LD_VAR 0 3
+6643: PPUSH
+6644: LD_VAR 0 4
+6648: PPUSH
+6649: CALL 4537 0 3
+6653: ST_TO_ADDR
+// if not list then
+6654: LD_VAR 0 7
+6658: NOT
+6659: IFFALSE 6663
+// exit ;
+6661: GO 6903
+// list := SW_SortHexesByDistance ( flame , list ) ;
+6663: LD_ADDR_VAR 0 7
+6667: PUSH
+6668: LD_VAR 0 1
+6672: PPUSH
+6673: LD_VAR 0 7
+6677: PPUSH
+6678: CALL 3938 0 2
+6682: ST_TO_ADDR
+// ComStop ( flame ) ;
+6683: LD_VAR 0 1
+6687: PPUSH
+6688: CALL_OW 141
+// for i in list do
+6692: LD_ADDR_VAR 0 6
+6696: PUSH
+6697: LD_VAR 0 7
+6701: PUSH
+6702: FOR_IN
+6703: IFFALSE 6734
+// AddComAttackPlace ( flame , i [ 1 ] , i [ 2 ] ) ;
+6705: LD_VAR 0 1
+6709: PPUSH
+6710: LD_VAR 0 6
+6714: PUSH
+6715: LD_INT 1
+6717: ARRAY
+6718: PPUSH
+6719: LD_VAR 0 6
+6723: PUSH
+6724: LD_INT 2
+6726: ARRAY
+6727: PPUSH
+6728: CALL_OW 176
+6732: GO 6702
+6734: POP
+6735: POP
+// repeat wait ( 0 0$1 ) ;
+6736: LD_INT 35
+6738: PPUSH
+6739: CALL_OW 67
+// task := GetTaskList ( flame ) ;
+6743: LD_ADDR_VAR 0 8
+6747: PUSH
+6748: LD_VAR 0 1
+6752: PPUSH
+6753: CALL_OW 437
+6757: ST_TO_ADDR
+// if not task then
+6758: LD_VAR 0 8
+6762: NOT
+6763: IFFALSE 6767
+// exit ;
+6765: GO 6903
+// if task [ 1 ] [ 1 ] <> | then
+6767: LD_VAR 0 8
+6771: PUSH
+6772: LD_INT 1
+6774: ARRAY
+6775: PUSH
+6776: LD_INT 1
+6778: ARRAY
+6779: PUSH
+6780: LD_STRING |
+6782: NONEQUAL
+6783: IFFALSE 6787
+// exit ;
+6785: GO 6903
+// _x := task [ 1 ] [ 2 ] ;
+6787: LD_ADDR_VAR 0 9
+6791: PUSH
+6792: LD_VAR 0 8
+6796: PUSH
+6797: LD_INT 1
+6799: ARRAY
+6800: PUSH
+6801: LD_INT 2
+6803: ARRAY
+6804: ST_TO_ADDR
+// _y := task [ 1 ] [ 3 ] ;
+6805: LD_ADDR_VAR 0 10
+6809: PUSH
+6810: LD_VAR 0 8
+6814: PUSH
+6815: LD_INT 1
+6817: ARRAY
+6818: PUSH
+6819: LD_INT 3
+6821: ARRAY
+6822: ST_TO_ADDR
+// if not IsEnvironment ( _x , _y ) or not IsEnvironmentDestroyable ( _x , _y ) then
+6823: LD_VAR 0 9
+6827: PPUSH
+6828: LD_VAR 0 10
+6832: PPUSH
+6833: CALL_OW 351
+6837: NOT
+6838: IFTRUE 6857
+6840: PUSH
+6841: LD_VAR 0 9
+6845: PPUSH
+6846: LD_VAR 0 10
+6850: PPUSH
+6851: CALL_OW 554
+6855: NOT
+6856: OR
+6857: IFFALSE 6891
+// begin task := Delete ( task , 1 ) ;
+6859: LD_ADDR_VAR 0 8
+6863: PUSH
+6864: LD_VAR 0 8
+6868: PPUSH
+6869: LD_INT 1
+6871: PPUSH
+6872: CALL_OW 3
+6876: ST_TO_ADDR
+// SetTaskList ( flame , task ) ;
+6877: LD_VAR 0 1
+6881: PPUSH
+6882: LD_VAR 0 8
+6886: PPUSH
+6887: CALL_OW 446
+// end ; until not HasTask ( flame ) ;
+6891: LD_VAR 0 1
+6895: PPUSH
+6896: CALL_OW 314
+6900: NOT
+6901: IFFALSE 6736
+// end ;
+6903: LD_VAR 0 5
+6907: RET
+// export function Soviet_SetFactoryWaypoint ( factory , x , y ) ; var i ; begin
+6908: LD_INT 0
+6910: PPUSH
+6911: PPUSH
+// if not factory or not ValidHex ( x , y ) then
+6912: LD_VAR 0 1
+6916: NOT
+6917: IFTRUE 6936
+6919: PUSH
+6920: LD_VAR 0 2
+6924: PPUSH
+6925: LD_VAR 0 3
+6929: PPUSH
+6930: CALL_OW 488
+6934: NOT
+6935: OR
+6936: IFFALSE 6940
+// exit ;
+6938: GO 7231
+// if GetType ( factory ) = unit_human then
+6940: LD_VAR 0 1
+6944: PPUSH
+6945: CALL_OW 247
+6949: PUSH
+6950: LD_INT 1
+6952: EQUAL
+6953: IFFALSE 6970
+// factory := IsInUnit ( factory ) ;
+6955: LD_ADDR_VAR 0 1
+6959: PUSH
+6960: LD_VAR 0 1
+6964: PPUSH
+6965: CALL_OW 310
+6969: ST_TO_ADDR
+// if not factory or GetBType ( factory ) <> b_factory then
+6970: LD_VAR 0 1
+6974: NOT
+6975: IFTRUE 6992
+6977: PUSH
+6978: LD_VAR 0 1
+6982: PPUSH
+6983: CALL_OW 266
+6987: PUSH
+6988: LD_INT 3
+6990: NONEQUAL
+6991: OR
+6992: IFFALSE 6996
+// exit ;
+6994: GO 7231
+// for i := 1 to Count ( soviet_factoryWaypoints ) do
+6996: LD_ADDR_VAR 0 5
+7000: PUSH
+7001: DOUBLE
+7002: LD_INT 1
+7004: DEC
+7005: ST_TO_ADDR
+7006: LD_EXP 53
+7010: PPUSH
+7011: CALL 3149 0 1
+7015: PUSH
+7016: FOR_TO
+7017: IFFALSE 7179
+// begin if HexInfo ( x , y ) = soviet_factoryWaypoints [ i ] [ 2 ] then
+7019: LD_VAR 0 2
+7023: PPUSH
+7024: LD_VAR 0 3
+7028: PPUSH
+7029: CALL_OW 428
+7033: PUSH
+7034: LD_EXP 53
+7038: PUSH
+7039: LD_VAR 0 5
+7043: ARRAY
+7044: PUSH
+7045: LD_INT 2
+7047: ARRAY
+7048: EQUAL
+7049: IFFALSE 7081
+// begin soviet_factoryWaypoints := Delete ( soviet_factoryWaypoints , i ) ;
+7051: LD_ADDR_EXP 53
+7055: PUSH
+7056: LD_EXP 53
+7060: PPUSH
+7061: LD_VAR 0 5
+7065: PPUSH
+7066: CALL_OW 3
+7070: ST_TO_ADDR
+// Soviet_UpdateFactoryWaypoints ;
+7071: CALL 7236 0 0
+// exit ;
+7075: POP
+7076: POP
+7077: GO 7231
+// end else
+7079: GO 7177
+// if factory = soviet_factoryWaypoints [ i ] [ 2 ] then
+7081: LD_VAR 0 1
+7085: PUSH
+7086: LD_EXP 53
+7090: PUSH
+7091: LD_VAR 0 5
+7095: ARRAY
+7096: PUSH
+7097: LD_INT 2
+7099: ARRAY
+7100: EQUAL
+7101: IFFALSE 7177
+// begin soviet_factoryWaypoints := Delete ( soviet_factoryWaypoints , i ) ;
+7103: LD_ADDR_EXP 53
+7107: PUSH
+7108: LD_EXP 53
+7112: PPUSH
+7113: LD_VAR 0 5
+7117: PPUSH
+7118: CALL_OW 3
+7122: ST_TO_ADDR
+// soviet_factoryWaypoints := Join ( soviet_factoryWaypoints , [ GetSide ( factory ) , factory , x , y ] ) ;
+7123: LD_ADDR_EXP 53
+7127: PUSH
+7128: LD_EXP 53
+7132: PPUSH
+7133: LD_VAR 0 1
+7137: PPUSH
+7138: CALL_OW 255
+7142: PUSH
+7143: LD_VAR 0 1
+7147: PUSH
+7148: LD_VAR 0 2
+7152: PUSH
+7153: LD_VAR 0 3
+7157: PUSH
+7158: EMPTY
+7159: LIST
+7160: LIST
+7161: LIST
+7162: LIST
+7163: PPUSH
+7164: CALL 3171 0 2
+7168: ST_TO_ADDR
+// Soviet_UpdateFactoryWaypoints ;
+7169: CALL 7236 0 0
+// exit ;
+7173: POP
+7174: POP
+7175: GO 7231
+// end ; end ;
+7177: GO 7016
+7179: POP
+7180: POP
+// soviet_factoryWaypoints := Join ( soviet_factoryWaypoints , [ GetSide ( factory ) , factory , x , y ] ) ;
+7181: LD_ADDR_EXP 53
+7185: PUSH
+7186: LD_EXP 53
+7190: PPUSH
+7191: LD_VAR 0 1
+7195: PPUSH
+7196: CALL_OW 255
+7200: PUSH
+7201: LD_VAR 0 1
+7205: PUSH
+7206: LD_VAR 0 2
+7210: PUSH
+7211: LD_VAR 0 3
+7215: PUSH
+7216: EMPTY
+7217: LIST
+7218: LIST
+7219: LIST
+7220: LIST
+7221: PPUSH
+7222: CALL 3171 0 2
+7226: ST_TO_ADDR
+// Soviet_UpdateFactoryWaypoints ;
+7227: CALL 7236 0 0
+// end ;
+7231: LD_VAR 0 4
+7235: RET
+// export function Soviet_UpdateFactoryWaypoints ( ) ; var i , list ; begin
+7236: LD_INT 0
+7238: PPUSH
+7239: PPUSH
+7240: PPUSH
+// ToLua ( resetFactoryWaypoint(); ) ;
+7241: LD_STRING resetFactoryWaypoint();
+7243: PPUSH
+7244: CALL_OW 559
+// if soviet_factoryWaypoints then
+7248: LD_EXP 53
+7252: IFFALSE 7373
+// begin list := soviet_factoryWaypoints ;
+7254: LD_ADDR_VAR 0 3
+7258: PUSH
+7259: LD_EXP 53
+7263: ST_TO_ADDR
+// for i := 1 to list do
+7264: LD_ADDR_VAR 0 2
+7268: PUSH
+7269: DOUBLE
+7270: LD_INT 1
+7272: DEC
+7273: ST_TO_ADDR
+7274: LD_VAR 0 3
+7278: PUSH
+7279: FOR_TO
+7280: IFFALSE 7371
+// ToLua ( setFactoryWaypointXY( & list [ i ] [ 1 ] & , & list [ i ] [ 2 ] & , & list [ i ] [ 3 ] & , & list [ i ] [ 4 ] & ) ) ;
+7282: LD_STRING setFactoryWaypointXY(
+7284: PUSH
+7285: LD_VAR 0 3
+7289: PUSH
+7290: LD_VAR 0 2
+7294: ARRAY
+7295: PUSH
+7296: LD_INT 1
+7298: ARRAY
+7299: STR
+7300: PUSH
+7301: LD_STRING ,
+7303: STR
+7304: PUSH
+7305: LD_VAR 0 3
+7309: PUSH
+7310: LD_VAR 0 2
+7314: ARRAY
+7315: PUSH
+7316: LD_INT 2
+7318: ARRAY
+7319: STR
+7320: PUSH
+7321: LD_STRING ,
+7323: STR
+7324: PUSH
+7325: LD_VAR 0 3
+7329: PUSH
+7330: LD_VAR 0 2
+7334: ARRAY
+7335: PUSH
+7336: LD_INT 3
+7338: ARRAY
+7339: STR
+7340: PUSH
+7341: LD_STRING ,
+7343: STR
+7344: PUSH
+7345: LD_VAR 0 3
+7349: PUSH
+7350: LD_VAR 0 2
+7354: ARRAY
+7355: PUSH
+7356: LD_INT 4
+7358: ARRAY
+7359: STR
+7360: PUSH
+7361: LD_STRING )
+7363: STR
+7364: PPUSH
+7365: CALL_OW 559
+7369: GO 7279
+7371: POP
+7372: POP
+// end ; end ;
+7373: LD_VAR 0 1
+7377: RET
+// every 0 0$1 trigger not soviet_initMiner do var i ;
+7378: LD_EXP 54
+7382: NOT
+7383: IFFALSE 7459
+7385: GO 7387
+7387: DISABLE
+7388: LD_INT 0
+7390: PPUSH
+// begin soviet_initMiner := true ;
+7391: LD_ADDR_EXP 54
+7395: PUSH
+7396: LD_INT 1
+7398: ST_TO_ADDR
+// soviet_minersList := [ ] ;
+7399: LD_ADDR_EXP 55
+7403: PUSH
+7404: EMPTY
+7405: ST_TO_ADDR
+// soviet_minerMinesList := [ ] ;
+7406: LD_ADDR_EXP 56
+7410: PUSH
+7411: EMPTY
+7412: ST_TO_ADDR
+// soviet_minesLimitPerVehicle := 10 ;
+7413: LD_ADDR_EXP 57
+7417: PUSH
+7418: LD_INT 10
+7420: ST_TO_ADDR
+// for i in FilterAllUnits ( [ f_weapon , ar_miner ] ) do
+7421: LD_ADDR_VAR 0 1
+7425: PUSH
+7426: LD_INT 34
+7428: PUSH
+7429: LD_EXP 10
+7433: PUSH
+7434: EMPTY
+7435: LIST
+7436: LIST
+7437: PPUSH
+7438: CALL_OW 69
+7442: PUSH
+7443: FOR_IN
+7444: IFFALSE 7457
+// Soviet_RegisterMiner ( i ) ;
+7446: LD_VAR 0 1
+7450: PPUSH
+7451: CALL 7462 0 1
+7455: GO 7443
+7457: POP
+7458: POP
+// end ;
+7459: PPOPN 1
+7461: END
+// export function Soviet_RegisterMiner ( unit ) ; begin
+7462: LD_INT 0
+7464: PPUSH
+// if not soviet_initMiner or unit in soviet_minersList then
+7465: LD_EXP 54
+7469: NOT
+7470: IFTRUE 7484
+7472: PUSH
+7473: LD_VAR 0 1
+7477: PUSH
+7478: LD_EXP 55
+7482: IN
+7483: OR
+7484: IFFALSE 7488
+// exit ;
+7486: GO 7543
+// soviet_minersList := Replace ( soviet_minersList , soviet_minersList + 1 , unit ) ;
+7488: LD_ADDR_EXP 55
+7492: PUSH
+7493: LD_EXP 55
+7497: PPUSH
+7498: LD_EXP 55
+7502: PUSH
+7503: LD_INT 1
+7505: PLUS
+7506: PPUSH
+7507: LD_VAR 0 1
+7511: PPUSH
+7512: CALL_OW 1
+7516: ST_TO_ADDR
+// soviet_minerMinesList := Replace ( soviet_minerMinesList , soviet_minerMinesList + 1 , [ ] ) ;
+7517: LD_ADDR_EXP 56
+7521: PUSH
+7522: LD_EXP 56
+7526: PPUSH
+7527: LD_EXP 56
+7531: PUSH
+7532: LD_INT 1
+7534: PLUS
+7535: PPUSH
+7536: EMPTY
+7537: PPUSH
+7538: CALL_OW 1
+7542: ST_TO_ADDR
+// end ;
+7543: LD_VAR 0 2
+7547: RET
+// every 0 0$1 trigger soviet_initMiner and ( Count ( soviet_minerMinesList ) or FilterAllUnits ( [ f_weapon , ar_miner ] ) ) do var i , j , side , tmp ;
+7548: LD_EXP 54
+7552: IFFALSE 7585
+7554: PUSH
+7555: LD_EXP 56
+7559: PPUSH
+7560: CALL 3149 0 1
+7564: IFTRUE 7584
+7566: PUSH
+7567: LD_INT 34
+7569: PUSH
+7570: LD_EXP 10
+7574: PUSH
+7575: EMPTY
+7576: LIST
+7577: LIST
+7578: PPUSH
+7579: CALL_OW 69
+7583: OR
+7584: AND
+7585: IFFALSE 8143
+7587: GO 7589
+7589: DISABLE
+7590: LD_INT 0
+7592: PPUSH
+7593: PPUSH
+7594: PPUSH
+7595: PPUSH
+// begin enable ;
+7596: ENABLE
+// for i in FilterAllUnits ( [ f_weapon , ar_miner ] ) do
+7597: LD_ADDR_VAR 0 1
+7601: PUSH
+7602: LD_INT 34
+7604: PUSH
+7605: LD_EXP 10
+7609: PUSH
+7610: EMPTY
+7611: LIST
+7612: LIST
+7613: PPUSH
+7614: CALL_OW 69
+7618: PUSH
+7619: FOR_IN
+7620: IFFALSE 7633
+// Soviet_RegisterMiner ( i ) ;
+7622: LD_VAR 0 1
+7626: PPUSH
+7627: CALL 7462 0 1
+7631: GO 7619
+7633: POP
+7634: POP
+// for i := soviet_minerMinesList downto 1 do
+7635: LD_ADDR_VAR 0 1
+7639: PUSH
+7640: DOUBLE
+7641: LD_EXP 56
+7645: INC
+7646: ST_TO_ADDR
+7647: LD_INT 1
+7649: PUSH
+7650: FOR_DOWNTO
+7651: IFFALSE 8141
+// begin side := GetSide ( soviet_minersList [ i ] ) ;
+7653: LD_ADDR_VAR 0 3
+7657: PUSH
+7658: LD_EXP 55
+7662: PUSH
+7663: LD_VAR 0 1
+7667: ARRAY
+7668: PPUSH
+7669: CALL_OW 255
+7673: ST_TO_ADDR
+// if IsLive ( soviet_minersList [ i ] ) and side in [ your_side , 9 ] then
+7674: LD_EXP 55
+7678: PUSH
+7679: LD_VAR 0 1
+7683: ARRAY
+7684: PPUSH
+7685: CALL_OW 300
+7689: IFFALSE 7710
+7691: PUSH
+7692: LD_VAR 0 3
+7696: PUSH
+7697: LD_OWVAR 2
+7701: PUSH
+7702: LD_INT 9
+7704: PUSH
+7705: EMPTY
+7706: LIST
+7707: LIST
+7708: IN
+7709: AND
+7710: IFFALSE 7743
+// SetUnitDisplayNumber ( soviet_minersList [ i ] , Count ( soviet_minerMinesList [ i ] ) ) ;
+7712: LD_EXP 55
+7716: PUSH
+7717: LD_VAR 0 1
+7721: ARRAY
+7722: PPUSH
+7723: LD_EXP 56
+7727: PUSH
+7728: LD_VAR 0 1
+7732: ARRAY
+7733: PPUSH
+7734: CALL 3149 0 1
+7738: PPUSH
+7739: CALL_OW 505
+// if not soviet_minerMinesList [ i ] then
+7743: LD_EXP 56
+7747: PUSH
+7748: LD_VAR 0 1
+7752: ARRAY
+7753: NOT
+7754: IFFALSE 7758
+// continue ;
+7756: GO 7650
+// for j := soviet_minerMinesList [ i ] downto 1 do
+7758: LD_ADDR_VAR 0 2
+7762: PUSH
+7763: DOUBLE
+7764: LD_EXP 56
+7768: PUSH
+7769: LD_VAR 0 1
+7773: ARRAY
+7774: INC
+7775: ST_TO_ADDR
+7776: LD_INT 1
+7778: PUSH
+7779: FOR_DOWNTO
+7780: IFFALSE 8137
+// begin if IsDead ( soviet_minersList [ i ] ) or not IsPlaced ( soviet_minersList [ i ] ) then
+7782: LD_EXP 55
+7786: PUSH
+7787: LD_VAR 0 1
+7791: ARRAY
+7792: PPUSH
+7793: CALL_OW 301
+7797: IFTRUE 7817
+7799: PUSH
+7800: LD_EXP 55
+7804: PUSH
+7805: LD_VAR 0 1
+7809: ARRAY
+7810: PPUSH
+7811: CALL_OW 305
+7815: NOT
+7816: OR
+7817: IFFALSE 7908
+// begin RemoveMineXY ( soviet_minerMinesList [ i ] [ j ] [ 1 ] , soviet_minerMinesList [ i ] [ j ] [ 2 ] ) ;
+7819: LD_EXP 56
+7823: PUSH
+7824: LD_VAR 0 1
+7828: ARRAY
+7829: PUSH
+7830: LD_VAR 0 2
+7834: ARRAY
+7835: PUSH
+7836: LD_INT 1
+7838: ARRAY
+7839: PPUSH
+7840: LD_EXP 56
+7844: PUSH
+7845: LD_VAR 0 1
+7849: ARRAY
+7850: PUSH
+7851: LD_VAR 0 2
+7855: ARRAY
+7856: PUSH
+7857: LD_INT 2
+7859: ARRAY
+7860: PPUSH
+7861: CALL_OW 612
+// soviet_minerMinesList := Replace ( soviet_minerMinesList , i , Delete ( soviet_minerMinesList [ i ] , j ) ) ;
+7865: LD_ADDR_EXP 56
+7869: PUSH
+7870: LD_EXP 56
+7874: PPUSH
+7875: LD_VAR 0 1
+7879: PPUSH
+7880: LD_EXP 56
+7884: PUSH
+7885: LD_VAR 0 1
+7889: ARRAY
+7890: PPUSH
+7891: LD_VAR 0 2
+7895: PPUSH
+7896: CALL_OW 3
+7900: PPUSH
+7901: CALL_OW 1
+7905: ST_TO_ADDR
+// continue ;
+7906: GO 7779
+// end ; tmp := HexInfo ( soviet_minerMinesList [ i ] [ j ] [ 1 ] , soviet_minerMinesList [ i ] [ j ] [ 2 ] ) ;
+7908: LD_ADDR_VAR 0 4
+7912: PUSH
+7913: LD_EXP 56
+7917: PUSH
+7918: LD_VAR 0 1
+7922: ARRAY
+7923: PUSH
+7924: LD_VAR 0 2
+7928: ARRAY
+7929: PUSH
+7930: LD_INT 1
+7932: ARRAY
+7933: PPUSH
+7934: LD_EXP 56
+7938: PUSH
+7939: LD_VAR 0 1
+7943: ARRAY
+7944: PUSH
+7945: LD_VAR 0 2
+7949: ARRAY
+7950: PUSH
+7951: LD_INT 2
+7953: ARRAY
+7954: PPUSH
+7955: CALL_OW 428
+7959: ST_TO_ADDR
+// if not tmp then
+7960: LD_VAR 0 4
+7964: NOT
+7965: IFFALSE 7969
+// continue ;
+7967: GO 7779
+// if tmp in FilterAllUnits ( [ f_enemy , side ] ) and MineAtPos ( soviet_minerMinesList [ i ] [ j ] [ 1 ] , soviet_minerMinesList [ i ] [ j ] [ 2 ] ) then
+7969: LD_VAR 0 4
+7973: PUSH
+7974: LD_INT 81
+7976: PUSH
+7977: LD_VAR 0 3
+7981: PUSH
+7982: EMPTY
+7983: LIST
+7984: LIST
+7985: PPUSH
+7986: CALL_OW 69
+7990: IN
+7991: IFFALSE 8041
+7993: PUSH
+7994: LD_EXP 56
+7998: PUSH
+7999: LD_VAR 0 1
+8003: ARRAY
+8004: PUSH
+8005: LD_VAR 0 2
+8009: ARRAY
+8010: PUSH
+8011: LD_INT 1
+8013: ARRAY
+8014: PPUSH
+8015: LD_EXP 56
+8019: PUSH
+8020: LD_VAR 0 1
+8024: ARRAY
+8025: PUSH
+8026: LD_VAR 0 2
+8030: ARRAY
+8031: PUSH
+8032: LD_INT 2
+8034: ARRAY
+8035: PPUSH
+8036: CALL_OW 458
+8040: AND
+8041: IFFALSE 8135
+// begin LaunchMineAtPos ( soviet_minerMinesList [ i ] [ j ] [ 1 ] , soviet_minerMinesList [ i ] [ j ] [ 2 ] , side ) ;
+8043: LD_EXP 56
+8047: PUSH
+8048: LD_VAR 0 1
+8052: ARRAY
+8053: PUSH
+8054: LD_VAR 0 2
+8058: ARRAY
+8059: PUSH
+8060: LD_INT 1
+8062: ARRAY
+8063: PPUSH
+8064: LD_EXP 56
+8068: PUSH
+8069: LD_VAR 0 1
+8073: ARRAY
+8074: PUSH
+8075: LD_VAR 0 2
+8079: ARRAY
+8080: PUSH
+8081: LD_INT 2
+8083: ARRAY
+8084: PPUSH
+8085: LD_VAR 0 3
+8089: PPUSH
+8090: CALL_OW 456
+// soviet_minerMinesList := Replace ( soviet_minerMinesList , i , Delete ( soviet_minerMinesList [ i ] , j ) ) ;
+8094: LD_ADDR_EXP 56
+8098: PUSH
+8099: LD_EXP 56
+8103: PPUSH
+8104: LD_VAR 0 1
+8108: PPUSH
+8109: LD_EXP 56
+8113: PUSH
+8114: LD_VAR 0 1
+8118: ARRAY
+8119: PPUSH
+8120: LD_VAR 0 2
+8124: PPUSH
+8125: CALL_OW 3
+8129: PPUSH
+8130: CALL_OW 1
+8134: ST_TO_ADDR
+// end ; end ;
+8135: GO 7779
+8137: POP
+8138: POP
+// end ;
+8139: GO 7650
+8141: POP
+8142: POP
+// end ;
+8143: PPOPN 4
+8145: END
+// export function Soviet_MinerPlaceMine ( unit , x , y ) ; var index , side , i ; begin
+8146: LD_INT 0
+8148: PPUSH
+8149: PPUSH
+8150: PPUSH
+8151: PPUSH
+// result := false ;
+8152: LD_ADDR_VAR 0 4
+8156: PUSH
+8157: LD_INT 0
+8159: ST_TO_ADDR
+// if GetWeapon ( unit ) <> ar_miner then
+8160: LD_VAR 0 1
+8164: PPUSH
+8165: CALL_OW 264
+8169: PUSH
+8170: LD_EXP 10
+8174: NONEQUAL
+8175: IFFALSE 8179
+// exit ;
+8177: GO 8579
+// Soviet_RegisterMiner ( unit ) ;
+8179: LD_VAR 0 1
+8183: PPUSH
+8184: CALL 7462 0 1
+// side := GetSide ( unit ) ;
+8188: LD_ADDR_VAR 0 6
+8192: PUSH
+8193: LD_VAR 0 1
+8197: PPUSH
+8198: CALL_OW 255
+8202: ST_TO_ADDR
+// index := SW_IndexOf ( soviet_minersList , unit ) ;
+8203: LD_ADDR_VAR 0 5
+8207: PUSH
+8208: LD_EXP 55
+8212: PPUSH
+8213: LD_VAR 0 1
+8217: PPUSH
+8218: CALL 3750 0 2
+8222: ST_TO_ADDR
+// if not index then
+8223: LD_VAR 0 5
+8227: NOT
+8228: IFFALSE 8232
+// exit ;
+8230: GO 8579
+// if soviet_minerMinesList [ index ] >= soviet_minesLimitPerVehicle then
+8232: LD_EXP 56
+8236: PUSH
+8237: LD_VAR 0 5
+8241: ARRAY
+8242: PUSH
+8243: LD_EXP 57
+8247: GREATEREQUAL
+8248: IFFALSE 8252
+// exit ;
+8250: GO 8579
+// ComMoveXY ( unit , x , y ) ;
+8252: LD_VAR 0 1
+8256: PPUSH
+8257: LD_VAR 0 2
+8261: PPUSH
+8262: LD_VAR 0 3
+8266: PPUSH
+8267: CALL_OW 111
+// repeat wait ( 0 0$1 ) ;
+8271: LD_INT 35
+8273: PPUSH
+8274: CALL_OW 67
+// if not SW_UnitGoingToXY ( unit , x , y ) and HasTask ( unit ) then
+8278: LD_VAR 0 1
+8282: PPUSH
+8283: LD_VAR 0 2
+8287: PPUSH
+8288: LD_VAR 0 3
+8292: PPUSH
+8293: CALL 3830 0 3
+8297: NOT
+8298: IFFALSE 8311
+8300: PUSH
+8301: LD_VAR 0 1
+8305: PPUSH
+8306: CALL_OW 314
+8310: AND
+8311: IFFALSE 8315
+// exit ;
+8313: GO 8579
+// until HexInfo ( x , y ) = unit and not HasTask ( unit ) ;
+8315: LD_VAR 0 2
+8319: PPUSH
+8320: LD_VAR 0 3
+8324: PPUSH
+8325: CALL_OW 428
+8329: PUSH
+8330: LD_VAR 0 1
+8334: EQUAL
+8335: IFFALSE 8349
+8337: PUSH
+8338: LD_VAR 0 1
+8342: PPUSH
+8343: CALL_OW 314
+8347: NOT
+8348: AND
+8349: IFFALSE 8271
+// if MineAtPos ( x , y ) then
+8351: LD_VAR 0 2
+8355: PPUSH
+8356: LD_VAR 0 3
+8360: PPUSH
+8361: CALL_OW 458
+8365: IFFALSE 8369
+// exit ;
+8367: GO 8579
+// if your_side = side then
+8369: LD_OWVAR 2
+8373: PUSH
+8374: LD_VAR 0 6
+8378: EQUAL
+8379: IFFALSE 8398
+// PlaySoundXY ( x , y , PlantMine ) ;
+8381: LD_VAR 0 2
+8385: PPUSH
+8386: LD_VAR 0 3
+8390: PPUSH
+8391: LD_STRING PlantMine
+8393: PPUSH
+8394: CALL_OW 366
+// repeat wait ( 1 ) ;
+8398: LD_INT 1
+8400: PPUSH
+8401: CALL_OW 67
+// until PlaceMine ( x , y , side , 0 ) ;
+8405: LD_VAR 0 2
+8409: PPUSH
+8410: LD_VAR 0 3
+8414: PPUSH
+8415: LD_VAR 0 6
+8419: PPUSH
+8420: LD_INT 0
+8422: PPUSH
+8423: CALL_OW 454
+8427: IFFALSE 8398
+// if MineAtPos ( x , y ) then
+8429: LD_VAR 0 2
+8433: PPUSH
+8434: LD_VAR 0 3
+8438: PPUSH
+8439: CALL_OW 458
+8443: IFFALSE 8571
+// begin for i in soviet_minerMinesList [ index ] do
+8445: LD_ADDR_VAR 0 7
+8449: PUSH
+8450: LD_EXP 56
+8454: PUSH
+8455: LD_VAR 0 5
+8459: ARRAY
+8460: PUSH
+8461: FOR_IN
+8462: IFFALSE 8504
+// if i [ 1 ] = x and i [ 2 ] = y then
+8464: LD_VAR 0 7
+8468: PUSH
+8469: LD_INT 1
+8471: ARRAY
+8472: PUSH
+8473: LD_VAR 0 2
+8477: EQUAL
+8478: IFFALSE 8496
+8480: PUSH
+8481: LD_VAR 0 7
+8485: PUSH
+8486: LD_INT 2
+8488: ARRAY
+8489: PUSH
+8490: LD_VAR 0 3
+8494: EQUAL
+8495: AND
+8496: IFFALSE 8502
+// exit ;
+8498: POP
+8499: POP
+8500: GO 8579
+8502: GO 8461
+8504: POP
+8505: POP
+// soviet_minerMinesList := Replace ( soviet_minerMinesList , index , Replace ( soviet_minerMinesList [ index ] , soviet_minerMinesList [ index ] + 1 , [ x , y ] ) ) ;
+8506: LD_ADDR_EXP 56
+8510: PUSH
+8511: LD_EXP 56
+8515: PPUSH
+8516: LD_VAR 0 5
+8520: PPUSH
+8521: LD_EXP 56
+8525: PUSH
+8526: LD_VAR 0 5
+8530: ARRAY
+8531: PPUSH
+8532: LD_EXP 56
+8536: PUSH
+8537: LD_VAR 0 5
+8541: ARRAY
+8542: PUSH
+8543: LD_INT 1
+8545: PLUS
+8546: PPUSH
+8547: LD_VAR 0 2
+8551: PUSH
+8552: LD_VAR 0 3
+8556: PUSH
+8557: EMPTY
+8558: LIST
+8559: LIST
+8560: PPUSH
+8561: CALL_OW 1
+8565: PPUSH
+8566: CALL_OW 1
+8570: ST_TO_ADDR
+// end ; result := true ;
+8571: LD_ADDR_VAR 0 4
+8575: PUSH
+8576: LD_INT 1
+8578: ST_TO_ADDR
+// end ;
+8579: LD_VAR 0 4
+8583: RET
+// export function Soviet_MinerDetonateMine ( unit , x , y ) ; var i , index ; begin
+8584: LD_INT 0
+8586: PPUSH
+8587: PPUSH
+8588: PPUSH
+// index := SW_IndexOf ( soviet_minersList , unit ) ;
+8589: LD_ADDR_VAR 0 6
+8593: PUSH
+8594: LD_EXP 55
+8598: PPUSH
+8599: LD_VAR 0 1
+8603: PPUSH
+8604: CALL 3750 0 2
+8608: ST_TO_ADDR
+// if not index then
+8609: LD_VAR 0 6
+8613: NOT
+8614: IFFALSE 8618
+// exit ;
+8616: GO 8805
+// for i := soviet_minerMinesList [ index ] downto 1 do
+8618: LD_ADDR_VAR 0 5
+8622: PUSH
+8623: DOUBLE
+8624: LD_EXP 56
+8628: PUSH
+8629: LD_VAR 0 6
+8633: ARRAY
+8634: INC
+8635: ST_TO_ADDR
+8636: LD_INT 1
+8638: PUSH
+8639: FOR_DOWNTO
+8640: IFFALSE 8803
+// if GetDistXY ( soviet_minerMinesList [ index ] [ i ] [ 1 ] , soviet_minerMinesList [ index ] [ i ] [ 2 ] , x , y ) < 6 then
+8642: LD_EXP 56
+8646: PUSH
+8647: LD_VAR 0 6
+8651: ARRAY
+8652: PUSH
+8653: LD_VAR 0 5
+8657: ARRAY
+8658: PUSH
+8659: LD_INT 1
+8661: ARRAY
+8662: PPUSH
+8663: LD_EXP 56
+8667: PUSH
+8668: LD_VAR 0 6
+8672: ARRAY
+8673: PUSH
+8674: LD_VAR 0 5
+8678: ARRAY
+8679: PUSH
+8680: LD_INT 2
+8682: ARRAY
+8683: PPUSH
+8684: LD_VAR 0 2
+8688: PPUSH
+8689: LD_VAR 0 3
+8693: PPUSH
+8694: CALL_OW 298
+8698: PUSH
+8699: LD_INT 6
+8701: LESS
+8702: IFFALSE 8801
+// begin LaunchMineAtPos ( soviet_minerMinesList [ index ] [ i ] [ 1 ] , soviet_minerMinesList [ index ] [ i ] [ 2 ] , GetSide ( unit ) ) ;
+8704: LD_EXP 56
+8708: PUSH
+8709: LD_VAR 0 6
+8713: ARRAY
+8714: PUSH
+8715: LD_VAR 0 5
+8719: ARRAY
+8720: PUSH
+8721: LD_INT 1
+8723: ARRAY
+8724: PPUSH
+8725: LD_EXP 56
+8729: PUSH
+8730: LD_VAR 0 6
+8734: ARRAY
+8735: PUSH
+8736: LD_VAR 0 5
+8740: ARRAY
+8741: PUSH
+8742: LD_INT 2
+8744: ARRAY
+8745: PPUSH
+8746: LD_VAR 0 1
+8750: PPUSH
+8751: CALL_OW 255
+8755: PPUSH
+8756: CALL_OW 456
+// soviet_minerMinesList := Replace ( soviet_minerMinesList , index , Delete ( soviet_minerMinesList [ index ] , i ) ) ;
+8760: LD_ADDR_EXP 56
+8764: PUSH
+8765: LD_EXP 56
+8769: PPUSH
+8770: LD_VAR 0 6
+8774: PPUSH
+8775: LD_EXP 56
+8779: PUSH
+8780: LD_VAR 0 6
+8784: ARRAY
+8785: PPUSH
+8786: LD_VAR 0 5
+8790: PPUSH
+8791: CALL_OW 3
+8795: PPUSH
+8796: CALL_OW 1
+8800: ST_TO_ADDR
+// end ;
+8801: GO 8639
+8803: POP
+8804: POP
+// end ;
+8805: LD_VAR 0 4
+8809: RET
+// export function Soviet_MinerCreateMinefield ( unit , x , y ) ; var i , index , tmp , minesFreeAmount , _x , _y , _d , _r , tries ; begin
+8810: LD_INT 0
+8812: PPUSH
+8813: PPUSH
+8814: PPUSH
+8815: PPUSH
+8816: PPUSH
+8817: PPUSH
+8818: PPUSH
+8819: PPUSH
+8820: PPUSH
+8821: PPUSH
+// if GetWeapon ( unit ) <> ar_miner then
+8822: LD_VAR 0 1
+8826: PPUSH
+8827: CALL_OW 264
+8831: PUSH
+8832: LD_EXP 10
+8836: NONEQUAL
+8837: IFFALSE 8841
+// exit ;
+8839: GO 9203
+// Soviet_RegisterMiner ( unit ) ;
+8841: LD_VAR 0 1
+8845: PPUSH
+8846: CALL 7462 0 1
+// index := SW_IndexOf ( soviet_minersList , unit ) ;
+8850: LD_ADDR_VAR 0 6
+8854: PUSH
+8855: LD_EXP 55
+8859: PPUSH
+8860: LD_VAR 0 1
+8864: PPUSH
+8865: CALL 3750 0 2
+8869: ST_TO_ADDR
+// if not index then
+8870: LD_VAR 0 6
+8874: NOT
+8875: IFFALSE 8879
+// exit ;
+8877: GO 9203
+// minesFreeAmount := soviet_minesLimitPerVehicle - soviet_minerMinesList [ index ] ;
+8879: LD_ADDR_VAR 0 8
+8883: PUSH
+8884: LD_EXP 57
+8888: PUSH
+8889: LD_EXP 56
+8893: PUSH
+8894: LD_VAR 0 6
+8898: ARRAY
+8899: MINUS
+8900: ST_TO_ADDR
+// if minesFreeAmount <= 0 then
+8901: LD_VAR 0 8
+8905: PUSH
+8906: LD_INT 0
+8908: LESSEQUAL
+8909: IFFALSE 8913
+// exit ;
+8911: GO 9203
+// tmp := [ ] ;
+8913: LD_ADDR_VAR 0 7
+8917: PUSH
+8918: EMPTY
+8919: ST_TO_ADDR
+// tries := 0 ;
+8920: LD_ADDR_VAR 0 13
+8924: PUSH
+8925: LD_INT 0
+8927: ST_TO_ADDR
+// while Count ( tmp ) < minesFreeAmount and tries < 100 do
+8928: LD_VAR 0 7
+8932: PPUSH
+8933: CALL 3149 0 1
+8937: PUSH
+8938: LD_VAR 0 8
+8942: LESS
+8943: IFFALSE 8955
+8945: PUSH
+8946: LD_VAR 0 13
+8950: PUSH
+8951: LD_INT 100
+8953: LESS
+8954: AND
+8955: IFFALSE 9152
+// begin tries := tries + 1 ;
+8957: LD_ADDR_VAR 0 13
+8961: PUSH
+8962: LD_VAR 0 13
+8966: PUSH
+8967: LD_INT 1
+8969: PLUS
+8970: ST_TO_ADDR
+// _d := rand ( 0 , 5 ) ;
+8971: LD_ADDR_VAR 0 11
+8975: PUSH
+8976: LD_INT 0
+8978: PPUSH
+8979: LD_INT 5
+8981: PPUSH
+8982: CALL_OW 12
+8986: ST_TO_ADDR
+// _r := rand ( 2 , 6 ) ;
+8987: LD_ADDR_VAR 0 12
+8991: PUSH
+8992: LD_INT 2
+8994: PPUSH
+8995: LD_INT 6
+8997: PPUSH
+8998: CALL_OW 12
+9002: ST_TO_ADDR
+// _x := ShiftX ( x , _d , _r ) ;
+9003: LD_ADDR_VAR 0 9
+9007: PUSH
+9008: LD_VAR 0 2
+9012: PPUSH
+9013: LD_VAR 0 11
+9017: PPUSH
+9018: LD_VAR 0 12
+9022: PPUSH
+9023: CALL_OW 272
+9027: ST_TO_ADDR
+// _y := ShiftY ( y , _d , _r ) ;
+9028: LD_ADDR_VAR 0 10
+9032: PUSH
+9033: LD_VAR 0 3
+9037: PPUSH
+9038: LD_VAR 0 11
+9042: PPUSH
+9043: LD_VAR 0 12
+9047: PPUSH
+9048: CALL_OW 273
+9052: ST_TO_ADDR
+// if ValidHex ( _x , _y ) and not [ _x , _y ] in tmp and not MineAtPos ( _x , _y ) then
+9053: LD_VAR 0 9
+9057: PPUSH
+9058: LD_VAR 0 10
+9062: PPUSH
+9063: CALL_OW 488
+9067: IFFALSE 9091
+9069: PUSH
+9070: LD_VAR 0 9
+9074: PUSH
+9075: LD_VAR 0 10
+9079: PUSH
+9080: EMPTY
+9081: LIST
+9082: LIST
+9083: PUSH
+9084: LD_VAR 0 7
+9088: IN
+9089: NOT
+9090: AND
+9091: IFFALSE 9110
+9093: PUSH
+9094: LD_VAR 0 9
+9098: PPUSH
+9099: LD_VAR 0 10
+9103: PPUSH
+9104: CALL_OW 458
+9108: NOT
+9109: AND
+9110: IFFALSE 9150
+// tmp := Replace ( tmp , tmp + 1 , [ _x , _y ] ) ;
+9112: LD_ADDR_VAR 0 7
+9116: PUSH
+9117: LD_VAR 0 7
+9121: PPUSH
+9122: LD_VAR 0 7
+9126: PUSH
+9127: LD_INT 1
+9129: PLUS
+9130: PPUSH
+9131: LD_VAR 0 9
+9135: PUSH
+9136: LD_VAR 0 10
+9140: PUSH
+9141: EMPTY
+9142: LIST
+9143: LIST
+9144: PPUSH
+9145: CALL_OW 1
+9149: ST_TO_ADDR
+// end ;
+9150: GO 8928
+// for i in tmp do
+9152: LD_ADDR_VAR 0 5
+9156: PUSH
+9157: LD_VAR 0 7
+9161: PUSH
+9162: FOR_IN
+9163: IFFALSE 9201
+// if not Soviet_MinerPlaceMine ( unit , i [ 1 ] , i [ 2 ] ) then
+9165: LD_VAR 0 1
+9169: PPUSH
+9170: LD_VAR 0 5
+9174: PUSH
+9175: LD_INT 1
+9177: ARRAY
+9178: PPUSH
+9179: LD_VAR 0 5
+9183: PUSH
+9184: LD_INT 2
+9186: ARRAY
+9187: PPUSH
+9188: CALL 8146 0 3
+9192: NOT
+9193: IFFALSE 9199
+// exit ;
+9195: POP
+9196: POP
+9197: GO 9203
+9199: GO 9162
+9201: POP
+9202: POP
+// end ;
+9203: LD_VAR 0 4
+9207: RET
+// export function Soviet_ComBinocular ( unit , x , y ) ; var dist , side , dir , viewRange , _x , _y , _d , p ; begin
+9208: LD_INT 0
+9210: PPUSH
+9211: PPUSH
+9212: PPUSH
+9213: PPUSH
+9214: PPUSH
+9215: PPUSH
+9216: PPUSH
+9217: PPUSH
+9218: PPUSH
+// if GetClass ( unit ) <> class_sniper then
+9219: LD_VAR 0 1
+9223: PPUSH
+9224: CALL_OW 257
+9228: PUSH
+9229: LD_INT 5
+9231: NONEQUAL
+9232: IFFALSE 9236
+// exit ;
+9234: GO 9719
+// dist := 8 ;
+9236: LD_ADDR_VAR 0 5
+9240: PUSH
+9241: LD_INT 8
+9243: ST_TO_ADDR
+// viewRange := 12 ;
+9244: LD_ADDR_VAR 0 8
+9248: PUSH
+9249: LD_INT 12
+9251: ST_TO_ADDR
+// side := GetSide ( unit ) ;
+9252: LD_ADDR_VAR 0 6
+9256: PUSH
+9257: LD_VAR 0 1
+9261: PPUSH
+9262: CALL_OW 255
+9266: ST_TO_ADDR
+// if GetTech ( tech_opto2 , side ) = state_researched then
+9267: LD_INT 61
+9269: PPUSH
+9270: LD_VAR 0 6
+9274: PPUSH
+9275: CALL_OW 321
+9279: PUSH
+9280: LD_INT 2
+9282: EQUAL
+9283: IFFALSE 9293
+// viewRange := 16 ;
+9285: LD_ADDR_VAR 0 8
+9289: PUSH
+9290: LD_INT 16
+9292: ST_TO_ADDR
+// if GetDistUnitXY ( unit , x , y ) > dist then
+9293: LD_VAR 0 1
+9297: PPUSH
+9298: LD_VAR 0 2
+9302: PPUSH
+9303: LD_VAR 0 3
+9307: PPUSH
+9308: CALL_OW 297
+9312: PUSH
+9313: LD_VAR 0 5
+9317: GREATER
+9318: IFFALSE 9397
+// begin ComMoveXY ( unit , x , y ) ;
+9320: LD_VAR 0 1
+9324: PPUSH
+9325: LD_VAR 0 2
+9329: PPUSH
+9330: LD_VAR 0 3
+9334: PPUSH
+9335: CALL_OW 111
+// repeat wait ( 0 0$1 ) ;
+9339: LD_INT 35
+9341: PPUSH
+9342: CALL_OW 67
+// if not SW_UnitGoingToXY ( unit , x , y ) then
+9346: LD_VAR 0 1
+9350: PPUSH
+9351: LD_VAR 0 2
+9355: PPUSH
+9356: LD_VAR 0 3
+9360: PPUSH
+9361: CALL 3830 0 3
+9365: NOT
+9366: IFFALSE 9370
+// exit ;
+9368: GO 9719
+// until GetDistUnitXY ( unit , x , y ) < dist ;
+9370: LD_VAR 0 1
+9374: PPUSH
+9375: LD_VAR 0 2
+9379: PPUSH
+9380: LD_VAR 0 3
+9384: PPUSH
+9385: CALL_OW 297
+9389: PUSH
+9390: LD_VAR 0 5
+9394: LESS
+9395: IFFALSE 9339
+// end ; ComTurnXY ( unit , x , y ) ;
+9397: LD_VAR 0 1
+9401: PPUSH
+9402: LD_VAR 0 2
+9406: PPUSH
+9407: LD_VAR 0 3
+9411: PPUSH
+9412: CALL_OW 118
+// repeat if Multiplayer then
+9416: LD_OWVAR 4
+9420: IFFALSE 9431
+// wait ( 35 ) else
+9422: LD_INT 35
+9424: PPUSH
+9425: CALL_OW 67
+9429: GO 9438
+// wait ( 5 ) ;
+9431: LD_INT 5
+9433: PPUSH
+9434: CALL_OW 67
+// _d := GetDir ( unit ) ;
+9438: LD_ADDR_VAR 0 11
+9442: PUSH
+9443: LD_VAR 0 1
+9447: PPUSH
+9448: CALL_OW 254
+9452: ST_TO_ADDR
+// dir := SW_GetDirFromHex ( GetX ( unit ) , GetY ( unit ) , x , y ) ;
+9453: LD_ADDR_VAR 0 7
+9457: PUSH
+9458: LD_VAR 0 1
+9462: PPUSH
+9463: CALL_OW 250
+9467: PPUSH
+9468: LD_VAR 0 1
+9472: PPUSH
+9473: CALL_OW 251
+9477: PPUSH
+9478: LD_VAR 0 2
+9482: PPUSH
+9483: LD_VAR 0 3
+9487: PPUSH
+9488: CALL 4231 0 4
+9492: ST_TO_ADDR
+// until dir = _d or not IsOk ( unit ) ;
+9493: LD_VAR 0 7
+9497: PUSH
+9498: LD_VAR 0 11
+9502: EQUAL
+9503: IFTRUE 9517
+9505: PUSH
+9506: LD_VAR 0 1
+9510: PPUSH
+9511: CALL_OW 302
+9515: NOT
+9516: OR
+9517: IFFALSE 9416
+// _x := ShiftX ( GetX ( unit ) , dir , dist ) ;
+9519: LD_ADDR_VAR 0 9
+9523: PUSH
+9524: LD_VAR 0 1
+9528: PPUSH
+9529: CALL_OW 250
+9533: PPUSH
+9534: LD_VAR 0 7
+9538: PPUSH
+9539: LD_VAR 0 5
+9543: PPUSH
+9544: CALL_OW 272
+9548: ST_TO_ADDR
+// _y := ShiftY ( GetY ( unit ) , dir , dist ) ;
+9549: LD_ADDR_VAR 0 10
+9553: PUSH
+9554: LD_VAR 0 1
+9558: PPUSH
+9559: CALL_OW 251
+9563: PPUSH
+9564: LD_VAR 0 7
+9568: PPUSH
+9569: LD_VAR 0 5
+9573: PPUSH
+9574: CALL_OW 273
+9578: ST_TO_ADDR
+// if not ValidHex ( _x , _y ) then
+9579: LD_VAR 0 9
+9583: PPUSH
+9584: LD_VAR 0 10
+9588: PPUSH
+9589: CALL_OW 488
+9593: NOT
+9594: IFFALSE 9598
+// exit ;
+9596: GO 9719
+// ComAnimCustom ( unit , 1 ) ;
+9598: LD_VAR 0 1
+9602: PPUSH
+9603: LD_INT 1
+9605: PPUSH
+9606: CALL_OW 592
+// p := 0 ;
+9610: LD_ADDR_VAR 0 12
+9614: PUSH
+9615: LD_INT 0
+9617: ST_TO_ADDR
+// PlaceSeeing ( _x , _y , side , viewRange ) ;
+9618: LD_VAR 0 9
+9622: PPUSH
+9623: LD_VAR 0 10
+9627: PPUSH
+9628: LD_VAR 0 6
+9632: PPUSH
+9633: LD_VAR 0 8
+9637: PPUSH
+9638: CALL_OW 330
+// repeat wait ( 0 0$1 ) ;
+9642: LD_INT 35
+9644: PPUSH
+9645: CALL_OW 67
+// p := p + 1 ;
+9649: LD_ADDR_VAR 0 12
+9653: PUSH
+9654: LD_VAR 0 12
+9658: PUSH
+9659: LD_INT 1
+9661: PLUS
+9662: ST_TO_ADDR
+// until p = 3 or not IsOk ( unit ) or IsDead ( unit ) ;
+9663: LD_VAR 0 12
+9667: PUSH
+9668: LD_INT 3
+9670: EQUAL
+9671: IFTRUE 9685
+9673: PUSH
+9674: LD_VAR 0 1
+9678: PPUSH
+9679: CALL_OW 302
+9683: NOT
+9684: OR
+9685: IFTRUE 9698
+9687: PUSH
+9688: LD_VAR 0 1
+9692: PPUSH
+9693: CALL_OW 301
+9697: OR
+9698: IFFALSE 9642
+// RemoveSeeing ( _x , _y , side ) ;
+9700: LD_VAR 0 9
+9704: PPUSH
+9705: LD_VAR 0 10
+9709: PPUSH
+9710: LD_VAR 0 6
+9714: PPUSH
+9715: CALL_OW 331
+// end ;
+9719: LD_VAR 0 4
+9723: RET
+// function Soviet_RevealMinesAround ( unit ) ; var side , i ; begin
+9724: LD_INT 0
+9726: PPUSH
+9727: PPUSH
+9728: PPUSH
+// if not unit then
+9729: LD_VAR 0 1
+9733: NOT
+9734: IFFALSE 9738
+// exit ;
+9736: GO 9820
+// side := GetSide ( unit ) ;
+9738: LD_ADDR_VAR 0 3
+9742: PUSH
+9743: LD_VAR 0 1
+9747: PPUSH
+9748: CALL_OW 255
+9752: ST_TO_ADDR
+// for i in SW_MineHexesInRange ( GetX ( unit ) , GetY ( unit ) , 8 ) do
+9753: LD_ADDR_VAR 0 4
+9757: PUSH
+9758: LD_VAR 0 1
+9762: PPUSH
+9763: CALL_OW 250
+9767: PPUSH
+9768: LD_VAR 0 1
+9772: PPUSH
+9773: CALL_OW 251
+9777: PPUSH
+9778: LD_INT 8
+9780: PPUSH
+9781: CALL 9825 0 3
+9785: PUSH
+9786: FOR_IN
+9787: IFFALSE 9818
+// ViewMineAtPos ( i [ 1 ] , i [ 2 ] , side ) ;
+9789: LD_VAR 0 4
+9793: PUSH
+9794: LD_INT 1
+9796: ARRAY
+9797: PPUSH
+9798: LD_VAR 0 4
+9802: PUSH
+9803: LD_INT 2
+9805: ARRAY
+9806: PPUSH
+9807: LD_VAR 0 3
+9811: PPUSH
+9812: CALL_OW 457
+9816: GO 9786
+9818: POP
+9819: POP
+// end ;
+9820: LD_VAR 0 2
+9824: RET
+// function SW_MineHexesInRange ( x , y , r ) ; var min_x , min_y , max_x , max_y , _x , _y ; begin
+9825: LD_INT 0
+9827: PPUSH
+9828: PPUSH
+9829: PPUSH
+9830: PPUSH
+9831: PPUSH
+9832: PPUSH
+9833: PPUSH
+// result := [ ] ;
+9834: LD_ADDR_VAR 0 4
+9838: PUSH
+9839: EMPTY
+9840: ST_TO_ADDR
+// min_x := x - r ;
+9841: LD_ADDR_VAR 0 5
+9845: PUSH
+9846: LD_VAR 0 1
+9850: PUSH
+9851: LD_VAR 0 3
+9855: MINUS
+9856: ST_TO_ADDR
+// min_y := y - r ;
+9857: LD_ADDR_VAR 0 6
+9861: PUSH
+9862: LD_VAR 0 2
+9866: PUSH
+9867: LD_VAR 0 3
+9871: MINUS
+9872: ST_TO_ADDR
+// if min_x < 0 then
+9873: LD_VAR 0 5
+9877: PUSH
+9878: LD_INT 0
+9880: LESS
+9881: IFFALSE 9891
+// min_x := 0 ;
+9883: LD_ADDR_VAR 0 5
+9887: PUSH
+9888: LD_INT 0
+9890: ST_TO_ADDR
+// if min_y < 0 then
+9891: LD_VAR 0 6
+9895: PUSH
+9896: LD_INT 0
+9898: LESS
+9899: IFFALSE 9909
+// min_y := 0 ;
+9901: LD_ADDR_VAR 0 6
+9905: PUSH
+9906: LD_INT 0
+9908: ST_TO_ADDR
+// max_x := x + r ;
+9909: LD_ADDR_VAR 0 7
+9913: PUSH
+9914: LD_VAR 0 1
+9918: PUSH
+9919: LD_VAR 0 3
+9923: PLUS
+9924: ST_TO_ADDR
+// max_y := y + r ;
+9925: LD_ADDR_VAR 0 8
+9929: PUSH
+9930: LD_VAR 0 2
+9934: PUSH
+9935: LD_VAR 0 3
+9939: PLUS
+9940: ST_TO_ADDR
+// for _x := min_x to max_x do
+9941: LD_ADDR_VAR 0 9
+9945: PUSH
+9946: DOUBLE
+9947: LD_VAR 0 5
+9951: DEC
+9952: ST_TO_ADDR
+9953: LD_VAR 0 7
+9957: PUSH
+9958: FOR_TO
+9959: IFFALSE 10057
+// for _y := min_y to max_y do
+9961: LD_ADDR_VAR 0 10
+9965: PUSH
+9966: DOUBLE
+9967: LD_VAR 0 6
+9971: DEC
+9972: ST_TO_ADDR
+9973: LD_VAR 0 8
+9977: PUSH
+9978: FOR_TO
+9979: IFFALSE 10053
+// if ValidHex ( _x , _y ) then
+9981: LD_VAR 0 9
+9985: PPUSH
+9986: LD_VAR 0 10
+9990: PPUSH
+9991: CALL_OW 488
+9995: IFFALSE 10051
+// if MineAtPos ( _x , _y ) then
+9997: LD_VAR 0 9
+10001: PPUSH
+10002: LD_VAR 0 10
+10006: PPUSH
+10007: CALL_OW 458
+10011: IFFALSE 10051
+// result := Insert ( result , result + 1 , [ _x , _y ] ) ;
+10013: LD_ADDR_VAR 0 4
+10017: PUSH
+10018: LD_VAR 0 4
+10022: PPUSH
+10023: LD_VAR 0 4
+10027: PUSH
+10028: LD_INT 1
+10030: PLUS
+10031: PPUSH
+10032: LD_VAR 0 9
+10036: PUSH
+10037: LD_VAR 0 10
+10041: PUSH
+10042: EMPTY
+10043: LIST
+10044: LIST
+10045: PPUSH
+10046: CALL_OW 2
+10050: ST_TO_ADDR
+10051: GO 9978
+10053: POP
+10054: POP
+10055: GO 9958
+10057: POP
+10058: POP
+// end ;
+10059: LD_VAR 0 4
+10063: RET
+// export function Soviet_DetectMine ( units ) ; var i , scaners , timer ; begin
+10064: LD_INT 0
+10066: PPUSH
+10067: PPUSH
+10068: PPUSH
+10069: PPUSH
+// if not units then
+10070: LD_VAR 0 1
+10074: NOT
+10075: IFFALSE 10079
+// exit ;
+10077: GO 10503
+// scaners := [ ] ;
+10079: LD_ADDR_VAR 0 4
+10083: PUSH
+10084: EMPTY
+10085: ST_TO_ADDR
+// for i in units do
+10086: LD_ADDR_VAR 0 3
+10090: PUSH
+10091: LD_VAR 0 1
+10095: PUSH
+10096: FOR_IN
+10097: IFFALSE 10234
+// begin if GetWeapon ( i ) <> us_radar or not IsOk ( i ) or GetTag ( i ) = 502 then
+10099: LD_VAR 0 3
+10103: PPUSH
+10104: CALL_OW 264
+10108: PUSH
+10109: LD_INT 11
+10111: NONEQUAL
+10112: IFTRUE 10126
+10114: PUSH
+10115: LD_VAR 0 3
+10119: PPUSH
+10120: CALL_OW 302
+10124: NOT
+10125: OR
+10126: IFTRUE 10143
+10128: PUSH
+10129: LD_VAR 0 3
+10133: PPUSH
+10134: CALL_OW 110
+10138: PUSH
+10139: LD_INT 502
+10141: EQUAL
+10142: OR
+10143: IFFALSE 10147
+// continue ;
+10145: GO 10096
+// ComStop ( i ) ;
+10147: LD_VAR 0 3
+10151: PPUSH
+10152: CALL_OW 141
+// if GetSide ( i ) = your_side then
+10156: LD_VAR 0 3
+10160: PPUSH
+10161: CALL_OW 255
+10165: PUSH
+10166: LD_OWVAR 2
+10170: EQUAL
+10171: IFFALSE 10200
+// PlaySoundXY ( GetX ( i ) , GetY ( i ) , mineDetector ) ;
+10173: LD_VAR 0 3
+10177: PPUSH
+10178: CALL_OW 250
+10182: PPUSH
+10183: LD_VAR 0 3
+10187: PPUSH
+10188: CALL_OW 251
+10192: PPUSH
+10193: LD_STRING mineDetector
+10195: PPUSH
+10196: CALL_OW 366
+// scaners := Join ( scaners , i ) ;
+10200: LD_ADDR_VAR 0 4
+10204: PUSH
+10205: LD_VAR 0 4
+10209: PPUSH
+10210: LD_VAR 0 3
+10214: PPUSH
+10215: CALL 3171 0 2
+10219: ST_TO_ADDR
+// SetTag ( i , 502 ) ;
+10220: LD_VAR 0 3
+10224: PPUSH
+10225: LD_INT 502
+10227: PPUSH
+10228: CALL_OW 109
+// end ;
+10232: GO 10096
+10234: POP
+10235: POP
+// if not scaners then
+10236: LD_VAR 0 4
+10240: NOT
+10241: IFFALSE 10245
+// exit ;
+10243: GO 10503
+// wait ( 3 ) ;
+10245: LD_INT 3
+10247: PPUSH
+10248: CALL_OW 67
+// timer := 6 ;
+10252: LD_ADDR_VAR 0 5
+10256: PUSH
+10257: LD_INT 6
+10259: ST_TO_ADDR
+// repeat for i in scaners do
+10260: LD_ADDR_VAR 0 3
+10264: PUSH
+10265: LD_VAR 0 4
+10269: PUSH
+10270: FOR_IN
+10271: IFFALSE 10411
+// begin if not IsOk ( i ) or HasTask ( i ) or ( GetControl ( i ) = control_manual and not IsDrivenBy ( i ) ) then
+10273: LD_VAR 0 3
+10277: PPUSH
+10278: CALL_OW 302
+10282: NOT
+10283: IFTRUE 10296
+10285: PUSH
+10286: LD_VAR 0 3
+10290: PPUSH
+10291: CALL_OW 314
+10295: OR
+10296: IFTRUE 10327
+10298: PUSH
+10299: LD_VAR 0 3
+10303: PPUSH
+10304: CALL_OW 263
+10308: PUSH
+10309: LD_INT 1
+10311: EQUAL
+10312: IFFALSE 10326
+10314: PUSH
+10315: LD_VAR 0 3
+10319: PPUSH
+10320: CALL_OW 311
+10324: NOT
+10325: AND
+10326: OR
+10327: IFFALSE 10371
+// begin SetUnitDisplayNumber ( i , 0 ) ;
+10329: LD_VAR 0 3
+10333: PPUSH
+10334: LD_INT 0
+10336: PPUSH
+10337: CALL_OW 505
+// SetTag ( i , 0 ) ;
+10341: LD_VAR 0 3
+10345: PPUSH
+10346: LD_INT 0
+10348: PPUSH
+10349: CALL_OW 109
+// scaners := scaners diff i ;
+10353: LD_ADDR_VAR 0 4
+10357: PUSH
+10358: LD_VAR 0 4
+10362: PUSH
+10363: LD_VAR 0 3
+10367: DIFF
+10368: ST_TO_ADDR
+// continue ;
+10369: GO 10270
+// end ; if GetSide ( i ) in [ your_side , 9 ] then
+10371: LD_VAR 0 3
+10375: PPUSH
+10376: CALL_OW 255
+10380: PUSH
+10381: LD_OWVAR 2
+10385: PUSH
+10386: LD_INT 9
+10388: PUSH
+10389: EMPTY
+10390: LIST
+10391: LIST
+10392: IN
+10393: IFFALSE 10409
+// SetUnitDisplayNumber ( i , timer ) ;
+10395: LD_VAR 0 3
+10399: PPUSH
+10400: LD_VAR 0 5
+10404: PPUSH
+10405: CALL_OW 505
+// end ;
+10409: GO 10270
+10411: POP
+10412: POP
+// if not scaners then
+10413: LD_VAR 0 4
+10417: NOT
+10418: IFFALSE 10422
+// exit ;
+10420: GO 10503
+// timer := timer - 1 ;
+10422: LD_ADDR_VAR 0 5
+10426: PUSH
+10427: LD_VAR 0 5
+10431: PUSH
+10432: LD_INT 1
+10434: MINUS
+10435: ST_TO_ADDR
+// wait ( 0 0$1 ) ;
+10436: LD_INT 35
+10438: PPUSH
+10439: CALL_OW 67
+// until timer = 0 ;
+10443: LD_VAR 0 5
+10447: PUSH
+10448: LD_INT 0
+10450: EQUAL
+10451: IFFALSE 10260
+// for i in scaners do
+10453: LD_ADDR_VAR 0 3
+10457: PUSH
+10458: LD_VAR 0 4
+10462: PUSH
+10463: FOR_IN
+10464: IFFALSE 10501
+// begin SetUnitDisplayNumber ( i , 0 ) ;
+10466: LD_VAR 0 3
+10470: PPUSH
+10471: LD_INT 0
+10473: PPUSH
+10474: CALL_OW 505
+// SetTag ( i , 0 ) ;
+10478: LD_VAR 0 3
+10482: PPUSH
+10483: LD_INT 0
+10485: PPUSH
+10486: CALL_OW 109
+// Soviet_RevealMinesAround ( i ) ;
+10490: LD_VAR 0 3
+10494: PPUSH
+10495: CALL 9724 0 1
+// end ;
+10499: GO 10463
+10501: POP
+10502: POP
+// end ;
+10503: LD_VAR 0 2
+10507: RET
+// export function Soviet_LapserToggle ( units , turnOn ) ; var i ; begin
+10508: LD_INT 0
+10510: PPUSH
+10511: PPUSH
+// for i in units do
+10512: LD_ADDR_VAR 0 4
+10516: PUSH
+10517: LD_VAR 0 1
+10521: PUSH
+10522: FOR_IN
+10523: IFFALSE 10598
+// if GetType ( i ) in [ unit_vehicle , unit_building ] and GetWeapon ( i ) = 106 then
+10525: LD_VAR 0 4
+10529: PPUSH
+10530: CALL_OW 247
+10534: PUSH
+10535: LD_INT 2
+10537: PUSH
+10538: LD_INT 3
+10540: PUSH
+10541: EMPTY
+10542: LIST
+10543: LIST
+10544: IN
+10545: IFFALSE 10562
+10547: PUSH
+10548: LD_VAR 0 4
+10552: PPUSH
+10553: CALL_OW 264
+10557: PUSH
+10558: LD_INT 106
+10560: EQUAL
+10561: AND
+10562: IFFALSE 10596
+// begin if turnOn then
+10564: LD_VAR 0 2
+10568: IFFALSE 10584
+// SetUnitAttackType ( i , 1 ) else
+10570: LD_VAR 0 4
+10574: PPUSH
+10575: LD_INT 1
+10577: PPUSH
+10578: CALL_OW 603
+10582: GO 10596
+// SetUnitAttackType ( i , 2 ) ;
+10584: LD_VAR 0 4
+10588: PPUSH
+10589: LD_INT 2
+10591: PPUSH
+10592: CALL_OW 603
+// end ;
+10596: GO 10522
+10598: POP
+10599: POP
+// end ;
+10600: LD_VAR 0 3
+10604: RET
+// export function Soviet_CommPanelCommand ( units , p1 , p2 , p3 , p4 , p5 ) ; begin
+10605: LD_INT 0
+10607: PPUSH
+// if not units then
+10608: LD_VAR 0 1
+10612: NOT
+10613: IFFALSE 10617
+// exit ;
+10615: GO 10680
+// if p1 = 103 then
+10617: LD_VAR 0 2
+10621: PUSH
+10622: LD_INT 103
+10624: EQUAL
+10625: IFFALSE 10636
+// Soviet_DetectMine ( units ) ;
+10627: LD_VAR 0 1
+10631: PPUSH
+10632: CALL 10064 0 1
+// if p1 = 104 then
+10636: LD_VAR 0 2
+10640: PUSH
+10641: LD_INT 104
+10643: EQUAL
+10644: IFFALSE 10658
+// Soviet_LapserToggle ( units , false ) ;
+10646: LD_VAR 0 1
+10650: PPUSH
+10651: LD_INT 0
+10653: PPUSH
+10654: CALL 10508 0 2
+// if p1 = 105 then
+10658: LD_VAR 0 2
+10662: PUSH
+10663: LD_INT 105
+10665: EQUAL
+10666: IFFALSE 10680
+// Soviet_LapserToggle ( units , true ) ;
+10668: LD_VAR 0 1
+10672: PPUSH
+10673: LD_INT 1
+10675: PPUSH
+10676: CALL 10508 0 2
+// end ;
+10680: LD_VAR 0 7
+10684: RET
+// export soviet_sleepingUnits ; export function Soviet_SleepUnit ( unit , time ) ; var i , found , start , wake ; begin
+10685: LD_INT 0
+10687: PPUSH
+10688: PPUSH
+10689: PPUSH
+10690: PPUSH
+10691: PPUSH
+// if not unit or not IsLive ( unit ) then
+10692: LD_VAR 0 1
+10696: NOT
+10697: IFTRUE 10711
+10699: PUSH
+10700: LD_VAR 0 1
+10704: PPUSH
+10705: CALL_OW 300
+10709: NOT
+10710: OR
+10711: IFFALSE 10715
+// exit ;
+10713: GO 11035
+// if GetType ( unit ) = unit_vehicle then
+10715: LD_VAR 0 1
+10719: PPUSH
+10720: CALL_OW 247
+10724: PUSH
+10725: LD_INT 2
+10727: EQUAL
+10728: IFFALSE 10745
+// unit := IsDrivenBy ( unit ) ;
+10730: LD_ADDR_VAR 0 1
+10734: PUSH
+10735: LD_VAR 0 1
+10739: PPUSH
+10740: CALL_OW 311
+10744: ST_TO_ADDR
+// if not unit or GetType ( unit ) <> unit_human or not IsLive ( unit ) then
+10745: LD_VAR 0 1
+10749: NOT
+10750: IFTRUE 10767
+10752: PUSH
+10753: LD_VAR 0 1
+10757: PPUSH
+10758: CALL_OW 247
+10762: PUSH
+10763: LD_INT 1
+10765: NONEQUAL
+10766: OR
+10767: IFTRUE 10781
+10769: PUSH
+10770: LD_VAR 0 1
+10774: PPUSH
+10775: CALL_OW 300
+10779: NOT
+10780: OR
+10781: IFFALSE 10785
+// exit ;
+10783: GO 11035
+// if time < 1 then
+10785: LD_VAR 0 2
+10789: PUSH
+10790: LD_INT 1
+10792: LESS
+10793: IFFALSE 10803
+// time := 0 0$2 ;
+10795: LD_ADDR_VAR 0 2
+10799: PUSH
+10800: LD_INT 70
+10802: ST_TO_ADDR
+// start := tick + 0 0$1 ;
+10803: LD_ADDR_VAR 0 6
+10807: PUSH
+10808: LD_OWVAR 1
+10812: PUSH
+10813: LD_INT 35
+10815: PLUS
+10816: ST_TO_ADDR
+// wake := start + time ;
+10817: LD_ADDR_VAR 0 7
+10821: PUSH
+10822: LD_VAR 0 6
+10826: PUSH
+10827: LD_VAR 0 2
+10831: PLUS
+10832: ST_TO_ADDR
+// found := 0 ;
+10833: LD_ADDR_VAR 0 5
+10837: PUSH
+10838: LD_INT 0
+10840: ST_TO_ADDR
+// for i := 1 to Count ( soviet_sleepingUnits ) do
+10841: LD_ADDR_VAR 0 4
+10845: PUSH
+10846: DOUBLE
+10847: LD_INT 1
+10849: DEC
+10850: ST_TO_ADDR
+10851: LD_EXP 60
+10855: PPUSH
+10856: CALL 3149 0 1
+10860: PUSH
+10861: FOR_TO
+10862: IFFALSE 10898
+// if soviet_sleepingUnits [ i ] [ 1 ] = unit then
+10864: LD_EXP 60
+10868: PUSH
+10869: LD_VAR 0 4
+10873: ARRAY
+10874: PUSH
+10875: LD_INT 1
+10877: ARRAY
+10878: PUSH
+10879: LD_VAR 0 1
+10883: EQUAL
+10884: IFFALSE 10896
+// found := i ;
+10886: LD_ADDR_VAR 0 5
+10890: PUSH
+10891: LD_VAR 0 4
+10895: ST_TO_ADDR
+10896: GO 10861
+10898: POP
+10899: POP
+// if found then
+10900: LD_VAR 0 5
+10904: IFFALSE 10996
+// begin if soviet_sleepingUnits [ found ] [ 3 ] < wake then
+10906: LD_EXP 60
+10910: PUSH
+10911: LD_VAR 0 5
+10915: ARRAY
+10916: PUSH
+10917: LD_INT 3
+10919: ARRAY
+10920: PUSH
+10921: LD_VAR 0 7
+10925: LESS
+10926: IFFALSE 10994
+// soviet_sleepingUnits := Replace ( soviet_sleepingUnits , found , [ unit , soviet_sleepingUnits [ found ] [ 2 ] , wake , soviet_sleepingUnits [ found ] [ 4 ] ] ) ;
+10928: LD_ADDR_EXP 60
+10932: PUSH
+10933: LD_EXP 60
+10937: PPUSH
+10938: LD_VAR 0 5
+10942: PPUSH
+10943: LD_VAR 0 1
+10947: PUSH
+10948: LD_EXP 60
+10952: PUSH
+10953: LD_VAR 0 5
+10957: ARRAY
+10958: PUSH
+10959: LD_INT 2
+10961: ARRAY
+10962: PUSH
+10963: LD_VAR 0 7
+10967: PUSH
+10968: LD_EXP 60
+10972: PUSH
+10973: LD_VAR 0 5
+10977: ARRAY
+10978: PUSH
+10979: LD_INT 4
+10981: ARRAY
+10982: PUSH
+10983: EMPTY
+10984: LIST
+10985: LIST
+10986: LIST
+10987: LIST
+10988: PPUSH
+10989: CALL_OW 1
+10993: ST_TO_ADDR
+// end else
+10994: GO 11035
+// soviet_sleepingUnits := Join ( soviet_sleepingUnits , [ unit , start , wake , false ] ) ;
+10996: LD_ADDR_EXP 60
+11000: PUSH
+11001: LD_EXP 60
+11005: PPUSH
+11006: LD_VAR 0 1
+11010: PUSH
+11011: LD_VAR 0 6
+11015: PUSH
+11016: LD_VAR 0 7
+11020: PUSH
+11021: LD_INT 0
+11023: PUSH
+11024: EMPTY
+11025: LIST
+11026: LIST
+11027: LIST
+11028: LIST
+11029: PPUSH
+11030: CALL 3171 0 2
+11034: ST_TO_ADDR
+// end ;
+11035: LD_VAR 0 3
+11039: RET
+// every 5 trigger soviet_sleepingUnits do var i , e , tmp ;
+11040: LD_EXP 60
+11044: IFFALSE 11246
+11046: GO 11048
+11048: DISABLE
+11049: LD_INT 0
+11051: PPUSH
+11052: PPUSH
+11053: PPUSH
+// begin enable ;
+11054: ENABLE
+// tmp := [ ] ;
+11055: LD_ADDR_VAR 0 3
+11059: PUSH
+11060: EMPTY
+11061: ST_TO_ADDR
+// for i in soviet_sleepingUnits do
+11062: LD_ADDR_VAR 0 1
+11066: PUSH
+11067: LD_EXP 60
+11071: PUSH
+11072: FOR_IN
+11073: IFFALSE 11234
+// begin e := i ;
+11075: LD_ADDR_VAR 0 2
+11079: PUSH
+11080: LD_VAR 0 1
+11084: ST_TO_ADDR
+// if IsDead ( e [ 1 ] ) then
+11085: LD_VAR 0 2
+11089: PUSH
+11090: LD_INT 1
+11092: ARRAY
+11093: PPUSH
+11094: CALL_OW 301
+11098: IFFALSE 11102
+// continue ;
+11100: GO 11072
+// if tick >= e [ 3 ] then
+11102: LD_OWVAR 1
+11106: PUSH
+11107: LD_VAR 0 2
+11111: PUSH
+11112: LD_INT 3
+11114: ARRAY
+11115: GREATEREQUAL
+11116: IFFALSE 11146
+// begin if e [ 4 ] then
+11118: LD_VAR 0 2
+11122: PUSH
+11123: LD_INT 4
+11125: ARRAY
+11126: IFFALSE 11144
+// ForceSleep ( e [ 1 ] , false ) ;
+11128: LD_VAR 0 2
+11132: PUSH
+11133: LD_INT 1
+11135: ARRAY
+11136: PPUSH
+11137: LD_INT 0
+11139: PPUSH
+11140: CALL_OW 585
+// continue ;
+11144: GO 11072
+// end ; if not e [ 4 ] and tick >= e [ 2 ] then
+11146: LD_VAR 0 2
+11150: PUSH
+11151: LD_INT 4
+11153: ARRAY
+11154: NOT
+11155: IFFALSE 11173
+11157: PUSH
+11158: LD_OWVAR 1
+11162: PUSH
+11163: LD_VAR 0 2
+11167: PUSH
+11168: LD_INT 2
+11170: ARRAY
+11171: GREATEREQUAL
+11172: AND
+11173: IFFALSE 11212
+// begin ForceSleep ( e [ 1 ] , true ) ;
+11175: LD_VAR 0 2
+11179: PUSH
+11180: LD_INT 1
+11182: ARRAY
+11183: PPUSH
+11184: LD_INT 1
+11186: PPUSH
+11187: CALL_OW 585
+// e := Replace ( e , 4 , true ) ;
+11191: LD_ADDR_VAR 0 2
+11195: PUSH
+11196: LD_VAR 0 2
+11200: PPUSH
+11201: LD_INT 4
+11203: PPUSH
+11204: LD_INT 1
+11206: PPUSH
+11207: CALL_OW 1
+11211: ST_TO_ADDR
+// end ; tmp := Join ( tmp , e ) ;
+11212: LD_ADDR_VAR 0 3
+11216: PUSH
+11217: LD_VAR 0 3
+11221: PPUSH
+11222: LD_VAR 0 2
+11226: PPUSH
+11227: CALL 3171 0 2
+11231: ST_TO_ADDR
+// end ;
+11232: GO 11072
+11234: POP
+11235: POP
+// soviet_sleepingUnits := tmp ;
+11236: LD_ADDR_EXP 60
+11240: PUSH
+11241: LD_VAR 0 3
+11245: ST_TO_ADDR
+// end ;
+11246: PPOPN 3
+11248: END
+// export soviet_sleepGasClouds ; function SW_AddSleepGasCloud ( x , y , amount ) ; var id ; begin
+11249: LD_INT 0
+11251: PPUSH
+11252: PPUSH
+// if not ValidHex ( x , y ) then
+11253: LD_VAR 0 1
+11257: PPUSH
+11258: LD_VAR 0 2
+11262: PPUSH
+11263: CALL_OW 488
+11267: NOT
+11268: IFFALSE 11272
+// exit ;
+11270: GO 11339
+// id := AddParticleCloud_XY ( x , y , amount , SLEEPGAS ) ;
+11272: LD_ADDR_VAR 0 5
+11276: PUSH
+11277: LD_VAR 0 1
+11281: PPUSH
+11282: LD_VAR 0 2
+11286: PPUSH
+11287: LD_VAR 0 3
+11291: PPUSH
+11292: LD_STRING SLEEPGAS
+11294: PPUSH
+11295: CALL_OW 579
+11299: ST_TO_ADDR
+// if id then
+11300: LD_VAR 0 5
+11304: IFFALSE 11339
+// soviet_sleepGasClouds := Join ( soviet_sleepGasClouds , [ id , tick + 0 0$5 ] ) ;
+11306: LD_ADDR_EXP 61
+11310: PUSH
+11311: LD_EXP 61
+11315: PPUSH
+11316: LD_VAR 0 5
+11320: PUSH
+11321: LD_OWVAR 1
+11325: PUSH
+11326: LD_INT 175
+11328: PLUS
+11329: PUSH
+11330: EMPTY
+11331: LIST
+11332: LIST
+11333: PPUSH
+11334: CALL 3171 0 2
+11338: ST_TO_ADDR
+// end ;
+11339: LD_VAR 0 4
+11343: RET
+// export function Soviet_SleepGasEffect ( x , y ) ; var dirs , d , _x , _y ; begin
+11344: LD_INT 0
+11346: PPUSH
+11347: PPUSH
+11348: PPUSH
+11349: PPUSH
+11350: PPUSH
+// if not ValidHex ( x , y ) then
+11351: LD_VAR 0 1
+11355: PPUSH
+11356: LD_VAR 0 2
+11360: PPUSH
+11361: CALL_OW 488
+11365: NOT
+11366: IFFALSE 11370
+// exit ;
+11368: GO 11557
+// PlaySoundXY ( x , y , Effects\People\Weapons\soporificMine ) ;
+11370: LD_VAR 0 1
+11374: PPUSH
+11375: LD_VAR 0 2
+11379: PPUSH
+11380: LD_STRING Effects\People\Weapons\soporificMine
+11382: PPUSH
+11383: CALL_OW 366
+// SW_AddSleepGasCloud ( x , y , 10 ) ;
+11387: LD_VAR 0 1
+11391: PPUSH
+11392: LD_VAR 0 2
+11396: PPUSH
+11397: LD_INT 10
+11399: PPUSH
+11400: CALL 11249 0 3
+// dirs := [ ] ;
+11404: LD_ADDR_VAR 0 4
+11408: PUSH
+11409: EMPTY
+11410: ST_TO_ADDR
+// while Count ( dirs ) < 3 do
+11411: LD_VAR 0 4
+11415: PPUSH
+11416: CALL 3149 0 1
+11420: PUSH
+11421: LD_INT 3
+11423: LESS
+11424: IFFALSE 11477
+// begin d := rand ( 0 , 5 ) ;
+11426: LD_ADDR_VAR 0 5
+11430: PUSH
+11431: LD_INT 0
+11433: PPUSH
+11434: LD_INT 5
+11436: PPUSH
+11437: CALL_OW 12
+11441: ST_TO_ADDR
+// if not d in dirs then
+11442: LD_VAR 0 5
+11446: PUSH
+11447: LD_VAR 0 4
+11451: IN
+11452: NOT
+11453: IFFALSE 11475
+// dirs := Join ( dirs , d ) ;
+11455: LD_ADDR_VAR 0 4
+11459: PUSH
+11460: LD_VAR 0 4
+11464: PPUSH
+11465: LD_VAR 0 5
+11469: PPUSH
+11470: CALL 3171 0 2
+11474: ST_TO_ADDR
+// end ;
+11475: GO 11411
+// for d in dirs do
+11477: LD_ADDR_VAR 0 5
+11481: PUSH
+11482: LD_VAR 0 4
+11486: PUSH
+11487: FOR_IN
+11488: IFFALSE 11555
+// begin _x := ShiftX ( x , d , 3 ) ;
+11490: LD_ADDR_VAR 0 6
+11494: PUSH
+11495: LD_VAR 0 1
+11499: PPUSH
+11500: LD_VAR 0 5
+11504: PPUSH
+11505: LD_INT 3
+11507: PPUSH
+11508: CALL_OW 272
+11512: ST_TO_ADDR
+// _y := ShiftY ( y , d , 3 ) ;
+11513: LD_ADDR_VAR 0 7
+11517: PUSH
+11518: LD_VAR 0 2
+11522: PPUSH
+11523: LD_VAR 0 5
+11527: PPUSH
+11528: LD_INT 3
+11530: PPUSH
+11531: CALL_OW 273
+11535: ST_TO_ADDR
+// SW_AddSleepGasCloud ( _x , _y , 6 ) ;
+11536: LD_VAR 0 6
+11540: PPUSH
+11541: LD_VAR 0 7
+11545: PPUSH
+11546: LD_INT 6
+11548: PPUSH
+11549: CALL 11249 0 3
+// end ;
+11553: GO 11487
+11555: POP
+11556: POP
+// end ;
+11557: LD_VAR 0 3
+11561: RET
+// every 5 trigger soviet_sleepGasClouds do var i , tmp ;
+11562: LD_EXP 61
+11566: IFFALSE 11664
+11568: GO 11570
+11570: DISABLE
+11571: LD_INT 0
+11573: PPUSH
+11574: PPUSH
+// begin enable ;
+11575: ENABLE
+// tmp := [ ] ;
+11576: LD_ADDR_VAR 0 2
+11580: PUSH
+11581: EMPTY
+11582: ST_TO_ADDR
+// for i in soviet_sleepGasClouds do
+11583: LD_ADDR_VAR 0 1
+11587: PUSH
+11588: LD_EXP 61
+11592: PUSH
+11593: FOR_IN
+11594: IFFALSE 11652
+// if tick >= i [ 2 ] then
+11596: LD_OWVAR 1
+11600: PUSH
+11601: LD_VAR 0 1
+11605: PUSH
+11606: LD_INT 2
+11608: ARRAY
+11609: GREATEREQUAL
+11610: IFFALSE 11630
+// DeleteParticleCloud ( i [ 1 ] , true ) else
+11612: LD_VAR 0 1
+11616: PUSH
+11617: LD_INT 1
+11619: ARRAY
+11620: PPUSH
+11621: LD_INT 1
+11623: PPUSH
+11624: CALL_OW 580
+11628: GO 11650
+// tmp := Join ( tmp , i ) ;
+11630: LD_ADDR_VAR 0 2
+11634: PUSH
+11635: LD_VAR 0 2
+11639: PPUSH
+11640: LD_VAR 0 1
+11644: PPUSH
+11645: CALL 3171 0 2
+11649: ST_TO_ADDR
+11650: GO 11593
+11652: POP
+11653: POP
+// soviet_sleepGasClouds := tmp ;
+11654: LD_ADDR_EXP 61
+11658: PUSH
+11659: LD_VAR 0 2
+11663: ST_TO_ADDR
+// end ;
+11664: PPOPN 2
+11666: END
+// export function Soviet_SailEventCustom ( event , p1 , p2 , p3 , p4 , p5 , p6 ) ; begin
+11667: LD_INT 0
+11669: PPUSH
+// if event = 7101 then
+11670: LD_VAR 0 1
+11674: PUSH
+11675: LD_INT 7101
+11677: EQUAL
+11678: IFFALSE 11722
+// begin if IsLive ( p1 ) and GetType ( p1 ) = unit_human then
+11680: LD_VAR 0 2
+11684: PPUSH
+11685: CALL_OW 300
+11689: IFFALSE 11706
+11691: PUSH
+11692: LD_VAR 0 2
+11696: PPUSH
+11697: CALL_OW 247
+11701: PUSH
+11702: LD_INT 1
+11704: EQUAL
+11705: AND
+11706: IFFALSE 11722
+// ForceExclamation ( p1 , p2 ) ;
+11708: LD_VAR 0 2
+11712: PPUSH
+11713: LD_VAR 0 3
+11717: PPUSH
+11718: CALL_OW 582
+// end ; if event = 7102 then
+11722: LD_VAR 0 1
+11726: PUSH
+11727: LD_INT 7102
+11729: EQUAL
+11730: IFFALSE 11746
+// Soviet_SleepUnit ( p1 , p2 ) ;
+11732: LD_VAR 0 2
+11736: PPUSH
+11737: LD_VAR 0 3
+11741: PPUSH
+11742: CALL 10685 0 2
+// if event = 7103 then
+11746: LD_VAR 0 1
+11750: PUSH
+11751: LD_INT 7103
+11753: EQUAL
+11754: IFFALSE 11770
+// Soviet_SleepGasEffect ( p1 , p2 ) ;
+11756: LD_VAR 0 2
+11760: PPUSH
+11761: LD_VAR 0 3
+11765: PPUSH
+11766: CALL 11344 0 2
+// end ;
+11770: LD_VAR 0 8
+11774: RET
+// on MapStart ( p ) do begin Soviet_MapStart ( ) ;
+11775: CALL 4797 0 0
+// end ;
+11779: PPOPN 1
+11781: END
+// on TargetableSAIL ( cmd , unit , selectedUnit , x , y , p1 , p2 , p3 , p4 , p5 , p6 ) do begin if cmd >= 200 and cmd <= 299 then
+11782: LD_VAR 0 1
+11786: PUSH
+11787: LD_INT 200
+11789: GREATEREQUAL
+11790: IFFALSE 11802
+11792: PUSH
+11793: LD_VAR 0 1
+11797: PUSH
+11798: LD_INT 299
+11800: LESSEQUAL
+11801: AND
+11802: IFFALSE 11833
+// Soviet_TargetableSAIL ( cmd , unit , selectedUnit , x , y ) ;
+11804: LD_VAR 0 1
+11808: PPUSH
+11809: LD_VAR 0 2
+11813: PPUSH
+11814: LD_VAR 0 3
+11818: PPUSH
+11819: LD_VAR 0 4
+11823: PPUSH
+11824: LD_VAR 0 5
+11828: PPUSH
+11829: CALL 5523 0 5
+// end ;
+11833: PPOPN 11
+11835: END
+// on CommPanelCommand ( units , p1 , p2 , p3 , p4 , p5 ) do begin Soviet_CommPanelCommand ( units , p1 , p2 , p3 , p4 , p5 ) ;
+11836: LD_VAR 0 1
+11840: PPUSH
+11841: LD_VAR 0 2
+11845: PPUSH
+11846: LD_VAR 0 3
+11850: PPUSH
+11851: LD_VAR 0 4
+11855: PPUSH
+11856: LD_VAR 0 5
+11860: PPUSH
+11861: LD_VAR 0 6
+11865: PPUSH
+11866: CALL 10605 0 6
+// end ;
+11870: PPOPN 6
+11872: END
+// on SailEventCustom ( event , p1 , p2 , p3 , p4 , p5 , p6 ) do begin Soviet_SailEventCustom ( event , p1 , p2 , p3 , p4 , p5 , p6 ) ;
+11873: LD_VAR 0 1
+11877: PPUSH
+11878: LD_VAR 0 2
+11882: PPUSH
+11883: LD_VAR 0 3
+11887: PPUSH
+11888: LD_VAR 0 4
+11892: PPUSH
+11893: LD_VAR 0 5
+11897: PPUSH
+11898: LD_VAR 0 6
+11902: PPUSH
+11903: LD_VAR 0 7
+11907: PPUSH
+11908: CALL 11667 0 7
+// end ; end_of_file
+11912: PPOPN 7
+11914: END
+// export sheikList , officerList ; export function AddSheik ( un ) ; begin
+11915: LD_INT 0
+11917: PPUSH
+// if not sheikList then
+11918: LD_EXP 62
+11922: NOT
+11923: IFFALSE 11932
+// sheikList := [ ] ;
+11925: LD_ADDR_EXP 62
+11929: PUSH
+11930: EMPTY
+11931: ST_TO_ADDR
+// if not un in sheikList then
+11932: LD_VAR 0 1
+11936: PUSH
+11937: LD_EXP 62
+11941: IN
+11942: NOT
+11943: IFFALSE 11974
+// sheikList := Replace ( sheikList , sheikList + 1 , un ) ;
+11945: LD_ADDR_EXP 62
+11949: PUSH
+11950: LD_EXP 62
+11954: PPUSH
+11955: LD_EXP 62
+11959: PUSH
+11960: LD_INT 1
+11962: PLUS
+11963: PPUSH
+11964: LD_VAR 0 1
+11968: PPUSH
+11969: CALL_OW 1
+11973: ST_TO_ADDR
+// end ;
+11974: LD_VAR 0 2
+11978: RET
+// export function RemoveSheik ( un ) ; begin
+11979: LD_INT 0
+11981: PPUSH
+// if sheikList then
+11982: LD_EXP 62
+11986: IFFALSE 12007
+// sheikList := sheikList diff [ un ] ;
+11988: LD_ADDR_EXP 62
+11992: PUSH
+11993: LD_EXP 62
+11997: PUSH
+11998: LD_VAR 0 1
+12002: PUSH
+12003: EMPTY
+12004: LIST
+12005: DIFF
+12006: ST_TO_ADDR
+// if GetTag ( un ) = 500 then
+12007: LD_VAR 0 1
+12011: PPUSH
+12012: CALL_OW 110
+12016: PUSH
+12017: LD_INT 500
+12019: EQUAL
+12020: IFFALSE 12034
+// SetTag ( un , 0 ) ;
+12022: LD_VAR 0 1
+12026: PPUSH
+12027: LD_INT 0
+12029: PPUSH
+12030: CALL_OW 109
+// end ;
+12034: LD_VAR 0 2
+12038: RET
+// export function AddOfficer ( un ) ; begin
+12039: LD_INT 0
+12041: PPUSH
+// if not officerList then
+12042: LD_EXP 63
+12046: NOT
+12047: IFFALSE 12056
+// officerList := [ ] ;
+12049: LD_ADDR_EXP 63
+12053: PUSH
+12054: EMPTY
+12055: ST_TO_ADDR
+// if not un in officerList then
+12056: LD_VAR 0 1
+12060: PUSH
+12061: LD_EXP 63
+12065: IN
+12066: NOT
+12067: IFFALSE 12098
+// officerList := Replace ( officerList , officerList + 1 , un ) ;
+12069: LD_ADDR_EXP 63
+12073: PUSH
+12074: LD_EXP 63
+12078: PPUSH
+12079: LD_EXP 63
+12083: PUSH
+12084: LD_INT 1
+12086: PLUS
+12087: PPUSH
+12088: LD_VAR 0 1
+12092: PPUSH
+12093: CALL_OW 1
+12097: ST_TO_ADDR
+// end ;
+12098: LD_VAR 0 2
+12102: RET
+// export function RemoveOfficer ( un ) ; begin
+12103: LD_INT 0
+12105: PPUSH
+// if officerList then
+12106: LD_EXP 63
+12110: IFFALSE 12131
+// officerList := officerList diff [ un ] ;
+12112: LD_ADDR_EXP 63
+12116: PUSH
+12117: LD_EXP 63
+12121: PUSH
+12122: LD_VAR 0 1
+12126: PUSH
+12127: EMPTY
+12128: LIST
+12129: DIFF
+12130: ST_TO_ADDR
+// if GetTag ( un ) = 502 then
+12131: LD_VAR 0 1
+12135: PPUSH
+12136: CALL_OW 110
+12140: PUSH
+12141: LD_INT 502
+12143: EQUAL
+12144: IFFALSE 12158
+// SetTag ( un , 0 ) ;
+12146: LD_VAR 0 1
+12150: PPUSH
+12151: LD_INT 0
+12153: PPUSH
+12154: CALL_OW 109
+// end ;
+12158: LD_VAR 0 2
+12162: RET
+// every 0 0$1 do var i ;
+12163: GO 12165
+12165: DISABLE
+12166: LD_INT 0
+12168: PPUSH
+// begin enable ;
+12169: ENABLE
+// if not sheikList then
+12170: LD_EXP 62
+12174: NOT
+12175: IFFALSE 12184
+// sheikList := [ ] ;
+12177: LD_ADDR_EXP 62
+12181: PUSH
+12182: EMPTY
+12183: ST_TO_ADDR
+// if not officerList then
+12184: LD_EXP 63
+12188: NOT
+12189: IFFALSE 12198
+// officerList := [ ] ;
+12191: LD_ADDR_EXP 63
+12195: PUSH
+12196: EMPTY
+12197: ST_TO_ADDR
+// for i in sheikList do
+12198: LD_ADDR_VAR 0 1
+12202: PUSH
+12203: LD_EXP 62
+12207: PUSH
+12208: FOR_IN
+12209: IFFALSE 12253
+// if IsLive ( i ) and GetTag ( i ) = 0 then
+12211: LD_VAR 0 1
+12215: PPUSH
+12216: CALL_OW 300
+12220: IFFALSE 12237
+12222: PUSH
+12223: LD_VAR 0 1
+12227: PPUSH
+12228: CALL_OW 110
+12232: PUSH
+12233: LD_INT 0
+12235: EQUAL
+12236: AND
+12237: IFFALSE 12251
+// SetTag ( i , 500 ) ;
+12239: LD_VAR 0 1
+12243: PPUSH
+12244: LD_INT 500
+12246: PPUSH
+12247: CALL_OW 109
+12251: GO 12208
+12253: POP
+12254: POP
+// for i in officerList do
+12255: LD_ADDR_VAR 0 1
+12259: PUSH
+12260: LD_EXP 63
+12264: PUSH
+12265: FOR_IN
+12266: IFFALSE 12310
+// if IsLive ( i ) and GetTag ( i ) = 0 then
+12268: LD_VAR 0 1
+12272: PPUSH
+12273: CALL_OW 300
+12277: IFFALSE 12294
+12279: PUSH
+12280: LD_VAR 0 1
+12284: PPUSH
+12285: CALL_OW 110
+12289: PUSH
+12290: LD_INT 0
+12292: EQUAL
+12293: AND
+12294: IFFALSE 12308
+// SetTag ( i , 502 ) ;
+12296: LD_VAR 0 1
+12300: PPUSH
+12301: LD_INT 502
+12303: PPUSH
+12304: CALL_OW 109
+12308: GO 12265
+12310: POP
+12311: POP
+// for i in FilterAllUnits ( [ [ f_type , unit_human ] ] ) do
+12312: LD_ADDR_VAR 0 1
+12316: PUSH
+12317: LD_INT 21
+12319: PUSH
+12320: LD_INT 1
+12322: PUSH
+12323: EMPTY
+12324: LIST
+12325: LIST
+12326: PUSH
+12327: EMPTY
+12328: LIST
+12329: PPUSH
+12330: CALL_OW 69
+12334: PUSH
+12335: FOR_IN
+12336: IFFALSE 12424
+// begin if GetTag ( i ) = 500 and not i in sheikList then
+12338: LD_VAR 0 1
+12342: PPUSH
+12343: CALL_OW 110
+12347: PUSH
+12348: LD_INT 500
+12350: EQUAL
+12351: IFFALSE 12366
+12353: PUSH
+12354: LD_VAR 0 1
+12358: PUSH
+12359: LD_EXP 62
+12363: IN
+12364: NOT
+12365: AND
+12366: IFFALSE 12380
+// SetTag ( i , 0 ) ;
+12368: LD_VAR 0 1
+12372: PPUSH
+12373: LD_INT 0
+12375: PPUSH
+12376: CALL_OW 109
+// if GetTag ( i ) = 502 and not i in officerList then
+12380: LD_VAR 0 1
+12384: PPUSH
+12385: CALL_OW 110
+12389: PUSH
+12390: LD_INT 502
+12392: EQUAL
+12393: IFFALSE 12408
+12395: PUSH
+12396: LD_VAR 0 1
+12400: PUSH
+12401: LD_EXP 63
+12405: IN
+12406: NOT
+12407: AND
+12408: IFFALSE 12422
+// SetTag ( i , 0 ) ;
+12410: LD_VAR 0 1
+12414: PPUSH
+12415: LD_INT 0
+12417: PPUSH
+12418: CALL_OW 109
+// end ;
+12422: GO 12335
+12424: POP
+12425: POP
+// end ;
+12426: PPOPN 1
+12428: END
