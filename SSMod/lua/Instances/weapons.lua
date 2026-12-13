@@ -235,6 +235,171 @@ SETTING_CONTAMINATION_EXPLOSIONDAMAGE = {[1]=1500,[2]=1200,[3]=900};
 
 SETTING_CONTAMINATION_TEST_DAMAGE = {[1]=10,[2]=10,[3]=10};
 
+---------------------------
+-- SOWIECKA SUPREMACJA   --
+-- ustawienia broni Lua  --
+---------------------------
+
+-- true = zapisuje do debug logu obrazenia/ulepszenia min (do kalibracji)
+SETTING_DEBUG_LUAWEAPONS = false;
+-- true = zapisuje do debug logu KAZDE trafienie (bron, DAMAGE z silnika, mnoznik, HP celu przed/po).
+-- Do porownania broni zwyklych z bronmi Lua. Wylacz po tescie - duzo pisze.
+SETTING_DEBUG_DAMAGE = false;
+DEBUG_DAMAGE_DUMPS = 0;
+
+-- Obrazenia od wybuchu nowych min (czlowiek, pojazd, budynek), jednostki jak w txt.
+-- Zwykla mina ma MINE_DAMAGE 1000 1000 1000 (game.txt). Skalowane ulepszeniem
+-- materialow wybuchowych (UPGRADE 16: 100 / 115 / 140 %).
+SETTING_TEPMINE_DAMAGE   = {[1]=250,[2]=250,[3]=150};
+SETTING_CONTAMINE_DAMAGE = {[1]=350,[2]=350,[3]=200};
+SETTING_TIMEMINE_DAMAGE  = {[1]=250,[2]=250,[3]=150};
+
+-- Mina spowalniajaca: bazowy zasieg i czas (skalowane UPGRADE 37 Tau-rad: 100/150/200 %)
+SETTING_TIMEMINE_RANGE    = 5;
+SETTING_TIMEMINE_DURATION = 200;
+-- true = mina podtrzymuje spowolnienie przez caly czas trwania particli
+SETTING_TIMEMINE_USE_FIELD = true;
+-- co ile tickow pole czasu odnawia spowolnienie
+SETTING_TIMEFIELD_REFRESH  = 10;
+WEAPONTYPE_LUA_TIMEFIELD   = 235;
+TIMEFIELDS = {};
+
+-- Radiacja z broni Lua: ID -> zasieg (musi zgadzac sie z weapontypeextra.txt)
+SETTING_CUSTOM_CONTAM_RANGE  = {[102]=3,[103]=4,[104]=5};
+SETTING_CUSTOM_CONTAM_IDS    = {[1]=-102,[2]=-103,[3]=-104};
+SETTING_CUSTOM_CONTAM_DAMAGE = {[1]=50,[2]=0,[3]=0};
+-- mnoznik czasu radiacji (UPGRADE 72 daje 30/90/150 tickow, 35 tickow = 1 s)
+SETTING_CUSTOM_CONTAM_DURATION_MULT = 1;
+
+-- Miotacz cieklego syberytu (203): kazde trafienie zostawia radiacje (jak dzialo syberytowe),
+-- ale na danym polu najwyzej raz na SETTING_SIBFLAME_CONTAM_COOLDOWN tickow (plomien trafia wiele razy).
+SETTING_SIBFLAME_CONTAM_CHANCE   = 100; -- % szansy na trafienie
+SETTING_SIBFLAME_CONTAM_COOLDOWN = 35;  -- ticki (1 s)
+SIBFLAME_CONTAM_LAST = {};
+
+-- Odzywki "Grozna radiacja" (EXCL 50 = XC w Exclamations.txt)
+SETTING_RADIATION_EXCLAMATION     = 50;
+SETTING_RADIATION_EXCL_COOLDOWN   = 525; -- ticki (15 s) na jedna postac
+SAILCUSTOM_RADIATION_EXCLAMATION  = 7101; -- numer zdarzenia dla On SailEventCustom
+RADIATION_EXCL_LAST = {};
+
+function debugLog(TEXT)
+	if SETTING_DEBUG_LUAWEAPONS then
+		LUA_TO_DEBUGLOG('[SSMod weapons] '..TEXT);
+	end;
+end;
+
+function dmgToStr(D)
+	if D == nil then
+		return 'nil';
+	end;
+	return tostring(D[1])..'/'..tostring(D[2])..'/'..tostring(D[3]);
+end;
+
+-- Mina nie zawsze ma "strzelca" - UNIT moze byc nil albo bez ID/SIDE.
+function getShooterSideAndId()
+	if (UNIT ~= nil) and (UNIT.ID ~= nil) then
+		return (UNIT.SIDE or 0), UNIT.ID;
+	end;
+	return 0, 0;
+end;
+
+-- Rejestruje radiacje broni Lua (-102/-103/-104) wg ulepszen strony.
+function registerCustomContamination(X, Y, SIDE)
+	local lvl = OW_GET_UPGRADE_VALUE(UPG_CONTAMRANGE,SIDE);
+	local duration = OW_GET_UPGRADE_VALUE(UPG_CONTAMDURATION,SIDE);
+
+	if (lvl == nil) or (lvl < 1) then
+		lvl = 1;
+	elseif lvl > 3 then
+		lvl = 3;
+	end;
+
+	if (duration == nil) or (duration <= 0) then
+		duration = 30;
+	end;
+	duration = math.floor(duration*SETTING_CUSTOM_CONTAM_DURATION_MULT);
+
+	debugLog('CONTAM side='..tostring(SIDE)..' lvl='..lvl..' duration='..duration);
+
+	OW_REGISTER_SPECIAL_ATTACK_EX(duration,SETTING_CUSTOM_CONTAM_IDS[lvl],X,Y,6,0,SETTING_CUSTOM_CONTAM_DAMAGE);
+end;
+
+-- Wysyla do SAIL prosbe o odzywke "Grozna radiacja" (z ograniczeniem czestotliwosci).
+-- ===== diagnostyka obrazen =====
+function dumpTable(T)
+	if type(T) ~= 'table' then
+		return tostring(T);
+	end;
+	local out = '';
+	for k,v in pairs(T) do
+		if type(v) ~= 'table' and type(v) ~= 'function' then
+			out = out..tostring(k)..'='..tostring(v)..' ';
+		elseif type(v) == 'table' then
+			out = out..tostring(k)..'={..} ';
+		end;
+	end;
+	return out;
+end;
+
+DEBUG_TARGET_DUMPS = 0;
+function unitHpString(ID)
+	local T = OW_GET_UNIT(ID);
+	if T == nil then
+		return 'nil';
+	end;
+	if DEBUG_TARGET_DUMPS < 3 then
+		DEBUG_TARGET_DUMPS = DEBUG_TARGET_DUMPS + 1;
+		LUA_TO_DEBUGLOG('[DMG] TARGET '..ID..': '..dumpTable(T));
+	end;
+	return 'HEALTH='..tostring(T.HEALTH)..' LIVES='..tostring(T.LIVES)..' HP='..tostring(T.HP)..' TYP='..tostring(T.TYP);
+end;
+
+function debugDamageInit()
+	if OW_WEAPON_APPLY_ATTACK_EX_ORIG ~= nil then
+		return;
+	end;
+	OW_WEAPON_APPLY_ATTACK_EX_ORIG = OW_WEAPON_APPLY_ATTACK_EX;
+	OW_WEAPON_APPLY_ATTACK_EX = function(TID, DMG, KOEF, EXPKOEF, ATT)
+		local before = unitHpString(TID);
+		local r;
+		if ATT == nil then
+			r = OW_WEAPON_APPLY_ATTACK_EX_ORIG(TID, DMG, KOEF, EXPKOEF);
+		else
+			r = OW_WEAPON_APPLY_ATTACK_EX_ORIG(TID, DMG, KOEF, EXPKOEF, ATT);
+		end;
+		LUA_TO_DEBUGLOG('[DMG]   apply target='..tostring(TID)..' DMG='..dmgToStr(DMG)..' koef='..tostring(KOEF)..' expkoef='..tostring(EXPKOEF)..' | przed: '..before..' | po: '..unitHpString(TID));
+		return r;
+	end;
+
+	OW_WEAPON_APPLY_ATTACK_ORIG = OW_WEAPON_APPLY_ATTACK;
+	OW_WEAPON_APPLY_ATTACK = function(KOEF, EXPKOEF)
+		local tid = nil;
+		if (UNIT ~= nil) and (UNIT.ATTACK_TARGET ~= nil) then
+			tid = UNIT.ATTACK_TARGET.ID or UNIT.ATTACK_TARGET;
+		end;
+		local before = 'brak celu';
+		if type(tid) == 'number' then before = unitHpString(tid); end;
+		local r = OW_WEAPON_APPLY_ATTACK_ORIG(KOEF, EXPKOEF);
+		local after = '';
+		if type(tid) == 'number' then after = unitHpString(tid); end;
+		LUA_TO_DEBUGLOG('[DMG]   apply(zwykly) shooter='..tostring(UNIT and UNIT.ID)..' target='..tostring(tid)..' koef='..tostring(KOEF)..' | przed: '..before..' | po: '..after);
+		return r;
+	end;
+end;
+
+function radiationExclamation(UNITID)
+	local tick = OW_GET_TICK();
+	local last = RADIATION_EXCL_LAST[UNITID];
+
+	if (last ~= nil) and (tick - last < SETTING_RADIATION_EXCL_COOLDOWN) and (tick >= last) then
+		return;
+	end;
+
+	RADIATION_EXCL_LAST[UNITID] = tick;
+	OW_SAILEVENT7(SAILEVENT_SAILEVENTCUSTOM,SAILCUSTOM_RADIATION_EXCLAMATION,UNITID,SETTING_RADIATION_EXCLAMATION,0,0,0,0);
+end;
+
 CHASSIS_MASTODONT = 31;
 
 CLASS_NOBLE = 11;
@@ -670,17 +835,18 @@ function Weap_RocketLauncher:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 	
 	hex = OW_GET_HEX(X,Y);
 	
-	if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+	if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) then
 		units:add({ID=hex.UNIT.ID,AMOUNT=100});
 	end;
 	
 	for i=1,SETTING_ROCKET_RANGE do
 		hx,hy = X+dxh[4]*i,Y+dyh[4]*i;
-		hex = OW_GET_HEX(hx,hy);
 
 		for dir = 0, 5 do
 			for d = 1, i do
-				if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+				-- POPRAWKA: hex odswiezany dla kazdego pola (wczesniej liczony raz na pierscien => wielokrotne obrazenia)
+				if OW_VALID_HEX(hx,hy) then hex = OW_GET_HEX(hx,hy); else hex = nil; end;
+				if (hex ~= nil) and (hex.UNIT ~= nil) then
 					j = 1;
 					while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
 						j = j + 1;
@@ -719,7 +885,7 @@ function Weap_Laser:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 	local hex;
 	hex = OW_GET_HEX(X,Y);
 	
-	if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+	if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) then
 		if hex.UNIT.typ ~= TYPE_HUMAN then
 			OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
 		else
@@ -754,7 +920,7 @@ function Weap_MultiArrow:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 		end;
 	else
 		hex = OW_GET_HEX(X,Y);
-		if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) and (UNIT.ID ~= hex.UNIT.ID) then
+		if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) and (UNIT.ID ~= hex.UNIT.ID) then
 			OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
 		end;
 	end;
@@ -1461,65 +1627,80 @@ function SpecWeap_Contamination:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 end;
 
 --[[
- SPECIALWEAPON CONTAMINATION TEST
+ =====================================================================
+  SOWIECKA SUPREMACJA - WLASNE BRONIE LUA (poprawione przez Claude)
+  Radiacja (102-104), miny 230-232, pole czasu (235),
+  dzialo alaskitowe (98), rozpylacz toksyn (97).
+ =====================================================================
+--]]
+
+--[[
+ SPECIALWEAPON CONTAMINATION CUSTOM (-102/-103/-104)
+ Zasieg brany z WEAPON_ID (3/4/5 hexy, tak jak w weapontypeextra.txt),
+ a nie z SETTING_CONTAMINATION_RANGE (10), ktory jest dla zloza syberytu.
 --]]
 
 SpecWeap_Contamination_Custom = SpecialWeapon.make();
 function SpecWeap_Contamination_Custom:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-    TIME = TIME-1;
-    
-    local units = OW_GET_UNITS_WITHIN_RANGE(SETTING_CONTAMINATION_RANGE,X,Y);
-    local unit, vzd, T;    
-    local hex;
-    
-    for i = 1,units.COUNT do
-        unit = units.UNITS[i];
-        vzd  = unit.DISTANCE;
-        if (vzd <= SETTING_CONTAMINATION_RANGE) and (math.mod(unit.ID+OW_GET_TICK(),SETTING_CONTAMINATION_PERIOD) == 0) then
-            if (vzd == 0) then
-                vzd = 1;
-            end;
-            --TODO: Disable Exclamations
-            --TODO: Enable Exclamations
-            --TODO: ProcessExclamation ex_deposit_contaminated
-			OW_WEAPON_APPLY_ATTACK_EX(unit.ID,DAMAGE,(SETTING_CONTAMINATION_RANGE-vzd+1)/(SETTING_CONTAMINATION_RANGE+1),1);
-        end;
-    end;
-    
-    OW_SET_SPECIAL_ATTACK_TIME(TIME);
+	TIME = TIME-1;
+
+	local range = SETTING_CUSTOM_CONTAM_RANGE[WEAP_ID] or 3;
+	local units = OW_GET_UNITS_WITHIN_RANGE(range,X,Y);
+	local unit, vzd, T;
+
+	for i = 1,units.COUNT do
+		unit = units.UNITS[i];
+		vzd  = unit.DISTANCE;
+		if (vzd <= range) and (math.mod(unit.ID+OW_GET_TICK(),SETTING_CONTAMINATION_PERIOD) == 0) then
+			T = OW_GET_UNIT(unit.ID);
+			-- ludzie w budynkach/pojazdach sa oslonieci (jak w oryginalnej radiacji)
+			if (T ~= nil) and ((T.TYP ~= TYPE_HUMAN) or (T.INSIDE_UNIT == nil)) then
+				if (vzd == 0) then
+					vzd = 1;
+				end;
+				OW_WEAPON_APPLY_ATTACK_EX(unit.ID,DAMAGE,(range-vzd+1)/(range+1),1);
+				if T.TYP == TYPE_HUMAN then
+					radiationExclamation(unit.ID);
+				end;
+			end;
+		end;
+	end;
+
+	if TIME < 0 then
+		TIME = 0;
+	end;
+	OW_SET_SPECIAL_ATTACK_TIME(TIME);
 end;
 
 --[[
-NOWE MINY - MINA TELEPORTACYJNA
+ WSPOLNY WYBUCH MINY (obrazenia od wybuchu dla min 230-232)
+ Obrazenia biora sie z SETTING_*MINE_DAMAGE (w jednostkach z plikow txt),
+ skalowane ulepszeniem materialow wybuchowych (100 / 115 / 140 = %).
 --]]
 
-SpecWeap_TepMine              = SpecialWeapon.make();
-SpecWeap_TepMine.doDrawAttack = Weap_SpaceShifting.doDrawAttack;
-SpecWeap_TepMine.doFireWeapon = Weap_SpaceShifting.doFireWeapon;
-SpecWeap_TepMine.doShoot      = Weap_SpaceShifting.doShoot; 
+function customMineExplosion(X, Y, BASEDAMAGE, SIDE, UNITID, INCOMINGDAMAGE)
+	local upgrade = OW_GET_UPGRADE_VALUE(UPG_EXPLOSIVESSTRENGTH,SIDE);
+	if (upgrade == nil) or (upgrade <= 0) then
+		upgrade = 100;
+	end;
 
-function SpecWeap_TepMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-	local side, unitid = 0, 0;
-	if (UNIT ~= nil) then
-		side   = UNIT.SIDE;
-		unitid = UNIT.ID;
-	end;	
-	
-	local upgrade = OW_GET_UPGRADE_VALUE(UPG_EXPLOSIVESSTRENGTH,side);
-	local hx,hy,hex;
-	local units = BasicList.make();
-	
+	local damage = {};
 	for i=1,3 do
-        DAMAGE[i] = DAMAGE[i]*(upgrade/2500);
-    end;
-	
+		damage[i] = math.floor(BASEDAMAGE[i]*upgrade/100);
+	end;
+
+	debugLog('MINE '..WEAP_ID..' side='..tostring(SIDE)..' upg='..tostring(upgrade)..' inDMG='..dmgToStr(INCOMINGDAMAGE)..' outDMG='..dmgToStr(damage));
+
+	local hx,hy,hex,j;
+	local units = BasicList.make();
+
 	if OW_VALID_HEX(X,Y) then
 		hex = OW_GET_HEX(X,Y);
 		if (hex.UNIT ~= nil) then
 			units:add({ID=hex.UNIT.ID,AMOUNT=100});
 		end;
 	end;
-	
+
 	for vzd = 1, SETTING_MINE_RANGE do
 		hx,hy = X+dxh[4]*vzd, Y+dyh[4]*vzd;
 		for dir = 0,5 do
@@ -1528,14 +1709,14 @@ function SpecWeap_TepMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 					if vzd == 1 then
 						OW_DESTROY_ENVIRONMENT(hx,hy);
 					end;
-					
+
 					hex = OW_GET_HEX(hx,hy);
 					if (hex.UNIT ~= nil) then
 						j = 1;
 						while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
 							j = j + 1;
 						end;
-			
+
 						if j > units.COUNT then
 							units:add({ID=hex.UNIT.ID,AMOUNT=math.round(100*(SETTING_MINE_RANGE-vzd+1)/SETTING_MINE_RANGE)});
 						else
@@ -1547,210 +1728,146 @@ function SpecWeap_TepMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 				end;
 				hx = hx + dxh[dir];
 				hy = hy + dyh[dir];
-			end;			
+			end;
 		end;
-	end;
-	
-	for i=1,3 do
-        DAMAGE[i] = (DAMAGE[i]/10)*upgrade;
-    end;
-	
-	for i = 1,units.COUNT do
-		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/100,1/3,unitid);
 	end;
 
-	local unitsTp   = OW_GET_UNITS_WITHIN_RANGE(SETTING_SPACESHIFITNG_RANGE,X,Y);
-	local upgradeTp = OW_GET_UPGRADE_VALUE(UPG_SPACESHIFTINGDISTANCE,UNIT.SIDE);
-	local dir,target;
-	
-	for i=1,unitsTp.COUNT do		
-		target = unitsTp.UNITS[i];
-		
-		if target.DISTANCE <= 0 then
-			dir = math.random(6);
-		else
-			dir = OW_GET_DIRECTION(X,Y,target.XS,target.YS);
-		end;
-		
-		OW_SPACESHIFT_UNIT(target.ID,math.floor(SETTING_SPACESHIFITNG_THROW_DIST[target.DISTANCE]*upgrade/100),dir)
+	for i = 1,units.COUNT do
+		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,damage,units.LIST[i].AMOUNT/100,1/3,UNITID);
 	end;
-	
+
 	OW_HEX_EXPLOSION_EFFECT(X,Y);
 	OW_DRAW_EXPLOSION(X,Y,6,EXPLOSION_MINE,1,0);
-	
-	OW_SET_SPECIAL_ATTACK_TIME(0);
-
 end;
 
+--[[
+ NOWE MINY - MINA TELEPORTACYJNA (230)
+--]]
+
+SpecWeap_TepMine = SpecialWeapon.make();
+
+function SpecWeap_TepMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	local side, unitid = getShooterSideAndId();
+
+	customMineExplosion(X, Y, SETTING_TEPMINE_DAMAGE, side, unitid, DAMAGE);
+
+	-- teleportacja (jak Weap_SpaceShifting, ale bez UNIT.SIDE, ktorego mina moze nie miec)
+	local upgradeTp = OW_GET_UPGRADE_VALUE(UPG_SPACESHIFTINGDISTANCE,side);
+	if (upgradeTp == nil) or (upgradeTp <= 0) then
+		upgradeTp = 100;
+	end;
+
+	local unitsTp = OW_GET_UNITS_WITHIN_RANGE(SETTING_SPACESHIFITNG_RANGE,X,Y);
+	local dir,target,dist;
+
+	for i=1,unitsTp.COUNT do
+		target = unitsTp.UNITS[i];
+		dist   = SETTING_SPACESHIFITNG_THROW_DIST[target.DISTANCE];
+
+		if dist ~= nil then
+			if target.DISTANCE <= 0 then
+				dir = math.random(6);
+			else
+				dir = OW_GET_DIRECTION(X,Y,target.XS,target.YS);
+			end;
+
+			OW_SPACESHIFT_UNIT(target.ID,math.floor(dist*upgradeTp/100),dir);
+		end;
+	end;
+
+	OW_SET_SPECIAL_ATTACK_TIME(0);
+end;
 
 --[[
-NOWE MINY - MINA RADIACYJNA
+ NOWE MINY - MINA RADIACYJNA (231)
 --]]
 
 SpecWeap_ContaMine = SpecialWeapon.make();
 
 function SpecWeap_ContaMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-	local side, unitid = 0, 0;
-	if (UNIT ~= nil) then
-		side   = UNIT.SIDE;
-		unitid = UNIT.ID;
-	end;	
-	
-	local upgrade = OW_GET_UPGRADE_VALUE(UPG_EXPLOSIVESSTRENGTH,side);
-	
-	for i=1,3 do
-		DAMAGE[i] = DAMAGE[i]*(upgrade/2500);
-	end;
-	
-	local hx,hy,hex;
-	local units = BasicList.make();
-	
-	if OW_VALID_HEX(X,Y) then
-		hex = OW_GET_HEX(X,Y);
-		if (hex.UNIT ~= nil) then
-			units:add({ID=hex.UNIT.ID,AMOUNT=100});
-		end;
-	end;
-	
-	for vzd = 1, SETTING_MINE_RANGE do
-		hx,hy = X+dxh[4]*vzd, Y+dyh[4]*vzd;
-		for dir = 0,5 do
-			for i = 1,vzd do
-				if OW_VALID_HEX(hx,hy) then
-					if vzd == 1 then
-						OW_DESTROY_ENVIRONMENT(hx,hy);
-					end;
-					
-					hex = OW_GET_HEX(hx,hy);
-					if (hex.UNIT ~= nil) then
-						j = 1;
-						while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
-							j = j + 1;
-						end;
-			
-						if j > units.COUNT then
-							units:add({ID=hex.UNIT.ID,AMOUNT=math.round(100*(SETTING_MINE_RANGE-vzd+1)/SETTING_MINE_RANGE)});
-						else
-							if hex.UNIT.typ ~= TYPE_HUMAN then
-								units.LIST[j].AMOUNT = units.LIST[j].AMOUNT+math.round(100*(SETTING_MINE_RANGE-vzd+1)/SETTING_MINE_RANGE);
-							end;
-						end;
-					end;
-				end;
-				hx = hx + dxh[dir];
-				hy = hy + dyh[dir];
-			end;			
-		end;
-	end;
-	
-	for i = 1,units.COUNT do
-		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/100,1/3,unitid);
-	end;
+	local side, unitid = getShooterSideAndId();
 
-	local contam_upgrade_range  = OW_GET_UPGRADE_VALUE(UPG_CONTAMRANGE,UNIT.SIDE);
-	local contam_upgrade_duration  = OW_GET_UPGRADE_VALUE(UPG_CONTAMDURATION,UNIT.SIDE);		
-	local contam_duration = contam_upgrade_duration;
-	local contam_range = 
-	{
-	[1] = -102;
-	[2] = -103;
-	[3] = -104;
-	};
-	local contam_damage = {[1]=50,[2]=0,[3]=0};
+	customMineExplosion(X, Y, SETTING_CONTAMINE_DAMAGE, side, unitid, DAMAGE);
+	registerCustomContamination(X, Y, side);
 
-    OW_REGISTER_SPECIAL_ATTACK_EX(contam_duration,contam_range[contam_upgrade_range],X,Y,6,0,contam_damage);
-	
-	OW_HEX_EXPLOSION_EFFECT(X,Y);
-	OW_DRAW_EXPLOSION(X,Y,6,EXPLOSION_MINE,1,0);
 	OW_SET_SPECIAL_ATTACK_TIME(0);
 end;
 
 --[[
-NOWE MINY - MINA SPOWALNIAJACA
+ NOWE MINY - MINA SPOWALNIAJACA (232)
+ Problem: particle (specjalny atak 21 TIMESLOWDOWN) trwaja "duration" tickow,
+ a samo spowolnienie z OW_REGISTER_TIMESHIFTING konczy sie duzo wczesniej.
+ Rozwiazanie: mina rejestruje dodatkowo luowy atak specjalny "pole czasu"
+ (-235), ktory przez caly czas trwania particli co kilka tickow odnawia
+ spowolnienie. Pole konczy sie razem z particlami.
 --]]
 
-SpecWeap_TimeMine              = SpecialWeapon.make();
-SpecWeap_TimeMine.doIdle       = Weap_TimeShifting.doIdle;
-SpecWeap_TimeMine.doFireWeapon = Weap_TimeShifting.doFireWeapon;
-SpecWeap_TimeMine.doShoot      = Weap_TimeShifting.doShoot;
-SpecWeap_TimeMine.doDrawAttack = Weap_TimeShifting.doDrawAttack;
+SpecWeap_TimeMine = SpecialWeapon.make();
 
 function SpecWeap_TimeMine:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-	local side, unitid = 0, 0;
-	if (UNIT ~= nil) then
-		side   = UNIT.SIDE;
-		unitid = UNIT.ID;
-	end;	
-	
-	local upgrade = OW_GET_UPGRADE_VALUE(UPG_EXPLOSIVESSTRENGTH,side);
-	local hx,hy,hex;
-	local units = BasicList.make();
-	
-	for i=1,3 do
-        DAMAGE[i] = DAMAGE[i]*(upgrade/2500);
-    end;
-	
-	if OW_VALID_HEX(X,Y) then
-		hex = OW_GET_HEX(X,Y);
-		if (hex.UNIT ~= nil) then
-			units:add({ID=hex.UNIT.ID,AMOUNT=100});
-		end;
-	end;
-	
-	for vzd = 1, SETTING_MINE_RANGE do
-		hx,hy = X+dxh[4]*vzd, Y+dyh[4]*vzd;
-		for dir = 0,5 do
-			for i = 1,vzd do
-				if OW_VALID_HEX(hx,hy) then
-					if vzd == 1 then
-						OW_DESTROY_ENVIRONMENT(hx,hy);
-					end;
-					
-					hex = OW_GET_HEX(hx,hy);
-					if (hex.UNIT ~= nil) then
-						j = 1;
-						while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
-							j = j + 1;
-						end;
-			
-						if j > units.COUNT then
-							units:add({ID=hex.UNIT.ID,AMOUNT=math.round(100*(SETTING_MINE_RANGE-vzd+1)/SETTING_MINE_RANGE)});
-						else
-							if hex.UNIT.typ ~= TYPE_HUMAN then
-								units.LIST[j].AMOUNT = units.LIST[j].AMOUNT+math.round(100*(SETTING_MINE_RANGE-vzd+1)/SETTING_MINE_RANGE);
-							end;
-						end;
-					end;
-				end;
-				hx = hx + dxh[dir];
-				hy = hy + dyh[dir];
-			end;			
-		end;
-	end;
-	
-	for i=1,3 do
-        DAMAGE[i] = (DAMAGE[i]/10)*upgrade;
-    end;
-	
-	for i = 1,units.COUNT do
-		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/100,1/3,unitid);
+	local side, unitid = getShooterSideAndId();
+
+	customMineExplosion(X, Y, SETTING_TIMEMINE_DAMAGE, side, unitid, DAMAGE);
+
+	local upgrade = OW_GET_UPGRADE_VALUE(UPG_TAURAD,side);
+	if (upgrade == nil) or (upgrade <= 0) then
+		upgrade = 100;
 	end;
 
-	local upgrade  = OW_GET_UPGRADE_VALUE(UPG_TAURAD,UNIT.SIDE);	
-	local duration = math.floor(SETTING_TIMESHIFITNG_DURATION*upgrade/100);
-	local range    = math.floor(SETTING_TIMESHIFITNG_RANGE*upgrade/100);
-	
+	local duration = math.floor(SETTING_TIMEMINE_DURATION*upgrade/100);
+	local range    = math.floor(SETTING_TIMEMINE_RANGE*upgrade/100);
+
+	debugLog('TIMEMINE side='..tostring(side)..' upg='..tostring(upgrade)..' duration='..duration..' range='..range);
+
+	-- particle (i pierwsze spowolnienie) - tak samo jak bazooka czasowa
 	OW_REGISTER_SPECIAL_ATTACK(duration,WEAPONTYPE_TIMESLOWDOWN,X,Y,0,range);
 	OW_REGISTER_TIMESHIFTING(X,Y,range);
-	
-	OW_HEX_EXPLOSION_EFFECT(X,Y);
-	OW_DRAW_EXPLOSION(X,Y,6,EXPLOSION_MINE,1,0);
-	
+
+	-- pole czasu, ktore podtrzymuje spowolnienie tak dlugo jak particle
+	if SETTING_TIMEMINE_USE_FIELD then
+		local tick = OW_GET_TICK();
+		TIMEFIELDS[X..':'..Y] = {RANGE=range, STARTTICK=tick, LASTREFRESH=tick, ENDTICK=tick+duration-SETTING_TIMEFIELD_REFRESH};
+		OW_REGISTER_SPECIAL_ATTACK_EX(duration,-WEAPONTYPE_LUA_TIMEFIELD,X,Y,6,0,{[1]=0,[2]=0,[3]=0});
+	end;
+
 	OW_SET_SPECIAL_ATTACK_TIME(0);
 end;
 
 --[[
- ALASKITE GUN
+ POLE CZASU (-235) - podtrzymuje spowolnienie miny spowalniajacej
+--]]
+
+SpecWeap_TimeField = SpecialWeapon.make();
+
+function SpecWeap_TimeField:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	local key   = X..':'..Y;
+	local field = TIMEFIELDS[key];
+	local tick  = OW_GET_TICK();
+
+	-- Brak stanu (np. po wczytaniu zapisu) albo minal termin => konczymy pole.
+	-- Koniec liczony z OW_GET_TICK(), a nie z TIME, zeby pole nie moglo trwac w nieskonczonosc.
+	if (field == nil) or (tick >= field.ENDTICK) or (tick < field.STARTTICK) then
+		debugLog('TIMEFIELD '..key..' koniec, tick='..tick..' TIME='..tostring(TIME));
+		TIMEFIELDS[key] = nil;
+		OW_SET_SPECIAL_ATTACK_TIME(0);
+		return;
+	end;
+
+	if (tick - field.LASTREFRESH) >= SETTING_TIMEFIELD_REFRESH then
+		field.LASTREFRESH = tick;
+		debugLog('TIMEFIELD '..key..' odswiezenie, tick='..tick..' do='..field.ENDTICK..' TIME='..tostring(TIME));
+		OW_REGISTER_TIMESHIFTING(X,Y,field.RANGE);
+	end;
+
+	TIME = TIME-1;
+	if TIME < 1 then
+		TIME = 1; -- o koncu decyduje ENDTICK
+	end;
+	OW_SET_SPECIAL_ATTACK_TIME(TIME);
+end;
+
+--[[
+ ALASKITE GUN (98)
 --]]
 
 Weap_GunAlaskite              = BasicWeapon.make();
@@ -1759,31 +1876,19 @@ Weap_GunAlaskite.doFireWeapon = Weap_Gun.doFireWeapon;
 Weap_GunAlaskite.doDrawAttack = Weap_Gun.doDrawAttack;
 
 function Weap_GunAlaskite:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-    local upgrade_range  = OW_GET_UPGRADE_VALUE(UPG_CONTAMRANGE,UNIT.SIDE);
-    local upgrade_duration  = OW_GET_UPGRADE_VALUE(UPG_CONTAMDURATION,UNIT.SIDE);        
-    local duration = upgrade_duration;
-    local range = 
-    {
-    [1] = -102;
-    [2] = -103;
-    [3] = -104;
-    };
-	local contam_damage = {[1]=50,[2]=0,[3]=0};
-    local units = self:doAttack_MakeUnitList(TIME, X, Y, DIRECTION, DAMAGE, true);
-    
-    for i=1,units.COUNT do
-        OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/3,1);
-    end;
-    
-    if WEAP_ID ~= 4 then
-        OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
-    end;
-        
-	OW_REGISTER_SPECIAL_ATTACK_EX(duration,range[upgrade_range],X,Y,6,0,contam_damage);
+	local units = self:doAttack_MakeUnitList(TIME, X, Y, DIRECTION, DAMAGE, true);
+
+	for i=1,units.COUNT do
+		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/3,1);
+	end;
+
+	OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
+
+	registerCustomContamination(X, Y, getShooterSideAndId());
 end;
 
 --[[
- TOXIN SPRAYER
+ TOXIN SPRAYER (97)
 --]]
 
 Weap_ToxinSprayer              = BasicWeapon.make();
@@ -1794,28 +1899,19 @@ function Weap_ToxinSprayer:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
 end;
 
 function Weap_ToxinSprayer:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
-	local upgrade_range  = OW_GET_UPGRADE_VALUE(UPG_CONTAMRANGE,UNIT.SIDE);
-	local upgrade_duration  = OW_GET_UPGRADE_VALUE(UPG_CONTAMDURATION,UNIT.SIDE);		
-	local duration = upgrade_duration;
-	local range = 
-	{
-	[1] = -102;
-	[2] = -103;
-	[3] = -104;
-	};
-	
-	local hex;
-	hex = OW_GET_HEX(X,Y);
-	
-	if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+	local hex = OW_GET_HEX(X,Y);
+
+	if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) then
 		if hex.UNIT.typ ~= TYPE_HUMAN then
 			OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
 		else
 			OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1/3,1);
 		end;
 	end;
-		
-	OW_REGISTER_SPECIAL_ATTACK_LUAWEAPON(duration,range,X,Y,0,range);
+
+	-- wczesniej: OW_REGISTER_SPECIAL_ATTACK_LUAWEAPON(duration,range,...) z TABLICA
+	-- jako ID broni, wiec radiacja nigdy sie nie rejestrowala
+	registerCustomContamination(X, Y, getShooterSideAndId());
 end;
 
 --[[
@@ -1832,17 +1928,18 @@ function Weap_RocketLauncher_Example:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 
     hex = OW_GET_HEX(X,Y);
     
-    if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+    if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) then
         units:add({ID=hex.UNIT.ID,AMOUNT=100});
     end;
     
     for i=1,SETTING_ROCKET_RANGE do
         hx,hy = X+dxh[4]*i,Y+dyh[4]*i;
-        hex = OW_GET_HEX(hx,hy);
 
         for dir = 0, 5 do
             for d = 1, i do
-                if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+                -- POPRAWKA: hex odswiezany dla kazdego pola (wczesniej liczony raz na pierscien => wielokrotne obrazenia)
+                if OW_VALID_HEX(hx,hy) then hex = OW_GET_HEX(hx,hy); else hex = nil; end;
+                if (hex ~= nil) and (hex.UNIT ~= nil) then
                     j = 1;
                     while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
                         j = j + 1;
@@ -1904,7 +2001,22 @@ Weap_SibFlame              = BasicWeapon.make();
 Weap_SibFlame.doFireWeapon = Weap_Flame.doFireWeapon;
 Weap_SibFlame.variation    = Weap_Flame.variation;
 Weap_SibFlame.getAmount    = Weap_Flame.getAmount;
-Weap_SibFlame.doAttack     = Weap_Flame.doAttack;
+
+-- Miotacz cieklego syberytu: obrazenia jak zwykly miotacz + szansa na radiacje
+function Weap_SibFlame:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	Weap_Flame.doAttack(self, TIME, X, Y, DIRECTION, DAMAGE);
+
+	-- radiacja tylko dla ludzi (SETTING_CUSTOM_CONTAM_DAMAGE = 50/0/0), tak jak w dziale syberytowym
+	local key  = X..':'..Y;
+	local tick = OW_GET_TICK();
+	local last = SIBFLAME_CONTAM_LAST[key];
+
+	if ((last == nil) or (tick < last) or (tick - last >= SETTING_SIBFLAME_CONTAM_COOLDOWN))
+	   and (math.random(100) < SETTING_SIBFLAME_CONTAM_CHANCE) then
+		SIBFLAME_CONTAM_LAST[key] = tick;
+		registerCustomContamination(X, Y, getShooterSideAndId());
+	end;
+end;
 
 function Weap_SibFlame:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
 
@@ -1987,17 +2099,18 @@ function Weap_RocketLauncher_Example_AHEAD:doAttack(TIME, X, Y, DIRECTION, DAMAG
 	
 	hex = OW_GET_HEX(X,Y);
 	
-	if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+	if OW_VALID_HEX(X,Y) and (hex.UNIT ~= nil) then
 		units:add({ID=hex.UNIT.ID,AMOUNT=100});
 	end;
 	
 	for i=1,SETTING_ROCKET_RANGE do
 		hx,hy = X+dxh[4]*i,Y+dyh[4]*i;
-		hex = OW_GET_HEX(hx,hy);
 
 		for dir = 0, 5 do
 			for d = 1, i do
-				if OW_VALID_HEX(hx,hy) and (hex.UNIT ~= nil) then
+				-- POPRAWKA: hex odswiezany dla kazdego pola (wczesniej liczony raz na pierscien => wielokrotne obrazenia)
+				if OW_VALID_HEX(hx,hy) then hex = OW_GET_HEX(hx,hy); else hex = nil; end;
+				if (hex ~= nil) and (hex.UNIT ~= nil) then
 					j = 1;
 					while (j <= units.COUNT) and (units.LIST[j].ID ~= hex.UNIT.ID) do
 						j = j + 1;
@@ -2092,8 +2205,9 @@ WeaponList[204] = Weap_Artillery;
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;
 WeaponList[232] = SpecWeap_TimeMine;
-WeaponList[233] = SpecWeap_SleepMine;
-WeaponList[234] = SpecWeap_AutoMine;
+WeaponList[235] = SpecWeap_TimeField; -- pole czasu miny spowalniajacej (rejestrowane jako -235)
+WeaponList[233] = SpecWeap_SleepMine; -- UWAGA: jeszcze nie zdefiniowana (nil => zwykle odliczanie czasu)
+WeaponList[234] = SpecWeap_AutoMine;  -- UWAGA: jeszcze nie zdefiniowana (nil => zwykle odliczanie czasu)
 
 
 ---------------------------
@@ -2211,6 +2325,10 @@ end;
 function doFireWeapon(SHOOTER, ATTACKTARGET, X, Y, FIRST)
 	UNIT = SHOOTER;
 
+	if SETTING_DEBUG_DAMAGE then
+		debugDamageInit();
+	end;
+
 	local lWeap = WeaponList:get();
 	
 	if lWeap == nil then
@@ -2242,6 +2360,22 @@ end;
 
 function doAttack(SHOOTER, TIME, X, Y, DIRECTION, DAMAGE, WEAPON_ID, STARTX, STARTY, ISSPECWEAPON)
 	UNIT = SHOOTER;
+
+	if SETTING_DEBUG_DAMAGE then
+		debugDamageInit();
+		local sid, sx = 'nil', '';
+		if (SHOOTER ~= nil) then
+			sid = tostring(SHOOTER.ID);
+			if (SHOOTER.DEFATTACK ~= nil) and (SHOOTER.ACTIVEATTACK ~= nil) and (SHOOTER.DEFATTACK[SHOOTER.ACTIVEATTACK] ~= nil) and (SHOOTER.DEFATTACK[SHOOTER.ACTIVEATTACK].LUA ~= nil) then
+				sx = ' luaID='..tostring(SHOOTER.DEFATTACK[SHOOTER.ACTIVEATTACK].LUA.ID);
+			end;
+		end;
+		LUA_TO_DEBUGLOG('[DMG] doAttack WEAPON_ID='..tostring(WEAPON_ID)..sx..' spec='..tostring(ISSPECWEAPON)..' shooter='..sid..' TIME='..tostring(TIME)..' DAMAGE='..dmgToStr(DAMAGE));
+		if DEBUG_DAMAGE_DUMPS < 2 then
+			DEBUG_DAMAGE_DUMPS = DEBUG_DAMAGE_DUMPS + 1;
+			LUA_TO_DEBUGLOG('[DMG] SHOOTER: '..dumpTable(SHOOTER));
+		end;
+	end;
 
 	local lWeap;
 	

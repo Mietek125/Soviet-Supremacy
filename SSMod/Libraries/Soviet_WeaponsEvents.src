@@ -1,0 +1,22 @@
+// Sowiecka Supremacja
+// Zdarzenia wysylane z lua/Instances/weapons.lua (bronie Lua)
+// Lua -> OW_SAILEVENT7(SAILEVENT_SAILEVENTCUSTOM, event, p1..p6) -> On SailEventCustom
+//
+// event 7101 = odzywka postaci o radiacji
+//   p1 = postac, p2 = numer odzywki (50 = XC "Grozna radiacja." z Exclamations.txt)
+
+Export Function Soviet_SailEventCustom(event, p1, p2, p3, p4, p5, p6);
+begin
+if event = 7101 then
+   begin
+   if IsLive(p1) and GetType(p1) = unit_human then
+      ForceExclamation(p1, p2);
+   end;
+End;
+
+// Jezeli mapa ma juz wlasne "On SailEventCustom", NIE wlaczaj tego pliku jako
+// osobnego handlera - dopisz tylko wywolanie Soviet_SailEventCustom(...) w swoim.
+On SailEventCustom(event, p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_SailEventCustom(event, p1, p2, p3, p4, p5, p6);
+End;

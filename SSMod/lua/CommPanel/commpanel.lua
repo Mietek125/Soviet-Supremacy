@@ -17,6 +17,12 @@ BUILDING
    BUILDINGTYPE
 --]]
 
+	-- POPRAWKA (Claude): nie pozwalamy przebrac sie w klase, ktora postac juz ma
+	-- (dotyczy glownie Sapera = 30, ktory jako klasa > 21 przechodzil bez sprawdzania).
+	if (HUMAN ~= nil) and (HUMAN.CLASS == NEWCLASS) then
+		return RESULT_FALSE;
+	end;
+
 	if NEWCLASS > 21 then -- Non Altar Units
 		return RESULT_TRUE;
 	end;
@@ -108,6 +114,34 @@ function canChangeProfessions(HUMAN,BUILDING,MAXCLASS) -- Only Called by Vanilla
 	return RESULT_TRUE;
 end;
 
+-- POPRAWKA (Claude): ukrycie przycisku. Ujemne ID to sposob z commpanel.lua SoS
+-- (tak chowane byly przyciski ulepszenia labu), STATE = HIDDEN dla pewnosci.
+BUTTON_SPECIALCLASSSWITCH = 309; -- POPRAWKA (Claude): "SpecialClassSwitch" w CommButtons.dat (komenda LUA_CUSTOM)
+
+-- Budynek zaznaczony "z zewnatrz" i nikogo w nim nie ma.
+function isEmptyBuilding(STATE)
+    local U = STATE.CURUNIT;
+    if (U == nil) or U.ISINSIDE or (not U.ISBUILDING) then
+        return false;
+    end;
+
+    return (U.INSIDECOUNT ~= nil) and (U.INSIDECOUNT <= 0);
+end;
+
+function isAlreadyClassOrChanging(STATE, CLASS)
+    local H = STATE.CURHUMAN;
+    if (H == nil) then
+        return false;
+    end;
+
+    return (H.CLASS == CLASS) or ((H.ACTIVITY ~= nil) and (H.ACTIVITY == act_change_class));
+end;
+
+function hideButton(BUT)
+    BUT.STATE = BUTTONSTATE_HIDDEN;
+    BUT.ID    = -BUT.ID;
+end;
+
 function getButtons(BUTTONS,STATE,PAGEID)
     local BUT,BUT_OR,BUT_ID;
 
@@ -127,6 +161,22 @@ function getButtons(BUTTONS,STATE,PAGEID)
 
                 if BUT.ID >= 0 then
                     -- Handle State HERE!
+
+                    -- POPRAWKA (Claude): przyciski CP_Sapper (288) i CP_Sheikh (305) sa
+                    -- wpisane na stale w strony CommButtons.dat (komenda PROF_CUSTOM),
+                    -- wiec BUTTON_OVERRIDES ich nie dotyka. Ukrywamy je tutaj, gdy
+                    -- postac nie moze zmienic klasy (juz jest ta klasa, brak tagu/techu).
+                    -- Ukrywamy TYLKO gdy postac juz jest ta klasa albo wlasnie sie przebiera.
+                    -- Technologie (TECHREQ 42/200) dla przyciskow ze stron sprawdza sama gra.
+                    if (BUT.ID == BUTTON_CP_SAPPER) and isAlreadyClassOrChanging(STATE, class_sapper) then
+                        hideButton(BUT);
+                    elseif (BUT.ID == BUTTON_CP_SHEIK) and isAlreadyClassOrChanging(STATE, class_noble) then
+                        hideButton(BUT);
+                    elseif (BUT.ID == BUTTON_SPECIALCLASSSWITCH) and isEmptyBuilding(STATE) then
+                        -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
+                        -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
+                        hideButton(BUT);
+                    end;
                 end;      
 
                 if BUT.ID == 5 then
@@ -442,7 +492,7 @@ BUTTON_HOLDFIRE             = 241;
 BUTTON_ATTACK2              = 242; -- Not Used
 BUTTON_SWITCH_AMMO          = 263;
 BUTTON_COLLECT_CRATES       = 264;
-BUTTON_CP_SHEIK             = 265;
+BUTTON_CP_SHEIK             = 305; -- POPRAWKA (Claude): w Interface/CommButtons.dat CP_Sheikh ma ID 305 (265 to LR_StaticCrane)
 BUTTON_LR_COMP4             = 275;
 BUTTON_LR_COMP5             = 276;
 BUTTON_CP_SAPPER            = 288;
@@ -702,15 +752,118 @@ TAG_SAPPER = 501;
 -- [[OVERRIDES]] --
 
 function getCP(STATE,CLASS)
-	return canChangeProfession(STATE.CURHUMAN,STATE.CURUNIT) == RESULT_TRUE;
+	-- POPRAWKA (Claude): wczesniej CLASS nie byl przekazywany dalej, przez co
+	-- canChangeProfession porownywal nil > 21 i wywalal blad Lua.
+	if (STATE.CURHUMAN == nil) or (CLASS == nil) then
+		return false;
+	end;
+
+	-- canChangeProfession zwraca numer klasy albo RESULT_TRUE, gdy zmiana jest mozliwa
+	local R = canChangeProfession(STATE.CURHUMAN,STATE.CURUNIT,CLASS);
+	return (R ~= nil) and (R ~= RESULT_FALSE) and (R ~= RESULT_IGNORE);
+end;
+
+-- POPRAWKA (Claude): sprawdza, czy aktualnie wybrany czlowiek naprawde siedzi
+-- w tym budynku. Gdy budynek jest pusty, CURHUMAN moze wskazywac na kogos
+-- spoza budynku i przyciski Szejka/Sapera pojawialy sie bez powodu.
+function isCurHumanInside(STATE)
+	if (STATE.CURHUMAN == nil) then
+		return false;
+	end;
+
+	-- Zaznaczony czlowiek siedzacy w budynku - na pewno jest w srodku.
+	if STATE.CURUNIT.ISINSIDE then
+		return true;
+	end;
+
+	if (STATE.CURUNIT.INSIDECOUNT == nil) then
+		return true;
+	end;
+
+	if (STATE.CURUNIT.INSIDECOUNT <= 0) then
+		return false;
+	end;
+
+	if (STATE.CURUNIT.INSIDE == nil) then
+		return true;
+	end;
+
+	for u = 1, STATE.CURUNIT.INSIDECOUNT do
+		local H = STATE.CURUNIT.INSIDE[u];
+		if (H ~= nil) then
+			if (H.ID == nil) or (H.ID == STATE.CURHUMAN.ID) then
+				return true;
+			end;
+		end;
+	end;
+
+	return false;
+end;
+
+-- POPRAWKA (Claude): technologie wymagane dla klas specjalnych moda.
+-- Sa tez zapisane jako TECHREQ przy przyciskach w CommButtons.dat
+-- (CP_Sapper = 42, CP_Sheikh = 200), ale gdy Lua podmienia przycisk,
+-- gra sama tego nie sprawdza, wiec robimy to tutaj.
+-- Tech 200 (Szejk) jest niebadalny - wlacza go SAIL w misji, gdy pojawi sie szejk.
+SPECIAL_MOD_CLASS_TECH = {};
+SPECIAL_MOD_CLASS_TECH[11] = 200; -- Szejk (class_noble)
+SPECIAL_MOD_CLASS_TECH[30] = 42;  -- Saper (class_sapper)
+
+SPECIAL_MOD_CLASS_TAG = {};
+SPECIAL_MOD_CLASS_TAG[11] = 500;  -- TAG_SHEIK
+SPECIAL_MOD_CLASS_TAG[30] = 501;  -- TAG_SAPPER
+
+function isTechResearched(TECH, SIDE)
+	if (TECH == nil) or (TECH <= 0) then
+		return true;
+	end;
+
+	if (SIDE == nil) then
+		return false;
+	end;
+
+	local T = GET_TECH(TECH, SIDE);
+	return (T ~= nil) and (T.researched == true);
+end;
+
+-- Wspolne warunki dla klas specjalnych (Szejk, Saper):
+--  * postac ma odpowiedni tag (jesli znamy jej ID),
+--  * postac NIE jest juz ta klasa i wlasnie sie nie przebiera,
+--  * technologia jest zbadana przez strone budynku.
+function canBecomeSpecialModClass(HUMAN, SIDE, NEWCLASS)
+	if (HUMAN == nil) then
+		return false;
+	end;
+
+	if (HUMAN.CLASS == NEWCLASS) then
+		return false;
+	end;
+
+	if (HUMAN.ACTIVITY ~= nil) and (HUMAN.ACTIVITY == act_change_class) then
+		return false;
+	end;
+
+	if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= SPECIAL_MOD_CLASS_TAG[NEWCLASS]) then
+		return false;
+	end;
+
+	return isTechResearched(SPECIAL_MOD_CLASS_TECH[NEWCLASS], SIDE);
+end;
+
+function getStateSide(STATE)
+	if (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.SIDE ~= nil) then
+		return STATE.CURUNIT.SIDE;
+	end;
+
+	return STATE.SIDE;
 end;
 
 function canChangeToSheik(STATE)
-	return (STATE.CURHUMAN ~= nil) and (STATE.CURHUMAN.CLASS ~= class_noble) and (GET_TAG(STATE.CURHUMAN.ID) == TAG_SHEIK) and STATE.CURHUMAN.ACTIVITY ~= act_change_class;
+	return isCurHumanInside(STATE) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_noble);
 end;
 
 function canChangeToSapper(STATE)
-	return (STATE.CURHUMAN ~= nil) and (STATE.CURHUMAN.CLASS ~= class_sapper) and (GET_TAG(STATE.CURHUMAN.ID) == TAG_SAPPER) and STATE.CURHUMAN.ACTIVITY ~= act_change_class;
+	return isCurHumanInside(STATE) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_sapper);
 end;
 
 BUTTON_OVERRIDES = {};
@@ -723,18 +876,36 @@ BUTTON_OVERRIDES[COMMAND_PLACEEXP] = {
 										return BUTTONID;
 									end;
 									};
-BUTTON_OVERRIDES[COMMAND_LR_COMP1] = {
-                                                    func=function (STATE, BUTTONID)
-                                local UL = GET_UPGRADE_LEVEL(27,STATE.SIDE);
-                                                            if (UL == 4) then
-                                                                    return BUTTON_LR_COMP4;
-                                                            elseif (UL == 5) then
-                                                                    return BUTTON_LR_COMP5;
-                                                            end;
+-- POPRAWKA (Claude): ulepszenia komputerowe 4 i 5 (technologie 96 i 97,
+-- przyciski LR_Comp4 = 275 i LR_Comp5 = 276 w CommButtons.dat).
+-- Wczesniej sprawdzany byl poziom ulepszenia 27 (GET_UPGRADE_LEVEL), ktory nie
+-- ma nic wspolnego z tymi technologiami, a override dzialal tylko dla Comp1.
+TECH_COMP3 = 59;
+TECH_COMP4 = 96;
+TECH_COMP5 = 97;
 
-                                                            return BUTTONID;
-														end;
-                                    };
+function compUpgradeButton(STATE, BUTTONID)
+	local SIDE = STATE.SIDE;
+	if (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.SIDE ~= nil) then
+		SIDE = STATE.CURUNIT.SIDE;
+	end;
+
+	local T4 = GET_TECH(TECH_COMP4, SIDE);
+	if (T4 ~= nil) and T4.researched then
+		return BUTTON_LR_COMP5; -- lvl4 zbadany -> pokazujemy lvl5 (po zbadaniu zostaje jako zbadany)
+	end;
+
+	local T3 = GET_TECH(TECH_COMP3, SIDE);
+	if (T3 ~= nil) and T3.researched then
+		return BUTTON_LR_COMP4; -- lvl3 zbadany -> pokazujemy lvl4
+	end;
+
+	return BUTTONID; -- lvl1-3 obsluguje gra tak jak w oryginale
+end;
+
+BUTTON_OVERRIDES[COMMAND_LR_COMP1] = {func=compUpgradeButton};
+BUTTON_OVERRIDES[COMMAND_LR_COMP2] = {func=compUpgradeButton};
+BUTTON_OVERRIDES[COMMAND_LR_COMP3] = {func=compUpgradeButton};
 
 BUTTON_OVERRIDES[COMMAND_ACTIONRESUME] = {
 									func=function (STATE,BUTTONID)
@@ -763,19 +934,23 @@ BUTTON_OVERRIDES[COMMAND_REPLACEWEAPON] = {
 BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER] = {
 									func=function (STATE,BUTTONID)
 										if ((STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and isInArray(STATE.CURUNIT.KIND,{bud_armoury, bud_barracks})) then
+											if (STATE.CURHUMAN ~= nil) and STATE.CURHUMAN.ACTIVITY == act_change_class then
+												return BUTTONID;
+											end;
+
+											-- POPRAWKA (Claude): Szejk i Saper sprawdzani dla KAZDEJ nacji
+											-- (wczesniej tylko w budynkach arabskich).
+											if canChangeToSheik(STATE) then
+												return BUTTON_CP_SHEIK;
+											elseif canChangeToSapper(STATE) then
+												return BUTTON_CP_SAPPER;
+											end;
+
 											if (STATE.CURUNIT.NATION == nation_am) then
 												return BUTTON_CP_AMERICANSNIPER;
 											elseif (STATE.CURUNIT.NATION == nation_ar) then
-												if (STATE.CURHUMAN ~= nil) and STATE.CURHUMAN.ACTIVITY == act_change_class then
-													return BUTTONID;
-												end;
-
 												if (STATE.CURHUMAN ~= nil) and isInArray(STATE.CURHUMAN.CLASS, class_apes) and getCP(STATE, class_apeman_kamikaze) and not getCP(STATE, class_mortarer) then
 													return BUTTON_CP_KAMIKAZE;
-												elseif canChangeToSheik(STATE) then
-													return BUTTON_CP_SHEIK;
-												elseif canChangeToSapper(STATE) then
-													return BUTTON_CP_SAPPER;
 												else
 													return BUTTON_CP_ARABMORTAR;
 												end;
@@ -1005,6 +1180,7 @@ class_phororhacos			= 18;
 class_frog				= 19;
 class_fish				= 20;
 class_prakun				= 21;
+class_sapper				= 30; -- POPRAWKA (Claude): brakowalo tej stalej (Saper = CLASS 30 w people.txt), przez co byla nil
 
 class_animal                            = {class_baggie,class_tiger,class_phororhacos,class_frog,class_fish,class_prakun};
 class_apes                              = {class_apeman,class_apeman_soldier,class_apeman_engineer,class_apeman_kamikaze};

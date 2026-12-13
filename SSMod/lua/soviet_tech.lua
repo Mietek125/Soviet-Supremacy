@@ -15,12 +15,7 @@ IT_LR_SiberiteGun = 93;
 IT_LR_RussianRadar = 94;
 IT_LR_RemoteTurret = 95;
 IT_LR_Comp4 = 96;
-IT_LR_Comp4 = 97;
-IT_LR_SalvoGun = 98;
-IT_LR_IonLaser = 99;
-IT_LR_MineSweeper = 100;
-IT_LR_Comp4 = 96;
-IT_LR_Comp4 = 97;
+IT_LR_Comp5 = 97; -- POPRAWKA (Claude): bylo drugie "IT_LR_Comp4 = 97", przez co Comp5 byl nil, a Comp4 mial zla ikone w kolejce labu
 IT_LR_SalvoGun = 98;
 IT_LR_IonLaser = 99;
 IT_LR_MineSweeper = 100;
@@ -161,4 +156,85 @@ function getCustomIconTypeIndex(TECH)
     end;
 
     return -1;
+end;
+
+
+-- ==========================================================================
+-- POPRAWKA (Claude): ikony nowych rozbudow fabryki w interfejsie.
+-- Gra rysuje ikone rozbudowy przez GetExtensionIcon(KIND) -> getIconTypeIndex(IT).
+-- Domyslna wersja zna tylko oryginalne rozbudowy (KIND 16-25), wiec nowe
+-- (KIND 44/45/47 z buildings.txt) nie mialy ikony. Ikony sa te same co
+-- w przyciskach budowy z CommButtons.dat:
+--   FE_Advanced   (278) -> ikona 126   KIND 44 "Am. advanced ext"
+--   FE_Hovercraft (279) -> ikona 173   KIND 45 "Ar. hovercraft ext"
+--   FE_Criogenic  (310) -> ikona 211   KIND 47 "Am. criogenic ext"
+-- Wzorowane na sos_custom_tech.lua z SoS.
+-- ==========================================================================
+
+-- Stale z oryginalnego constants.lua (na wypadek, gdyby nie byly zaladowane)
+bud_ext_track     = bud_ext_track     or 16;
+bud_ext_gun       = bud_ext_gun       or 17;
+bud_ext_rocket    = bud_ext_rocket    or 18;
+bud_ext_noncombat = bud_ext_noncombat or 19;
+bud_ext_radar     = bud_ext_radar     or 20;
+bud_ext_siberium  = bud_ext_siberium  or 21;
+bud_ext_radio     = bud_ext_radio     or 22;
+bud_ext_stitch    = bud_ext_stitch    or 23;
+bud_ext_computer  = bud_ext_computer  or 24;
+bud_ext_laser     = bud_ext_laser     or 25;
+
+bud_ext_advanced   = 44;
+bud_ext_hovercraft = 45;
+bud_ext_criogenic  = 47;
+
+IT_FE_Track     = IT_FE_Track     or 166;
+IT_FE_Gun       = IT_FE_Gun       or 167;
+IT_FE_Rocket    = IT_FE_Rocket    or 168;
+IT_FE_NonCombat = IT_FE_NonCombat or 169;
+IT_FE_Radar     = IT_FE_Radar     or 170;
+IT_FE_Siberium  = IT_FE_Siberium  or 171;
+IT_FE_Radio     = IT_FE_Radio     or 172;
+IT_FE_Stitching = IT_FE_Stitching or 173;
+IT_FE_Computer  = IT_FE_Computer  or 174;
+IT_FE_Laser     = IT_FE_Laser     or 175;
+
+-- Wlasne "typy ikon" (>= 500), tlumaczone w getIconTypeIndex na numer ikony przycisku.
+SOVIET_BUD_ICONS = {
+    [500] = 126, -- rozbudowa zaawansowana (FE_Advanced)
+    [501] = 173, -- rozbudowa poduszkowcow (FE_Hovercraft)
+    [502] = 211, -- rozbudowa kriogeniczna (FE_Criogenic)
+};
+
+SOVIET_EXT_ICON_TYPE = {
+    [bud_ext_track]      = IT_FE_Track,
+    [bud_ext_gun]        = IT_FE_Gun,
+    [bud_ext_rocket]     = IT_FE_Rocket,
+    [bud_ext_noncombat]  = IT_FE_NonCombat,
+    [bud_ext_radar]      = IT_FE_Radar,
+    [bud_ext_siberium]   = IT_FE_Siberium,
+    [bud_ext_radio]      = IT_FE_Radio,
+    [bud_ext_stitch]     = IT_FE_Stitching,
+    [bud_ext_computer]   = IT_FE_Computer,
+    [bud_ext_laser]      = IT_FE_Laser,
+    [bud_ext_advanced]   = 500,
+    [bud_ext_hovercraft] = 501,
+    [bud_ext_criogenic]  = 502,
+};
+
+function getIconTypeIndex(IT)
+    if (IT == nil) or (IT <= -1) then
+        return -1;
+    elseif (IT >= 500) then
+        return SOVIET_BUD_ICONS[IT] or -1;
+    else
+        return OW_GETICONTYPEINDEX(IT);
+    end;
+end;
+
+function GetExtensionIcon(KIND)
+    if (KIND == nil) or (KIND <= -1) then
+        return -1;
+    end;
+
+    return SOVIET_EXT_ICON_TYPE[KIND] or -1;
 end;
