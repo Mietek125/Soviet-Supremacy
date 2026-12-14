@@ -42,7 +42,7 @@ Export Debug;
 Export MissionPrefix, PrevMissionPrefix;
 Export MissionStarted, BeenInMine, CameBackToBase, PlayerGotControl, CutsceneOn, CutsceneOnDepot,
 RocketLaunchersConstructed, SibEngineConstructed, SibPowerComplete, OvsyenkoRecovered, FirstRocket,
-OvsyenkoDestroyed, EndOfMission, SiberiteGathered, SeenRemote;
+OvsyenkoDestroyed, EndOfMission, SiberiteGathered, SeenRemote, SeenApe;
 
 Export Side6Buildings, Side1Buildings,Side4Buildings;
 
@@ -93,25 +93,25 @@ Side6Buildings := [[b_workshop, 165, 222, 0],
 
 Side1Buildings := [[b_bunker, 74, 92, 0],
                   [b_bunker, 80, 93, 0],
-                  [b_bunker, 84, 94, 3],
+                  [b_bunker, 84, 94, 0],
                   [b_armoury, 91, 96, 5],
                   [b_bunker, 95, 91, 4],
                   [b_bunker, 90, 81, 4],
                   [b_workshop, 80, 85, 2],
                   [b_oil_power, 73, 95, 2],
-                  [b_ext_noncombat, 80, 89, 3],
-                  [b_ext_track, 77, 85, 4],
-                  [b_ext_radar, 76, 81, 5],
-                  [b_ext_radio, 80, 81, 0],
-                  [b_ext_gun, 84, 85, 1]];
+                  [b_ext_noncombat, 80, 89, 0],
+                  [b_ext_track, 77, 85, 1],
+                  [b_ext_radar, 76, 81, 2],
+                  [b_ext_radio, 80, 82, 3],
+                  [b_ext_gun, 84, 85, 4]];
 
-Side4Buildings := [[b_bunker, 127, 131, 0],
+Side4Buildings := [[b_workshop, 109, 85, 4],
+                  [b_ext_gun, 109, 82, 3],
+                  [b_bunker, 127, 131, 3],
                   [b_bunker, 131, 134, 2],
                   [b_bunker, 135, 132, 2],
-                  [b_bunker, 122, 126, 4],
+                  [b_bunker, 122, 126, 1],
                   [b_armoury, 128, 115, 3],
-                  [b_workshop, 109, 85, 4],
-                  [b_ext_gun, 111, 83, 0],
                   [b_oil_power, 125, 117, 2],
                   [b_oil_power, 135, 126, 2],
                   [b_oil_power, 102, 90, 2],

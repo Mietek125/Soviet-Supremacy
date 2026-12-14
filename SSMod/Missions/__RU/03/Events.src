@@ -141,6 +141,32 @@ if GetSide(un) = 1 and GetControl(un) = control_remote and not seenRemote then
    end;
 End;
 
+// pierwsza zauwazona malpa Amerykanow (strona 1 lub 4) - dialog (na razie tekst jak przy zdalnym sterowaniu)
+// liczy sie tylko malpa poza budynkami (f_not f_inside)
+Every 0$1 trigger not SeenApe and FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_not, [f_inside]], [f_or, [f_class, class_apeman], [f_class, class_apeman_soldier], [f_class, class_apeman_engineer]]]) do
+var i;
+begin
+enable;
+
+for i in FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_ok], [f_not, [f_inside]], [f_or, [f_class, class_apeman], [f_class, class_apeman_soldier], [f_class, class_apeman_engineer]]]) do
+    if See(3, i) then
+       begin
+       SeenApe := true;
+       DialogSeenApe(i);
+       disable;
+       exit;
+       end;
+End;
+
+Export Function DialogSeenApe(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Mietek, 'DMietek-Remote-01');
+     Say(Yakotich, 'DYak-Remote-02');
+     DialogueOff;
+End;
+
 // see computer
 Export Function DialogSeenRemote(un);
 begin

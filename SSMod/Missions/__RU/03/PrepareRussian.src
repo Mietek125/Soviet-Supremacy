@@ -21,10 +21,13 @@ Begin
      SetCLass(Kostyliev, 3);
      SetClass([Mietek, Yakotich], 1);
 
+     tmp := [];
      tmp := tmp ^ Yakotich ^ Mietek ^ Maxim ^ Smirnovsky ^ Kostyliev ^ Tatiana ^ YakotichTeam;
 
+     // pomija brakujace postacie (id 0), np. gdy nie ma zapisu z poprzedniej misji
      for i in tmp do
-     PlaceUnitArea(i, SpawnArea, False);
+         if i then
+            PlaceUnitArea(i, SpawnArea, False);
 
      Uc_Side = 9;
 
@@ -103,11 +106,16 @@ begin
      enable;
      engs := FilterAllUnits([[f_side, 6], [f_class, class_engineer]]);
 
+     // lista pusta - koniec budowy, inzynierowie wracaja do skladu
+     if not Side6Buildings then
+        begin
+        ComEnterUnit(engs, Voroshilov);
+        disable;
+        exit;
+        end;
+
      if not IsIdle(engs) then
         ComBuild(engs, Side6Buildings[1][1], Side6Buildings[1][2], Side6Buildings[1][3], Side6Buildings[1][4]);
-
-     if not Side6Buildings then
-        ComEnterUnit(engs, Voroshilov);
 
 end;
 
