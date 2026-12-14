@@ -14,6 +14,7 @@ Export amZones, ovsZones;
 Export amPatrols, amOtherVehicles, amSpecialSquad;
 Export amSkip, amTry;
 Export amTerminalLost, amDefenders;
+Export amNoEnter, ovsStage2, ovsList;
 
 // malpa strony side w danej klasie (poziom 5); przywraca nacje amerykanska
 Export Function AmAI_CreateApe(side, class);
@@ -54,10 +55,13 @@ amOtherVehicles := [];
 amSpecialSquad := [];
 amTerminalLost := false;
 amDefenders := [];
+amNoEnter := [];
+ovsStage2 := false;
+ovsList := [];
 
 // strefy baz: [x, y, promien]
-amZones := [[58, 66, 24], [84, 88, 12]];
-ovsZones := [[126, 123, 13], [106, 87, 7]];
+amZones := [[58, 66, 24], [84, 88, 16]];
+ovsZones := [[126, 123, 13], [106, 87, 9]];
 
 // technologie potrzebne AI
 for i in [tech_tech1, tech_tech2, tech_gun, tech_gatling, tech_advchassis, tech_remcont, tech_radar, tech_oileng, tech_oilpow,
@@ -347,7 +351,11 @@ for t in AmAI_TowersWithoutWeapon(side, zones) do
     if GetTag(t) mod 15 <> 1 then
        continue;
 
-    if not FilterAllUnits([[f_side, side], [f_ok], [f_or, [f_btype, b_factory], [f_btype, b_workshop]]]) then
+    // bron robi tylko fabryka; dopoki w bazie stoi warsztat do ulepszenia, nie blokujemy go produkcja
+    if not FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_factory]]) then
+       continue;
+
+    if AmAI_InZones(side, zones, [[f_ok], [f_btype, b_workshop]]) then
        continue;
 
     ComPlaceWeapon(t, weapon);
@@ -379,7 +387,7 @@ End;
 // Wspolny skrypt bazy (strona 1 i strona 4)
 // ===================================================================
 Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
-var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac;
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac, fullest, best, b;
 begin
 if not IsOk(depot) or GetSide(depot) <> side then
    exit;
@@ -393,7 +401,7 @@ enemy := AmAI_EnemyInZones(side, zones);
 damaged := AmAI_InZones(side, zones, [[f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
 undone := AmAI_InZones(side, zones, [[f_type, unit_building], [f_constructed]]);
 towers := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_turret], [f_btype, b_breastwork]]]);
-emptyTowers := UnitFilter(towers, [f_empty]);
+emptyTowers := UnitFilter(towers, [f_empty]) diff amNoEnter;
 barracks := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
 labs := AmAI_InZones(side, zones, [[f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
 facs := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
@@ -411,6 +419,17 @@ freeOutside := UnitFilter(soldiers, [[f_not, [f_inside]], [f_lives, 1000], [f_no
 
 if canBuild then
    wantedB := AmAI_NextBuilding(side, buildList, depot);
+
+// koszary z najwieksza liczba ludzi - tylko z nich zolnierze wychodza do wolnych wiezyczek
+fullest := 0;
+best := 0;
+
+for b in AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
+    if Count(UnitsInside(b)) > best then
+       begin
+       best := Count(UnitsInside(b));
+       fullest := b;
+       end;
 
 // plac budowy musi byc pusty - stojacy na nim ludzie (nie inzynierowie) odchodza przed sklad
 if wantedB then
@@ -592,7 +611,7 @@ for i in forces do
           SetTag(i, 0);
 
        // z koszar do wolnej wiezyczki tylko, gdy nikt nie stoi wolno i nikt inny juz nie idzie
-       if GetBType(IsInUnit(i)) in [b_armoury, b_barracks] and emptyTowers and not walking and not freeOutside then
+       if IsInUnit(i) = fullest and fullest and emptyTowers and not walking and not freeOutside then
           begin
           tmp := NearestUnitToUnit(emptyTowers, i);
           SetTag(i, tTower);
@@ -653,6 +672,38 @@ End;
 // Glowne petle AI
 // ===================================================================
 
+// inzynierowie strony 4 rozbieraja rosyjskie bunkry (b1, b2, b3)
+Function AmAI_OvsDismantle;
+var b, i, inside;
+begin
+for b in [b1, b2, b3] do
+    begin
+    if not IsOk(b) or GetSide(b) <> 4 then
+       continue;
+
+    inside := UnitsInside(b);
+
+    if inside then
+       ComExitBuilding(inside);
+
+    for i in UnitFilter(ovsForces, [[f_ok], [f_or, [f_class, class_engineer], [f_class, class_apeman_engineer]]]) do
+        begin
+        if HasTask(i) or GetTag(i) = tHeal then
+           continue;
+
+        if IsInUnit(i) then
+           begin
+           ComExitBuilding(i);
+           AddComDismantle(i, b);
+           end
+        else
+           ComDismantle(i, b);
+        end;
+
+    exit;
+    end;
+End;
+
 // strona 4 - Owsiejenko
 Every 0$1 trigger PlayerGotControl do
 begin
@@ -667,14 +718,32 @@ if not ovsBuildStarted then
    // Gary Grant siedzi w skladzie, poza skryptami
    if IsOk(Gary) then
       ComEnterUnit(Gary, Ovsyenko);
-   AddResourceType(GetBase(Ovsyenko), mat_cans, [100, 200, 300, 400][Difficulty]);
+   // 300 skrzyn w skladzie na start
+   AddResourceType(GetBase(Ovsyenko), mat_cans, 300);
    end;
 
 if GetSide(Ovsyenko) <> 4 then
    exit;
 
-AmAI_BaseScript(4, Ovsyenko, ovsForces, ovsZones, CratesOvs, Side4Buildings, true, [128, 122]);
+if not ovsList then
+   ovsList := Side4Buildings;
+
+// koniec rozbudowy: rozbiorka rosyjskich bunkrow i 2 dodatkowe wiezyczki
+if not ovsStage2 and not AmAI_NextBuilding(4, Side4Buildings, Ovsyenko) and FilterAllUnits([[f_side, 4], [f_ok], [f_btype, b_factory]]) then
+   if not AmAI_InZones(4, ovsZones, [[f_type, unit_building], [f_constructed]]) then
+      begin
+      ovsStage2 := true;
+      amNoEnter := amNoEnter union [b1, b2, b3];
+      ovsList := Join(Join(Side4Buildings, [b_bunker, 120, 122, 1]), [b_bunker, 128, 113, 3]);
+      end;
+
+if ovsStage2 then
+   AmAI_OvsDismantle;
+
+AmAI_BaseScript(4, Ovsyenko, ovsForces, ovsZones, CratesOvs, ovsList, true, [128, 122]);
 End;
+
+
 
 // strona 1 - Delta (od startu: obrona, naprawa, leczenie, skrzynie; budowa po 15 min)
 Every 0$1 trigger MissionStarted do
@@ -841,7 +910,8 @@ begin
 result := false;
 
 // bez CanBeConstructed (zwracalo falsz mimo rozszerzen) - po prostu zlecamy budowe
-for fac in FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_factory], [f_btype, b_workshop]], [f_ok]]) do
+// tylko fabryki - warsztat czeka na ulepszenie do fabryki
+for fac in FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok]]) do
     if BuildingStatus(fac) = bs_idle then
        begin
        ComConstruct(fac, chassis, engine, control, weapon);
