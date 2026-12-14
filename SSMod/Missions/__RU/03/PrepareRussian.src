@@ -52,7 +52,7 @@ Begin
 end;
 
 Export Function InitBurlakSpawn;
-var i, russians;
+var i, russians, tmp;
 begin
 
      Uc_Side := 6;
@@ -80,9 +80,17 @@ begin
     PlaceUnitArea(BurlakVehicles, BurlakSpawnArea, False);
     end;
 
-    russians := russians ^ Titov ^ Petrovova ^ Karamazov ^ Dolgov ^ Petrosyan ^ Lipshchin;
+    // Karamazov jedzie w komorze, wiec do pojazdow bojowych idzie reszta (z Glebem)
+    russians := [Titov, Petrovova, Dolgov, Petrosyan, Lipshchin, Gleb];
+
     for i in russians do
-    PlaceHumanInUnit(i, FilterUnitsInArea(BurlakSpawnArea, [[f_type, unit_vehicle], [f_empty]]));
+        if i then
+           begin
+           tmp := FilterUnitsInArea(BurlakSpawnArea, [[f_type, unit_vehicle], [f_empty]]);
+
+           if tmp then
+              PlaceHumanInUnit(i, tmp[1]);
+           end;
 
     vc_chassis = (ru_medium_tracked);
     vc_weapon = (ru_cargo_bay);
