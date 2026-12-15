@@ -138,12 +138,22 @@ end;
 --     end;
 -- end;
 
+-- Tekst procentow na paskach postepu; pusty, gdy wylaczone w opcjach (lua/soviet_settings.lua)
+function game_info.percentText(phase)
+    if SS_SETTING ~= nil and not SS_SETTING('percent') then
+        return '';
+    end;
+
+    return math.floor(phase * 100) .. '%';
+end;
+
 function game_info.updateExpBars(data)
     -- Inicjalizuj przy pierwszym wywołaniu
     game_info.initExpBars();
     
     -- Tylko dla ludzi ze skillami
-    if data.TYP ~= 1 or not data.SKILLSTEXT or not data.SKILLS then
+    -- (pasek mozna wylaczyc w opcjach: lua/soviet_settings.lua)
+    if data.TYP ~= 1 or not data.SKILLSTEXT or not data.SKILLS or (SS_SETTING ~= nil and not SS_SETTING('expbar')) then
         for i = 1, 4 do
             setVisible(game.ui.infopanel.inner.expBars[i].container, false);
         end;
@@ -1027,8 +1037,7 @@ function game_info.Update(Data)
 
 				setImageBarProgress(inner.budbars[InfoPanelBudBar].progress,Data.PHASE);
                                             -- AKTUALIZUJ PROCENTY
-                local percent = math.floor(Data.PHASE * 100);
-                setText(inner.budbars[InfoPanelBudBar].percent, percent .. '%');
+				setText(inner.budbars[InfoPanelBudBar].percent, game_info.percentText(Data.PHASE));
 			elseif IsLab then
 				SetLabIcons(Data.KIND1,Data.KIND2,Data.KIND1NAME,Data.KIND2NAME);
 
@@ -1065,8 +1074,7 @@ function game_info.Update(Data)
 					setImageBarProgress(game.ui.infopanel.inner.queue.progress,Data.PHASE);
 
                                                         -- AKTUALIZUJ PROCENTY (Laboratorium)
-                    local percent = math.floor(Data.PHASE * 100);
-                    setText(game.ui.infopanel.inner.queue.percent, percent .. '%');
+					setText(game.ui.infopanel.inner.queue.percent, game_info.percentText(Data.PHASE));
 				end;
 			else
 				if (Data.QUEUECOUNT >= 1) then
@@ -1107,8 +1115,7 @@ function game_info.Update(Data)
 					setImageBarProgress(game.ui.infopanel.inner.queue.progress,Data.PHASE);
 
                     -- AKTUALIZUJ PROCENTY (Fabryka)
-local percent = math.floor(Data.PHASE * 100);
-setText(game.ui.infopanel.inner.queue.percent, percent .. '%');
+					setText(game.ui.infopanel.inner.queue.percent, game_info.percentText(Data.PHASE));
 
 					InfoPanelBudBar = -1;
 				end;

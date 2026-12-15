@@ -1,18 +1,24 @@
-On BuildingCaptured(building, side, human) Do
+On BuildingCaptured(building, old_side, human) Do
 begin
 
-     If GetSide(building) = 6 or GetSide(building) = 9 or GetSide(building) = 4 and GetSide(Human) = 3 then
-     YouLost('AllyCapturedBuildings');
-     If GetSide(building) = 7 and not BerezovEscaped then
-     YouLost('AllyCapturedBuildings');
+     // old_side = strona przed przejeciem (GetSide(building) zwraca juz nowa strone)
+     if GetSide(human) <> 3 then
+        exit;
+
+     if old_side in [4, 6, 9] then
+        YouLost('AllyCapturedBuildings');
+
+     if old_side = 7 and not BerezovEscaped then
+        YouLost('AllyCapturedBuildings');
 
 end;
 
 On VehicleCaptured(new_vehicle, old_vehicle, original_side, human) Do
 begin
 
-     If not BerezovEscaped and not BukovEscaped and not GaydarEscaped and old_vehicle = BerezovTank or old_vehicle = BukovTank or old_vehicle = GaydarTank and GetSide(human) = 3 then
-     YouLost('AllyCapturedVehicles');
+     // czolgi dowodcow sojusznikow - nie wolno ich przejmowac
+     if GetSide(human) = 3 and old_vehicle in [BerezovTank, BukovTank, GaydarTank] then
+        YouLost('AllyCapturedVehicles');
 
 end;
 
@@ -20,11 +26,15 @@ end;
 On VehicleConstructed(veh, fac) do
 Begin
 Soviet_VehicleConstructed(veh, fac); // waypoint fabryki (Soviet_WeaponsLogic)
+// konwoje Bukowa i Bieriezowa obsluguja wyzwalacze w Functions.src
 
-     if GetSide(veh) = 4 and GetWeapon(veh) = Ru_Big_Cargo_Bay then
-        BukovTransports;
-     if GetSide(veh) = 7 and GetWeapon(veh) = Ru_Big_Cargo_Bay then
-        BerezovTransports;
+     // pojazdy z fabryki polnocnego Lenina dolaczaja do jego obrony
+     if GetSide(veh) = 6 and fac = ruFac1 then
+        LeninJoin(veh);
+
+     // pojazdy Bergkampa (komputerowe) trafiaja do puli atakujacych
+     if GetSide(veh) = 8 then
+        BergkampNewVehicle(veh);
 End;
 
 On BuildingComplete(b) do
@@ -34,16 +44,16 @@ begin
      RuWeapons := [ru_gun, ru_heavy_gun, ru_rocket_launcher];
      ArWeapons := [ar_gun, ar_mortar, ar_rocket_launcher, ar_flame_thrower];
 
-     if GetSide(b) = 7 or GetSide(b) = 6 and GetBType(b) = b_turret or GetBType(b) = b_bunker then
-        AddComPlaceWeapon(b, RuWeapons[Rand(1, RuWeapons)]);
+     // bronie dostaja tylko budynki komputerowych stron (gracz stawia swoje sam)
+     if GetSide(b) <> 3 and GetBType(b) in [b_turret, b_bunker] then
+        begin
+        if GetNation(b) = 2 then
+           AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)])
+        else
+           AddComPlaceWeapon(b, RuWeapons[Rand(1, RuWeapons)]);
+        end;
 
-     if GetSide(b) = 2 or GetSide(b) = 5 or GetSide(b) = 8 and GetBType(b) = b_bunker then
-        AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)]);
-
-     if BerezovEscaped and GetSide(b) = 7 and GetBType(b) = b_bunker then
-        AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)]);
-
-     if GetSide(b) = 7 then
+     if GetSide(b) = 7 and not BerezovEscaped and Side7Buildings then
         Side7Buildings := Delete(Side7Buildings, 1);
 
 end;
@@ -69,8 +79,15 @@ begin
      DialogueOff;
 End;
 
-Every 0$1 Trigger not BerezovEscaped do
-     SetLives(FilterAllUnits([[f_or, [f_side, 7], [f_side, 8]]]), 1000);
+On UnitDestroyed(un) do
+begin
+
+     if un = Gaydar or un = Yashin or un = Sevi or un = Popov or un = Morozov or un = Bukov or un = Pompa or un = Radenko or un = IvanBerezov then
+     YouLost('OfficerDead');
+
+end;
+
+// niesmiertelnosc stron 4/7 przed ucieczka: Functions.src, oddzialu Bergkampa w ataku: BergkampAI.src
 
 
 

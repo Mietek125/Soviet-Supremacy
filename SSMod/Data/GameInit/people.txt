@@ -267,9 +267,11 @@ GAMEINIT
           EFF 10 25 20
 		ANIM  1  32  3
 		LUA_ID 202
-		LUA_WEAPONRANGETYPE 1
+		LUA_WEAPONRANGETYPE 0
 		LUA_PHASE_END 0
 		LUA_WEAPONISBAZOOKA 1
+		RENDER_TYPE 4
+		ATTACKGROUND
         END_OF_ATTACK
         ATTACK 2 
           MINMAX_RANGE  4  13 
@@ -277,6 +279,7 @@ GAMEINIT
           DAMAGE 0 0 0
           EFF 0 0 0
           ANIM  1  15  3 
+          RENDER_TYPE 4
         END_OF_ATTACK
         ATTACK 3 
           MINMAX_RANGE  4  13 
@@ -284,6 +287,7 @@ GAMEINIT
           DAMAGE 0 0 0
           EFF 0 0 0
           ANIM  1  16  3 
+          RENDER_TYPE 4
         END_OF_ATTACK
       CLASS 11 
         NAME "E(Desert warrior)C(Pouštní bojovník)"

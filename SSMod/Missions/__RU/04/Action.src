@@ -249,13 +249,15 @@ begin
 
 
      SayRadio(Platonov, 'DPlat-04-02');
-     SayRadio(IvanBerezov, 'DBer-04-03');
-
-     ComExitBuilding(BerezovTeam);
-     AddComMoveXY(BerezovTeam, 72, 102);
      ComEnterUnit(IvanBerezov,BerezovTank);
      AddComMoveXY(IvanBerezov, 79, 109);
      AddComMoveXY(IvanBerezov, 79, 114);
+     SayRadio(IvanBerezov, 'DBer-04-03');
+
+     BergkampHoldPosition; // oddzial Bergkampa staje przy fabryce i skladzie do konca cutscenki
+
+     ComExitBuilding(BerezovTeam);
+     AddComMoveXY(BerezovTeam, 72, 102);
      AddComExitVehicle(IvanBerezov);
      AddComMoveXY(IvanBerezov, 68, 95);
      AddComTurnXY(IvanBerezov, 68,98);
@@ -264,10 +266,9 @@ begin
 
      Wait(0$20);
 
-     SetSide(FilterAllUnits([[f_side, 7], [f_type, unit_building]]) diff PompaArmor, 8);
-
      CenterOnUnits(YakotichBase);
 
+     SetSide(FilterAllUnits([[f_side, 7],[f_type, unit_building]]),8);
      WhiteShit := FilterAllUnits([[f_side, 8], [f_not, [f_lives, 250]]]);
      SetLives(WhiteShit, 251);
 
@@ -285,6 +286,7 @@ begin
      BerezovEscaped := True;
 
      SetSide(BerezovTeam, 6);
+     LeninJoin(BerezovTeam); // ekipa Bieriezowa dolacza do obslugi polnocnego Lenina
 
 end;
 
@@ -329,48 +331,220 @@ begin
      DialogueOff;
      InGameOff;
 
-     BukovCivilians := FilterAllUnits([[f_side, 4], [f_type, unit_human], [f_not, [f_class, class_soldier]]]);
+     BukovCivilians := FilterAllUnits([[f_side, 4], [f_type, unit_human], [f_not, [f_class, class_soldier]]]) diff Bukov;
      ComExitBuilding(BukovCivilians);
-     AddComMoveXY(BukovCivilians,70,101);
-     ComEnterUnit(Bukov, BukovTank);
+
+     // Bukow jedzie swoim czolgiem, parkuje obok czolgu Bieriezowa i dopiero idzie do Centrum Operacyjnego
+     if IsInUnit(Bukov) then
+        ComExitBuilding(Bukov);
+     AddComEnterUnit(Bukov, BukovTank);
      AddComMoveXY(Bukov, 82, 108);
      AddComMoveXY(Bukov, 82, 114);
      AddComExitVehicle(Bukov);
+     AddComEnterUnit(Bukov, MorozovBase);
 
+     // cywile Bukowa dolaczaja do obslugi polnocnego Lenina (AI rozdziela ich do budynkow)
      SetSide(BukovCivilians, 6);
-     ComEnterUnit(Bukov, MorozovBase);
-
-     for i in BukovCivilians do
-     begin
-          case GetClass(i) of
-          class_scientistic: tmp := FilterUnitsInArea(NorthLeninArea,[[f_side, 6], [f_not, [f_full]], [f_btype, b_lab_full]]);
-          class_mechanic: tmp := FilterUnitsInArea(NorthLeninArea,[[f_side, 6], [f_not, [f_full]], [f_btype, b_factory]]);
-     end;
-
-     if tmp[1] then
-          ComEnterUnit(i, tmp[1]);
-     end;
+     AddComMoveXY(BukovCivilians,70,101);
+     LeninJoin(BukovCivilians);
 
      Wait(3$0);
      SetSide(Bukov,6);
-     AddComEnterUnit(Bukov, MorozovBase);
+
+     // zmiana strony moze skasowac rozkazy - jesli Bukow jeszcze nie doszedl, ponawiamy trase
+     if IsInUnit(Bukov) = BukovTank then
+        begin
+        ComMoveXY(Bukov, 82, 114);
+        AddComExitVehicle(Bukov);
+        AddComEnterUnit(Bukov, MorozovBase);
+        end
+     else if not IsInUnit(Bukov) then
+        ComEnterUnit(Bukov, MorozovBase);
 
 end;
 
+// Pompa ucieka ze wschodu do swojej strefy i znika z mapy
 Every 0$1 Trigger GameTime >= 29$0 do
+var i;
 begin
 
-     PlaceUnitArea([Pompa, Radenko, Petrov, Konajev, Mielnik], PompaSpawn, False);
-     ComEnterUnit([Pompa, Petrov, Konajev, Mielnik], PompaArmor);
-     ComMoveToArea(Radenko, RadenkoEscape);
+     PompaTeam := [Pompa, Radenko, Petrov, Konajev, Mielnik];
+
+     // PlaceUnitArea przyjmuje jedna jednostke - stad petla
+     for i in PompaTeam do
+         PlaceUnitArea(i, PompaSpawn, False);
+
+     ComMoveToArea(PompaTeam, RadenkoEscape);
 
 end;
 
-Every 0$1 Trigger IsInArea(Radenko, RadenkoEscape) do
-      RemoveUnit(Radenko);
+Every 0$1 Trigger PompaTeam do
+var i;
+begin
+
+     for i in PompaTeam do
+         begin
+         if IsDead(i) then
+            PompaTeam := PompaTeam diff i
+         else if IsInArea(i, RadenkoEscape) then
+            begin
+            RemoveUnit(i);
+            PompaTeam := PompaTeam diff i;
+            end
+         else if not HasTask(i) then
+            ComMoveToArea(i, RadenkoEscape);
+         end;
+
+     if PompaTeam then
+        enable
+     else
+        PompaEscaped := True; // start ataku Omara (OmarAI.src)
+
+end;
 
 Every 0$1 Trigger GameTime > 31$0 do
      BukovEscaped := True;
+
+Every 0$1 Trigger PompaEscaped do
+begin
+
+     InGameOn;
+     CenterOnXY(330, 232);
+
+     SayRadio(Bukov,'DBukov-07-01');   
+     SayRadio(Platonov,'DPlat-07-02');
+
+     CenterOnUnits(Yakotich);
+
+     SayRadio(Platonov,'DPlat-07-03');
+     Say(Yakotich,'DYak-07-04');
+     SayRadio(Platonov,'DPlat-07-05');
+
+     InGameOff;
+
+end;
+              
+Every 50$0 do
+var ru;
+begin
+
+     DialogueOn;
+     InGameOn;
+
+     SayRadio(Radenko,'DRadenko-08-01');
+     SayRadio(Radenko,'DRadenko-08-02');
+     SayRadio(Platonov,'DPlat-08-03');
+     Say(Yakotich,'DYak-08-04');
+
+     ChangeMissionObjectives('Ob5');
+     SetAreaMapShow(YakotichEscapeArea, 1);
+     CenterOnXY(104,173);
+
+     DialogueOff;
+     InGameoff;
+
+     Wait(2$0);
+
+     ru := FilterAllUnits([[f_side, 3], [f_type, unit_human]]);
+
+     If not FilterUnitsInArea(YakotichEscapeArea, ru) then
+     begin
+          InGameOn;
+          ComExitBuilding(ru);
+          AddComMoveXY(ru, 104, 175);
+          CenterOnXY(104,175);
+     repeat;
+          Wait(0$1);
+     until
+          IsInArea(YakotichEscapeArea, ru);
+     end;
+                                                 
+     if IsInArea(YakotichEscapeArea, ru) then
+     begin
+
+          ChangeMissionObjectives('Ob5Out');
+          SetAreaMapShow(YakotichEscapeArea, 0);
+          SetAreaMapShow(LeninCratesSend, 0);
+
+          Say(Maxim,'DMax-08-05');
+          Say(Tatiana,'DTat-08-06');
+          Say(Yakotich,'DYak-08-07');
+
+          Wait(0$2);
+
+          Say(Platonov,'DPlat-08-08');
+
+          ComTurnUnit(Mietek,Yakotich);
+          ComTurnUnit(Yakotich,Mietek);
+
+          Say(Mietek,'DMietek-08-09');
+          Say(Yakotich,'DYak-08-10');
+
+          ComExitBuilding(Platonov);
+          AddComTurnUnit(Platonov,Yakotich);
+
+          ComMoveToArea(Yakotich, PopovTalk);
+          AddComTurnUnit(Yakotich,Platonov);
+          ComMoveToArea(IvanBerezov,PopovTalk);
+          AddComTurnUnit(IvanBerezov,Platonov);
+
+     end;
+
+     if IsInArea(PopovTalk, Yakotich) then
+
+     Say(Platonov,'DPlat-09-01');
+     Say(Platonov,'DPlat-09-02');
+     Say(Platonov,'DPlat-09-03');
+     Say(Platonov,'DPlat-09-04');
+     Say(Platonov,'DPlat-09-05');
+     Say(Yakotich,'DYak-09-06');
+     Say(IvanBerezov,'DBer-09-07');
+     Say(Platonov,'DPlat-09-08');
+     Say(Platonov,'DPlat-09-09');
+     Say(Platonov,'DPlat-09-10');
+
+     ComEnterUnit(Platonov,MorozovBase);
+     ComMoveXY(IvanBerezov,67,95);
+     AddComTurnUnit(IvanBerezov,Yakotich);
+     ComMoveXY(Yakotich,97,163);
+     ComTurnXY(Yakotich,100,166);
+
+     Say(Yakotich,'DYak-09-11');
+
+     ComExitBuilding(SouthLeninTeam);
+     Wait(0$0.1);
+     ComExitVehicle(SouthLeninTeam);
+     ComExitVehicle(ru diff Yakotich);
+     Wait(0$0.1);
+     ComTurnUnit(SouthLeninTeam, Yakotich);
+     ComTurnUnit(ru diff Yakotich, Yakotich);
+
+     Say(Yakotich,'DYak-09-12');
+     Say(Yakotich,'DYak-09-13');
+     Say(Yakotich,'DYak-09-14');
+
+     SayEffect('DYelling-09-15');
+
+     Wait(0$2);
+
+     InGameOff;
+
+     SetSide(SouthLeninTeam, 3);
+     SetSideBase(SouthLenin, 3);
+
+     YakotichEscaped := True;
+
+     Say(Scholtze,'DSch-10-01');
+     Say(Yakotich,'DYak-10-02');
+     Say(Smirnovsky,'DVlad-10-03');
+     Say(Tatiana,'DTat-10-04');
+     Say(Dragunov,'DDrag-10-05');
+
+     ChangeMissionObjectives('Ob6');
+
+end;
+
+
 
 
 

@@ -65,6 +65,7 @@ Begin
      Hc_Gallery := 'SecondCharsGal';
      Hc_Face_Number := 43;
      Hc_Skills := [3,4,2,1];
+     Hc_Sex := Sex_Female;
      Naoma := CreateHuman;
 
      Hc_Name := 'Magdalene Glance';
@@ -166,6 +167,7 @@ begin
           Say(Mietek, 'DMietek-02-27');
           ComTurnUnit([Mietek, Dimitri], Yakotich);
           Say(Yakotich, 'DYak-02-28');
+          Say(Kostyliev, 'DBog-02-29');
 
           PlayerGotControl := True;
           CutsceneOn := False;

@@ -79,94 +79,135 @@ begin
 enable;
 
      GameTime := GameTime + 0$1;
-     display_strings := ['#SkrTime', Gametime];
 
-     if BukovConvoysActive then
-     begin
+     if not BukovConvoysActive or ResourcesExtraDone then
+        begin
+        display_strings := ['#SkrTime', Gametime];
+        exit;
+        end;
 
-          crates := GetResourceType(GetBase(SouthLenin), mat_cans);
-          oil := GetResourceType(GetBase(SouthLenin), mat_oil);
+     crates := GetResourceType(GetBase(SouthLenin), mat_cans);
+     oil := GetResourceType(GetBase(SouthLenin), mat_oil);
 
-          display_strings := ['#SkrTime', Gametime] ^ ['#LeninResourcesBarrels', oil, BarrelsToTransport] ^ ['#LeninResourcesCrates', crates, CansToTransport];
+     display_strings := ['#SkrTime', Gametime] ^ ['#LeninResourcesBarrels', oil, BarrelsToTransport] ^ ['#LeninResourcesCrates', crates, CansToTransport];
 
+     if crates >= CansToGather and not CratesGathered and not YakotichEscaped then
+        begin
+        DialogueOn;
+        Say(Mietek,'DMietek-Crates-01');
+        CratesGathered := True;
+        DialogueOff;
+        end;
 
-         if crates >= CansToGather and not CratesGathered and not YakotichEscaped then
-         begin
-              DialogueOn;
-              Say(Mietek,'DMietek-Crates-01');
-              CratesGathered := True;
-              DialogueOff;
-         end;
+     if oil >= OilToGather and not OilGathered and not YakotichEscaped then
+        begin
+        DialogueOn;
+        Say(Mietek,'DMietek-Barrels-01');
+        OilGathered := True;
+        DialogueOff;
+        end;
 
-         if oil >= OilToGather and not OilGathered and not YakotichEscaped then
-         begin
-              DialogueOn;
-              Say(Mietek,'DMietek-Barrels-01');
-              OilGathered := True;
-              DialogueOff;
-         end;
+     if crates >= CansToTransport and not CratesGatheredExtra and not YakotichEscaped then
+        CratesGatheredExtra := True;
 
-         if crates >= CansToTransport and not CratesGatheredExtra and not YakotichEscaped then
-            CratesGatheredExtra := True;
+     if oil >= BarrelsToTransport and not OilGatheredExtra and not YakotichEscaped then
+        OilGatheredExtra := True;
 
-         if oil >= BarrelsToTransport and not OilGatheredExtra and not YakotichEscaped then
-            OilGatheredExtra := True;
+     // cel zalezny od trudnosci - zaliczany tylko raz
+     if CratesGathered and OilGathered and not ResourcesObjDone then
+        begin
+        ResourcesObjDone := True;
 
-         if CratesGathered and OilGathered then
-            if Difficulty = 1 then
-               ChangeMissionObjectives('Ob3aOut') else
-            if Difficulty = 2 then
-               ChangeMissionObjectives('Ob3bOut') else
-            if Difficulty = 3 then
-               ChangeMissionObjectives('Ob3cOut');
+        if Difficulty = 1 then
+           ChangeMissionObjectives('Ob3aOut') else
+        if Difficulty = 2 then
+           ChangeMissionObjectives('Ob3bOut') else
+        if Difficulty = 3 then
+           ChangeMissionObjectives('Ob3cOut');
+        end;
 
-         if OilGatheredExtra and CratesGatheredExtra then
-         begin
-              display_strings := ['#SkrTime', Gametime];
-              AddExperience_NoLimit(FilterAllUnits([[f_side, 3], [f_type, unit_human]]),2,1500);
-              ChangeMissionObjectives('Ob3Out');
-         end;
-     end;
+     // cel dodatkowy - doswiadczenie dawane tylko raz
+     if OilGatheredExtra and CratesGatheredExtra then
+        begin
+        ResourcesExtraDone := True;
+        display_strings := ['#SkrTime', Gametime];
+        AddExperience_NoLimit(FilterAllUnits([[f_side, 3], [f_type, unit_human]]),2,1500);
+        ChangeMissionObjectives('Ob3Out');
+        end;
 End;
 
-Export Function BukovTransports;
-var veh;
+// konwoje Bukowa: kazda ciezarowka dostaje nowy kurs dopiero, gdy skonczy poprzedni
+Every 0$2 trigger not BukovEscaped and FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+var i;
 begin
-     Enable;
+enable;
 
-     veh := FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]);
-     repeat;
-     AddComTransport(veh, BukovBase, mat_cans);
-     AddComMoveXY(veh, 98, 166);
-     AddComUnload(veh);
-     AddComTransport(veh, BukovBase, mat_oil);
-     AddComMoveXY(veh, 98, 166);
-     AddComUnload(veh);
-     Wait(0$1);
-     until BukovEscaped;
-     ComMoveXY(veh, 70, 101);
-     SetSide(veh, 6);
-end;
+     for i in FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay], [f_ok]]) do
+         if not HasTask(i) then
+            begin
+            ComTransport(i, BukovBase, mat_cans);
+            AddComMoveXY(i, 98, 166);
+            AddComUnload(i);
+            AddComTransport(i, BukovBase, mat_oil);
+            AddComMoveXY(i, 98, 166);
+            AddComUnload(i);
+            end;
+End;
 
-Export Function BerezovTransports;
-var veh;
+// konwoje Bieriezowa
+Every 0$2 trigger not BerezovEscaped and FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+var i;
 begin
-     Enable;
+enable;
 
-     veh := FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]);
+     for i in FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay], [f_ok]]) do
+         if not HasTask(i) then
+            begin
+            ComTransport(i, BerezovBase, mat_cans);
+            AddComMoveXY(i, 66, 99);
+            AddComUnload(i);
+            AddComTransport(i, BerezovBase, mat_oil);
+            AddComMoveXY(i, 66, 99);
+            AddComUnload(i);
+            end;
+End;
 
-     repeat;
-     AddComTransport(veh, BerezovBase, mat_cans);
-     AddComMoveXY(veh, 66, 99);
-     AddComUnload(veh);
-     AddComTransport(veh, BerezovBase, mat_oil);
-     AddComMoveXY(veh, 66, 99);
-     AddComUnload(veh);
-     Wait(0$1);
-     until BerezovEscaped;
-     SetSide(veh, 6);
-     ComMoveXY(veh, 69, 99);
-end;
+// po ucieczce Bukowa jego komora jedzie do fabryki polnocnego Lenina na rozbiorke,
+// a kierowca dolacza do obslugi polnocnego Lenina
+Every 0$1 trigger BukovEscaped do
+var i, driver;
+begin
+
+     for i in FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+         begin
+         SetSide(i, 6);
+         driver := IsDrivenBy(i);
+
+         if driver then
+            begin
+            SetSide(driver, 6);
+            ComMoveXY(driver, 60, 99);
+            AddComUnload(driver);
+            AddComRecycle(driver, ruFac1);
+            LeninJoin(driver);
+            end
+         else
+            ComMoveXY(i, 60, 99);
+         end;
+End;
+
+// po ucieczce Bieriezowa jego komora przechodzi do polnocnego Lenina i zbiera tam skrzynie
+Every 0$1 trigger BerezovEscaped do
+var i;
+begin
+
+     for i in FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+         begin
+         SetSide(i, 6);
+         ComMoveXY(i, 69, 99);
+         LeninJoin(i);
+         end;
+End;
 
 Every 0$1 Trigger FilterAllUnits([[[f_not, [f_side, 3]], [f_type, unit_vehicle]]]) do
 var veh, i;
@@ -177,24 +218,87 @@ begin
 End;
 
 
-Every 0$1 Trigger Not BukovEscaped and not BerezovEscaped do
-var units;
-begin
+// sojusznicy sa niesmiertelni do swojej ucieczki: Bukow (4) do ucieczki Bukowa, Bieriezow (7) do ucieczki Bieriezowa
 
+Every 0$1 Trigger not BerezovEscaped do
+begin
      enable;
-     units:= FilterAllUnits([[f_or, [f_side, 4], [f_side, 7]], [f_not, [f_type, unit_building]]]);
-     SetLives(units, 1000);
+
+     SetLives(FilterAllUnits([[f_side, 7], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
+     SetLives(FilterAllUnits([[f_side, 8], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
+
+     if BerezovEscaped then
+     disable;
 
 end;
 
+Every 0$1 Trigger not BukovEscaped do
+begin
+     enable;
 
+     SetLives(FilterAllUnits([[f_side, 5], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
 
+     if BukovEscaped then
+     disable;
 
+end;
 
+// --------------------------------------------------------------------
+// Sojusznicy (Bukow 4, Lenin 6, Bieriezow 7) maja priorytet ataku na wszystkie arabskie pojazdy
+// (Heike 2, Omar 5, Bergkamp 8), zeby dobijali je do konca i nie zostawiali wrakow w korkach.
+// Co 0$2, bo pojazdy powstaja w wielu miejscach (fabryki, CreateVehicle w skryptach).
+// --------------------------------------------------------------------
+Every 0$2 trigger FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]) do
+var veh, s;
+begin
+enable;
 
+veh := FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
 
+for s in [4, 6, 7] do
+    PriorityAttack(s, veh);
+End;
 
+// Silnik pomija w automatycznym celowaniu obiekty <= 250 HP (wraki), wiec PriorityAttack ich nie rusza.
+// Dlatego co 0$1: kazdy widoczny arabski wrak (< 300 HP) dostaje jawny ComAttackUnit
+// od 3 najblizszych sojusznikow w promieniu 12 (bez komor/dzwigow i czolgow uciekajacych dowodcow).
+Every 0$1 trigger FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]]]) do
+var wrecks, allies, w, near, u, k;
+begin
+enable;
 
+wrecks := FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_ok], [f_not, [f_lives, 300]],
+                          [f_or, [f_see, 4], [f_see, 6], [f_see, 7]]]);
 
+if not wrecks then
+   exit;
 
+allies := FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_vehicle],
+                          [f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]], [f_not, [f_weapon, ru_crane]]])
+          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_human], [f_class, class_soldier], [f_not, [f_inside]]]);
 
+if not BukovEscaped then
+   allies := allies diff BukovTank;
+
+if not GaydarEscaped then
+   allies := allies diff GaydarTank;
+
+if not BerezovEscaped then
+   allies := allies diff BerezovTank;
+
+for w in wrecks do
+    begin
+    near := UnitFilter(allies, [f_dist, w, 12]);
+
+    for k = 1 to 3 do
+        begin
+        if not near then
+           break;
+
+        u := NearestUnitToUnit(near, w);
+        ComAttackUnit(u, w);
+        near := near diff u;
+        allies := allies diff u;
+        end;
+    end;
+End;

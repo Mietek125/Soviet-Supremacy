@@ -12,7 +12,7 @@ begin
           veh := CreateVehicle;
           SetDir(veh, 4);
           PlaceUnitArea(veh, FirstAttackArea, False);
-          Connect(veh);
+          HeikeNewVehicle(veh); // podlaczenie do wiezy Heike i od razu do fali ataku
      end;
 end;
 
@@ -21,6 +21,7 @@ var i, j, weapons, veh, sold, mech, sci, eng, mortar;
 begin
 
      Uc_Side := 8;
+     Uc_Nation := 2;
 
      Bergkamp := NewCharacter('Bergkamp');
 
@@ -64,45 +65,5 @@ begin
      DoNotAttack(8, FilterAllUnits([[f_side, 7], [f_not, [f_type, unit_building]]]));
      ComAttackUnit(BergkampTeam, gatlingbunk);
      AddComAgressiveMove(BergkampTeam, 90, 47);
-
-end;
-
-//AI Heike
-
-Every 0$1 Trigger StartEnded do
-begin
-
-     Uc_Nation := 2;
-     Uc_Side := 2;
-
-end;
-
-//AI Bergkampa
-
-Every 0$1 Trigger BerezovEscaped do
-begin
-
-     Uc_Nation := 2;
-     Uc_Side := 8;
-
-end;
-
-//AI Omara
-
-Every 0$1 Trigger BukovEscaped do
-begin
-
-     Uc_Nation := 2;
-     Uc_Side := 5;
-
-end;
-
-//AI Schulza
-
-Every 0$1 Trigger YakotichEscaped do
-begin
-
-     Uc_Nation := 2;
-     Uc_Side := 1;
 
 end;

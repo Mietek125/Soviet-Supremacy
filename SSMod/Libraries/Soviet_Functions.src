@@ -175,6 +175,250 @@ for i in result do
     end;
 End;
 
+// --- z SOS_Functions (AgressiveMoveExcept), poprawione: wyjatki dzialaja tez po przejsciu trasy ---
+// jak AgressiveMove, ale jednostki z listy except nie sa wybierane na cel (np. sklady)
+Export Function AgressiveMoveExcept(units, path, except);
+var i, enemy, nearEnemy, cr, side, tag, ignoreCratesWeapon;
+begin
+if not units then
+   exit;
+
+result := UnitFilter(units, [f_ok]);
+side := GetSide(units[1]);
+ignoreCratesWeapon := [ar_selfpropelled_bomb, ru_time_lapser, 106, 107]; // 106 = spowalniacz Lua, 107 = przyspieszacz Lua
+
+if not result then
+   exit;
+
+enemy := FilterAllUnits([f_enemy, side]) diff except;
+
+for i in result do
+    begin
+    tag := GetTag(i) + 1;
+    cr := GetCratesNearbyXY(GetX(i), GetY(i), 6);
+
+    if GetType(i) = unit_vehicle and cr and not GetWeapon(i) in ignoreCratesWeapon then
+       ComAttackPlace(i, cr[1][1], cr[1][2])
+    else if path > tag then
+       begin
+       nearEnemy := UnitFilter(enemy, [f_dist, i, 8]);
+
+       if nearEnemy then
+          begin
+          if GetWeapon(i) in [ru_time_lapser, 106, 107] then
+             ComMoveUnit(i, NearestUnitToUnit(nearEnemy, i))
+          else
+             ComAttackUnit(i, NearestUnitToUnit(nearEnemy, i));
+          end
+       else if GetDistUnitXY(i, path[tag][1], path[tag][2]) > 6 then
+          ComAgressiveMove(i, path[tag][1], path[tag][2])
+       else
+          SetTag(i, tag);
+       end
+    else
+       if enemy then
+          begin
+          if GetWeapon(i) in [ru_time_lapser, 106, 107] then
+             ComMoveUnit(i, NearestUnitToUnit(enemy, i))
+          else
+             ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+          end;
+    end;
+End;
+
+// Atak po trasie z tolerancja punktow trasy (pojazdy nie zacinaja sie na zajetym heksie).
+// units  - jednostki (postep trasy w tagu jednostki: 0 = poczatek)
+// path   - lista punktow [[x, y], ...]
+// area   - strefa celu: po przejsciu trasy atakuja najblizszego wroga w tej strefie
+//          (0 = najblizszy wrog na mapie)
+// except - jednostki, ktorych nie wybieramy na cel (np. sklady)
+// radius - odleglosc, z jakiej punkt trasy uznajemy za osiagniety (np. 8)
+// Rozkaz ruchu wydajemy tylko jednostkom bez zadania, zeby nie przerywac co sekunde.
+Export Function AttackPathArea(units, path, area, except, radius);
+var i, enemy, near, side, tag, d, targets;
+begin
+if not units then
+   exit;
+
+side := GetSide(units[1]);
+enemy := FilterAllUnits([f_enemy, side]) diff except;
+
+if area then
+   targets := FilterUnitsInArea(area, [f_enemy, side]) diff except
+else
+   targets := enemy;
+
+for i in units do
+    begin
+    if IsDead(i) then
+       continue;
+
+    tag := GetTag(i) + 1;
+
+    if tag <= Count(path) then
+       begin
+       near := UnitFilter(enemy, [f_dist, i, 8]);
+
+       if near then
+          begin
+          if not HasTask(i) then
+             ComAttackUnit(i, NearestUnitToUnit(near, i));
+          continue;
+          end;
+
+       d := GetDistUnitXY(i, path[tag][1], path[tag][2]);
+
+       // punkt osiagniety albo jednostka utknela blisko niego
+       if d <= radius or (not HasTask(i) and d <= radius * 2) then
+          SetTag(i, tag)
+       else if not HasTask(i) then
+          ComAgressiveMove(i, path[tag][1], path[tag][2]);
+       end
+    else
+       begin
+       if targets then
+          begin
+          if not HasTask(i) then
+             ComAttackUnit(i, NearestUnitToUnit(targets, i));
+          end
+       else if not area and enemy and not HasTask(i) then
+          ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+       end;
+    end;
+End;
+
+// Atak GRUPOWY po trasie: cala grupa idzie od punktu do punktu i czeka na maruderow.
+// units  - jednostki grupy
+// state  - stan grupy [numer punktu, tick dojscia do poprzedniego]; 0 = nowa grupa
+// path, area, except, radius - jak w AttackPathArea
+// Zwraca nowy stan - zapisz go i podaj przy nastepnym wywolaniu:
+//    HeikeGroupState := AttackPathGroup(HeikeAttackers, HeikeGroupState, path, area, [], 8);
+// Nastepny punkt, gdy wszyscy sa blizej niz radius*2 albo po 0$30 dwie trzecie blizej niz radius*2,
+// albo po 1$0 (zeby zablokowany pojazd nie wstrzymal grupy na zawsze).
+Export Function AttackPathGroup(units, state, path, area, except, radius);
+var i, side, enemy, near, targets, step, since, p, close, alive;
+begin
+result := state;
+
+if not state then
+   result := [1, tick];
+
+if not units then
+   exit;
+
+step := result[1];
+since := result[2];
+alive := [];
+
+for i in units do
+    if not IsDead(i) then
+       alive := Replace(alive, alive + 1, i);
+
+if not alive then
+   exit;
+
+side := GetSide(alive[1]);
+enemy := FilterAllUnits([f_enemy, side]) diff except;
+
+if step <= Count(path) then
+   begin
+   p := path[step];
+   close := 0;
+
+   for i in alive do
+       begin
+       if GetDistUnitXY(i, p[1], p[2]) <= radius * 2 then
+          close := close + 1;
+
+       // wrog tuz obok - walcza, ale z grupy nie wychodza
+       near := UnitFilter(enemy, [f_dist, i, 8]);
+
+       if near then
+          begin
+          if not HasTask(i) then
+             ComAttackUnit(i, NearestUnitToUnit(near, i));
+          end
+       else if not HasTask(i) and GetDistUnitXY(i, p[1], p[2]) > radius then
+          ComAgressiveMove(i, p[1], p[2]);
+       end;
+
+   if close = Count(alive) or (tick > since + 0$30 and close * 3 >= Count(alive) * 2) or tick > since + 1$0 then
+      result := [step + 1, tick];
+
+   exit;
+   end;
+
+// koniec trasy - atak calej grupy na cele w strefie
+if area then
+   targets := FilterUnitsInArea(area, [f_enemy, side]) diff except
+else
+   targets := enemy;
+
+if not targets then
+   targets := UnitFilter(enemy, [f_dist, alive[1], 15]);
+
+for i in alive do
+    if targets and not HasTask(i) then
+       ComAttackUnit(i, NearestUnitToUnit(targets, i));
+End;
+
+// Ulepszanie budynkow (sklad -> magazyn, zbrojownia -> koszary, warsztat -> fabryka),
+// tylko gdy sklad ma surowce. Jedno ulepszenie na wywolanie. Wolac na koncu zadan AI,
+// gdy inzynierowie nie maja nic pilniejszego (naprawa, budowa, skrzynie).
+Export Function UpgradeIdleBuildings(buildings, depot);
+var b, target;
+begin
+result := False;
+
+for b in UnitFilter(buildings, [[f_ok], [f_type, unit_building], [f_not, [f_constructed]], [f_or, [f_btype, b_depot], [f_btype, b_armoury], [f_btype, b_workshop]]]) do
+    begin
+    if BuildingStatus(b) <> bs_idle then
+       continue;
+
+    target := b_factory;
+
+    if GetBType(b) = b_depot then
+       target := b_warehouse
+    else if GetBType(b) = b_armoury then
+       target := b_barracks;
+
+    if CanBeBuiltOnlyResources(depot, target) then
+       begin
+       ComUpgrade(b);
+       result := True;
+       exit;
+       end;
+    end;
+End;
+
+// Rozbudowa laboratorium: uzbrojenie, potem optoelektronika (arabskie i amerykanskie laby).
+// Zwraca True, gdy wydano rozkaz rozbudowy (lab jest wtedy zajety - nie zlecac badan).
+Export Function UpgradeLabWeaponOpto(lab);
+begin
+result := False;
+
+if not IsOk(lab) or GetNation(lab) = 3 or BuildingStatus(lab) <> bs_idle then
+   exit;
+
+// nieudana proba (np. brak skrzyn) - lab bada, kolejna proba za 2 minuty (czas w tagu labu)
+if GetTag(lab) and tick < GetTag(lab) + 2$0 then
+   exit;
+
+if GetBType(lab) in [b_lab, b_lab_half] then
+   SetTag(lab, tick + 1);
+
+if GetBType(lab) = b_lab then
+   begin
+   ComUpgradeLab(lab, b_lab_weapon);
+   result := True;
+   end
+else if GetBType(lab) = b_lab_half then
+   begin
+   ComUpgradeLab(lab, b_lab_opto);
+   result := True;
+   end;
+End;
+
 Export Function AddComRepairVehicleAndReturn(driver);
 var vehicle;
 begin

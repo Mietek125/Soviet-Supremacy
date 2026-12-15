@@ -22,13 +22,13 @@
 
 	Konsola:
 	  produkcja on | off | reload | debug     (to samo: production ...)
+	on / off zmienia to samo ustawienie co zakladka "Dodatki moda" w opcjach
+	(lua/soviet_settings.lua, klucz 'production') i jest zapamietywane.
 
 	Napisy: Texts/LangPOL.wri i LangEng.wri, numery 15500-15510 (SS_PROD_TXT).
 ]]--
 
 SS_PROD_LAYOUT = {
-	ENABLED   = true,      -- czy panel jest wlaczony po starcie gry
-
 	-- polozenie panelu
 	-- ANCHOR: 'RADIO' = nad przyciskiem RADIO oficera (miejsce z SS_OFF_LAYOUT.BUTTON
 	--         w soviet_officers_ui.lua, takze gdy przycisk jest schowany),
@@ -124,7 +124,6 @@ local BUILD_ICONS = {
 local previous = ssProd;
 
 ssProd = {
-	enabled = SS_PROD_LAYOUT.ENABLED,
 	elapsed = 0,
 	panel   = nil,
 	boxes   = {},
@@ -134,7 +133,6 @@ ssProd = {
 };
 
 if previous ~= nil then
-	ssProd.enabled = previous.enabled;
 	ssProd.jobs = previous.jobs or {};
 	ssProd.lastSeq = previous.lastSeq or 0;
 end;
@@ -695,7 +693,7 @@ function ssProd.refresh()
 
 	local list = {};
 
-	if ssProd.enabled then
+	if SS_SETTING('production') then
 		list = ssProd.collect();
 	end;
 
@@ -766,7 +764,8 @@ function ssProd.refresh()
 			if box.percent ~= nil then
 				local pt = '';
 
-				if not item.waiting then
+				-- (procenty mozna wylaczyc w opcjach: lua/soviet_settings.lua)
+				if not item.waiting and SS_SETTING('percent') then
 					pt = math.floor(item.progress * 100) .. '%';
 				end;
 
@@ -853,7 +852,7 @@ function ssProd.tick(frametime)
 end;
 
 function ssProd.setEnabled(on)
-	ssProd.enabled = on;
+	SS_SETTING_SET('production', on);
 	ssProd.refresh();
 end;
 
@@ -888,7 +887,7 @@ end;
 function ssProd.debug()
 	local sw, sh = screen();
 
-	print('enabled=' .. tostring(ssProd.enabled) .. ' inGame=' .. tostring(ssProd.inGame())
+	print('enabled=' .. tostring(SS_SETTING('production')) .. ' inGame=' .. tostring(ssProd.inGame())
 		.. ' ticks=' .. ssProd.ticks .. ' screen=' .. sw .. 'x' .. sh);
 
 	if ssProd.panel == nil then

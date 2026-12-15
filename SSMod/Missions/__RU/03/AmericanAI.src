@@ -442,9 +442,13 @@ if wantedB then
           ComMoveXY(i, p[1], p[2]);
    end;
 
-// bron na wiezyczkach i ulepszenia budynkow
+// bron na wiezyczkach
 AmAI_PlaceWeapons(side, zones);
-AmAI_Upgrades(side, zones, depot);
+
+// ulepszenia budynkow na koncu zadan: gdy nic nie jest uszkodzone, nic sie nie buduje,
+// nie ma wroga i nie ma na co wydac surowcow z listy budowy
+if not damaged and not undone and not enemy and (not wantedB or not CanBeBuiltOnlyResources(depot, wantedB[1])) then
+   AmAI_Upgrades(side, zones, depot);
 
 for i in forces do
     begin

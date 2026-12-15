@@ -14,10 +14,13 @@
 //  - miner (ar_miner): stawianie min (250), detonacja (251), pole minowe (252)
 //  - luneta snajpera (253)
 //  - karczowanie drzew buldozerem (255) i wypalanie drzew miotaczem (258)
+//  - atak w ziemie bazookera z bronia Lua (259)
 //  - bomba biologiczna (ar_bio_bomb): skazenie po zniszczeniu / kamikaze
 //  - wykrywanie min radarem USA (CommPanelCommand p1 = 103)
+//  - kolorowe znaczki min wg rodzaju (Lua: lua/soviet_mines.lua, zdarzenia MinePlaced / MineDetonated)
 //  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 106, atak 1 <-> 2)
 //  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 107, atak 1 <-> 2)
+//  - staly wybor pocisku bazookera (CommPanelCommand p1 = 106 / 107 / 108, atak 1 / 2 / 3)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
 //
 // PODPIECIE W MAPIE:
@@ -44,10 +47,14 @@
 // 105  = CommPanelCommand p1: wlacz spowalniacz czasu (przycisk LapserOn)
 // 109  = CommPanelCommand p1: wylacz przyspieszacz czasu (przycisk AccelOff)
 // 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
+// 106  = CommPanelCommand p1: bazooker - zwykla rakieta na stale (przycisk ChangeBazookaType1)
+// 107  = CommPanelCommand p1: bazooker - rakieta przestrzenna na stale (ChangeBazookaType2)
+// 108  = CommPanelCommand p1: bazooker - rakieta czasowa na stale (ChangeBazookaType3)
 // 502  = tag jednostki: radar w trakcie skanowania min
 
 Export soviet_factoryWaypoints;
 Export soviet_initMiner, soviet_minersList, soviet_minerMinesList, soviet_minesLimitPerVehicle;
+Export soviet_mineMarkers, soviet_mineMarkersSyncCounter;
 
 // ===================================================================
 // Pomocnicze (lokalne, zeby nie wymagac SOS_Functions.src)
@@ -178,17 +185,20 @@ Export Function Soviet_MapStart();
 begin
 ToLua('LFC_UNITS_CUSTOM_ICON = {};');
 ToLua('LFC_UNITS_GROUPS = {{},{},{},{},{},{},{},{},{},{}};');
+ToLua('displayDifficulty(' & Difficulty & ');');
 
 Soviet_UpdateFactoryWaypoints;
+Soviet_SyncMineMarkers;
 End;
 
 // ===================================================================
-// Licznik czasu misji
+// Licznik czasu misji i poziom trudnosci (co sekunde, bo mapa moze zmienic Difficulty w trakcie)
 // ===================================================================
 Every 0$1 do
 begin
 enable;
 ToLua('updateTimer(' & tick & ');');
+ToLua('displayDifficulty(' & Difficulty & ');');
 End;
 
 // ===================================================================
@@ -324,6 +334,11 @@ if cmd = 256 then
    Soviet_SetFactoryWaypoint(unit, x, y);
 if cmd = 258 then
    Soviet_BurnTreeXYR(unit, x, y, 8);
+// Bazooker ma bron Lua (typ strzalu 32). Panel w exe wlacza zwykly przycisk
+// AttackGround (rozkaz 6) tylko dla typow 4, 6, 7, 15, 16, 17 i 21, wiec
+// bazooker ma wlasny przycisk celowany 259, ktory wydaje ten sam rozkaz.
+if cmd = 259 and GetClass(unit) = class_bazooker then
+   ComAttackPlace(unit, x, y);
 End;
 
 // ===================================================================
@@ -625,6 +640,7 @@ if MineAtPos(x, y) then
           exit;
 
    soviet_minerMinesList := Replace(soviet_minerMinesList, index, Replace(soviet_minerMinesList[index], soviet_minerMinesList[index] + 1, [x, y]));
+   Soviet_MineMarkerAdd(x, y, 1, side);
    end;
 
 result := true;
@@ -756,7 +772,12 @@ if not unit then
 side := GetSide(unit);
 
 for i in SW_MineHexesInRange(GetX(unit), GetY(unit), 8) do
+    begin
     ViewMineAtPos(i[1], i[2], side);
+    Soviet_MineMarkerReveal(i[1], i[2], side);
+    end;
+
+Soviet_SyncMineMarkers;
 End;
 
 Function SW_MineHexesInRange(x, y, r);
@@ -911,6 +932,21 @@ else
       end;
 End;
 
+// ===================================================================
+// Staly wybor pocisku bazookera (klasa 9)
+// ===================================================================
+// Przycisk "Attack Type" (rozkaz 249) zmienia tylko aktywny atak, a silnik po
+// strzale wraca na atak 1. SetUnitAttackType ustawia dodatkowo flage trzymania
+// ataku (KEEP_ATTACK_TYPE, +0x29c) dla ataku 2 i 3, wiec wybor zostaje na stale.
+// Atak 1 zdejmuje flage, a jednorazowe SpaceOn / TimeOn dzialaja jak wczesniej.
+Export Function Soviet_BazookaType(units, attack);
+var i;
+begin
+for i in units do
+    if GetType(i) = unit_human and GetClass(i) = class_bazooker then
+       SetUnitAttackType(i, attack);
+End;
+
 Export Function Soviet_CommPanelCommand(units, p1, p2, p3, p4, p5);
 begin
 if not units then
@@ -930,6 +966,9 @@ if p1 = 109 then
 
 if p1 = 110 then
    Soviet_AccelToggle(units, true);
+
+if p1 in [106, 107, 108] then
+   Soviet_BazookaType(units, p1 - 105);
 End;
 
 // ===================================================================
@@ -1098,6 +1137,130 @@ if event = 7103 then
 End;
 
 // ===================================================================
+// Kolorowe znaczki min (Lua: lua/soviet_mines.lua)
+// ===================================================================
+// Silnik rysuje kazda mine tym samym znaczkiem. Lua dorysowuje nad mina
+// kolorowa animacje rodzaju (Interface/SGUI/Mines). Tu jest lista min:
+// [x, y, rodzaj, strona, [strony, ktore wykryly mine]]
+// rodzaj: 1 auto (miner), 2 pollution (231), 3 slowness (232), 4 sophorific (233), 5 teleport (230)
+
+Export Function Soviet_MineMarkerType(weapon);
+var w;
+begin
+result := 0;
+w := weapon;
+
+if w < 0 then
+   w := 0 - w;
+
+case w of
+     230: result := 5;
+     231: result := 2;
+     232: result := 3;
+     233: result := 4;
+end;
+End;
+
+Export Function Soviet_MineMarkerAdd(x, y, t, side);
+var i;
+begin
+if not t then
+   exit;
+
+for i := 1 to Count(soviet_mineMarkers) do
+    if soviet_mineMarkers[i][1] = x and soviet_mineMarkers[i][2] = y then
+       begin
+       soviet_mineMarkers := Replace(soviet_mineMarkers, i, [x, y, t, side, []]);
+       Soviet_SyncMineMarkers;
+       exit;
+       end;
+
+soviet_mineMarkers := Join(soviet_mineMarkers, [x, y, t, side, []]);
+Soviet_SyncMineMarkers;
+End;
+
+Export Function Soviet_MineMarkerRemove(x, y);
+var i;
+begin
+for i := Count(soviet_mineMarkers) downto 1 do
+    if soviet_mineMarkers[i][1] = x and soviet_mineMarkers[i][2] = y then
+       begin
+       soviet_mineMarkers := Delete(soviet_mineMarkers, i);
+       Soviet_SyncMineMarkers;
+       exit;
+       end;
+End;
+
+Export Function Soviet_MineMarkerReveal(x, y, side);
+var i, j;
+begin
+for i := 1 to Count(soviet_mineMarkers) do
+    if soviet_mineMarkers[i][1] = x and soviet_mineMarkers[i][2] = y then
+       begin
+       for j in soviet_mineMarkers[i][5] do
+           if j = side then
+              exit;
+
+       soviet_mineMarkers := Replace(soviet_mineMarkers, i, Replace(soviet_mineMarkers[i], 5, Join(soviet_mineMarkers[i][5], side)));
+       exit;
+       end;
+End;
+
+Export Function Soviet_SyncMineMarkers();
+var i, j, s, r;
+begin
+s := '';
+
+for i := 1 to Count(soviet_mineMarkers) do
+    begin
+    r := '';
+
+    for j in soviet_mineMarkers[i][5] do
+        r := r & j & ',';
+
+    s := s & '{' & soviet_mineMarkers[i][1] & ',' & soviet_mineMarkers[i][2] & ',' & soviet_mineMarkers[i][3] & ',' & soviet_mineMarkers[i][4] & ',{' & r & '}},';
+    end;
+
+ToLua('setMineMarkers({' & s & '});');
+End;
+
+Export Function Soviet_MinePlaced(unit, x, y, mtype);
+var side;
+begin
+side := 0;
+
+if unit then
+   side := GetSide(unit);
+
+Soviet_MineMarkerAdd(x, y, Soviet_MineMarkerType(mtype), side);
+End;
+
+// Usuwanie znaczkow min, ktorych juz nie ma (wybuch, RemoveMineXY, rozbrojenie...)
+// i co ok. 3 s pelna wysylka listy do Lua (np. po wczytaniu zapisu)
+Every 10 trigger soviet_mineMarkers do
+var i, changed;
+begin
+enable;
+
+changed := false;
+
+for i := Count(soviet_mineMarkers) downto 1 do
+    if not MineAtPos(soviet_mineMarkers[i][1], soviet_mineMarkers[i][2]) then
+       begin
+       soviet_mineMarkers := Delete(soviet_mineMarkers, i);
+       changed := true;
+       end;
+
+soviet_mineMarkersSyncCounter := soviet_mineMarkersSyncCounter + 1;
+
+if changed or soviet_mineMarkersSyncCounter >= 10 then
+   begin
+   soviet_mineMarkersSyncCounter := 0;
+   Soviet_SyncMineMarkers;
+   end;
+End;
+
+// ===================================================================
 // Domyslne handlery zdarzen
 // Jezeli mapa ma juz wlasny handler ktoregos z ponizszych zdarzen, NIE zostawiaj
 // tu drugiego - usun go i dopisz wywolanie funkcji Soviet_... w handlerze mapy.
@@ -1121,4 +1284,14 @@ End;
 On SailEventCustom(event, p1, p2, p3, p4, p5, p6) do
 begin
 Soviet_SailEventCustom(event, p1, p2, p3, p4, p5, p6);
+End;
+
+On MinePlaced(unit, x, y, mtype) do
+begin
+Soviet_MinePlaced(unit, x, y, mtype);
+End;
+
+On MineDetonated(unit, x, y) do
+begin
+Soviet_MineMarkerRemove(x, y);
 End;

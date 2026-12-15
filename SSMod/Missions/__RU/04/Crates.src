@@ -32,3 +32,11 @@ enable;
 CreateCratesArea(5, LeninCratesSend, True);
 
 end;
+
+Every 2$0 Trigger PompaEscaped do
+begin
+
+     CreateCratesArea(5, BukovBaseArea, True);
+     enable;
+
+end;

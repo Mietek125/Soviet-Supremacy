@@ -123,7 +123,7 @@ enable;
 
 End;
 
-Every 0$1 Trigger OvsyenkoRecovered and GetSiberiteAmount(3) >= 25 and FilterAllUnits([[f_side, 3], [f_btype, b_siberite_mine]]) >= 1 do
+Every 0$1 Trigger OvsyenkoRecovered and GetSiberiteAmount(3) >= 100 and FilterAllUnits([[f_side, 3], [f_btype, b_siberite_mine]]) >= 1 do
 begin
      DialogueOn;
      Say(Mietek,'DMietek-Mine-01');

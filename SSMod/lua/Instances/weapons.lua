@@ -671,7 +671,8 @@ function Weap_Gun:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 		OW_WEAPON_APPLY_ATTACK_EX(units.LIST[i].ID,DAMAGE,units.LIST[i].AMOUNT/3,1);
 	end;
 	
-	if WEAP_ID ~= 4 then
+	-- bazooki (4 i 202) maja wlasny wybuch z OW_DRAW_ATTACK(_EX), bez drugiego wybuchu dziala
+	if (WEAP_ID ~= 4) and (WEAP_ID ~= 202) then
 		OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
 	end;
 end;
@@ -1994,10 +1995,18 @@ end;
 --]]
 
 Weap_Bazooka_Example              = BasicWeapon.make();
-Weap_Bazooka_Example.doFireWeapon = Weap_Bazooka.doFireWeapon;
+Weap_Bazooka_Example.doShoot      = Weap_Bazooka.doShoot; -- przelaczanie na pocisk przestrzenny/czasowy (ataki 2 i 3)
 Weap_Bazooka_Example.doAttack     = Weap_Bazooka.doAttack;
 Weap_Bazooka_Example.getAmount    = Weap_Bazooka.getAmount;
 Weap_Bazooka_Example.doIdle       = Weap_Bazooka.doIdle;
+
+-- Lot pocisku jak w zwyklej bazooce: silnik (vystreli) liczy dla broni 4, 15 i 16
+-- czas = odleglosc * 2, a Weap_Gun (dzialo) tylko odleglosc, wiec rakieta leciala 2x szybciej.
+function Weap_Bazooka_Example:doFireWeapon(ATTACKTARGET, X, Y, FIRST)
+	local sm = math.random(6);
+	local tim = OW_DISTANCE(UNIT.XS,UNIT.YS,X,Y)*2;
+	OW_REGISTER_ATTACK(tim,WEAPONTYPE_LUAWEAPON,X,Y,sm);
+end;
 
 function Weap_Bazooka_Example:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
 	-- UNIT.NATION: 1 = USA, 2 = Arabowie, 3 = Rosja.

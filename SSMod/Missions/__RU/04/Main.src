@@ -13,7 +13,7 @@ SetBname(NorthLenin,'lenin');
 SetBname(SouthLenin,'lenin');
 SetBname(MorozovBase,'OperationCentre');
 SetBname(YakotichBase,'Kamenev');
-SetBname(BukovBase,'Kuybyshev');
+SetBname(BukovBase,'Kotovsky');
 SetBname(BerezovBase,'Zinoviev');
 
 AnimateTrees(true);
@@ -32,6 +32,7 @@ ComHold(Jakes);
 
 InitGlobalVariables;
 InitRussian;
+InitHeike;
 InitAction;
 
 
@@ -53,14 +54,15 @@ Export Heike, Omar, Schulz, Bergkamp;                         //Dowódcy Arabów
 
 Export RetreatTime, GameTime;
 
-Export CansToTransport, BarrelsToTransport, OurGuys, Side7Buildings;
+Export CansToTransport, BarrelsToTransport, OurGuys, Side7Buildings, Side8Buildings, Side5Buildings, Side1Buildings, Side6Buildings;
 
 export Debug; //tests only!
 
 Export PrevMissionPrefix, MissionPrefix;
 Export StartEnded, BerezovEscaped, BukovEscaped, GaydarEscaped,
 BukovConvoysActive, CratesGathered, YakotichEscaped, SeenComputer,
-OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather;
+OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather,
+ResourcesObjDone, ResourcesExtraDone;
 
 
 Function Init;
@@ -70,10 +72,11 @@ SetAttitude(9,3,1,True);
 SetAttitude(9,4,1,True);
 SetAttitude(9,6,1,True);
 
-OilToGather := [2500, 3000, 3000][Difficulty];
-CansToGather := [1500, 1750, 2000][Difficulty];
-CansToTransport := 2500;
-BarrelsToTransport := 4000;
+// liczby zgodne z tekstami celow: Ob3a/b/c (wg trudnosci) i Ob3 (cel z doswiadczeniem)
+OilToGather := [3500, 4000, 5000][Difficulty];
+CansToGather := [2500, 3000, 3500][Difficulty];
+CansToTransport := 2000;
+BarrelsToTransport := 3000;
 
 PrevMissionPrefix := '03_';
 MissionPrefix := '04_';
@@ -88,7 +91,9 @@ BukovConvoysActive := False;
 CratesGathered := False;
 OilGathered := False;
 CratesGatheredExtra := False;
-OilGathered := False;
+OilGatheredExtra := False;
+ResourcesObjDone := False;
+ResourcesExtraDone := False;
 SeenComputer := False;
 
 Side7Buildings := [[b_ext_rocket, 87, 40, 4],
@@ -100,6 +105,34 @@ Side7Buildings := [[b_ext_rocket, 87, 40, 4],
                   [b_turret, 84, 35, 3],
                   [b_turret, 108, 63, 5],
                   [b_turret, 87, 30, 2]];
+
+Side8Buildings := [[b_armoury, 68,48, 1],
+                  [b_lab, 74, 30, 2],
+                  [b_bunker, 72, 36, 2],
+                  [b_bunker, 96, 60, 5],
+                  [b_bunker, 82, 62, 0],
+                  [b_breastwork, 93, 32, 3]];
+
+Side5Buildings := [[b_armoury, 340,240, 5],
+                  [b_lab, 325, 241, 3],
+                  [b_armoury, 319, 228, 2],
+                  [b_bunker, 343, 222, 3],
+                  [b_bunker, 328, 222, 3],
+                  [b_armoury, 322, 221, 3]];
+
+Side6Buildings := [[b_armoury, 67, 111, 5],
+                  [b_armoury, 55, 85, 2],
+                  [b_ext_computer, 56, 101, 0],
+                  [b_ext_rocket, 61, 103, 5],
+                  [b_turret, 61, 75, 3],
+                  [b_turret, 69, 83, 3],
+                  [b_turret, 92, 115, 4],
+                  [b_armoury, 80, 103, 4],
+                  [b_turret, 42, 76, 3],
+                  [b_armoury, 56, 106, 1]];
+
+// polnocna kondygnacja Lenina (rozowi, strona 6) - [typ, x, y, kierunek], buduja po kolei (LeninAI.src)
+Side6Buildings := [];
 
 GameTime := 0$0;
 RetreatTime := 30$0;

@@ -1,0 +1,461 @@
+// =====================================================================
+//  Heike (strona 2) - baza na polnocnym wschodzie
+//  - InitHeike (z Main): Heike w skladzie + personel we wszystkich budynkach strony 2
+//  - fabryka produkuje zdalne pojazdy (miotacze, dziala, mozdzierze), wieza kontrolna je steruje
+//  - fale atakow: najpierw posterunek polnocny (Gajdar), po jego wycofaniu - polnocny Lenin
+//  - ok. 1:15:00 (GameTime 75$0) cala strona 2 wycofuje sie na polnoc przez Zinowjewa i znika
+// =====================================================================
+
+Export HeikeAIActive, HeikeRetreat, HeikeAttackers, HeikeConstructIndex, HeikeWeapons,
+       HeikeMaxVehicles, HeikeWaveSize, HeikeWaveDelay, HeikeLastWave, HeikeGroupState, HeikeLeftovers, HeikeFirstWave,
+       HeikePathCheckpoint, HeikePathLenin, HeikeRetreatPath, HeikeRetreatTime,
+       GaydarTurrets, GaydarGunTank, HeikeBurnPlaces;
+
+Export Function InitHeike;
+var b, i, n, un, skill, towers;
+begin
+     Uc_Side := 2;
+     Uc_Nation := 2;
+
+     Heike := NewCharacter('Heike');
+     PlaceHumanInUnit(Heike, HeikeBase);
+
+     skill := [4, 5, 6][Difficulty];
+
+     // arabska wieza kontrolna moze byc bronia budynku (ar_control_tower) - tam ida mechanicy
+     towers := FilterAllUnits([[f_side, 2], [f_or, [f_btype, b_control_tower], [f_weapon, ar_control_tower]]]);
+
+     for b in FilterAllUnits([[f_side, 2], [f_type, unit_building]]) do
+         begin
+         n := 0;
+
+         case GetBType(b) of
+              b_depot, b_warehouse: n := 4;
+              b_armoury, b_barracks: n := 4;
+              b_lab, b_lab_half, b_lab_full: n := 3;
+              b_workshop, b_factory: n := 4;
+              b_control_tower: n := 3;
+              b_bunker, b_breastwork: n := 1;
+         end;
+
+         if b in towers then
+            n := 3;
+
+         for i = 1 to n do
+             begin
+             InitHc;
+             uc_side := 2;
+             uc_nation := 2;
+
+             if GetBType(b) in [b_depot, b_warehouse] then
+                PrepareEngineer(Rand(1, 2), skill)
+             else if GetBType(b) in [b_lab, b_lab_half, b_lab_full] then
+                PrepareScientist(Rand(1, 2), skill)
+             else if GetBType(b) in [b_workshop, b_factory] or b in towers then
+                PrepareMechanic(Rand(1, 2), skill)
+             else
+                PrepareSoldier(Rand(1, 2), skill);
+
+             un := CreateHuman;
+
+             if GetBType(b) in [b_bunker, b_breastwork] and not (b in towers) then
+                PlaceUnitInBunker(un, b)
+             else
+                PlaceHumanInUnit(un, b);
+             end;
+         end;
+
+     // wieze kontrolne Heike stoja na mapie bez kierowcow - sadzamy mechanikow
+     for b in FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_weapon, ar_control_tower]]) do
+         if not IsDrivenBy(b) then
+            begin
+            InitHc;
+            uc_side := 2;
+            uc_nation := 2;
+            PrepareMechanic(Rand(1, 2), skill);
+            un := CreateHuman;
+            PlaceHumanInUnit(un, b);
+            end;
+
+     HeikeTeam := FilterAllUnits([[f_side, 2], [f_type, unit_human]]);
+
+     // posterunek polnocny: wieze/bunkry i czolg z dzialem - ich utrata wyzwala ucieczke Gajdara
+     GaydarTurrets := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_turret], [f_btype, b_bunker]]]);
+     GaydarGunTank := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_vehicle], [f_weapon, ru_gun]]);
+
+     HeikeAIActive := True;
+     HeikeRetreat := False;
+     HeikeAttackers := [];
+     HeikeConstructIndex := 1;
+     HeikeWeapons := [ar_flame_thrower, ar_gun, ar_mortar];
+     // fale po 5/6/7 pojazdow; limit pojazdow tak, zeby nowa fala mogla sie zebrac, gdy stara jeszcze walczy
+     HeikeMaxVehicles := [8, 10, 12][Difficulty];
+     HeikeWaveSize := [5, 6, 7][Difficulty];
+     HeikeGroupState := 0;
+     HeikeLeftovers := [];
+     HeikeFirstWave := True;
+     HeikeWaveDelay := [4$0, 3$30, 3$0][Difficulty];
+     HeikeLastWave := 0;
+     HeikeRetreatTime := 75$0;
+
+     // obalone drzewa do wypalenia miotaczami [x, y] - wpisz hexy z edytora
+     HeikeBurnPlaces := [];
+
+     // trasy przyblizone - do poprawy w edytorze
+     HeikePathCheckpoint := [[249, 119], [238, 152]];
+     HeikePathLenin := [[249, 119], [238, 152], [156, 108], [120, 107]];
+     HeikeRetreatPath := [[249, 119], [238, 152], [156, 108], [120, 107], [7, 4]];
+End;
+
+// pojazdy Heike z pierwszego ataku i z fabryki
+Export Function HeikeNewVehicle(veh);
+begin
+     if GetSide(veh) <> 2 then
+        exit;
+
+     if GetControl(veh) = control_remote then
+        Connect(veh);
+
+     // pojazdy bojowe czekaja w bazie na zebranie fali (trigger atakow)
+End;
+
+// pojazdy bojowe (bez wiez kontrolnych i komor) - wszystkie ida do ataku
+Export Function HeikeCombatVehicles;
+begin
+     result := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]);
+End;
+
+Export Function HeikeTowers;
+begin
+     result := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_weapon, ar_control_tower]]);
+End;
+
+// czy Gajdar jeszcze trzyma posterunek
+Export Function HeikeCheckpointAlive;
+begin
+     result := not GaydarEscaped and FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_building]]);
+End;
+
+Export Function HeikeVehicles;
+begin
+     result := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle]]);
+End;
+
+// --------------------------------------------------------------------
+// AI bazy: produkcja, laczenie pojazdow, badania, naprawy
+// --------------------------------------------------------------------
+Every 0$3 trigger HeikeAIActive and StartEnded do
+var fac, labs, b, i, j, veh, eng, damaged, w, ch, towers, mech, cr;
+begin
+enable;
+
+if HeikeRetreat then
+   exit;
+
+// badania
+for b in FilterAllUnits([[f_side, 2], [f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]) do
+    if BuildingStatus(b) = bs_idle then
+       for i = 1 to 120 do
+           if GetTech(i, 2) = state_enabled and TechNationAvailable(i, 2) and CanBeResearched(b, i) then
+              AddComResearch(b, i);
+
+// niepodlaczone zdalne pojazdy
+for i in FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_control, control_remote]]) do
+    if not IsControledBy(i) then
+       Connect(i);
+
+// pusta wieza (kierowca zginal) - wsiada wolny mechanik
+towers := HeikeTowers;
+mech := FilterAllUnits([[f_side, 2], [f_type, unit_human], [f_class, class_mechanic], [f_not, [f_inside]], [f_not, [f_hastask]]]);
+
+for b in towers do
+    if not IsDrivenBy(b) and mech then
+       begin
+       ComEnterUnit(mech[1], b);
+       mech := Delete(mech, 1);
+       end;
+
+// produkcja: najpierw wieze kontrolne do 3, potem zdalne pojazdy
+veh := HeikeCombatVehicles;
+fac := FilterAllUnits([[f_side, 2], [f_ok], [f_or, [f_btype, b_factory], [f_btype, b_workshop]]]);
+
+if fac then
+   fac := fac[1];
+
+if fac and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(towers) < 3 then
+   begin
+   for ch in [ar_half_tracked, ar_medium_trike] do
+       if CanBeConstructed(fac, ch, engine_combustion, control_manual, ar_control_tower) then
+          begin
+          ComConstruct(fac, ch, engine_combustion, control_manual, ar_control_tower);
+          break;
+          end;
+   end
+else if fac and Count(veh) < HeikeMaxVehicles then
+   begin
+   if BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
+      for j = 1 to Count(HeikeWeapons) do
+          begin
+          w := HeikeWeapons[HeikeConstructIndex];
+          HeikeConstructIndex := HeikeConstructIndex + 1;
+
+          if HeikeConstructIndex > Count(HeikeWeapons) then
+             HeikeConstructIndex := 1;
+
+          ch := [ar_half_tracked, ar_medium_trike][Rand(1, 2)];
+
+          if CanBeConstructed(fac, ch, engine_combustion, control_remote, w) then
+             begin
+             ComConstruct(fac, ch, engine_combustion, control_remote, w);
+             break;
+             end;
+          end;
+   end;
+
+// wieze stoja w bazie
+for b in towers do
+    if not HasTask(b) and GetDistUnitXY(b, 204, 88) > 8 then
+       ComMoveXY(b, 204, 88);
+
+// inzynierowie naprawiaja uszkodzone budynki i zbieraja skrzynie wokol bazy
+damaged := FilterAllUnits([[f_side, 2], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
+cr := GetCratesNearbyXY(GetX(HeikeBase), GetY(HeikeBase), 16);
+eng := FilterAllUnits([[f_side, 2], [f_type, unit_human], [f_class, class_engineer]]) diff Heike;
+
+for i in eng do
+    begin
+    if HasTask(i) then
+       continue;
+
+    if damaged then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComRepairBuilding(i, NearestUnitToUnit(damaged, i));
+       end
+    else if cr then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          begin
+          ComCollect(i, cr[1][1], cr[1][2]);
+          cr := Delete(cr, 1);
+          end;
+       end
+    else if not IsInUnit(i) then
+       ComEnterUnit(i, HeikeBase);
+    end;
+
+// na koncu zadan: ulepszanie budynkow
+if not damaged and not cr then
+   UpgradeIdleBuildings(FilterAllUnits([f_side, 2]), HeikeBase);
+
+End;
+
+// --------------------------------------------------------------------
+// Ataki GRUPOWE: nowe pojazdy zbieraja sie w bazie; gdy jest ich HeikeWaveSize, rusza fala
+// i idzie cala grupa od checkpointu do checkpointu (AttackPathGroup w Soviet_Functions).
+// Trasy na posterunek i na Lenina maja wspolny poczatek, wiec po upadku posterunku grupa
+// idzie dalej od tego samego punktu. Resztki starej fali walcza dalej w strefie celu.
+// Gdy wiez kontrolnych jest mniej niz 3 - rozkazy anulowane, czekaja na uzupelnienie.
+// --------------------------------------------------------------------
+Export HeikeTowersLow;
+
+// wypalanie obalonych drzew: jeden wolny miotacz (spoza fali ataku) pali kolejne miejsce z listy,
+// az na hexie nie bedzie juz drzewa (IsEnvironment)
+Every 0$2 trigger HeikeAIActive and not HeikeRetreat and HeikeBurnPlaces do
+var p, flamers;
+begin
+enable;
+
+while HeikeBurnPlaces do
+      begin
+      p := HeikeBurnPlaces[1];
+
+      if IsEnvironment(p[1], p[2]) then
+         break;
+
+      HeikeBurnPlaces := Delete(HeikeBurnPlaces, 1);
+      end;
+
+if not HeikeBurnPlaces then
+   exit;
+
+flamers := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_ok], [f_weapon, ar_flame_thrower], [f_not, [f_hastask]]]) diff HeikeAttackers;
+
+if flamers then
+   ComAttackPlace(flamers[1], p[1], p[2]);
+End;
+
+Every 0$1 trigger HeikeAIActive do
+var i, area, path, allveh, ready;
+begin
+enable;
+
+if HeikeRetreat then
+   exit;
+
+allveh := HeikeCombatVehicles;
+HeikeAttackers := allveh diff (allveh diff HeikeAttackers);
+HeikeLeftovers := allveh diff (allveh diff HeikeLeftovers);
+
+if Count(HeikeTowers) < 3 then
+   begin
+   if not HeikeTowersLow then
+      begin
+      HeikeTowersLow := True;
+      ComStop(allveh);
+      end;
+
+   exit;
+   end;
+
+HeikeTowersLow := False;
+
+if HeikeCheckpointAlive then
+   begin
+   path := HeikePathCheckpoint;
+   area := NorthCheckpointArea;
+   end
+else
+   begin
+   path := HeikePathLenin;
+   area := NorthLeninArea;
+   end;
+
+// pojazdy w bazie, ktore nie sa w zadnej grupie - zbiorka na pierwszym punkcie trasy na posterunek
+ready := allveh diff (HeikeAttackers union HeikeLeftovers);
+
+if Count(ready) >= HeikeWaveSize or (HeikeFirstWave and ready) then
+   begin
+   HeikeFirstWave := False;
+
+   // resztki poprzedniej fali zostaja w strefie celu i walcza dalej
+   for i in HeikeAttackers do
+       SetTag(i, 100);
+
+   HeikeLeftovers := HeikeLeftovers union HeikeAttackers;
+   HeikeAttackers := ready;
+   HeikeGroupState := 0;
+   end
+else
+   for i in ready do
+       if not HasTask(i) and GetDistUnitXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]) > 6 then
+          ComMoveXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]);
+
+if HeikeAttackers then
+   HeikeGroupState := AttackPathGroup(HeikeAttackers, HeikeGroupState, path, area, [], 8);
+
+if HeikeLeftovers then
+   AttackPathArea(HeikeLeftovers, path, area, [], 8);
+
+End;
+
+// --------------------------------------------------------------------
+// Wycofanie ok. 1:15:00
+// --------------------------------------------------------------------
+Every 0$1 trigger HeikeAIActive and GameTime >= HeikeRetreatTime do
+var i, units, veh, j;
+begin
+     HeikeRetreat := True;
+     HeikeAttackers := [];
+
+     units := FilterAllUnits([[f_side, 2], [f_type, unit_human]]);
+     veh := HeikeVehicles;
+
+     // najpierw pojazdy (wieza jeszcze nimi steruje)
+     for i in veh do
+         begin
+         ComMoveXY(i, HeikeRetreatPath[1][1], HeikeRetreatPath[1][2]);
+
+         for j = 2 to Count(HeikeRetreatPath) do
+             AddComMoveXY(i, HeikeRetreatPath[j][1], HeikeRetreatPath[j][2]);
+         end;
+
+     // ludzie wychodza z budynkow i ida ta sama trasa
+     for i in units do
+         begin
+         if IsInUnit(i) and GetType(IsInUnit(i)) = unit_building then
+            ComExitBuilding(i);
+
+         for j = 1 to Count(HeikeRetreatPath) do
+             AddComMoveXY(i, HeikeRetreatPath[j][1], HeikeRetreatPath[j][2]);
+         end;
+End;
+
+// znikanie po dojsciu na polnocny skraj mapy (strefa BergkampEscapeArea)
+Every 0$1 trigger HeikeRetreat do
+var i, leave;
+begin
+     enable;
+
+     for i in FilterAllUnits([[f_side, 2], [f_not, [f_type, unit_building]]]) do
+         if IsInArea(i, BergkampEscapeArea) or GetDistUnitXY(i, HeikeRetreatPath[Count(HeikeRetreatPath)][1], HeikeRetreatPath[Count(HeikeRetreatPath)][2]) < 4 then
+            RemoveUnit(i)
+         else if not HasTask(i) and not IsInUnit(i) then
+            ComMoveXY(i, HeikeRetreatPath[Count(HeikeRetreatPath)][1], HeikeRetreatPath[Count(HeikeRetreatPath)][2]);
+
+     // ludzie juz poza mapa - zdalne pojazdy bez sterowania tez znikaja
+     if not FilterAllUnits([[f_side, 2], [f_type, unit_human]]) then
+        begin
+        for i in HeikeVehicles do
+            RemoveUnit(i);
+
+        HeikeAIActive := False;
+        end;
+End;
+
+// --------------------------------------------------------------------
+// Ucieczka Gajdara: Heike zniszczyla 2 wieze i czolg z dzialem
+// --------------------------------------------------------------------
+Export Function GaydarLostTurrets;
+var i;
+begin
+     result := 0;
+
+     for i in GaydarTurrets do
+         if IsDead(i) or GetSide(i) <> 6 then
+            result := result + 1;
+End;
+
+Export Function GaydarGunTankDead;
+var i;
+begin
+     result := True;
+
+     for i in GaydarGunTank do
+         if not IsDead(i) and GetSide(i) = 6 then
+            result := False;
+End;
+
+// RetreatOrdered: ustaw na True tam, gdzie Platonow wydaje nam rozkaz odwrotu do Lenina (DPlat-08-03).
+// Jesli posterunek Gajdara przetrwal do tego momentu, Gajdar wycofuje sie razem z nami.
+Export RetreatOrdered;
+
+Every 0$1 trigger StartEnded and not GaydarEscaped and ((GaydarLostTurrets >= 2 and GaydarGunTankDead) or RetreatOrdered or YakotichEscaped) do
+begin                       
+     GaydarEscaped := True;
+
+     if IsDead(Gaydar) then
+        exit;
+
+     // Gajdar wsiada do czolgu, parkuje obok czolgow Bieriezowa (79,114) i Bukowa (82,114),
+     // wysiada i idzie do Centrum Operacyjnego
+     if IsInUnit(Gaydar) and IsInUnit(Gaydar) <> GaydarTank then
+        ComExitBuilding(Gaydar);
+
+     if IsOk(GaydarTank) then
+        begin
+        if IsInUnit(Gaydar) <> GaydarTank then
+           AddComEnterUnit(Gaydar, GaydarTank); 
+
+        AddComMoveXY(Gaydar, 85, 108);
+        SayRadio(Gaydar, 'DGay-Outpost-01');
+        AddComMoveXY(Gaydar, 85, 114);
+        AddComExitVehicle(Gaydar);
+        end;
+
+     AddComEnterUnit(Gaydar, MorozovBase);
+End;

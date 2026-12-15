@@ -162,8 +162,9 @@ Export Function DialogSeenApe(un);
 begin
      CenterOnUnits(un);
      DialogueOn;
-     Say(Mietek, 'DMietek-Remote-01');
-     Say(Yakotich, 'DYak-Remote-02');
+     Say(Kostyliev, 'DBog-Ape-01');
+     Say(Yakotich, 'DYak-Ape-02');
+     Say(Maxim, 'DMax-Ape-03');
      DialogueOff;
 End;
 
