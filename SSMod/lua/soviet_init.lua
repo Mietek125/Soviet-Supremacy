@@ -6,3 +6,4 @@ include('soviet_groups');
 include('soviet_officers');
 include('soviet_officers_ui');
 include('soviet_music');
+include('soviet_production');

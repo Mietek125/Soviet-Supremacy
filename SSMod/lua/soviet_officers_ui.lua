@@ -677,6 +677,7 @@ if not SS_OFF_UI_LISTENER then
 
 	ssOfficers.addListener(function(EVENT, DATA)
 		if EVENT == 'heartbeat' then
+			ssOffUI.checkGameTick(DATA.TICK);
 			ssOffUI.heartbeat();
 		elseif EVENT ~= 'window' then
 			ssOffUI.refresh();
@@ -689,19 +690,57 @@ ssOfficers.setWindow(function()
 	ssOffUI.toggleRadio();
 end);
 
--- nowa mapa: chowamy wszystko, SAIL zglosi stan radia na nowo
-if (FROMOW_MAP_START ~= nil) and (SS_OFF_UI_OLD_FROMOW_MAP_START == nil) then
-	SS_OFF_UI_OLD_FROMOW_MAP_START = FROMOW_MAP_START;
+-- =====================================================================
+-- NOWA MAPA / WCZYTANY ZAPIS
+-- Celowo nie przez FROMOW_MAP_START: kazda misja z wlasnym map.lua
+-- (Missions/__RU/*/map.lua) definiuje te funkcje od nowa i kasuje podpiecia z lua/.
+-- =====================================================================
 
-	function FROMOW_MAP_START(MAPPATH)
-		ssOffUI.radioAvailable = false;
-		ssOffUI.officer = 0;
-		ssOffUI.close();
+-- chowamy wszystko i prosimy SAIL o stan od nowa (na koncu synchronizacji
+-- SAIL wola ssOff_RadioAvailable, wiec przycisk wraca, jesli radio jest dostepne)
+function ssOffUI.resetMap()
+	ssOffUI.radioAvailable = false;
+	ssOffUI.officer = 0;
+	ssOffUI.close();
 
-		if ssOffUI.button ~= nil then
-			setVisible(ssOffUI.button, false);
-		end;
-
-		SS_OFF_UI_OLD_FROMOW_MAP_START(MAPPATH);
+	if ssOffUI.button ~= nil then
+		setVisible(ssOffUI.button, false);
 	end;
+
+	ssOfficers.ready = false;
+	ssOfficers.syncing = false;
+	ssOfficers.lastSyncRequest = -1000;
+end;
+
+-- co klatke: wyjscie z ekranu gry (menu albo ekran wczytywania) = reset
+function ssOffUI.tick()
+	if game == nil then
+		return;
+	end;
+
+	local inGame = getVisible(game) and true or false;
+
+	if inGame and loading ~= nil and loading.ID ~= nil and getVisible(loading) then
+		inGame = false;
+	end;
+
+	if ssOffUI.wasInGame and not inGame then
+		ssOffUI.resetMap();
+	end;
+
+	ssOffUI.wasInGame = inGame;
+end;
+
+-- zapas: tick gry cofnal sie = wczytany zapis albo nowa misja
+function ssOffUI.checkGameTick(tick)
+	if ssOffUI.lastGameTick ~= nil and tick < ssOffUI.lastGameTick then
+		ssOffUI.resetMap();
+	end;
+
+	ssOffUI.lastGameTick = tick;
+end;
+
+if not SS_OFF_UI_TICK_REGISTERED and SGUI_register_tick_callback ~= nil then
+	SS_OFF_UI_TICK_REGISTERED = true;
+	SGUI_register_tick_callback('ssOffUI.tick();');
 end;
