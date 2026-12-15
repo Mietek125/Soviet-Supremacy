@@ -17,6 +17,7 @@
 //  - bomba biologiczna (ar_bio_bomb): skazenie po zniszczeniu / kamikaze
 //  - wykrywanie min radarem USA (CommPanelCommand p1 = 103)
 //  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 106, atak 1 <-> 2)
+//  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 107, atak 1 <-> 2)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
 //
 // PODPIECIE W MAPIE:
@@ -41,6 +42,8 @@
 // 103  = CommPanelCommand p1: wykrywacz min (przycisk MineDetector)
 // 104  = CommPanelCommand p1: wylacz spowalniacz czasu (przycisk LapserOff)
 // 105  = CommPanelCommand p1: wlacz spowalniacz czasu (przycisk LapserOn)
+// 109  = CommPanelCommand p1: wylacz przyspieszacz czasu (przycisk AccelOff)
+// 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
 // 502  = tag jednostki: radar w trakcie skanowania min
 
 Export soviet_factoryWaypoints;
@@ -865,6 +868,23 @@ for i in units do
        end;
 End;
 
+// Przelacznik przyspieszacza czasu (bron 107, przyspieszacz Lua, model spowalniacza).
+// Atak 1 (LUA_ID 207): pole wlaczone, atak 2 (LUA_ID 208): pole wylaczone.
+// 109 = CommPanelCommand p1: wylacz przyspieszacz (atak 2)
+// 110 = CommPanelCommand p1: wlacz przyspieszacz (atak 1)
+Export Function Soviet_AccelToggle(units, turnOn);
+var i;
+begin
+for i in units do
+    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 107 then
+       begin
+       if turnOn then
+          SetUnitAttackType(i, 1)
+       else
+          SetUnitAttackType(i, 2);
+       end;
+End;
+
 // Dzwiek zaznaczonego spowalniacza. Silnik gra Effects\Vehicles\Select\TimeLapser.wav
 // tylko broni 49, wiec dla broni 106 gramy kopie z Sound\TimeLapserSelect.wav w petli,
 // dopoki jakis spowalniacz 106 jest zaznaczony. Zaznaczenie jest tylko u gracza na tym
@@ -876,7 +896,7 @@ var sel;
 begin
 enable;
 
-sel := IsSelected(FilterAllUnits([f_weapon, 106]));
+sel := IsSelected(FilterAllUnits([f_or, [f_weapon, 106], [f_weapon, 107]]));
 
 if sel and not soviet_lapserSoundOn then
    begin
@@ -904,6 +924,12 @@ if p1 = 104 then
 
 if p1 = 105 then
    Soviet_LapserToggle(units, true);
+
+if p1 = 109 then
+   Soviet_AccelToggle(units, false);
+
+if p1 = 110 then
+   Soviet_AccelToggle(units, true);
 End;
 
 // ===================================================================

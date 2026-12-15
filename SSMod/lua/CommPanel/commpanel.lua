@@ -129,6 +129,8 @@ end;
 BUTTON_SPECIALCLASSSWITCH = 309; -- POPRAWKA (Claude): "SpecialClassSwitch" w CommButtons.dat (komenda LUA_CUSTOM)
 BUTTON_LAPSER_OFF = 311; -- "LapserOff" w CommButtons.dat (wylacz pole spowalniacza, SAIL 104)
 BUTTON_LAPSER_ON  = 312; -- "LapserOn" w CommButtons.dat (wlacz pole spowalniacza, SAIL 105)
+BUTTON_ACCEL_OFF  = 314; -- "AccelOff" w CommButtons.dat (wylacz pole przyspieszacza, SAIL 109)
+BUTTON_ACCEL_ON   = 315; -- "AccelOn" w CommButtons.dat (wlacz pole przyspieszacza, SAIL 110)
 
 -- Budynek zaznaczony "z zewnatrz" i nikogo w nim nie ma.
 -- POPRAWKA (Claude): czy ktorakolwiek klasa specjalna (snajper, mozdzierz, bazooka,
@@ -268,6 +270,12 @@ function getButtons(BUTTONS,STATE,PAGEID)
                 -- zamiast LapserOff pokazujemy LapserOn. Przelacza SAIL (Soviet_LapserToggle).
                 if (BUT.ID == BUTTON_LAPSER_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
                     BUTTONS[b][h] = GET_BUTTON(BUTTON_LAPSER_ON);
+                    BUT           = BUTTONS[b][h];
+                end;
+
+                -- Przyspieszacz czasu Lua (bron 107): tak samo, AccelOff -> AccelOn przy ataku 2.
+                if (BUT.ID == BUTTON_ACCEL_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
+                    BUTTONS[b][h] = GET_BUTTON(BUTTON_ACCEL_ON);
                     BUT           = BUTTONS[b][h];
                 end;
 

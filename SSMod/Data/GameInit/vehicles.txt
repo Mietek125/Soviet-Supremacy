@@ -1996,6 +1996,37 @@ GAMEINIT
         PRODUCED_IN 21 
         TECHNOLOGY 31 
         COMMBUTTONPAGE 91
+      WEAPON_TYPE  107 
+        NAME "E(Time accelerator)C(Time accelerator)"
+        NATION Russian
+        SYMBOL w-r-lapser
+        OIL 0
+        SIBERIUM 15
+        CANS 25
+        TIME 50
+        SOUND_NAME timeLapser
+        SOUND_TYPE 1
+        SEL_XY 0 0
+        ROTATE_TYPE Firm
+        SIGHT 9
+        WEIGHT  2  3 
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 207
+        END_OF_ATTACK
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 208
+        END_OF_ATTACK
+        COMMBUTTONPAGE 93
 	END_OF_WEAPONS
   END_OF_VEHICLES
 END_OF_GAMEINIT

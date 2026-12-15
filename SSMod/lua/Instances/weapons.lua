@@ -2331,7 +2331,8 @@ function Weap_TimeLapserLua:doProcessActivity()
 					end;
 				end;
 
-				if best and (sum >= SETTING_LAPSER_MINLIMIT) then
+				-- pole przyspieszacza czasu (bron 107) znosi spowolnienie z Lua-spowalniacza
+				if best and (sum >= SETTING_LAPSER_MINLIMIT) and not accelCovers(x, y, tick) then
 					OW_REGISTER_SPECIAL_ATTACK(duration,WEAPONTYPE_TIMESLOWDOWN,x,y,0,0);
 					OW_REGISTER_TIMESHIFTING(x,y,0);
 				end;
@@ -2348,6 +2349,96 @@ Weap_TimeLapserLuaOff.doFireWeapon = Weap_TimeLapserLua.doFireWeapon;
 
 function Weap_TimeLapserLuaOff:doProcessActivity()
 	lapserForget(UNIT.ID);
+	return false;
+end;
+
+--[[
+ Przyspieszacz czasu jako bron Lua (bron 107 w vehicles.txt, dwa ataki, model spowalniacza):
+   atak 1, LUA_ID 207 = Weap_TimeAccelLua    -> pole wlaczone
+   atak 2, LUA_ID 208 = Weap_TimeAccelLuaOff -> pole wylaczone
+ Przycisk na karcie komend (SAIL Soviet_AccelToggle, CommPanelCommand 109/110) przelacza atak.
+
+ Silnik NIE umie przyspieszyc jednostki: Umikroutils@Unit_can_process_tick daje jednostce
+ najwyzej 1 tick na tick gry (spowolnienie X >= 0, szansa (1000-X)/1000). Prawdziwe
+ przyspieszenie wymaga latki OwarOGL_SGUI.exe. Do tego czasu pole przyspieszacza:
+   - wpisuje sie do ACCEL_REG (X, Y, sila S jak u spowalniacza, promien),
+   - znosi strefy Lua-spowalniacza (bron 106) na heksach w swoim polu (accelCovers),
+   - accelValueAt(X,Y) oddaje sume sil pol na heksie (pod przyszla latke exe).
+ Pola spowalniacza 49 (stare, z silnika) i strzalow czasowych nie znosi.
+--]]
+SETTING_ACCEL_MINLIMIT = 150; -- jak TIMELAPSER_MINLIMIT: slabsze pole nie dziala
+SETTING_ACCEL_REFRESH  = 25;  -- co ile tickow odswiezac wpis pola
+
+ACCEL_LAST_TICK = {}; -- ID -> tick ostatniego odswiezenia
+ACCEL_REG       = {}; -- ID -> {ID, X, Y, S, R, SIDE, TICK} wlaczonych przyspieszaczy
+
+function accelForget(ID)
+	ACCEL_REG[ID]       = nil;
+	ACCEL_LAST_TICK[ID] = nil;
+end;
+
+-- suma sil wszystkich aktualnych pol przyspieszaczy na heksie X,Y
+function accelValueAt(X, Y, TICK)
+	local sum = 0;
+	for aid, A in pairs(ACCEL_REG) do
+		if (TICK ~= nil) and ((TICK < A.TICK) or (TICK - A.TICK > 2*SETTING_ACCEL_REFRESH)) then
+			ACCEL_REG[aid] = nil;
+		elseif OW_DISTANCE(A.X, A.Y, X, Y) <= A.R then
+			sum = sum + lapserValue(A, X, Y);
+		end;
+	end;
+	return sum;
+end;
+
+function accelCovers(X, Y, TICK)
+	if next(ACCEL_REG) == nil then
+		return false;
+	end;
+	return accelValueAt(X, Y, TICK) >= SETTING_ACCEL_MINLIMIT;
+end;
+
+Weap_TimeAccelLua = BasicWeapon.make();
+Weap_TimeAccelLua.doShoot      = Weap_TimeLapserLua.doShoot;
+Weap_TimeAccelLua.doFireWeapon = Weap_TimeLapserLua.doFireWeapon;
+
+function Weap_TimeAccelLua:doProcessActivity()
+	local tick = OW_GET_TICK();
+	local id   = UNIT.ID;
+	local last = ACCEL_LAST_TICK[id];
+
+	if (last ~= nil) and (tick >= last) and (tick - last < SETTING_ACCEL_REFRESH) then
+		return false;
+	end;
+
+	if not lapserReady(UNIT) then
+		accelForget(id);
+		return false;
+	end;
+
+	ACCEL_LAST_TICK[id] = tick;
+
+	local upg38 = OW_GET_UPGRADE_VALUE(UPG_LAPSER,UNIT.SIDE);
+	if (upg38 == nil) or (upg38 <= 0) then
+		upg38 = 100;
+	end;
+
+	local S = math.floor(upg38*SETTING_LAPSER_MAXLIMIT/100);
+	local R = math.floor(math.sqrt(S*10/SETTING_ACCEL_MINLIMIT)) + 1;
+	if R > SETTING_LAPSER_MAXRANGE then
+		R = SETTING_LAPSER_MAXRANGE;
+	end;
+
+	ACCEL_REG[id] = {ID=id, X=UNIT.XS, Y=UNIT.YS, S=S, R=R, SIDE=UNIT.SIDE, TICK=tick};
+
+	return false;
+end;
+
+Weap_TimeAccelLuaOff = BasicWeapon.make();
+Weap_TimeAccelLuaOff.doShoot      = Weap_TimeLapserLua.doShoot;
+Weap_TimeAccelLuaOff.doFireWeapon = Weap_TimeLapserLua.doFireWeapon;
+
+function Weap_TimeAccelLuaOff:doProcessActivity()
+	accelForget(UNIT.ID);
 	return false;
 end;
 
@@ -2406,6 +2497,8 @@ WeaponList[203] = Weap_SibFlame;
 WeaponList[204] = Weap_Artillery;
 WeaponList[205] = Weap_TimeLapserLua;    -- spowalniacz czasu, pole wlaczone (bron 106, atak 1)
 WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (bron 106, atak 2)
+WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (bron 107, atak 1)
+WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 107, atak 2)
 
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;
