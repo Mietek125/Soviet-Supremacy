@@ -42,7 +42,7 @@ end;
 function mineMarkerVisible(M)
 	local side = getvalue(OWV_MYSIDE);
 
-	if side == 9 or side == M.SIDE then
+	if side == 9 or M.SIDE == 0 or side == M.SIDE then
 		return true;
 	end;
 

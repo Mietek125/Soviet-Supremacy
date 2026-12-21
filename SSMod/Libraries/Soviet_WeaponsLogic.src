@@ -1145,13 +1145,19 @@ End;
 // rodzaj: 1 auto (miner), 2 pollution (231), 3 slowness (232), 4 sophorific (233), 5 teleport (230)
 
 Export Function Soviet_MineMarkerType(weapon);
-var w;
+var w, k;
 begin
 result := 0;
-w := weapon;
+w := 0;
 
-if w < 0 then
-   w := 0 - w;
+// Silnik podaje w MinePlaced typ spakowany: gorne 16 bitow = numer broni
+// (z CommButtons, np. -231), dolne 16 bitow = rodzaj miny.
+// Np. -15138813 = $FF190003 = (-231 * 65536) + 3. Szukamy k bez dzielenia.
+for k := 230 to 233 do
+    if (weapon = k) or (weapon = 0 - k)
+       or ((weapon + k * 65536 >= 0) and (weapon + k * 65536 < 65536))
+       or ((weapon - k * 65536 >= 0) and (weapon - k * 65536 < 65536)) then
+       w := k;
 
 case w of
      230: result := 5;
