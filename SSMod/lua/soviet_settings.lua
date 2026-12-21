@@ -42,6 +42,7 @@ SS_SETTING_GROUPS = {
 		{ KEY = 'percent',    NAME = 15525, DESC = 15526, DEFAULT = true, APPLY = 'applyPercent' },
 		{ KEY = 'timer',      NAME = 15527, DESC = 15528, DEFAULT = true, APPLY = 'applyTimer' },
 		{ KEY = 'secrets',    NAME = 15531, DESC = 15532, DEFAULT = true, APPLY = 'applySecrets' },
+		{ KEY = 'ranges',     NAME = 15534, DESC = 15535, DEFAULT = true, APPLY = 'applyRanges' },
 	} },
 };
 
@@ -143,6 +144,10 @@ end;
 
 function ssSettings.applySecrets()
 	ssSecretsRefresh();
+end;
+
+function ssSettings.applyRanges()
+	ssRanges.refresh();
 end;
 
 -- ---------------------------------------------------------------------

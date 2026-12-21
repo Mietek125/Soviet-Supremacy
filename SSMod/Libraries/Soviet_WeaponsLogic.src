@@ -21,6 +21,7 @@
 //  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 106, atak 1 <-> 2)
 //  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 107, atak 1 <-> 2)
 //  - staly wybor pocisku bazookera (CommPanelCommand p1 = 106 / 107 / 108, atak 1 / 2 / 3)
+//  - pozycje skladow, magazynow, bunkrow i wiezyczek do rysowania zasiegow (Lua: lua/soviet_ranges.lua)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
 //
 // PODPIECIE W MAPIE:
@@ -199,6 +200,34 @@ begin
 enable;
 ToLua('updateTimer(' & tick & ');');
 ToLua('displayDifficulty(' & Difficulty & ');');
+End;
+
+// ===================================================================
+// Zasiegi skladu, magazynu i broni wiezyczek (Lua: lua/soviet_ranges.lua)
+// ===================================================================
+// Lua nie zna pozycji budynkow, wiec co sekunde dostaje pozycje skladow, magazynow,
+// bunkrow i wiezyczek gracza oraz ulepszenia zasiegu z upgrades.txt: 13 (rakiety) i 49 (lasery).
+Every 0$1 do
+var i, rocket, laser;
+begin
+enable;
+
+rocket := 0;
+laser := 0;
+
+if GetTech(52, your_side) = state_researched or GetTech(53, your_side) = state_researched then
+   rocket := 2;
+
+if GetTech(61, your_side) = state_researched then
+   laser := 1;
+
+if GetTech(62, your_side) = state_researched then
+   laser := 2;
+
+ToLua('ssRangeTech(' & rocket & ',' & laser & ');');
+
+for i in FilterAllUnits([[f_side, your_side], [f_or, [f_btype, b_depot], [f_btype, b_warehouse], [f_btype, b_bunker], [f_btype, b_turret], [f_btype, 46]]]) do
+    ToLua('ssRangeBuilding(' & i & ',' & GetX(i) & ',' & GetY(i) & ');');
 End;
 
 // ===================================================================

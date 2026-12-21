@@ -11,3 +11,4 @@ include('soviet_officers_ui');
 include('soviet_music');
 include('soviet_production');
 include('soviet_mines');
+include('soviet_ranges');
