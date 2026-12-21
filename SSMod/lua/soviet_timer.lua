@@ -14,7 +14,8 @@
 SS_TIMER_DEFAULT_SIDE = 'Rus';
 SS_DIFFICULTY_LEVELS = {'I', 'II', 'III', 'IV'};
 
-function ssTimerTexture()
+-- sciezka grafiki z katalogu strony gracza (uzywa tez soviet_secrets.lua)
+function ssPanelTexture(name)
 	local side = SS_TIMER_DEFAULT_SIDE;
 
 	-- timer.png jest tylko dla Amer/Arab/Rus (Alien/Ally/Spec -> domyslny)
@@ -25,7 +26,11 @@ function ssTimerTexture()
 		end;
 	end;
 
-	return 'SGUI/' .. side .. '/timer.png';
+	return 'SGUI/' .. side .. '/' .. name;
+end;
+
+function ssTimerTexture()
+	return ssPanelTexture('timer.png');
 end;
 
 if (game ~= nil) and (game.ui ~= nil) and (game.ui.toolbar ~= nil) then
@@ -94,6 +99,10 @@ function DoInterfaceChangeTimer()
 	setTexture(game.ui.timer, ssTimerTexture());
 	setX(game.ui.timer, getWidth(game.ui.toolbar));
 	ssTimerRefresh();
+
+	if ssSecretsRefresh ~= nil then
+		ssSecretsRefresh();
+	end;
 end;
 
 -- SSMod nie nadpisuje DoInterfaceChange_Game (SoS ma wlasna wersje, ktora wola

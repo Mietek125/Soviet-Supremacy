@@ -2,10 +2,14 @@
 	Sowiecka Supremacja - ustawienia dodatkow moda (wlaczanie / wylaczanie funkcji Lua).
 
 	JAK DODAC NOWY PRZELACZNIK
-	1. Dopisz jedna linijke w tabeli SS_SETTINGS ponizej.
+	1. Dopisz jedna linijke w odpowiedniej kategorii w tabeli SS_SETTING_GROUPS ponizej.
 	2. Dopisz nazwe i opis w Texts/LangPOL.wri i LangEng.wri (numery od 15520).
 	3. W kodzie dodatku sprawdzaj: if SS_SETTING('klucz') then ... end;
 	Wiersz w opcjach i zapis robia sie same.
+
+	JAK DODAC NOWA KATEGORIE
+	Dopisz w SS_SETTING_GROUPS nowa pozycje { NAME = <numer tekstu>, SETTINGS = { ... } }.
+	Naglowek kategorii pojawi sie sam w zakladce i w okienku w misji.
 
 	GDZIE WIDAC PRZELACZNIKI
 	  - menu glowne -> Opcje -> zakladka "Dodatki moda" (nowoczesny interfejs;
@@ -16,22 +20,41 @@
 	nie jest kopiowane do moda: doklejamy sie do jego funkcji, wiec aktualizacje gry
 	nie zostana cofniete przez stara kopie.
 
-	Zapis: OW_SETTING_WRITE -> UserProfiles/SSMod/<profil>/customsettings.ini, sekcja [SSMOD].
+	Zapis: OW_GSETTING_WRITE -> gs.ini w katalogu gry, sekcja [SSMOD]; wspolny dla gry,
+	edytora i wszystkich profili. Nie uzywac OW_SETTING_* (customsettings.ini profilu):
+	edytor nie ma profili, a w grze profil bez pliku customsettings.ini tez nic nie zapisze.
+	Gdy zapis sie nie uda, ustawienie dziala do konca uruchomienia gry (pamiec), a w konsoli
+	pojawia sie komunikat. Komenda konsoli: ustawienia (lub settings) [test].
 ]]--
 
 SS_SETTINGS_SECTION = 'SSMOD';
 SS_SETTINGS_TAB     = 15520;   -- "Dodatki moda"
 
+-- Kategorie i przelaczniki.
 -- KEY = klucz w zapisie, NAME / DESC = numery tekstow, DEFAULT = stan bez zapisu,
 -- APPLY = (opcjonalnie) nazwa funkcji z ssSettings, wolanej po zmianie w trakcie misji
-SS_SETTINGS = {
-	{ KEY = 'expbar',     NAME = 15521, DESC = 15522, DEFAULT = true, APPLY = 'applyInfoPanel' },
-	{ KEY = 'production', NAME = 15523, DESC = 15524, DEFAULT = true, APPLY = 'applyProduction' },
-	{ KEY = 'percent',    NAME = 15525, DESC = 15526, DEFAULT = true, APPLY = 'applyPercent' },
-	{ KEY = 'timer',      NAME = 15527, DESC = 15528, DEFAULT = true, APPLY = 'applyTimer' },
+SS_SETTING_GROUPS = {
+	{ NAME = 15529, SETTINGS = {   -- Produkcja
+		{ KEY = 'production', NAME = 15523, DESC = 15524, DEFAULT = true, APPLY = 'applyProduction' },
+	} },
+	{ NAME = 15530, SETTINGS = {   -- Wskazniki
+		{ KEY = 'expbar',     NAME = 15521, DESC = 15522, DEFAULT = true, APPLY = 'applyInfoPanel' },
+		{ KEY = 'percent',    NAME = 15525, DESC = 15526, DEFAULT = true, APPLY = 'applyPercent' },
+		{ KEY = 'timer',      NAME = 15527, DESC = 15528, DEFAULT = true, APPLY = 'applyTimer' },
+		{ KEY = 'secrets',    NAME = 15531, DESC = 15532, DEFAULT = true, APPLY = 'applySecrets' },
+	} },
 };
 
-ssSettings = {};
+-- plaska lista wszystkich przelacznikow (w kolejnosci kategorii)
+SS_SETTINGS = {};
+
+for _, g in ipairs(SS_SETTING_GROUPS) do
+	for _, s in ipairs(g.SETTINGS) do
+		SS_SETTINGS[#SS_SETTINGS + 1] = s;
+	end;
+end;
+
+ssSettings = { memory = {} };
 
 function ssSettings.find(key)
 	for _, s in ipairs(SS_SETTINGS) do
@@ -43,6 +66,12 @@ function ssSettings.find(key)
 	return nil;
 end;
 
+function ssSettings.log(text)
+	if OW_CONSOLE_CALL_CALLBACK ~= nil then
+		OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] ' .. text);
+	end;
+end;
+
 -- czy dodatek jest wlaczony (nieznany klucz = wlaczony)
 function SS_SETTING(key)
 	local s = ssSettings.find(key);
@@ -51,7 +80,12 @@ function SS_SETTING(key)
 		return true;
 	end;
 
-	return OW_SETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, s.KEY, s.DEFAULT);
+	-- zapis sie nie udal: pamietamy ustawienie do konca uruchomienia gry
+	if ssSettings.memory[key] ~= nil then
+		return ssSettings.memory[key];
+	end;
+
+	return OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, s.KEY, s.DEFAULT);
 end;
 
 -- zapisuje ustawienie i, gdy trwa misja, od razu je stosuje
@@ -62,7 +96,15 @@ function SS_SETTING_SET(key, value)
 		return;
 	end;
 
-	OW_SETTING_WRITE(SS_SETTINGS_SECTION, s.KEY, value);
+	OW_GSETTING_WRITE(SS_SETTINGS_SECTION, s.KEY, value);
+
+	-- sprawdzenie zapisu: odczyt z domyslna wartoscia przeciwna do zapisanej
+	if OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, s.KEY, not value) == value then
+		ssSettings.memory[key] = nil;
+	else
+		ssSettings.memory[key] = value;
+		ssSettings.log('nie udalo sie zapisac ' .. key .. ' w gs.ini; ustawienie dziala do wyjscia z gry');
+	end;
 
 	if s.APPLY ~= nil and game ~= nil and getVisible(game) then
 		ssSettings[s.APPLY]();
@@ -90,8 +132,17 @@ function ssSettings.applyPercent()
 	ssSettings.applyProduction();
 end;
 
+-- zegar i licznik sekretow stoja obok siebie, wiec odswiezamy oba
 function ssSettings.applyTimer()
 	ssTimerRefresh();
+
+	if ssSecretsRefresh ~= nil then
+		ssSecretsRefresh();
+	end;
+end;
+
+function ssSettings.applySecrets()
+	ssSecretsRefresh();
 end;
 
 -- ---------------------------------------------------------------------
@@ -144,18 +195,37 @@ function ssSettings.addTab()
 	ssSettings.tab = n;
 end;
 
--- zawartosc zakladki: po jednym wierszu Wyl. / Wl. na ustawienie
+-- zawartosc zakladki: naglowek kategorii, pod nim wiersze Wyl. / Wl.
 function ssSettings.showTab()
-	for i, s in ipairs(SS_SETTINGS) do
-		opt.rows['ss_' .. s.KEY] = createOptBool(
-			65 * i,
-			loc(s.NAME),
-			loc(TID_Options_Off),
-			loc(TID_Options_On),
-			opt.selected.ssmod[s.KEY],
-			'setOptionDescID(' .. s.NAME .. ',' .. s.DESC .. ');',
-			'opt.selected.ssmod.' .. s.KEY
-		);
+	local y = 10;
+
+	for gi, g in ipairs(SS_SETTING_GROUPS) do
+		if gi > 1 then
+			y = y + 15;
+		end;
+
+		getLabelEX(options.left, anchorLT, XYWH(10, y, getWidth(options.left) - 20, 40), optFramesFont, loc(g.NAME), {
+			font_colour = MenuColour_Lighter,
+			text_valign = ALIGN_MIDDLE,
+			shadowtext = true,
+			nomouseevent = true,
+		});
+
+		y = y + 45;
+
+		for _, s in ipairs(g.SETTINGS) do
+			opt.rows['ss_' .. s.KEY] = createOptBool(
+				y,
+				loc(s.NAME),
+				loc(TID_Options_Off),
+				loc(TID_Options_On),
+				opt.selected.ssmod[s.KEY],
+				'setOptionDescID(' .. s.NAME .. ',' .. s.DESC .. ');',
+				'opt.selected.ssmod.' .. s.KEY
+			);
+
+			y = y + 65;
+		end;
 	end;
 
 	set_Callback(options.left.ID, CALLBACK_MOUSEOVER, 'setVisible(options.right,false);');
@@ -236,7 +306,7 @@ end;
 
 if dialog ~= nil and dialog.options ~= nil and dialog.ssSettings == nil then
 	dialog.ssSettings = getDialogEX(dialog.back, anchorNone,
-		XYWH(0, 0, 270, 60 + 22 * #SS_SETTINGS), SKINTYPE_DIALOG1, { tile = true });
+		XYWH(0, 0, 270, 100), SKINTYPE_DIALOG1, { tile = true });
 
 	getLabelEX(dialog.ssSettings, anchorLTR, XYWH(15, 15, 240, 16), Tahoma_13B, loc(SS_SETTINGS_TAB), {
 		font_colour = WHITE(),
@@ -248,12 +318,32 @@ if dialog ~= nil and dialog.options ~= nil and dialog.ssSettings == nil then
 
 	dialog.ssSettings.boxes = {};
 
-	for i, s in ipairs(SS_SETTINGS) do
-		dialog.ssSettings.boxes[i] = getCheckBoxEX_UI(dialog.ssSettings, anchorLT,
-			XYWH(28, 18 + 22 * i, 17, 17), loc(s.NAME), {},
-			"ssSettings.onCheck('" .. s.KEY .. "',%value);",
-			{ checked = true, hint = loc(s.DESC) });
+	local y = 40;
+
+	for _, g in ipairs(SS_SETTING_GROUPS) do
+		getLabelEX(dialog.ssSettings, anchorLTR, XYWH(20, y, 230, 16), Tahoma_13B, loc(g.NAME), {
+			font_colour = MenuColour_Lighter,
+			colour1 = BLACKA(0),
+			text_halign = ALIGN_LEFT,
+			shadowtext = true,
+			nomouseevent = true,
+		});
+
+		y = y + 20;
+
+		for _, s in ipairs(g.SETTINGS) do
+			dialog.ssSettings.boxes[#dialog.ssSettings.boxes + 1] = getCheckBoxEX_UI(dialog.ssSettings, anchorLT,
+				XYWH(28, y, 17, 17), loc(s.NAME), {},
+				"ssSettings.onCheck('" .. s.KEY .. "',%value);",
+				{ checked = true, hint = loc(s.DESC) });
+
+			y = y + 22;
+		end;
+
+		y = y + 6;
 	end;
+
+	setHeight(dialog.ssSettings, y + 14);
 
 	SS_OLD_INGAME_OPTIONS_SHOW = dialog.options.Show;
 	SS_OLD_INGAME_OPTIONS_HIDE = dialog.options.Hide;
@@ -278,4 +368,54 @@ if dialog ~= nil and dialog.options ~= nil and dialog.ssSettings == nil then
 		setVisible(dialog.ssSettings, false);
 		SS_OLD_INGAME_OPTIONS_HIDE();
 	end;
+end;
+
+-- ---------------------------------------------------------------------
+-- KONSOLA: ustawienia [test]
+-- ---------------------------------------------------------------------
+
+ssSettingsConsole = {};
+
+function ssSettingsConsole:ustawienia(PARAMETERS)
+	local cmd = PARAMETERS[1] and string.lower(PARAMETERS[1]) or '';
+
+	for _, s in ipairs(SS_SETTINGS) do
+		local a = OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, s.KEY, true);
+		local b = OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, s.KEY, false);
+		local saved = 'brak w gs.ini';
+
+		if a == b then
+			saved = 'gs.ini=' .. tostring(a);
+		end;
+
+		local mem = '';
+
+		if ssSettings.memory[s.KEY] ~= nil then
+			mem = ', pamiec=' .. tostring(ssSettings.memory[s.KEY]);
+		end;
+
+		print(s.KEY .. ': ' .. tostring(SS_SETTING(s.KEY)) .. ' (' .. saved .. mem .. ')');
+	end;
+
+	if cmd == 'test' then
+		OW_GSETTING_WRITE(SS_SETTINGS_SECTION, 'test', true);
+		local t1 = OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, 'test', false);
+		OW_GSETTING_WRITE(SS_SETTINGS_SECTION, 'test', false);
+		local t2 = OW_GSETTING_READ_BOOLEAN(SS_SETTINGS_SECTION, 'test', true);
+
+		if t1 == true and t2 == false then
+			print('test zapisu do gs.ini: DZIALA');
+		else
+			print('test zapisu do gs.ini: NIE DZIALA (' .. tostring(t1) .. ', ' .. tostring(t2) .. ')');
+		end;
+	end;
+end;
+
+if OW_CONSOLE_ADD_COMMAND ~= nil and not SS_SETTINGS_CONSOLE_REGISTERED then
+	SS_SETTINGS_CONSOLE_REGISTERED = true;
+
+	local help = 'Dodatki moda: ustawienia [test]';
+
+	OW_CONSOLE_ADD_COMMAND('ustawienia', ssSettingsConsole.ustawienia, ssSettingsConsole, help);
+	OW_CONSOLE_ADD_COMMAND('settings', ssSettingsConsole.ustawienia, ssSettingsConsole, help);
 end;

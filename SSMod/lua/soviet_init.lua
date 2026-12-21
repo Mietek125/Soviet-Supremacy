@@ -2,6 +2,7 @@ include('soviet_tech');
 include('soviet_variables');
 include('soviet_settings');
 include('soviet_timer');
+include('soviet_secrets');
 include('soviet_waypoint');
 include('soviet_groups');
 include('soviet_officers');

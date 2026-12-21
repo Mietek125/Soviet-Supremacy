@@ -782,3 +782,64 @@ for i in FilterAllUnits([[f_type, unit_human], filter]) do
     if ResetClass(i, GetCharacterIdent(i)) then
        result := result + 1;
 End;
+
+
+// ===================================================================
+// Licznik sekretow misji (Lua: lua/soviet_secrets.lua; mozna go wylaczyc w opcjach "Dodatki moda")
+// Uzycie w skrypcie misji:
+//   SetSecretsTotal(3);    raz, na starcie misji: ile sekretow ma mapa (0 = bez licznika)
+//   FoundSecret(1);        gdy gracz znajdzie sekret nr 1; zwraca true, gdy to nowy sekret
+//                          (ten sam numer drugi raz nic nie robi)
+//   SecretsFound           ile sekretow znaleziono (np. do medalu albo SaveVariable)
+// Stan trzyma SAIL, wiec po wczytaniu zapisu licznik wraca sam.
+// ===================================================================
+Export soviet_secretsTotal, soviet_secretsFound;
+
+Export Function SecretsFound;
+begin
+result := 0;
+
+if soviet_secretsTotal then
+   result := Count(soviet_secretsFound);
+End;
+
+Export Function SendSecretsToLua;
+var total;
+begin
+// zmienna bez przypisanej wartosci wkleja sie do napisu jako pusta, a nie 0
+total := 0;
+
+if soviet_secretsTotal then
+   total := soviet_secretsTotal;
+
+ToLua('displaySecrets(' & SecretsFound & ',' & total & ');');
+End;
+
+Export Function SetSecretsTotal(total);
+begin
+soviet_secretsTotal := total;
+soviet_secretsFound := [];
+SendSecretsToLua;
+End;
+
+Export Function FoundSecret(id);
+begin
+result := false;
+
+if not soviet_secretsTotal then
+   exit;
+
+if id in soviet_secretsFound then
+   exit;
+
+soviet_secretsFound := Join(soviet_secretsFound, id);
+result := true;
+SendSecretsToLua;
+End;
+
+// co sekunde, takze gdy misja nie ma sekretow (wtedy 0/0 chowa licznik po poprzedniej misji)
+Every 0$1 do
+begin
+enable;
+SendSecretsToLua;
+End;
