@@ -342,7 +342,13 @@ GAMEINIT
        LEVEL  0  30 
        LEVEL  1  90 
        LEVEL  3  150 
-       TECH 54 55 56	   
+       TECH 54 55 56
+     UPGRADE 83
+       LEVEL  0  0
+       LEVEL  2  1
+       LEVEL  3  2
+       TECH 51 52 53	   
+       UVP UBP
      UPGRADE 89
        LEVEL  0  100 
        LEVEL  1  150 
@@ -400,5 +406,25 @@ GAMEINIT
        LEVEL  3  3
        TECH 60 61 62     
        UVP UBP     
+     UPGRADE 107
+       LEVEL  0  0
+       LEVEL  2  2
+       TECH 51 52 53
+       UVP UBP
+     UPGRADE 108
+       LEVEL  0  100
+       LEVEL  3  125
+       TECH 51 52 53
+       UVP UBP
+     UPGRADE 109
+       LEVEL  0  100
+       LEVEL  2  120
+       TECH 54 55 56
+     UPGRADE 110
+       LEVEL  0  100
+       LEVEL  2  120
+       LEVEL  3  135
+       TECH 51 52 53
+       UVP UBP
   END_OF_UPGRADES 
 END_OF_GAMEINIT

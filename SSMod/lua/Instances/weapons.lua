@@ -77,6 +77,7 @@ UPG_CONTAMRANGE=51;
 UPG_CONTAMDURATION=52;
 UPG_CONTAMRANGE=71;
 UPG_CONTAMDURATION=72;
+UPG_SIBGUNCONTAMSTRENGTH=109; -- sila radiacji dziala syberytowego (syb 2: 120%)
 
 AA_SABRE = 1;
 AA_CARBINE = 2;
@@ -313,7 +314,8 @@ function getShooterSideAndId()
 end;
 
 -- Rejestruje radiacje broni Lua (-102/-103/-104) wg ulepszen strony.
-function registerCustomContamination(X, Y, SIDE)
+-- DMGUPG (opcjonalnie): numer ulepszenia, ktore skaluje obrazenia radiacji (wartosc w %).
+function registerCustomContamination(X, Y, SIDE, SHOOTERID, DMGUPG)
 	local lvl = OW_GET_UPGRADE_VALUE(UPG_CONTAMRANGE,SIDE);
 	local duration = OW_GET_UPGRADE_VALUE(UPG_CONTAMDURATION,SIDE);
 
@@ -330,7 +332,18 @@ function registerCustomContamination(X, Y, SIDE)
 
 	debugLog('CONTAM side='..tostring(SIDE)..' lvl='..lvl..' duration='..duration);
 
-	OW_REGISTER_SPECIAL_ATTACK_EX(duration,SETTING_CUSTOM_CONTAM_IDS[lvl],X,Y,6,0,SETTING_CUSTOM_CONTAM_DAMAGE);
+	local damage = SETTING_CUSTOM_CONTAM_DAMAGE;
+	if DMGUPG ~= nil then
+		local upg = OW_GET_UPGRADE_VALUE(DMGUPG,SIDE);
+		if (upg ~= nil) and (upg > 0) and (upg ~= 100) then
+			damage = {};
+			for i=1,3 do
+				damage[i] = math.floor(SETTING_CUSTOM_CONTAM_DAMAGE[i]*upg/100);
+			end;
+		end;
+	end;
+
+	OW_REGISTER_SPECIAL_ATTACK_EX(duration,SETTING_CUSTOM_CONTAM_IDS[lvl],X,Y,6,0,damage);
 end;
 
 -- Wysyla do SAIL prosbe o odzywke "Grozna radiacja" (z ograniczeniem czestotliwosci).
@@ -1900,7 +1913,8 @@ function Weap_GunAlaskite:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 
 	OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
 
-	registerCustomContamination(X, Y, getShooterSideAndId());
+	local side, shooter = getShooterSideAndId();
+	registerCustomContamination(X, Y, side, shooter, UPG_SIBGUNCONTAMSTRENGTH);
 end;
 
 --[[

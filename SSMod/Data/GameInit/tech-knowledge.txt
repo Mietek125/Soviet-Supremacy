@@ -37,24 +37,27 @@ co daje uzbro 2:
 - zwiększa zasięg widzenia snajpera o 2
 - zwiększa czas trwania uśpienia snajpera o 2 (100%)
 - zwiększa zasięg miotaczy ognia (RU i AR) oraz amerykańskiego CKMa o 2
-- zwiększa obrażenia miotaczy ognia (RU i AR) oraz amerykańskiego CKMa na istoty ludzkie o 15%, na pojazdy o 10% oraz budynki o 30%
+- zwiększa obrażenia miotaczy ognia (RU i AR), miotacza ciekłego syberytu oraz amerykańskiego CKMa na istoty ludzkie o 15%, na pojazdy o 10% oraz budynki o 30%
 - zwiększa zasięg granatnika samobieżnego o 1
 - zwiększa zasięg działa automatycznego o 2
+- zwiększa obrażenia arabskiego ciężkiego działa o 20%
+- zwiększa zasięg rakiet Calliope o 2
 
 co daje uzbro 3:
-- zmniejsza "czas celowania" ciężkich dział o 30% (chyba chodzi o prędkość obrotu na wieżyczce)
+- zmniejsza "czas celowania" ciężkich dział (również arabskiego) o 30%, czyli przerwę między strzałami
 - zwiększa "siłę behemota" o 40%
 - zwiększa siłę materiałów wybuchowych o 25% (łącznie 40%)
 - zwiększa pancerz zaawansowanych podwozi o 30%
 - zwiększa czas trwania uśpienia snajpera o 2 (100%) (łącznie 300%)
 - zwiększa moc samozniszczenia o 133% (łącznie 233%)
-- zwiększa obrażenia miotaczy ognia (RU i AR) oraz amerykańskiego CKMa na istoty ludzkie o 15% oraz budynki o 30% (łącznie 25%-10%-60%)
+- zwiększa obrażenia miotaczy ognia (RU i AR), miotacza ciekłego syberytu oraz amerykańskiego CKMa na istoty ludzkie o 15% oraz budynki o 30% (łącznie 25%-10%-60%)
 - zwiększa obrażenia lekkich działek amerykańskich i gatlingów wszystkich nacji na ludzi o 35% (łącznie 45%) oraz na pojazdy o 65%
 - zwiększa zasięg lekkich działek amerykańskich i gatlingów wszystkich nacji o 2
 - zwiększa zmniejsza szansę pudła lekkich działek amerykańskich i rakiet wszystkich nacji o 2
 - zwiększa zasięg granatnika samobieżnego o 1 (łącznie 2)
 - zwiększa obrażenia działa automatycznego o 30%
 - zwiększa zasięg działa automatycznego o 1 (łacznie 3)
+- zwiększa obrażenia działa syberytowego o 25%
 co daje opto 1:
 - zwiększa zasięg widzenia ludzi o 2
 - zwiększa zasięg radarów o 2
@@ -133,6 +136,7 @@ co daje syb 1:
 co daje syb 2:
 - zwiększa prędkość silnika syberytowego o 10%
 - zwiększa moc elektrowni syberytowej o 15
+- zwiększa siłę skażenia działa syberytowego o 20%
 
 co daje syb 3:
 - zwiększa prędkość silnika syberytowego o 10% (łącznie 30%)

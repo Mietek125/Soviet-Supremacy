@@ -677,7 +677,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  4  14 
           FREQUENCY  1  90 
-          DAMAGE 300 500 30
+          DAMAGE 300 500 300
           EFF 30 50 30
           ANIM  1  2  3 
         END_OF_ATTACK
@@ -1157,8 +1157,8 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  4  15 
           FREQUENCY  2  120 
-          DAMAGE 300 500 300
-          EFF 30 50 30
+          DAMAGE 300 400 300
+          EFF 30 40 30
           ANIM  2  2  3 
         END_OF_ATTACK
         PRODUCED_IN 17 
@@ -1649,11 +1649,12 @@ GAMEINIT
         WEIGHT 2  3
         ATTACK
           MINMAX_RANGE 4  14
-          FREQUENCY 1  105
+          FREQUENCY 1  90
           DAMAGE 250 600 250
           EFF 25 60 25
           ANIM 1  2  3
-        END_OF_ATTACK		
+        END_OF_ATTACK
+        BASE_WEAPON 6
 		WEAPON_TYPE  86	
         NAME "E(Liquid Siberite-Thrower)C(Liquid Siberite-Thrower)"
         NATION Arabian
