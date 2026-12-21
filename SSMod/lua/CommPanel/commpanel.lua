@@ -249,8 +249,67 @@ function hideButton(BUT)
     BUT.ID    = -BUT.ID;
 end;
 
+-- Podstrony technologii (techgrupy) w laboratorium: przycisk -> technologie,
+-- osobno dla nacji budynku (1 = USA, 2 = Arabowie, 3 = Rosjanie).
+-- Lista odpowiada stronom IG_*Research w CommButtons.dat i NATIONS w technologies.txt.
+-- Po dodaniu technologii do podstrony trzeba ja dopisac takze tutaj!
+TECHGROUP_BUTTONS = {
+    [245] = { [1] = {1,2},                  [2] = {1,2,11},               [3] = {1,2,11} },                  -- LabApeTech
+    [246] = { [1] = {82,83,84,85,86,91,103}, [2] = {82,83,84,85,87,91,104}, [3] = {82,83,84,85,86,87,91,105} }, -- LabNonCombatTech
+    [264] = { [1] = {35,45,46,47},          [2] = {35,45,46,47},          [3] = {46,47} },                   -- LabEngineTech
+    [271] = { [1] = {34,39,80,98},          [2] = {34,39,41,88},          [3] = {34,39,106} },               -- LabGunTech
+    [272] = { [1] = {40,92},                [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
+    [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
+    [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
+};
+
+-- Czy strona zbadala juz wszystko, co moze zbadac na danej podstronie.
+-- Technologie zablokowane na mapie (enabled = false) sa pomijane. Technologia, ktorej
+-- brakuje tylko wymagan, jest dostepna, wiec przycisk pozostaje aktywny.
+function isTechGroupResearched(STATE, BUTTONID)
+    local GROUP = TECHGROUP_BUTTONS[BUTTONID];
+    if (GROUP == nil) or (STATE.CURUNIT == nil) then
+        return false;
+    end;
+
+    local TECHS = GROUP[STATE.CURUNIT.NATION];
+    local SIDE  = getStateSide(STATE);
+    if (TECHS == nil) or (SIDE == nil) then
+        return false;
+    end;
+
+    local ANY = false;
+    for _, ID in ipairs(TECHS) do
+        local T = GET_TECH(ID, SIDE);
+        if (T ~= nil) then
+            if T.researched then
+                ANY = true;
+            elseif T.enabled then
+                return false;
+            end;
+        end;
+    end;
+
+    return ANY;
+end;
+
+-- Przyciski, ktore biezaca strona panelu ma wpisane na stale (ID -> true).
+PAGE_BUTTONS = {};
+
+function collectPageButtons(BUTTONS)
+    PAGE_BUTTONS = {};
+    for b=1,9 do
+        for h=1,2 do
+            PAGE_BUTTONS[BUTTONS[b][h].ID] = true;
+        end;
+    end;
+end;
+
 function getButtons(BUTTONS,STATE,PAGEID)
     local BUT,BUT_OR,BUT_ID;
+
+    collectPageButtons(BUTTONS);
+
 
     for b=1,9 do
         for h=1,2 do
@@ -298,6 +357,9 @@ function getButtons(BUTTONS,STATE,PAGEID)
                         -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
                         -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
                         hideButton(BUT);
+                    elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
+                        -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.
+                        BUT.STATE = BUTTONSTATE_INVENTED;
                     end;
                 end;      
 
@@ -1062,9 +1124,11 @@ BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER] = {
 
 											-- POPRAWKA (Claude): Szejk i Saper sprawdzani dla KAZDEJ nacji
 											-- (wczesniej tylko w budynkach arabskich).
-											if canChangeToSheik(STATE) then
+											-- Podmieniamy tylko wtedy, gdy strona nie ma juz wlasnego przycisku tej klasy.
+											-- Inaczej szejk/saper byl na stronie dwa razy, a mozdzierz/snajper znikal.
+											if not PAGE_BUTTONS[BUTTON_CP_SHEIK] and canChangeToSheik(STATE) then
 												return BUTTON_CP_SHEIK;
-											elseif canChangeToSapper(STATE) then
+											elseif not PAGE_BUTTONS[BUTTON_CP_SAPPER] and canChangeToSapper(STATE) then
 												return BUTTON_CP_SAPPER;
 											end;
 
