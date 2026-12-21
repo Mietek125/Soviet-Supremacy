@@ -8,8 +8,8 @@
 	   dla broni z zasiegiem minimalnym takze wewnetrzne czerwone kolo.
 	3. Zasieg gotowego skladu / magazynu, gdy budynek jest zaznaczony.
 
-	Pozycje skladow, magazynow, bunkrow i wiezyczek oraz ulepszenia zasiegu podaje SAIL
-	(Libraries/Soviet_WeaponsLogic.src) przez ToLua: ssRangeBuilding, ssRangeTech.
+	Pozycje skladow, magazynow, bunkrow i wiezyczek oraz zbadane technologie podaje SAIL
+	(Libraries/Soviet_WeaponsLogic.src) przez ToLua: ssRangeBuilding, ssRangeTechs.
 
 	Pomysl z RHM (ghostrange.lua, autor: Gelwe), kod napisany od nowa.
 	Przelacznik: 'ranges' w soviet_settings.lua.
@@ -21,8 +21,34 @@ SS_RANGE_DEPOT_BONUS   = 12;  -- MAX_DISTANCE_BONUS (magazyn)
 SS_RANGE_TURRET_SINGLE = 1;   -- TURRET_RANGE_BONUS, pierwsza liczba
 SS_RANGE_TURRET_MULTI  = 3;   -- TURRET_RANGE_BONUS, druga liczba (multi i skirmish)
 
-SS_RANGE_ROCKETS = { [7] = true, [28] = true, [45] = true };   -- ulepszenie 13
-SS_RANGE_LASERS  = { [9] = true, [10] = true };                -- ulepszenie 49
+-- ULEPSZENIA ZASIEGU BRONI NA BUNKRACH I WIEZYCZKACH
+-- Lua nie czyta plikow GameInit, wiec wartosci sa tu przepisane. Po zmianie w upgrades.txt
+-- albo custom_upgrades.txt popraw te tabele (SAIL i misji nie trzeba wtedy ruszac).
+--   LEVELS = wartosci LEVEL z upgrades.txt, TECHS = technologie poziomow 1, 2, 3 (TECH / TECHEX)
+
+-- 1. Wbudowane w silnik; BASE = bron bazowa (BASE_WEAPON z vehicles.txt albo numer broni).
+--    AFTER = liczone po premii wiezyczki, SCALE = mnoznik w procentach zamiast dodawania.
+SS_RANGE_UPGRADES = {
+	{ ID = 13, BASE = { 7, 28, 45 }, LEVELS = { [0] = 0, [2] = 2 },              TECHS = { 51, 52, 53 } },                -- rakiety
+	{ ID = 48, BASE = { 8, 48 },     LEVELS = { [0] = 100, [3] = 300 },          TECHS = { 54, 55, 56 }, SCALE = true },  -- rakieta syberytowa
+	{ ID = 49, BASE = { 9, 10 },     LEVELS = { [0] = 0, [2] = 1, [3] = 2 },     TECHS = { 60, 61, 62 }, AFTER = true }   -- lasery
+};
+
+-- 2. Z custom_upgrades.txt: wpisy TYP RANGE z UNIT BUILDING albo bez linii UNIT.
+--    Wpisy UNIT VEHICLE silnik liczy tylko pojazdom, wiec tu ich nie dopisywac.
+--    WEAPONS = dokladne numery broni (bez pierwszej liczby z pliku, ktora jest ich iloscia);
+--    brak WEAPONS = kazda bron. VALUE = procent (VALUE z pliku, domyslnie 100).
+SS_RANGE_CUSTOM = {
+	{ ID = 53,  WEAPONS = { 10 },           LEVELS = { [0] = 0, [2] = 1, [3] = 2 }, TECHS = { 60, 61, 62 } },
+	{ ID = 61,  WEAPONS = { 2, 26, 91 },    LEVELS = { [0] = 0, [2] = 2 },          TECHS = { 51, 52, 53 } },
+	{ ID = 67,  WEAPONS = { 3, 4, 25, 43 }, LEVELS = { [0] = 0, [3] = 2 },          TECHS = { 51, 52, 53 } },
+	{ ID = 83,  WEAPONS = { 84 },           LEVELS = { [0] = 0, [2] = 1, [3] = 2 }, TECHS = { 51, 52, 53 } },
+	{ ID = 94,  WEAPONS = { 104 },          LEVELS = { [0] = 0, [2] = 2, [3] = 3 }, TECHS = { 51, 52, 53 } },
+	{ ID = 102, WEAPONS = { 95 },           LEVELS = { [0] = 0, [3] = 1 },          TECHS = { 51, 52, 53 } },
+	{ ID = 104, WEAPONS = { 105 },          LEVELS = { [0] = 0, [2] = 2, [3] = 3 }, TECHS = { 60, 61, 62 } },
+	{ ID = 107, WEAPONS = { 102 },          LEVELS = { [0] = 0, [2] = 2 },          TECHS = { 51, 52, 53 } }
+};
+
 SS_RANGE_KINDS   = { [32] = true, [33] = true, [46] = true };  -- bunkier, wiezyczka, zdalna wiezyczka
 
 SS_RANGE_W     = 28;  -- wymiary heksu na mapie i tekstury Interface/SGUI/Ranges/hex.png
@@ -41,8 +67,9 @@ ssRanges = {
 		weaponMin = { COLOUR = RGBA(255, 90, 70, SS_RANGE_ALPHA),   LIST = {}, COUNT = 0 }
 	},
 	buildings = {},    -- ID -> {X, Y}
-	rocketBonus = 0,
-	laserBonus = 0,
+	techs = {},        -- numer technologii -> true, gdy zbadana
+	techKey = '',      -- to samo jako tekst, do wykrywania zmian
+	techParts = {},
 	combo = nil,       -- ID broni wybranej na liscie wiezyczki
 	buildKind = nil,   -- 0 sklad, 1 magazyn, nil = nic nie stawiamy
 	buildTime = 0,
@@ -370,9 +397,83 @@ end;
 -- BRON WIEZYCZKI
 -- ---------------------------------------------------------------------
 
-function ssRangeTech(ROCKET, LASER)
-	ssRanges.rocketBonus = tonumber(ROCKET) or 0;
-	ssRanges.laserBonus = tonumber(LASER) or 0;
+-- wolane z SAIL co sekunde: stan technologii od numeru FIRST, po jednym znaku (1 = zbadana)
+function ssRangeTechs(FIRST, STATES)
+	FIRST = tonumber(FIRST);
+
+	if ssRanges.techParts[FIRST] == STATES then
+		return;
+	end;
+
+	ssRanges.techParts[FIRST] = STATES;
+
+	for i = 1, string.len(STATES) do
+		ssRanges.techs[FIRST + i - 1] = (string.sub(STATES, i, i) == '1') or nil;
+	end;
+
+	local list = {};
+
+	for id, _ in pairs(ssRanges.techs) do
+		list[#list + 1] = id;
+	end;
+
+	table.sort(list);
+	ssRanges.techKey = table.concat(list, ',');
+end;
+
+-- wartosc ulepszenia: najwyzszy poziom ze zbadana technologia (jak get_upgrade_value w silniku)
+function ssRanges.upgradeValue(UPGRADE)
+	local level = 0;
+
+	for l, tech in pairs(UPGRADE.TECHS) do
+		if l > level and ssRanges.techs[tech] then
+			level = l;
+		end;
+	end;
+
+	-- LEVEL n w pliku obowiazuje tez dla wyzszych poziomow
+	while UPGRADE.LEVELS[level] == nil and level > 0 do
+		level = level - 1;
+	end;
+
+	return UPGRADE.LEVELS[level] or 0;
+end;
+
+function ssRanges.inList(LIST, VALUE)
+	for _, v in ipairs(LIST) do
+		if v == VALUE then
+			return true;
+		end;
+	end;
+
+	return false;
+end;
+
+function ssRanges.builtInUpgrades(MAX, BASE, AFTER)
+	for _, u in ipairs(SS_RANGE_UPGRADES) do
+		if (u.AFTER == true) == AFTER and ssRanges.inList(u.BASE, BASE) then
+			if u.SCALE then
+				MAX = math.floor(MAX * ssRanges.upgradeValue(u) / 100);
+			else
+				MAX = MAX + ssRanges.upgradeValue(u);
+			end;
+		end;
+	end;
+
+	return MAX;
+end;
+
+function ssRanges.customUpgrades(MAX, WEAPON)
+	for _, u in ipairs(SS_RANGE_CUSTOM) do
+		if u.WEAPONS == nil or ssRanges.inList(u.WEAPONS, WEAPON) then
+			local v = ssRanges.upgradeValue(u) * (u.VALUE or 100) / 100;
+
+			-- silnik obcina ulamek w strone zera
+			MAX = MAX + (v < 0 and math.ceil(v) or math.floor(v));
+		end;
+	end;
+
+	return MAX;
 end;
 
 -- zaznaczona jednostka; gdy to czlowiek w budynku, to ten budynek
@@ -411,17 +512,17 @@ function ssRanges.weaponRange(WEAPON)
 		base = WEAPON;
 	end;
 
-	if SS_RANGE_ROCKETS[base] then
-		max = max + ssRanges.rocketBonus;
-	elseif SS_RANGE_LASERS[base] then
-		max = max + ssRanges.laserBonus;
-	end;
+	-- kolejnosc jak w update_building_parameters w silniku
+	max = ssRanges.builtInUpgrades(max, base, false);
 
 	if getvalue(OWV_MULTIPLAYER) or getvalue(OWV_SKIRMISH) then
 		max = max + SS_RANGE_TURRET_MULTI;
 	else
 		max = max + SS_RANGE_TURRET_SINGLE;
 	end;
+
+	max = ssRanges.builtInUpgrades(max, base, true);
+	max = ssRanges.customUpgrades(max, WEAPON);
 
 	return min, max;
 end;
@@ -449,7 +550,7 @@ function ssRanges.updateWeapon()
 		return;
 	end;
 
-	local key = table.concat({ unit.ID, ssRanges.combo, pos[1], pos[2], ssRanges.rocketBonus, ssRanges.laserBonus }, '_');
+	local key = table.concat({ unit.ID, ssRanges.combo, pos[1], pos[2], ssRanges.techKey }, '_');
 
 	if key == ssRanges.weaponKey then
 		return;
@@ -514,6 +615,9 @@ function ssRangesOnTick(FRAMETIME)
 		end;
 
 		ssRanges.buildings = {};
+		ssRanges.techs = {};
+		ssRanges.techParts = {};
+		ssRanges.techKey = '';
 		return;
 	end;
 

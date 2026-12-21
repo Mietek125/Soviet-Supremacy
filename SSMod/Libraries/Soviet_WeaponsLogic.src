@@ -206,25 +206,26 @@ End;
 // Zasiegi skladu, magazynu i broni wiezyczek (Lua: lua/soviet_ranges.lua)
 // ===================================================================
 // Lua nie zna pozycji budynkow, wiec co sekunde dostaje pozycje skladow, magazynow,
-// bunkrow i wiezyczek gracza oraz ulepszenia zasiegu z upgrades.txt: 13 (rakiety) i 49 (lasery).
+// bunkrow i wiezyczek gracza oraz stan technologii 1-200 (1 = zbadana), po 50 w jednym tekscie.
+// Ulepszenia zasiegu sa opisane w Lua (SS_RANGE_UPGRADES, SS_RANGE_CUSTOM), wiec po dodaniu
+// nowego ulepszenia nie trzeba zmieniac SAIL ani kompilowac misji.
 Every 0$1 do
-var i, rocket, laser;
+var i, j, s;
 begin
 enable;
 
-rocket := 0;
-laser := 0;
+for i := 0 to 3 do
+    begin
+    s := '';
 
-if GetTech(52, your_side) = state_researched or GetTech(53, your_side) = state_researched then
-   rocket := 2;
+    for j := 1 to 50 do
+        if GetTech(i * 50 + j, your_side) = state_researched then
+           s := s & '1'
+        else
+           s := s & '0';
 
-if GetTech(61, your_side) = state_researched then
-   laser := 1;
-
-if GetTech(62, your_side) = state_researched then
-   laser := 2;
-
-ToLua('ssRangeTech(' & rocket & ',' & laser & ');');
+    ToLua('ssRangeTechs(' & (i * 50 + 1) & ',"' & s & '");');
+    end;
 
 for i in FilterAllUnits([[f_side, your_side], [f_or, [f_btype, b_depot], [f_btype, b_warehouse], [f_btype, b_bunker], [f_btype, b_turret], [f_btype, 46]]]) do
     ToLua('ssRangeBuilding(' & i & ',' & GetX(i) & ',' & GetY(i) & ');');
