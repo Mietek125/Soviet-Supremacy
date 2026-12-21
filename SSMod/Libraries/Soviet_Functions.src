@@ -674,6 +674,39 @@ End;
 //    ResetClasses([[Burlak, 'Burlak'], [Gnyevko, 'Gnyevko']]);
 // Ident to nazwa postaci w Start.txt (bez prefiksu z PrepareUnit).
 
+// BEGIN START_CLASS_TABLE (generowane z campaigns/Ru/Start.txt przez gen_startclass.py, nie edytowac recznie)
+Export Function GetStartClassTable(ident);
+var ids, cls, i;
+begin
+result := 0;
+ids := ['Abdul', 'Belkov', 'Belkov2', 'Bergkamp', 'Bobby', 'Borodin', 'Brown', 'Burlak', 'Bystrov',
+   'Connie', 'Cornell', 'Cyrus', 'Davidov', 'Dietrich', 'Dolgov', 'Donaldson', 'Eisenstein',
+   'Fadeev', 'Farmer', 'Frank', 'Furmanov', 'Gary', 'Gaydar', 'Gladkov', 'Gladstone', 'Gleb',
+   'Gnyevko', 'Gossudarov', 'Grishko', 'Heike', 'Joan', 'Kapitsova', 'Karamazov',
+   'Kirilenkova', 'Kovalyuk', 'Kozlov', 'Kurin', 'Kurt', 'Kuzmov', 'Lipshchin', 'Lisa',
+   'Macmillan', 'Morozov', 'Oblukov', 'Officer', 'Omar', 'Peterson', 'Petrosyan',
+   'Petrovova', 'Platonov', 'Pokryshkin', 'Popov', 'Powell', 'Roth', 'Scholtze', 'Simms',
+   'Stevens', 'Stolypin', 'Titov', 'Tsaritsyn', 'VanHouten', 'Vsevolod', 'Xavier', 'Yamoko',
+   'Yashin', 'Yakotich', 'Mietek', 'Smirnovsky', 'Kostyliev', 'Maxim', 'Volkovich',
+   'Sidorov', 'Choroszczanow', 'Stefan', 'Nemieszek', 'Puszkin', 'Williams', 'Phillips',
+   'Tatiana', 'Zlatogorsky', 'Rybakov', 'Karpov', 'Dimitri', 'Dragunov', 'Plotkov',
+   'Cholgovsky', 'Kula', 'Bukov', 'IvanBerezov', 'Korotajev', 'Lesov', 'Sharonova', 'Bautin',
+   'Berezov', 'Natasha', 'Jaworska', 'Saseda', 'Balei', 'Benko', 'Kuklajs', 'Jaunzeme',
+   'Kebab', 'Pompa', 'Radenko', 'Konajev', 'Petrov', 'Mielnik', 'Spirin', 'Ailyn'];
+cls := [1, 1, 1, 1, 1, 1, 1, 3, 4, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 3, 4, 1, 1, 4,
+   4, 2, 4, 3, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 11, 1, 4, 1, 1, 1, 1, 1, 1, 4, 1, 4, 1, 1, 1, 1,
+   1, 1, 1, 1, 1, 1, 4, 3, 1, 1, 1, 2, 3, 1, 1, 1, 1, 4, 1, 3, 2, 1, 4, 1, 2, 1, 1, 1, 4, 3,
+   4, 2, 3, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 3, 1, 4, 4, 1];
+
+for i = 1 to ids do
+    if ids[i] = ident then
+       begin
+       result := cls[i];
+       exit;
+       end;
+End;
+// END START_CLASS_TABLE
+
 Export Function GetStartClass(ident);
 begin
 result := 0;
@@ -681,6 +714,13 @@ result := 0;
 if ident = '' then
    exit;
 
+// 1) tablica wygenerowana ze Start.txt (pewna)
+result := GetStartClassTable(ident);
+
+if result then
+   exit;
+
+// 2) zapas: dane nowej gry z silnika (moga byc puste poza startem kampanii)
 InitHc;
 
 if PrepareNewCharacter(ident) then
@@ -771,7 +811,22 @@ if ssCharUnits then
 result := GetIdent(un);
 End;
 
+// reset klasy dla listy jednostek (dziala tez dla NIEpostawionych, np. zaraz po PrepareUnit)
+// np. ResetClassUnits([Yakotich, Mietek, Maxim]);
+// zwraca liczbe zresetowanych postaci; pomija ludzi bez identu w Start.txt
+Export Function ResetClassUnits(units);
+var i;
+begin
+result := 0;
+
+for i in UnitFilter(units, [f_type, unit_human]) do
+    if ResetClass(i, GetCharacterIdent(i)) then
+       result := result + 1;
+End;
+
 // reset klasy filtrem, np. ResetClassFilter([f_side, 3]);
+// UWAGA: FilterAllUnits widzi tylko jednostki POSTAWIONE na mapie (takze w budynkach),
+// wiec wolaj to dopiero po PlaceUnit/PlaceHumanInUnit.
 // zwraca liczbe zresetowanych postaci; pomija ludzi bez identu w Start.txt
 Export Function ResetClassFilter(filter);
 var i;
