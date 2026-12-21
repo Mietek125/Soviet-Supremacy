@@ -16,7 +16,7 @@ begin
           begin
                SibInDepot := GetResourceType(depot, 3);
                SetResourceType(depot, 3, SibInDepot + 1);
-               AddExperience(miners, 2, 20);
+               AddExperience_NoLimit(j, skill_engineering, 20);
           end;
      end;
 end;
@@ -34,7 +34,7 @@ begin
 
           for j in soldiers do
           begin
-              AddExperience(soldiers, 1, 10);
+              AddExperience(j, skill_combat, 10);
           end;
       end;
 End;
