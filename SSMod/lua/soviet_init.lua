@@ -1,6 +1,7 @@
 include('soviet_tech');
 include('soviet_variables');
 include('soviet_settings');
+include('soviet_ingame_menu');
 include('soviet_timer');
 include('soviet_secrets');
 include('soviet_waypoint');
