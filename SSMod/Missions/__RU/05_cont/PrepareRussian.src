@@ -1,0 +1,22 @@
+Export Function InitRussian;
+begin
+
+     Uc_Side := 3;
+     Uc_Nation := 3;
+         
+     Mietek := PrepareCharacter('04_Mietek');
+     Hc_Gallery := 'YakotichMod_Male';
+     Hc_Face_Number := 22;
+     Mietek := CreateHuman;
+     Ailyn := NewCharacter('Ailyn');
+     Ailyn := CreateHuman;
+     Xavier := NewCharacter('Xavier');
+     Xavier := CreateHuman;
+
+     SetClass([Mietek, Ailyn, Xavier], 32);
+
+     PlaceUnitArea(Mietek, StartArea, False); 
+     PlaceUnitArea(Ailyn, StartArea, False);
+     PlaceUnitArea(Xavier, StartArea, False);
+
+end;

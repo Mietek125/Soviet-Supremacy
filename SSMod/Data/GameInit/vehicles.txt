@@ -700,7 +700,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  5  16 
           FREQUENCY  2  110
-          DAMAGE 100 40 60
+          DAMAGE 500 200 300
           EFF 50 20 30
           ANIM  2  32  3 
           ACCURACY 2 3 2

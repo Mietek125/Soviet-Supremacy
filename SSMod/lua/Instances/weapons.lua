@@ -1967,7 +1967,6 @@ function Weap_RocketLauncher_Example:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 
         for dir = 0, 5 do
             for d = 1, i do
-                -- POPRAWKA: hex odswiezany dla kazdego pola (wczesniej liczony raz na pierscien => wielokrotne obrazenia)
                 if OW_VALID_HEX(hx,hy) then hex = OW_GET_HEX(hx,hy); else hex = nil; end;
                 if (hex ~= nil) and (hex.UNIT ~= nil) then
                     j = 1;
@@ -2710,7 +2709,7 @@ function doAttack(SHOOTER, TIME, X, Y, DIRECTION, DAMAGE, WEAPON_ID, STARTX, STA
 	else
 		lWeap:doAttack(TIME, X, Y, DIRECTION, DAMAGE);
 	end;
-	
+
 	return UNIT;
 end;
 

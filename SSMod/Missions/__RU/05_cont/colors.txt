@@ -1,0 +1,61 @@
+begin
+? type grass
+ ! contr 100
+ ! hue 3
+ ! sat 80
+ ! all 60
+new
+? inident "STree: list-sahara"
+ ! contr 110
+ ! sat 95
+ ! all 52
+ ! rgb 124 107 100
+ ! hue 15
+new
+? ident "STree: parezoid"
+ ! all 56
+ ! contr 115
+new
+? inident "STree: list-briza"
+ ! contr 105
+ ! all 63
+ ! hue 8
+new
+? type boulder
+ ! contr 94
+ ! hue -5
+ ! all 56
+new
+? inident "STree: ker-rosti"
+ ! hue -15
+ ! sat 113
+ ! contr 111
+ ! add 2 408000
+ ! all 70
+new
+? inident "STree: list-akat-maly"
+ ! all 70
+new
+? inident "STree: list-paskvil"
+ ! all 70
+ ! contr 110
+new
+? type human
+ ! contr 108
+ ! all 80
+new
+? type building
+ ! contr 115
+ ! all 70
+new
+? type vehicle
+ ! all 80
+ ! contr 115
+new
+? type crate
+ ! all 80
+ ! contr 120
+new
+? inident akat-rosti
+ ! all 80
+end

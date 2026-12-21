@@ -61,6 +61,7 @@ begin
      end;
 
      BergkampTeam := FilterAllUnits([f_side, 8]);
+     BergkampClasses := UnitClasses(UnitFilter(BergkampTeam, [f_type, unit_human])); // do respawnu (BergkampAI.src)
 
      DoNotAttack(8, FilterAllUnits([[f_side, 7], [f_not, [f_type, unit_building]]]));
      ComAttackUnit(BergkampTeam, gatlingbunk);

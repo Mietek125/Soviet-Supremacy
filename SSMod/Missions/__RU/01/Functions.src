@@ -1,13 +1,14 @@
 Every 1 trigger IsSelected(Pezet) or GetLives(Pezet) < 1000 do
 begin
 PezetExp([1,2,3,4]);
+FoundSecret(1);
 Wait(0$05);
 Say(Pezet,'DPezet-Secret-01');
 TeleportUnit(Pezet,153,108,150,True);
 Wait(0$05);
 RemoveUnit(Pezet);
 SaveVariable(1,'SafePezet');
-SaveCharacters(Pezet,'Pezet');
+SaveCharacters(Pezet,'Pezet');   
 End;
 
 Export Function PezetExp(q);

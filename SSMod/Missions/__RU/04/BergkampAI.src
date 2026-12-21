@@ -14,7 +14,9 @@
 Export BergkampAIActive, BergkampLabCandidates, BergkampLabIndex, BergkampLabTime,
        BergkampConstructList, BergkampConstructIndex, BergkampVehicles, BergkampAttackers,
        BergkampMaxVehicles, BergkampWaveSize, BergkampWaveDelay, BergkampLastWave, BergkampAttackPath,
-       BergkampBuildQueue, BergkampBuildTime, BergkampRecycleUntil, BergkampBuildCand;
+       BergkampBuildQueue, BergkampBuildTime, BergkampRecycleUntil, BergkampBuildCand,
+       BergkampRecycling, BergkampGroupState, BergkampLeftovers, BergkampApeTime,
+       BergkampApePath, BergkampSkip, BergkampTry, BergkampPlaced, BergkampRetreat, BergkampClasses, BergkampRespawnTime, BergkampGatherSince;
 
 Export Function InitBergkampAI;
 var i;
@@ -37,30 +39,55 @@ begin
 
      BergkampVehicles := [];
      BergkampAttackers := [];
+     BergkampLeftovers := [];
+     BergkampGroupState := 0;
+     BergkampApes := [];
+     BergkampApeTime := 0;
      BergkampMaxVehicles := [10, 12, 15][Difficulty];
-     BergkampWaveSize := [5, 7, 9][Difficulty];
+     BergkampWaveSize := [4, 5, 6][Difficulty];
      BergkampWaveDelay := [4$0, 3$30, 3$0][Difficulty];
      BergkampLastWave := GameTime;
 
-     // rozbudowa z listy Side8Buildings (Main.src): najpierw lab, potem reszta po kolei.
-     // Kazda pozycja: [typ, [[x, y, kierunek]]]; gdy budowa nie ruszy w 0$40 - nastepny budynek.
+     // rozbudowa z listy Side8Buildings (Main.src): najpierw lab, potem reszta po kolei (jak AI z misji 03).
+     // Pozycja [typ, x, y, kierunek]; budynek, ktory juz stoi na tym miejscu (HexInfo), jest pomijany.
+     // Gdy inzynier stoi przy placu 30 s i budowa nie rusza - miejsce pomijane na 1,5 minuty.
      BergkampBuildQueue := [];
 
      for i in Side8Buildings do
          if i[1] = b_lab then
-            BergkampBuildQueue := Replace(BergkampBuildQueue, BergkampBuildQueue + 1, [i[1], [[i[2], i[3], i[4]]]]);
+            BergkampBuildQueue := Replace(BergkampBuildQueue, BergkampBuildQueue + 1, i);
 
      for i in Side8Buildings do
          if i[1] <> b_lab then
-            BergkampBuildQueue := Replace(BergkampBuildQueue, BergkampBuildQueue + 1, [i[1], [[i[2], i[3], i[4]]]]);
+            BergkampBuildQueue := Replace(BergkampBuildQueue, BergkampBuildQueue + 1, i);
 
      BergkampBuildTime := 0;
+     BergkampSkip := [];
+     BergkampTry := [0, 0, 0];
+     BergkampRespawnTime := GameTime; // nieuzywane (respawn jednorazowy)
+
+     // sam Bergkamp siedzi w skladzie (NewCharacter w InitBergkampAttack go nie stawia na mapie)
+     if not IsOk(Bergkamp) then
+        begin
+        uc_side := 8;
+        uc_nation := 2;
+        PlaceHumanInUnit(Bergkamp, BerezovBase);
+
+        if not IsInUnit(Bergkamp) then
+           PlaceUnitXY(Bergkamp, 82, 56, False);
+        end;
+
+     BergkampPlaced := True;
 
      // najpierw rozbiorka starych pojazdow z ataku (max 2 minuty), dopiero potem produkcja
      BergkampRecycleUntil := GameTime + 2$0;
 
      // trasa z Zinowjewa na polnocna kondygnacje Lenina
      BergkampAttackPath := [[82, 66], [76, 78], [70, 88], [65, 93]];
+
+     // trasa malp: z polnocnej krawedzi mapy na poludnie, na wzgorze przez skarpe dla piechoty
+     // w polnocno-zachodnim rogu wzgorza (ok. 26,40), potem po wzgorzu do polnocnego Lenina
+     BergkampApePath := [[38, 20], [33, 30], [30, 39], [26, 40], [23, 41], [26, 45], [30, 55], [36, 62], [40, 70], [48, 78], [55, 85], [65, 93]];
 End;
 
 // --------------------------------------------------------------------
@@ -129,6 +156,88 @@ begin
         BergkampVehicles := BergkampVehicles union veh;
 End;
 
+// pierwszy budynek z kolejki, ktorego jeszcze nie ma (kod z AI misji 03)
+Export Function BergkampNextBuild(depot);
+var e, b, k, skip;
+begin
+     result := 0;
+
+     for e in BergkampBuildQueue do
+         begin
+         b := HexInfo(e[2], e[3]);
+
+         // cos juz stoi na tym miejscu
+         if b > 0 then
+            continue;
+
+         // drzewo/kamien na placu - nastepny budynek
+         if IsEnvironment(e[2], e[3]) then
+            continue;
+
+         skip := False;
+
+         for k in BergkampSkip do
+             if k[1] = e[2] and k[2] = e[3] then
+                skip := True;
+
+         if skip then
+            continue;
+
+         // rozszerzenie wymaga fabryki obok
+         if e[1] in [b_ext_gun, b_ext_rocket, b_ext_track, b_ext_stitch, b_ext_radio] then
+            if not FilterAllUnits([[f_side, 8], [f_btype, b_factory], [f_distxy, e[2], e[3], 6]]) then
+               continue;
+
+         result := e;
+         exit;
+         end;
+End;
+
+// liczy proby budowy (co 0$2, gdy inzynier stoi przy placu, a budowa nie rusza); po 15 - miejsce pomijane
+Export Function BergkampCountTry(e);
+begin
+     if BergkampTry[1] = e[2] and BergkampTry[2] = e[3] then
+        BergkampTry := [e[2], e[3], BergkampTry[3] + 1]
+     else
+        BergkampTry := [e[2], e[3], 1];
+
+     if BergkampTry[3] > 15 then
+        begin
+        BergkampSkip := Join(BergkampSkip, [e[2], e[3]]);
+        BergkampTry := [0, 0, 0];
+        end;
+End;
+
+Every 1$30 trigger BergkampSkip do
+begin
+     enable;
+     BergkampSkip := [];
+End;
+
+// wolny czlowiek idzie do budynku; sklad zostawia 1 miejsce dla Bergkampa, gdy pelny - zbrojownia/koszary
+Export Function BergkampShelter(un, building);
+var free, n;
+begin
+     if IsInUnit(un) then
+        exit;
+
+     n := 6;
+
+     if building = BerezovBase and IsInUnit(Bergkamp) <> BerezovBase then
+        n := 5;
+
+     if IsOk(building) and Count(UnitsInside(building)) < n then
+        begin
+        ComEnterUnit(un, building);
+        exit;
+        end;
+
+     free := FilterUnitsInArea(BerezovBaseArea, [[f_side, 8], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+     if free then
+        ComEnterUnit(un, NearestUnitToUnit(free, un));
+End;
+
 // --------------------------------------------------------------------
 // AI bazy
 // --------------------------------------------------------------------
@@ -138,13 +247,25 @@ var team, depot, fac, rulab, arlab, labs, eng, sci, mech, sol, i, b, j, n,
 begin
 enable;
 
-if GetSide(BerezovBase) <> 8 then
+if GetSide(BerezovBase) <> 8 or BergkampRetreat then
    begin
    BergkampAIActive := False;
    exit;
    end;
 
-team := FilterAllUnits([[f_side, 8], [f_type, unit_human]]);
+team := FilterAllUnits([[f_side, 8], [f_type, unit_human]]) diff Bergkamp;
+
+// sam Bergkamp siedzi w skladzie; gdy sklad pelny - ktos z niego wychodzi
+if IsOk(Bergkamp) and GetSide(Bergkamp) = 8 and IsInUnit(Bergkamp) <> BerezovBase and not HasTask(Bergkamp) then
+   begin
+   if UnitFilter(BerezovBase, [f_full]) then
+      ComExitBuilding(UnitsInside(BerezovBase)[1]);
+
+   if IsInUnit(Bergkamp) then
+      ComExit(Bergkamp);
+
+   AddComEnterUnit(Bergkamp, BerezovBase);
+   end;
 depot := BerezovBase;
 fac := BerezovFac;
 rulab := BerezovLab;
@@ -161,7 +282,8 @@ if arlab then
 if IsOk(rulab) and GetSide(rulab) = 8 then
    labs := labs ^ rulab;
 
-enemy := FilterUnitsInArea(BerezovBaseArea, [f_enemy, 8]);
+// wrog tylko blisko bazy (BerezovBaseArea obejmuje cala polnoc mapy)
+enemy := FilterAllUnits([[f_enemy, 8], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(depot), GetY(depot), 22]]);
 undone := FilterUnitsInArea(BerezovBaseArea, [[f_side, 8], [f_type, unit_building], [f_constructed]]);
 
 // skrzynie: najblizsza strefa CratesArea3 (pod Zinowjewem) i sama baza; tylko gdy obok nie ma wroga
@@ -184,54 +306,20 @@ if arlab and BuildingStatus(arlab) = bs_idle and not undone and not UpgradeLabWe
 if IsOk(rulab) and GetSide(rulab) = 8 and BuildingStatus(rulab) = bs_idle then
    BergkampResearch(rulab, 3);
 
-// ---------- inzynierowie: arabski lab za fabryka ----------
+// ---------- inzynierowie: naprawa -> dokanczanie -> budowa z Side8Buildings -> skrzynie ----------
 eng := UnitFilter(team, [f_class, class_engineer]);
+cand := 0;
 
-// najpierw arabski lab (kolejne miejsca z BergkampLabCandidates), potem rozbudowa z kolejki
-if not arlab and BergkampLabIndex <= Count(BergkampLabCandidates) then
-   cand := [b_lab, BergkampLabCandidates[BergkampLabIndex]]
-else if BergkampBuildQueue then
-   cand := [BergkampBuildQueue[1][1], BergkampBuildQueue[1][2][1]]
-else
-   cand := 0;
+if not enemy then
+   cand := BergkampNextBuild(depot);
 
-if undone then
-   begin
-   // budowa ruszyla - pozycja z kolejki rozbudowy zrobiona
-   if BergkampBuildTime and BergkampBuildCand and BergkampBuildQueue then
-      BergkampBuildQueue := Delete(BergkampBuildQueue, 1);
+// plac budowy musi byc pusty - stojacy na nim ludzie (nie inzynierowie) odchodza pod sklad
+if cand then
+   for i in FilterAllUnits([[f_side, 8], [f_type, unit_human], [f_not, [f_inside]], [f_distxy, cand[2], cand[3], 3], [f_not, [f_class, class_engineer]]]) do
+       if not HasTask(i) then
+          ComMoveXY(i, GetX(depot), GetY(depot) + 4);
 
-   BergkampBuildTime := 0;
-   BergkampBuildCand := 0;
-   end
-else if cand and not enemy and not damaged and not crOk then   // najpierw naprawa i skrzynie, dopiero potem budowa
-   begin
-   if BergkampBuildTime and GameTime > BergkampBuildTime + 0$40 then
-      begin
-      // budowa nie ruszyla (albo budynek stanal i zniknal z kolejki) - nastepne miejsce
-      BergkampBuildTime := 0;
-
-      if not arlab and BergkampLabIndex <= Count(BergkampLabCandidates) then
-         BergkampLabIndex := BergkampLabIndex + 1
-      else
-         BergkampBuildQueue := Delete(BergkampBuildQueue, 1);
-      end
-   else if not BergkampBuildTime then
-      begin
-      BergkampBuildTime := GameTime;
-      BergkampBuildCand := cand;
-
-      for i in eng do
-          begin
-          if IsInUnit(i) then
-             ComExitBuilding(i);
-
-          AddComBuild(i, cand[1], cand[2][1], cand[2][2], cand[2][3]);
-          end;
-
-      eng := [];
-      end;
-   end;
+n := False;
 
 for i in eng do
     begin
@@ -241,12 +329,11 @@ for i in eng do
 
     if enemy then
        begin
-       if not IsInUnit(i) then
-          ComEnterUnit(i, depot);
+       BergkampShelter(i, depot);
        continue;
        end;
 
-    // najpierw naprawa, potem dokanczanie budowy
+    // najpierw naprawa, potem dokanczanie budowy, potem nowe budynki, na koncu skrzynie
     if damaged then
        begin
        if IsInUnit(i) then
@@ -261,6 +348,22 @@ for i in eng do
        else
           ComComplete(i, undone[1]);
        end
+    else if cand and CanBeBuiltOnlyResources(depot, cand[1]) then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          begin
+          ComBuild(i, cand[1], cand[2], cand[3], cand[4]);
+
+          // proba liczy sie tylko, gdy inzynier jest juz przy placu budowy
+          if not n and GetDistUnitXY(i, cand[2], cand[3]) <= 6 then
+             begin
+             BergkampCountTry(cand);
+             n := True;
+             end;
+          end;
+       end
     else if crOk then
        begin
        if IsInUnit(i) then
@@ -268,8 +371,8 @@ for i in eng do
        else
           ComCollect(i, cr[1], cr[2]);
        end
-    else if not IsInUnit(i) then
-       ComEnterUnit(i, depot);
+    else
+       BergkampShelter(i, depot);
     end;
 
 // na koncu zadan: ulepszanie budynkow
@@ -310,7 +413,7 @@ for i in sci do
           ComEnterUnit(i, empty[1]);
        end
     else
-       ComEnterUnit(i, depot);
+       BergkampShelter(i, depot);
     end;
 
 // ---------- mechanicy: stare pojazdy z ataku na rozbiorke, potem wszyscy do fabryki ----------
@@ -319,9 +422,24 @@ veh := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_
 
 if IsOk(fac) and GetSide(fac) = 8 then
    begin
-   for i in veh do
-       if IsDrivenBy(i) and not HasTask(IsDrivenBy(i)) then
-          AddComRecycle(IsDrivenBy(i), fac);
+   // rozbiorka po jednym pojezdzie (kilka naraz blokowalo sie pod fabryka)
+   if not BergkampRecycling or IsDead(BergkampRecycling) or GetSide(BergkampRecycling) <> 8 or not IsDrivenBy(BergkampRecycling) then
+      begin
+      BergkampRecycling := 0;
+      j := UnitFilter(veh, [f_ok]);
+
+      for i in j do
+          if not IsDrivenBy(i) then
+             j := j diff i;
+
+      if j then
+         begin
+         BergkampRecycling := NearestUnitToUnit(j, fac);
+         ComRecycle(IsDrivenBy(BergkampRecycling), fac);
+         end;
+      end
+   else if not HasTask(IsDrivenBy(BergkampRecycling)) then
+      ComRecycle(IsDrivenBy(BergkampRecycling), fac);
 
    for i in mech do
        begin
@@ -331,11 +449,35 @@ if IsOk(fac) and GetSide(fac) = 8 then
        if UnitFilter(fac, [f_not, [f_full]]) then
           ComEnterUnit(i, fac)
        else
-          ComEnterUnit(i, depot);
+          BergkampShelter(i, depot);
        end;
 
    // produkcja rosyjskich czolgow komputerowych - dopiero po rozbiorce starych pojazdow
    BergkampVehicles := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_computer]]);
+
+   // najpierw komora komputerowa do zbierania skrzyn (jesli jej nie ma), potem czolgi
+   n := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_or, [f_weapon, ru_cargo_bay], [f_weapon, ru_big_cargo_bay]]]);
+
+   if (not veh or GameTime > BergkampRecycleUntil) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and not n then
+      begin
+      for b in [[ru_medium_wheeled, ru_cargo_bay], [ru_medium_tracked, ru_cargo_bay], [ru_heavy_wheeled, ru_big_cargo_bay]] do
+          if CanBeConstructed(fac, b[1], engine_combustion, control_computer, b[2]) then
+             begin
+             ComConstruct(fac, b[1], engine_combustion, control_computer, b[2]);
+             n := [1];
+             break;
+             end;
+      end;
+
+   // komora zbiera skrzynie (te same co inzynierowie), bez skrzyn stoi przy skladzie
+   for i in FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_or, [f_weapon, ru_cargo_bay], [f_weapon, ru_big_cargo_bay]], [f_ok]]) do
+       if not HasTask(i) then
+          begin
+          if crOk then
+             ComCollect(i, cr[1], cr[2])
+          else if GetDistUnits(i, depot) > 6 then
+             ComMoveXY(i, GetX(depot), GetY(depot) + 4);
+          end;
 
    if (not veh or GameTime > BergkampRecycleUntil) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(BergkampVehicles) < BergkampMaxVehicles then
       for j = 1 to Count(BergkampConstructList) do
@@ -367,49 +509,182 @@ if IsOk(fac) and GetSide(fac) = 8 then
           end;
    end;
 
-// ---------- zolnierze: zbrojownia i bunkry, w razie wroga w bazie - atak ----------
+// ---------- piechota: mozdzierze do zbrojowni, zolnierze najpierw do bunkrow (ArInfantry w Functions.src) ----------
 sol := UnitFilter(team, [[f_or, [f_class, class_soldier], [f_class, class_mortar], [f_class, class_desert_warior]]]);
-empty := FilterUnitsInArea(BerezovBaseArea, [[f_side, 8], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork], [f_btype, b_armoury], [f_btype, b_barracks]]]);
-
-for i in sol do
-    begin
-    if IsInUnit(i) then
-       continue;
-
-    if enemy then
-       begin
-       ComAttackUnit(i, NearestUnitToUnit(enemy, i));
-       continue;
-       end;
-
-    if HasTask(i) then
-       continue;
-
-    if empty then
-       begin
-       b := NearestUnitToUnit(empty, i);
-       ComEnterUnit(i, b);
-       empty := empty diff b;
-       end;
-    end;
+ArInfantry(sol, FilterUnitsInArea(BerezovBaseArea, [f_side, 8]), enemy, [GetX(depot), GetY(depot) - 4]);
 
 End;
 
-// ataki: kazdy czolg komputerowy od razu dolacza do grupy atakujacej (wrog w bazie - najpierw obrona)
+// ataki GRUPOWE (jak u Heike): nowe czolgi zbieraja sie przy pierwszym punkcie trasy, a gdy jest ich
+// BergkampWaveSize, rusza cala fala (AttackPathGroup). Resztki starej fali walcza dalej w strefie celu.
+// Wrog w bazie - wszystkie czolgi bronia bazy.
 Every 0$1 trigger BergkampAIActive do
-var enemy;
+var enemy, allveh, ready, i;
 begin
      enable;
 
-     BergkampAttackers := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_computer]]);
+     allveh := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_computer], [f_ok],
+                               [f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]]]);
 
-     if not BergkampAttackers then
+     BergkampAttackers := allveh diff (allveh diff BergkampAttackers);
+     BergkampLeftovers := allveh diff (allveh diff BergkampLeftovers);
+
+     if not allveh then
         exit;
 
-     enemy := FilterUnitsInArea(BerezovBaseArea, [f_enemy, 8]);
+     // wrog tylko blisko bazy - BerezovBaseArea zachodzi na polnocnego Lenina, przez co czolgi
+     // wiecznie "bronily bazy" i staly pod wiezyczkami
+     enemy := FilterAllUnits([[f_enemy, 8], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(BerezovBase), GetY(BerezovBase), 22]]);
 
      if enemy then
-        AttackPathArea(BergkampAttackers, [], BerezovBaseArea, [], 8)
-     else
-        AttackPathArea(BergkampAttackers, BergkampAttackPath, NorthLeninArea, [], 8);
+        for i in allveh diff (BergkampAttackers union BergkampLeftovers) do
+            if not HasTask(i) then
+               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+
+     ready := allveh diff (BergkampAttackers union BergkampLeftovers);
+
+     if not ready then
+        BergkampGatherSince := 0
+     else if not BergkampGatherSince then
+        BergkampGatherSince := GameTime;
+
+     // fala rusza, gdy jest pelna albo gdy co najmniej 2 czolgi czekaja juz 1,5 minuty
+     if not enemy and (Count(ready) >= BergkampWaveSize or (Count(ready) >= 2 and GameTime > BergkampGatherSince + 1$30)) then
+        begin
+        BergkampGatherSince := 0;
+        for i in BergkampAttackers do
+            SetTag(i, 100);
+
+        BergkampLeftovers := BergkampLeftovers union BergkampAttackers;
+        BergkampAttackers := ready;
+        BergkampGroupState := 0;
+        end
+     else if not enemy then
+        for i in ready do
+            if not HasTask(i) and GetDistUnitXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]) > 6 then
+               ComMoveXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]);
+
+     if BergkampAttackers then
+        BergkampGroupState := AttackPathGroup(BergkampAttackers, BergkampGroupState, BergkampAttackPath, NorthLeninArea, [], 8);
+
+     if BergkampLeftovers then
+        AttackPathArea(BergkampLeftovers, BergkampAttackPath, NorthLeninArea, [], 8);
 End;
+
+// --------------------------------------------------------------------
+// Ataki malp Bergkampa: co kilka minut fala malp-zolnierzy wychodzi z polnocnej krawedzi mapy
+// (BergkampEscapeArea) i atakuje polnocna kondygnacje Lenina.
+// Pierwsza fala odpala dialog - wstaw go w BergkampApeDialog.
+// --------------------------------------------------------------------
+Export BergkampApes, BergkampApeDone;
+
+Export Function BergkampApeDialog;
+begin
+     // DialogueOn;
+     // Say(..., 'D...');   <- dialog Mietka o malpach
+     // DialogueOff;
+End;
+
+Every 0$5 trigger BergkampAIActive do
+var i, un, n;
+begin
+enable;
+
+if not BergkampApeTime then
+   BergkampApeTime := GameTime + [6$0, 5$0, 4$0][Difficulty];
+
+if GameTime < BergkampApeTime then
+   exit;
+
+BergkampApeTime := GameTime + [6$0, 5$0, 4$0][Difficulty];
+n := [4, 6, 8][Difficulty];
+
+if not BergkampApeDone then
+   begin
+   BergkampApeDone := True;
+   BergkampApeDialog;
+   end;
+
+for i = 1 to n do
+    begin
+    uc_side := 8;
+    PrepareApemanSoldier();
+    uc_side := 8;
+    un := CreateHuman;
+    PlaceUnitArea(un, BergkampEscapeArea, False);
+    BergkampApes := BergkampApes ^ un;
+    SetTag(un, 0);
+    end;
+End;
+
+Every 0$1 trigger BergkampApes and not BergkampRetreat do
+var alive, i;
+begin
+enable;
+
+alive := [];
+
+for i in BergkampApes do
+    if IsOk(i) and GetSide(i) = 8 then
+       alive := alive ^ i;
+
+BergkampApes := alive;
+AttackPathArea(alive, BergkampApePath, NorthLeninArea, [], 3);
+End;
+
+
+// --------------------------------------------------------------------
+// Smierc Bergkampa (albo odbicie Zinowjewa przez gracza): AI sie wylacza, ataki malp sie koncza,
+// wszyscy ludzie strony 8 wychodza z budynkow i pojazdow i uciekaja na polnoc (BergkampEscapeArea),
+// gdzie znikaja. Budynki i pojazdy zostaja.
+// --------------------------------------------------------------------
+Every 0$1 trigger BergkampPlaced and IsDead(Bergkamp) do
+begin
+     BergkampRetreat := True;
+     BergkampAIActive := False;
+End;
+
+Every 0$1 trigger BergkampRetreat or (BergkampPlaced and GetSide(BerezovBase) = 3) do
+var i;
+begin
+     enable;
+
+     BergkampRetreat := True;
+     BergkampAIActive := False;
+
+     for i in FilterAllUnits([[f_side, 8], [f_type, unit_human]]) do
+         begin
+         if IsInArea(i, BergkampEscapeArea) then
+            begin
+            RemoveUnit(i);
+            continue;
+            end;
+
+         if IsInUnit(i) then
+            begin
+            ComExit(i);
+            continue;
+            end;
+
+         if not HasTask(i) then
+            ComMoveToArea(i, BergkampEscapeArea);
+         end;
+End;
+
+// --------------------------------------------------------------------
+// Jednorazowe uzupelnienie po przejeciu bazy: Bergkamp dostaje ludzi w miejsce poleglych
+// podczas ataku i cutscenek (te same klasy, co w oddziale z ataku), z polnocnej krawedzi mapy.
+// BergkampClasses wypelnia InitBergkampAttack (PrepareArabian.src). Pozniej juz bez respawnu.
+// --------------------------------------------------------------------
+Every 0$1 trigger BergkampAIActive and not BergkampRetreat and BergkampClasses do
+     ComMoveXY(RespawnLost(8, 2, BergkampClasses, BergkampEscapeArea, 5, 99, Bergkamp), GetX(BerezovBase), GetY(BerezovBase) + 4);
+
+
+// --------------------------------------------------------------------
+// Upadek bazy: przy skladzie Zinowjewa nie ma juz zadnego czlowieka Bergkampa (malpy sie nie licza)
+// -> sklad przechodzi na gracza (dalej: ucieczka resztek, jak przy przejeciu skladu)
+// --------------------------------------------------------------------
+Every 0$1 trigger BergkampPlaced and IsOk(BerezovBase) and GetSide(BerezovBase) = 8
+          and not FilterAllUnits([[f_side, 8], [f_type, unit_human], [f_not, [f_class, class_apeman_soldier]],
+                                  [f_distxy, GetX(BerezovBase), GetY(BerezovBase), 25]]) do
+     SetSideBase(BerezovBase, 3);

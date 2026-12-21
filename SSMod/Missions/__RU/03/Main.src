@@ -57,6 +57,8 @@ SetBName(Voroshilov, 'Voroshilov');
 SetBName(Terminal, 'Terminal');
 SetBName(Delta, 'Delta2');
 
+SetSecretsTotal(1);
+
 SetAttitude(9,3,1,True);
 
 MissionPrefix := '03_';

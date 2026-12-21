@@ -1,2 +1,6 @@
 SOURCE_CODES
+  ENABLED Main
+  ENABLED PrepareRussian
+  ENABLED Action
+  ENABLED Background
 END_OF_SOURCE_CODES

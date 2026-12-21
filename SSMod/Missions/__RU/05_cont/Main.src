@@ -1,0 +1,26 @@
+Starting
+begin
+
+InGameOn;
+
+Init;
+//InitRussian;
+//InitBackground;
+
+end;
+
+Export Yakotich, Mietek, Ailyn, Xavier;
+
+Export Debug;
+
+Export MissionPrefix, PrevMissionPrefix;
+
+Export Function Init;
+begin
+PrevMissionPrefix := '_04';
+MissionPrefix := '_05';
+debug := True;
+
+end;
+
+

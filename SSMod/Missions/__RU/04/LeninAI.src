@@ -10,7 +10,53 @@
 // =====================================================================
 
 Export LeninParking, LeninMaxVehicles, LeninConstructList, LeninConstructIndex,
-       LeninDefenceEnded, LeninTargets, LeninTargetIndex, LeninAttackers, LeninWaveSize, LeninCommandTanks;
+       LeninDefenceEnded, LeninTargets, LeninTargetIndex, LeninAttackers, LeninWaveSize, LeninCommandTanks,
+       LeninWounded;
+
+// punkt leczenia: przed pierwszym labem polnocnego Lenina (gdy labu brak - przy skladzie)
+Export Function LeninHealPoint(labs, depot);
+var b;
+begin
+     if labs then
+        b := labs[1]
+     else
+        b := depot;
+
+     result := [ShiftX(GetX(b), GetDir(b), 3), ShiftY(GetY(b), GetDir(b), 3)];
+End;
+
+// pojazd obronny Lenina: atakuje wrogow na wzgorzu, do wrogow pod wzgorzem podjezdza tylko na skraj
+// strefy NorthLeninArea (34 67 65 66), nigdy z niej nie zjezdza
+Export Function LeninDefendVehicle(i, enemy);
+var near, e, x, y;
+begin
+     if enemy then
+        begin
+        ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+        exit;
+        end;
+
+     near := FilterAllUnits([[f_enemy, 6], [f_ok], [f_not, [f_inarea, NorthLeninArea]], [f_distxy, GetX(i), GetY(i), 14]]);
+
+     if near then
+        begin
+        e := NearestUnitToUnit(near, i);
+        x := GetX(e);
+        y := GetY(e);
+
+        if x < 38 then x := 38;
+        if x > 94 then x := 94;
+        if y < 71 then y := 71;
+        if y > 128 then y := 128;
+
+        if GetDistUnitXY(i, x, y) > 2 then
+           ComMoveXY(i, x, y);
+        exit;
+        end;
+
+     if not IsInArea(i, NorthLeninArea) or (GetDistUnitXY(i, LeninParking[1], LeninParking[2]) > 8 and not HasTask(i)) then
+        ComMoveXY(i, LeninParking[1], LeninParking[2]);
+End;
 
 // Po zakonczeniu obrony Lenina ustaw w wyzwalaczu fabularnym:  LeninDefenceEnded := True;
 // Wtedy Bieriezow i spolka (pojazdy polnocnego Lenina) atakuja kolejno:
@@ -104,6 +150,43 @@ begin
            end;
 End;
 
+// czy (nie-zolnierz) czeka w zbrojowni/koszarach na miejsce we wlasciwym budynku
+Export Function LeninWaiting(un);
+var b;
+begin
+     result := False;
+     b := IsInUnit(un);
+
+     if b and GetType(b) = unit_building and GetBType(b) in [b_armoury, b_barracks] and GetClass(un) in [class_engineer, class_scientistic, class_mechanic] then
+        result := True;
+End;
+
+// Wejscie do budynku dla swojej klasy; gdy jest pelny - do najblizszej wolnej zbrojowni/koszar
+// polnocnego Lenina, gdzie czeka, az zwolni sie miejsce (AI co 0$2 probuje znow wlasciwego budynku).
+Export Function LeninShelter(un, building);
+var free, cur;
+begin
+     cur := IsInUnit(un);
+
+     if IsOk(building) and UnitFilter(building, [f_not, [f_full]]) then
+        begin
+        if cur and cur <> building then
+           ComExitBuilding(un);
+
+        AddComEnterUnit(un, building);
+        exit;
+        end;
+
+     // juz czeka w zbrojowni/koszarach - zostaje
+     if cur and GetType(cur) = unit_building and GetBType(cur) in [b_armoury, b_barracks] then
+        exit;
+
+     free := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+     if free then
+        ComEnterUnit(un, NearestUnitToUnit(free, un));
+End;
+
 // zywe jednostki druzyny (czyscimy liste z poleglych)
 Export Function LeninAlive;
 var i;
@@ -119,7 +202,7 @@ End;
 
 Every 0$2 trigger StartEnded do
 var team, depot, fac, labs, i, j, tag, hurt, cr, damaged, undone, empty, enemy,
-    eng, sci, mech, sol, veh, cargo, b, n, crOk, depots, bq;
+    eng, sci, mech, sol, veh, cargo, b, n, crOk, depots, bq, healPt, red, healEnemy;
 begin
 enable;
 
@@ -161,10 +244,25 @@ for b in labs do
 
 
 // ---------- ranni (tylko poza budynkami i pojazdami) ----------
-hurt := UnitFilter(team, [[f_type, unit_human], [f_not, [f_inside]], [f_inarea, NorthLeninArea], [f_not, [f_lives, 1000]]]);
+// ponizej 700 HP uciekaja przed lab i czekaja tam do pelnego wyleczenia (pomijani przez reszte AI)
+healPt := LeninHealPoint(labs, depot);
+
+if not LeninWounded then
+   LeninWounded := [];
+
+LeninWounded := LeninWounded union UnitFilter(team, [[f_type, unit_human], [f_not, [f_inside]], [f_inarea, NorthLeninArea], [f_not, [f_lives, 700]]]);
+LeninWounded := UnitFilter(LeninWounded, [[f_side, 6], [f_not, [f_inside]], [f_not, [f_lives, 1000]]]);
+
+for i in LeninWounded do
+    if GetDistUnitXY(i, healPt[1], healPt[2]) > 3 then
+       ComMoveXY(i, healPt[1], healPt[2]);
+
+// leczeni przed labem; "czerwoni" (ponizej 350 HP) gdziekolwiek na wzgorzu - tylko w ostatecznosci
+hurt := UnitFilter(team, [[f_type, unit_human], [f_not, [f_inside]], [f_distxy, healPt[1], healPt[2], 6], [f_not, [f_lives, 1000]]]);
+red := UnitFilter(team, [[f_type, unit_human], [f_not, [f_inside]], [f_inarea, NorthLeninArea], [f_not, [f_lives, 350]]]);
 
 // ---------- inzynierowie: naprawa -> dokanczanie -> skrzynie -> budowa z Side6Buildings ----------
-eng := UnitFilter(team, [[f_type, unit_human], [f_class, class_engineer]]);
+eng := UnitFilter(team, [[f_type, unit_human], [f_class, class_engineer]]) diff LeninWounded;
 // budowa z listy dopiero po wycofaniu Bieriezowa na wzgorze i gdy nie ma nic pilniejszego
 bq := 0;
 
@@ -184,7 +282,7 @@ for i in eng do
     if enemy then
        begin
        if not IsInUnit(i) then
-          ComEnterUnit(i, depot);
+          LeninShelter(i, depot);
        continue;
        end;
 
@@ -205,19 +303,21 @@ for i in eng do
        else
           AddComBuild(i, bq[1], bq[2], bq[3], bq[4]);
        end
-    else if not IsInUnit(i) then
-       ComEnterUnit(i, depot);
+    else if not IsInUnit(i) or LeninWaiting(i) then
+       LeninShelter(i, depot);
     end;
 
 // ---------- naukowcy ----------
-sci := UnitFilter(team, [[f_type, unit_human], [f_class, class_scientistic]]);
+sci := UnitFilter(team, [[f_type, unit_human], [f_class, class_scientistic]]) diff LeninWounded;
+// wrog tuz przy punkcie leczenia - naukowcy nie wychodza
+healEnemy := FilterAllUnits([[f_enemy, 6], [f_ok], [f_distxy, healPt[1], healPt[2], 8]]);
 
 for i in sci do
     begin
     if HasTask(i) then
        continue;
 
-    if hurt and not enemy then
+    if hurt and not healEnemy then
        begin
        if IsInUnit(i) then
           ComExitBuilding(i)
@@ -226,14 +326,24 @@ for i in sci do
        continue;
        end;
 
-    if not IsInUnit(i) then
+    // ostatecznosc: ktos pod wiezyczkami jest na czerwonym
+    if red then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComHeal(i, NearestUnitToUnit(red, i));
+       continue;
+       end;
+
+    if not IsInUnit(i) or LeninWaiting(i) then
        begin
        empty := UnitFilter(labs, [f_not, [f_full]]);
 
        if empty then
-          ComEnterUnit(i, NearestUnitToUnit(empty, i))
+          LeninShelter(i, NearestUnitToUnit(empty, i))
        else
-          ComEnterUnit(i, depot);
+          LeninShelter(i, depot);
        end;
     end;
 
@@ -273,14 +383,11 @@ for i in veh diff LeninAttackers do
        continue;
        end;
 
-    if enemy then
-       ComAttackUnit(i, NearestUnitToUnit(enemy, i))
-    else if GetDistUnitXY(i, LeninParking[1], LeninParking[2]) > 8 and not HasTask(i) then
-       ComMoveXY(i, LeninParking[1], LeninParking[2]);
+    LeninDefendVehicle(i, enemy);
     end;
 
 // ---------- mechanicy ----------
-mech := UnitFilter(team, [[f_type, unit_human], [f_class, class_mechanic]]);
+mech := UnitFilter(team, [[f_type, unit_human], [f_class, class_mechanic]]) diff LeninWounded;
 n := 0;
 
 for i in mech do
@@ -308,8 +415,8 @@ for i in mech do
        continue;
        end;
 
-    if not IsInUnit(i) and IsOk(fac) then
-       ComEnterUnit(i, fac);
+    if (not IsInUnit(i) or LeninWaiting(i)) and IsOk(fac) then
+       LeninShelter(i, fac);
     end;
 
 veh := veh diff LeninCommandTanks;
@@ -339,7 +446,7 @@ if IsOk(fac) and GetSide(fac) = 6 and BuildingStatus(fac) = bs_idle and UnitsIns
    end;
 
 // ---------- zolnierze ----------
-sol := UnitFilter(team, [[f_type, unit_human], [f_or, [f_class, class_soldier], [f_class, class_sniper], [f_class, class_bazooker], [f_class, class_mortar]]]);
+sol := UnitFilter(team, [[f_type, unit_human], [f_or, [f_class, class_soldier], [f_class, class_sniper], [f_class, class_bazooker], [f_class, class_mortar]]]) diff LeninWounded;
 empty := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork], [f_btype, b_armoury], [f_btype, b_barracks]]]);
 
 for i in sol do
@@ -359,11 +466,11 @@ for i in sol do
     if HasTask(i) then
        continue;
 
-    // ranny zolnierz czeka na naukowca przy parkingu
+    // ranny zolnierz czeka na naukowca przed labem
     if GetLives(i) < 1000 then
        begin
-       if GetDistUnitXY(i, LeninParking[1], LeninParking[2]) > 6 then
-          ComMoveXY(i, LeninParking[1], LeninParking[2]);
+       if GetDistUnitXY(i, healPt[1], healPt[2]) > 3 then
+          ComMoveXY(i, healPt[1], healPt[2]);
        continue;
        end;
 

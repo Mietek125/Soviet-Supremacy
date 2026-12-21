@@ -1,72 +1,29 @@
-// Mission #6
 Starting
 begin
-ResetFog;
+
+InGameOn;
+
 Init;
+InitRussian;
+InitBackground;
 
-if debug then
-   Difficulty := 4;
+end;
 
-CreateNature(natureArea, swampArea);
-PrepareArabian;
-PrepareRussian;
+Export Yakotich, Mietek, Kostyliev, Smirnovsky;
 
-Action;
+Export Debug;
 
-if debug then
-   FogOff(2);
-End;
+Export MissionPrefix, PrevMissionPrefix;
 
-Export debug, prefix, bergkampfArrived, outpostDestroyed, ruLoseCounter, omarArrived, gaidarKilled, convoySaveCounter,
-       rolfScriptBase, omarScriptBase, leninScriptBase, linkedWithRolf, rolfDied, leninSpotted, mortarConstructed,
-       rolfHasVehicles, rolfWantVehicles, omarWantVehicles, rolfWaitingForVehiclesTimer, omarWaitingForVehiclesTimer,
-       omarVehiclesCounter, omarHasVehicles, omarAttack, escapeAllowed, escapeTimer, heikeLoseCounter, disableAttackOnHeike,
-       firstAttack, canRolfJoin, buildingsFromPrev, gameActive, rolfAttack, collectedOil;
-Function Init;
+Export Function Init;
 begin
-debug := false;
-prefix := '05_';
-gaidarKilled := LoadVariable('04_2_GaidarKilled', true);
-convoySaveCounter := LoadVariable('05_ConvoySavedCounter', 0);
-buildingsFromPrev := LoadVariable('05_Buildings', []);
-bergkampfArrived := false;
-omarArrived := false;
-outpostDestroyed := false;
-ruLoseCounter := 0;
-rolfScriptBase := false;
-omarScriptBase := false;
-linkedWithRolf := 0;
-heikeLoseCounter := 0;
-rolfDied := false;
-leninSpotted := false;
-mortarConstructed := false;
-rolfHasVehicles := false;
-leninScriptBase := true;
-rolfWantVehicles := false;
-omarWantVehicles := false;
-omarHasVehicles := false;
-escapeAllowed := false;
-rolfWaitingForVehiclesTimer := [15$00, 13$30, 12$20, 11$30][Difficulty];
-omarWaitingForVehiclesTimer := [15$00, 13$30, 12$20, 11$30][Difficulty];
-omarVehiclesCounter := [4, 5, 6, 6][Difficulty];
-omarAttack := false;
-disableAttackOnHeike := false;
-escapeTimer := 8$30;
-firstAttack := true;
-canRolfJoin := true;
-gameActive := false;
-rolfAttack := false;
-collectedOil := 0;
-End;
+PrevMissionPrefix := '_04';
+MissionPrefix := '_05';
+debug := True;
 
-Every 0$2 trigger GetSide(Rolf) = 2 and IsOk(Rolf) and not omarArrived do
-SetAchievement('ACH_ROLF');
+end;
 
-Every 0$2 trigger collectedOil >= 300 do
-SetAchievement('ACH_OIL');
 
-Every 0$2 trigger IsDead(ruLenin) do
-SetAchievement('ACH_LENIN');
 
 
 

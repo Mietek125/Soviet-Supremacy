@@ -15,11 +15,7 @@ Begin
      Kostyliev := PrepareUnit('Kostyliev', (not debug), prevMissionPrefix);
      Tatiana := PrepareUnit('Tatiana', (not debug), PrevMissionPrefix);
 
-     YakotichTeam := CreateCharacterSet(PrevMissionPrefix & 'YakotichTeam');         
-
-     SetClass(Smirnovsky, 4);
-     SetCLass(Kostyliev, 3);
-     SetClass([Mietek, Yakotich], 1);
+     YakotichTeam := CreateCharacterSet(PrevMissionPrefix & 'YakotichTeam');
 
      tmp := [];
      tmp := tmp ^ Yakotich ^ Mietek ^ Maxim ^ Smirnovsky ^ Kostyliev ^ Tatiana ^ YakotichTeam;
@@ -28,6 +24,8 @@ Begin
      for i in tmp do
          if i then
             PlaceUnitArea(i, SpawnArea, False);
+
+     ResetClassFilter([f_side, 3]);
 
      Uc_Side = 9;
 

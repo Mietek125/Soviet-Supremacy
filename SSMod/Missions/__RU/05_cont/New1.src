@@ -1,0 +1,13 @@
+Every 10 do
+begin
+
+     ComMoveXY(Mietek, 246,198);
+     AddComTurnUnit(Mietek, Xavier);
+     ComMoveXY(Ailyn, 247,197);
+     AddComTurnUnit(Ailyn, Mietek);
+     ComMoveXY(Xavier, 250,201);
+     AddComTurnUnit(Xavier, Mietek);
+
+     Say(Mietek,'DMietek-02-01');
+
+end;

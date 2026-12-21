@@ -1,0 +1,14 @@
+Export Function InitBackground;
+var factories, labs, i;
+begin
+
+factories := FilterAllUnits([f_or, [f_btype, b_workshop], [f_btype, b_factory]]);
+labs := FilterAllUnits([f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]);
+
+PrepareBase(3, 3, BaseArea, 10, 3, 3, 3, 0);
+
+SetSpecResearch(factories, 999, false);
+SetSpecResearch(labs, 999, false);
+
+
+end;

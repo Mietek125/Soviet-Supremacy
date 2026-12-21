@@ -1,0 +1,628 @@
+// =====================================================================
+//  Schulz (strona 1, Arabowie) - stara baza Jakoticza (Kamieniew, YakotichBaseArea)
+//  Po ucieczce Jakoticza (YakotichEscaped):
+//  - wszystkie budynki w YakotichBaseArea poza skladem (YakotichBase) i szybem naftowym sa usuwane,
+//  - sklad i szyb przechodza na strone 1, w strefie pojawia sie personel Schulza
+//    (sam Schulz w bazie sie nie pojawia - fabula),
+//  - najpierw inzynierowie zbieraja skrzynie lezace na ziemi w bazie, potem sklad dostaje
+//    dokladnie 5000 skrzyn / 9999 ropy / 0 syberytu (skrzynie z ziemi w praktyce znikaja),
+//  - budowa z Side1Buildings (Main.src), warsztat -> fabryka, lab: uzbrojenie + optoelektronika,
+//  - 3 wieze kontrolne (stoja w bazie Omara dla bezpieczenstwa), zdalna komora zbiera skrzynie
+//    z CratesArea1, zdalne pojazdy: glownie wyrzutnie rakiet i miotacze, czasem dzialo,
+//  - fale atakow grupowo na poludniowego Lenina,
+//  - gdy przy skladzie nie zostanie zaden czlowiek Schulza - sklad przechodzi na gracza;
+//    po utracie skladu AI sie wylacza, a wieze kontrolne uciekaja za mape.
+// =====================================================================
+
+Export SchulzStarted, SchulzAIActive, SchulzCleanup, SchulzBuildQueue, SchulzSkip, SchulzTry,
+       SchulzWeapons, SchulzConstructIndex, SchulzMaxVehicles, SchulzMaxTowers, SchulzWaveSize,
+       SchulzAttackers, SchulzLeftovers, SchulzGroupState, SchulzGatherSince, SchulzAttackPath,
+       SchulzTowersLow, SchulzClasses, SchulzRespawnTime, SchulzFled, SchulzFleeXY, SchulzSafeXY,
+       SchulzFacUpgradeTime, SchulzPending;
+
+Export Function InitSchulzVars;
+begin
+     SchulzBuildQueue := Side1Buildings;
+     SchulzSkip := [];
+     SchulzTry := [0, 0, 0];
+     SchulzCleanup := True;
+
+     // glownie rakiety i miotacze, czasem dzialo (bez mozdzierzy i gatlingow)
+     SchulzWeapons := [ar_rocket_launcher, ar_flame_thrower, ar_rocket_launcher, ar_flame_thrower, ar_gun];
+     SchulzConstructIndex := 1;
+     SchulzMaxVehicles := [6, 8, 10][Difficulty];
+     SchulzMaxTowers := 3;
+     SchulzWaveSize := [4, 5, 6][Difficulty];
+
+     SchulzAttackers := [];
+     SchulzLeftovers := [];
+     SchulzGroupState := 0;
+     SchulzGatherSince := 0;
+     SchulzPending := [];
+     SchulzFacUpgradeTime := 0;
+
+     // trasa z Kamieniewa na poludniowego Lenina (przyblizona - do poprawy w edytorze)
+     SchulzAttackPath := [[150, 215], [135, 200], [115, 178]];
+
+     // wieze kontrolne stoja w bazie Omara; przy upadku bazy Schulza uciekaja za mape
+     SchulzSafeXY := [333, 230];
+     SchulzFleeXY := [362, 232];
+
+     SchulzRespawnTime := GameTime + 1$0;
+End;
+
+// --------------------------------------------------------------------
+// Start po ucieczce Jakoticza
+// --------------------------------------------------------------------
+Every 0$1 trigger YakotichEscaped do
+var b, base, i, un, skill;
+begin
+     // ludzie wychodza ze wszystkich budynkow w strefie (rowniez ze skladu, ktory przejmie Schulz)
+     for b in FilterUnitsInArea(YakotichBaseArea, [f_type, unit_building]) do
+         if UnitsInside(b) then
+            ComExitBuilding(UnitsInside(b));
+
+     Wait(0$1);
+
+     // zostaja: sklad i szyb naftowy
+     for b in FilterUnitsInArea(YakotichBaseArea, [[f_type, unit_building], [f_not, [f_btype, b_oil_mine]]]) diff YakotichBase do
+         RemoveUnit(b);
+
+     SetSideBase(YakotichBase, 1);
+     SetSide(FilterUnitsInArea(YakotichBaseArea, [f_btype, b_oil_mine]), 1);
+
+     base := GetBase(YakotichBase);
+     SetResourceType(base, mat_cans, 5000);
+     SetResourceType(base, mat_oil, 9999);
+     SetResourceType(base, mat_siberit, 0);
+
+     InitSchulzVars;
+
+     // personel Schulza
+     skill := [4, 5, 6][Difficulty];
+     uc_side := 1;
+     uc_nation := 2;
+
+     for i = 1 to 4 do
+         begin
+         InitHc;
+         PrepareEngineer(Rand(1, 2), skill);
+         un := CreateHuman;
+         PlaceUnitArea(un, YakotichBaseArea, False);
+         end;
+
+     for i = 1 to 6 do
+         begin
+         InitHc;
+         PrepareMechanic(Rand(1, 2), skill);
+         un := CreateHuman;
+         PlaceUnitArea(un, YakotichBaseArea, False);
+         end;
+
+     for i = 1 to 3 do
+         begin
+         InitHc;
+         PrepareScientist(Rand(1, 2), skill);
+         un := CreateHuman;
+         PlaceUnitArea(un, YakotichBaseArea, False);
+         end;
+
+     // piechota 10/12/15, w tym 3/4/5 mozdzierzystow
+     for i = 1 to [10, 12, 15][Difficulty] do
+         begin
+         InitHc;
+
+         if i <= [3, 4, 5][Difficulty] then
+            PrepareHuman(Rand(1, 2), class_mortar, skill)
+         else
+            PrepareSoldier(Rand(1, 2), skill);
+
+         un := CreateHuman;
+         PlaceUnitArea(un, YakotichBaseArea, False);
+         end;
+
+     SchulzTeam := FilterAllUnits([[f_side, 1], [f_type, unit_human]]);
+     // bez respawnu ludzi (Mietek)
+
+     SchulzStarted := True;
+     SchulzAIActive := True;
+End;
+
+// --------------------------------------------------------------------
+// Funkcje pomocnicze
+// --------------------------------------------------------------------
+Export Function SchulzResearch(lab);
+var i;
+begin
+     for i = 1 to 120 do
+         if GetTech(i, 1) = state_enabled and TechNationAvailable(i, GetNation(lab)) and CanBeResearched(lab, i) then
+            AddComResearch(lab, i);
+End;
+
+// pierwszy budynek z Side1Buildings, ktorego jeszcze nie ma (jak AI z misji 03 / Bergkamp)
+Export Function SchulzNextBuild;
+var e, k, skip;
+begin
+     result := 0;
+
+     for e in SchulzBuildQueue do
+         begin
+         // cos juz stoi na tym miejscu
+         if HexInfo(e[2], e[3]) > 0 then
+            continue;
+
+         // drzewo/kamien na placu - nastepny budynek
+         if IsEnvironment(e[2], e[3]) then
+            continue;
+
+         skip := False;
+
+         for k in SchulzSkip do
+             if k[1] = e[2] and k[2] = e[3] then
+                skip := True;
+
+         if skip then
+            continue;
+
+         // rozbudowy fabryki dopiero, gdy warsztat stanie sie fabryka
+         if e[1] in [b_ext_gun, b_ext_rocket, b_ext_track, b_ext_stitch, b_ext_radio] then
+            if not FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_distxy, e[2], e[3], 6]]) then
+               continue;
+
+         result := e;
+         exit;
+         end;
+End;
+
+// proby budowy (co 0$2, gdy inzynier stoi przy placu, a budowa nie rusza); po 15 - miejsce pomijane
+Export Function SchulzCountTry(e);
+begin
+     if SchulzTry[1] = e[2] and SchulzTry[2] = e[3] then
+        SchulzTry := [e[2], e[3], SchulzTry[3] + 1]
+     else
+        SchulzTry := [e[2], e[3], 1];
+
+     if SchulzTry[3] > 15 then
+        begin
+        SchulzSkip := Join(SchulzSkip, [e[2], e[3]]);
+        SchulzTry := [0, 0, 0];
+        end;
+End;
+
+Every 1$30 trigger SchulzSkip do
+begin
+     enable;
+     SchulzSkip := [];
+End;
+
+// wolny czlowiek do budynku; gdy pelny - do wolnej zbrojowni/koszar
+Export Function SchulzShelter(un, building);
+var free;
+begin
+     if IsInUnit(un) then
+        exit;
+
+     if IsOk(building) and UnitFilter(building, [f_not, [f_full]]) then
+        begin
+        ComEnterUnit(un, building);
+        exit;
+        end;
+
+     free := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+     if free then
+        ComEnterUnit(un, NearestUnitToUnit(free, un));
+End;
+
+Export Function SchulzTowers;
+begin
+     result := FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok], [f_weapon, ar_control_tower]]);
+End;
+
+Export Function SchulzCargos;
+begin
+     result := FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok], [f_weapon, ar_cargo_bay]]);
+End;
+
+Export Function SchulzCombatVehicles;
+begin
+     result := FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]);
+End;
+
+// --------------------------------------------------------------------
+// AI bazy
+// --------------------------------------------------------------------
+Every 0$2 trigger SchulzAIActive do
+var depot, team, enemy, undone, damaged, fac, labs, b, i, j, n, k, cand, cr, eng, sci, mech, sol,
+    hurt, empty, towers, ch, w, veh, base;
+begin
+enable;
+
+depot := YakotichBase;
+
+if not IsOk(depot) or GetSide(depot) <> 1 then
+   begin
+   SchulzAIActive := False;
+   exit;
+   end;
+
+team := FilterAllUnits([[f_side, 1], [f_type, unit_human]]);
+enemy := FilterAllUnits([[f_enemy, 1], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(depot), GetY(depot), 20]]);
+undone := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_type, unit_building], [f_constructed]]);
+damaged := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
+labs := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
+fac := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
+
+if fac then
+   fac := fac[1];
+
+// ---------- sprzatanie: skrzynie lezace w bazie; potem sklad dostaje rowno 5000/9999/0 ----------
+cr := GetListOfCratesInArea(YakotichBaseArea);
+
+if SchulzCleanup and not cr then
+   begin
+   SchulzCleanup := False;
+   base := GetBase(depot);
+   SetResourceType(base, mat_cans, 5000);
+   SetResourceType(base, mat_oil, 9999);
+   SetResourceType(base, mat_siberit, 0);
+   end;
+
+// ---------- laby: uzbrojenie + optoelektronika, potem badania ----------
+for b in labs do
+    if BuildingStatus(b) = bs_idle and not UpgradeLabWeaponOpto(b) then
+       SchulzResearch(b);
+
+// ---------- warsztat -> fabryka ----------
+if fac and GetBType(fac) = b_workshop and not enemy and BuildingStatus(fac) = bs_idle and GameTime > SchulzFacUpgradeTime + 0$30 then
+   if CanBeBuiltOnlyResources(depot, b_factory) then
+      begin
+      SchulzFacUpgradeTime := GameTime;
+      ComUpgrade(fac);
+      end;
+
+// ---------- inzynierowie: naprawa -> dokanczanie -> (sprzatanie skrzyn) -> budowa ----------
+eng := UnitFilter(team, [f_class, class_engineer]);
+cand := 0;
+
+if not enemy and not SchulzCleanup then
+   cand := SchulzNextBuild;
+
+// plac budowy musi byc pusty
+if cand then
+   for i in FilterAllUnits([[f_side, 1], [f_type, unit_human], [f_not, [f_inside]], [f_distxy, cand[2], cand[3], 3], [f_not, [f_class, class_engineer]]]) do
+       if not HasTask(i) then
+          ComMoveXY(i, GetX(depot), GetY(depot) - 4);
+
+n := False;
+k := 1;
+
+for i in eng do
+    begin
+    if HasTask(i) and not (damaged and not enemy and GetDistUnits(i, NearestUnitToUnit(damaged, i)) > 6) then
+       continue;
+
+    if enemy then
+       begin
+       SchulzShelter(i, depot);
+       continue;
+       end;
+
+    if damaged then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComRepairBuilding(i, NearestUnitToUnit(damaged, i));
+       end
+    else if undone then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComComplete(i, undone[1]);
+       end
+    else if SchulzCleanup and cr then
+       begin
+       // kazdy inzynier inna skrzynie
+       if k * 2 > Count(cr) then
+          k := 1;
+
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComCollect(i, cr[k * 2 - 1], cr[k * 2]);
+
+       k := k + 1;
+       end
+    else if cand and CanBeBuiltOnlyResources(depot, cand[1]) then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          begin
+          ComBuild(i, cand[1], cand[2], cand[3], cand[4]);
+
+          if not n and GetDistUnitXY(i, cand[2], cand[3]) <= 6 then
+             begin
+             SchulzCountTry(cand);
+             n := True;
+             end;
+          end;
+       end
+    else
+       SchulzShelter(i, depot);
+    end;
+
+// na koncu zadan: ulepszanie budynkow
+if not enemy and not undone and not damaged and not cand and not SchulzCleanup then
+   UpgradeIdleBuildings(FilterUnitsInArea(YakotichBaseArea, [f_side, 1]), depot);
+
+// ---------- naukowcy ----------
+sci := UnitFilter(team, [f_class, class_scientistic]);
+hurt := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_type, unit_human], [f_not, [f_inside]], [f_not, [f_lives, 1000]]]);
+
+for i in sci do
+    begin
+    if HasTask(i) then
+       continue;
+
+    if hurt and not enemy then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComHeal(i, NearestUnitToUnit(hurt, i));
+       continue;
+       end;
+
+    if IsInUnit(i) then
+       continue;
+
+    empty := UnitFilter(labs, [f_not, [f_full]]);
+
+    if empty then
+       ComEnterUnit(i, empty[1])
+    else
+       SchulzShelter(i, depot);
+    end;
+
+// ---------- mechanicy: wolni wsiadaja do pustych wiez, do 3 w warsztacie/fabryce ----------
+mech := UnitFilter(team, [f_class, class_mechanic]);
+towers := SchulzTowers;
+
+for b in towers do
+    if not IsDrivenBy(b) then
+       begin
+       j := UnitFilter(mech, [[f_not, [f_inside]], [f_not, [f_hastask]]]);
+
+       if j then
+          begin
+          ComEnterUnit(j[1], b);
+          mech := mech diff j[1];
+          end;
+       end;
+
+if fac then
+   begin
+   n := Count(UnitsInside(fac));
+
+   for i in mech do
+       begin
+       if HasTask(i) then
+          continue;
+
+       if IsInUnit(i) then
+          if GetType(IsInUnit(i)) = unit_vehicle or IsInUnit(i) = fac then
+             continue;
+
+       if n < 3 then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i);
+
+          AddComEnterUnit(i, fac);
+          n := n + 1;
+          end
+       else
+          SchulzShelter(i, depot);
+       end;
+
+   // produkcja: wieze kontrolne do 3, potem zdalna komora, potem zdalne pojazdy bojowe
+   if BuildingStatus(fac) = bs_idle and UnitsInside(fac) and not enemy then
+      begin
+      veh := SchulzCombatVehicles;
+
+      if Count(towers) < SchulzMaxTowers then
+         begin
+         for ch in [ar_half_tracked, ar_medium_trike] do
+             if CanBeConstructed(fac, ch, engine_combustion, control_manual, ar_control_tower) then
+                begin
+                ComConstruct(fac, ch, engine_combustion, control_manual, ar_control_tower);
+                break;
+                end;
+         end
+      else if FreeLinks(1) > Count(SchulzPending) then
+         begin
+         if not SchulzCargos then
+            begin
+            for ch in [ar_half_tracked, ar_medium_trike] do
+                if CanBeConstructed(fac, ch, engine_combustion, control_remote, ar_cargo_bay) then
+                   begin
+                   ComConstruct(fac, ch, engine_combustion, control_remote, ar_cargo_bay);
+                   break;
+                   end;
+            end
+         else if Count(veh) < SchulzMaxVehicles then
+            for j = 1 to Count(SchulzWeapons) do
+                begin
+                w := SchulzWeapons[SchulzConstructIndex];
+                SchulzConstructIndex := SchulzConstructIndex + 1;
+
+                if SchulzConstructIndex > Count(SchulzWeapons) then
+                   SchulzConstructIndex := 1;
+
+                ch := [ar_half_tracked, ar_medium_trike][Rand(1, 2)];
+
+                if CanBeConstructed(fac, ch, engine_combustion, control_remote, w) then
+                   begin
+                   ComConstruct(fac, ch, engine_combustion, control_remote, w);
+                   break;
+                   end;
+                end;
+         end;
+      end;
+   end
+else
+   for i in mech do
+       if not IsInUnit(i) and not HasTask(i) then
+          SchulzShelter(i, depot);
+
+// wieze kontrolne stoja w bazie Omara (dla bezpieczenstwa)
+for b in towers do
+    if IsDrivenBy(b) and not HasTask(b) and GetDistUnitXY(b, SchulzSafeXY[1], SchulzSafeXY[2]) > 6 then
+       ComMoveXY(b, SchulzSafeXY[1], SchulzSafeXY[2]);
+
+// niepodlaczone zdalne pojazdy: podlaczanie, a po 0$15 bez podlaczenia - usuniecie
+j := [];
+
+for i in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok], [f_control, control_remote]]) do
+    if not IsControledBy(i) then
+       begin
+       Connect(i);
+       n := 0;
+
+       for w in SchulzPending do
+           if w[1] = i then
+              n := w;
+
+       if not n then
+          j := Join(j, [i, GameTime])
+       else if GameTime > n[2] + 0$15 then
+          RemoveUnit(i)
+       else
+          j := Join(j, n);
+       end;
+
+SchulzPending := j;
+
+// ---------- komora: zbiera skrzynie z CratesArea1 (najblizsza strefa), bez skrzyn czeka przy skladzie ----------
+cr := GetListOfCratesInArea(CratesArea1);
+
+for i in SchulzCargos do
+    begin
+    if HasTask(i) or not IsControledBy(i) then
+       continue;
+
+    if cr and not FilterAllUnits([[f_enemy, 1], [f_ok], [f_distxy, cr[1], cr[2], 12]]) then
+       ComCollect(i, cr[1], cr[2])
+    else if GetDistUnits(i, depot) > 6 then
+       ComMoveXY(i, GetX(depot), GetY(depot) - 4);
+    end;
+
+// ---------- piechota: mozdzierze do zbrojowni, zolnierze najpierw do bunkrow (ArInfantry w Functions.src) ----------
+sol := UnitFilter(team, [[f_or, [f_class, class_soldier], [f_class, class_mortar], [f_class, class_desert_warior]]]);
+ArInfantry(sol, FilterUnitsInArea(YakotichBaseArea, [f_side, 1]), enemy, [GetX(depot), GetY(depot) - 4]);
+
+End;
+
+// --------------------------------------------------------------------
+// Fale atakow (jak u Bergkampa): nowe pojazdy zbieraja sie przy pierwszym punkcie trasy;
+// fala rusza, gdy jest pelna albo gdy co najmniej 2 czekaja 1,5 minuty. Mniej niz 3 wieze -
+// rozkazy anulowane, czekaja na uzupelnienie.
+// --------------------------------------------------------------------
+Every 0$1 trigger SchulzAIActive do
+var enemy, allveh, ready, i, towers;
+begin
+     enable;
+
+     allveh := UnitFilter(SchulzCombatVehicles, [f_control, control_remote]);
+     SchulzAttackers := allveh diff (allveh diff SchulzAttackers);
+     SchulzLeftovers := allveh diff (allveh diff SchulzLeftovers);
+
+     if not allveh then
+        exit;
+
+     towers := SchulzTowers;
+
+     if Count(towers) < SchulzMaxTowers then
+        begin
+        if not SchulzTowersLow then
+           begin
+           SchulzTowersLow := True;
+           ComStop(allveh);
+
+           for i in allveh do
+               SetTag(i, 0);
+
+           SchulzAttackers := [];
+           SchulzLeftovers := [];
+           SchulzGroupState := 0;
+           end;
+        exit;
+        end;
+
+     SchulzTowersLow := False;
+
+     enemy := FilterAllUnits([[f_enemy, 1], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(YakotichBase), GetY(YakotichBase), 20]]);
+
+     if enemy then
+        for i in allveh diff (SchulzAttackers union SchulzLeftovers) do
+            if not HasTask(i) then
+               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+
+     ready := allveh diff (SchulzAttackers union SchulzLeftovers);
+
+     if not ready then
+        SchulzGatherSince := 0
+     else if not SchulzGatherSince then
+        SchulzGatherSince := GameTime;
+
+     if not enemy and (Count(ready) >= SchulzWaveSize or (Count(ready) >= 2 and GameTime > SchulzGatherSince + 1$30)) then
+        begin
+        SchulzGatherSince := 0;
+
+        for i in SchulzAttackers do
+            SetTag(i, 100);
+
+        SchulzLeftovers := SchulzLeftovers union SchulzAttackers;
+        SchulzAttackers := ready;
+        SchulzGroupState := 0;
+        end
+     else if not enemy then
+        for i in ready do
+            if not HasTask(i) and GetDistUnitXY(i, SchulzAttackPath[1][1], SchulzAttackPath[1][2]) > 6 then
+               ComMoveXY(i, SchulzAttackPath[1][1], SchulzAttackPath[1][2]);
+
+     if SchulzAttackers then
+        SchulzGroupState := AttackPathGroup(SchulzAttackers, SchulzGroupState, SchulzAttackPath, SouthLeninArea, [], 8);
+
+     if SchulzLeftovers then
+        AttackPathArea(SchulzLeftovers, SchulzAttackPath, SouthLeninArea, [], 8);
+End;
+
+// --------------------------------------------------------------------
+// Upadek bazy: przy skladzie nie ma juz zadnego czlowieka Schulza -> sklad przechodzi na gracza.
+// Po utracie skladu (tak czy inaczej) AI wylaczone, wieze kontrolne uciekaja za mape.
+// --------------------------------------------------------------------
+Every 0$1 trigger SchulzStarted and IsOk(YakotichBase) and GetSide(YakotichBase) = 1
+          and not FilterAllUnits([[f_side, 1], [f_type, unit_human], [f_distxy, GetX(YakotichBase), GetY(YakotichBase), 25]]) do
+     SetSideBase(YakotichBase, 3);
+
+Every 0$1 trigger SchulzStarted and not SchulzFled and (not IsOk(YakotichBase) or GetSide(YakotichBase) <> 1) do
+begin
+     SchulzFled := True;
+     SchulzAIActive := False;
+End;
+
+Every 0$1 trigger SchulzFled and SchulzTowers do
+var i;
+begin
+     enable;
+
+     for i in SchulzTowers do
+         if GetDistUnitXY(i, SchulzFleeXY[1], SchulzFleeXY[2]) < 4 then
+            RemoveUnit(i)
+         else if not HasTask(i) then
+            ComMoveXY(i, SchulzFleeXY[1], SchulzFleeXY[2]);
+End;

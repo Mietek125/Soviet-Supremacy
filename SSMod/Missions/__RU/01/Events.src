@@ -7,7 +7,7 @@ Begin
      Say(Yakotich, 'DYak-04-05');
      Say(Smirnovsky, 'DVlad-04-06');
      Say(Yakotich,'DYak-04-07');
-     Say(Smirnovsky,'DVlad-04-08');
+     Say(Smirnovsky,'DVlad 04-08');
      Say(Kostyliev, 'DBog-04-09');
      DialogueOff;
 

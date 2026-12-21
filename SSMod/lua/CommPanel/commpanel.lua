@@ -129,8 +129,8 @@ end;
 BUTTON_SPECIALCLASSSWITCH = 309; -- POPRAWKA (Claude): "SpecialClassSwitch" w CommButtons.dat (komenda LUA_CUSTOM)
 BUTTON_LAPSER_OFF = 311; -- "LapserOff" w CommButtons.dat (wylacz pole spowalniacza, SAIL 104)
 BUTTON_LAPSER_ON  = 312; -- "LapserOn" w CommButtons.dat (wlacz pole spowalniacza, SAIL 105)
-BUTTON_ACCEL_OFF  = 314; -- "AccelOff" w CommButtons.dat (wylacz pole przyspieszacza, SAIL 109)
-BUTTON_ACCEL_ON   = 315; -- "AccelOn" w CommButtons.dat (wlacz pole przyspieszacza, SAIL 110)
+BUTTON_ACCEL_OFF  = 315; -- "AccelOff" w CommButtons.dat (wylacz pole przyspieszacza, SAIL 109)
+BUTTON_ACCEL_ON   = 316; -- "AccelOn" w CommButtons.dat (wlacz pole przyspieszacza, SAIL 110)
 
 -- Budynek zaznaczony "z zewnatrz" i nikogo w nim nie ma.
 -- POPRAWKA (Claude): czy ktorakolwiek klasa specjalna (snajper, mozdzierz, bazooka,
@@ -360,6 +360,12 @@ function getButtons(BUTTONS,STATE,PAGEID)
                     elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
                         -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.
                         BUT.STATE = BUTTONSTATE_INVENTED;
+                    elseif (BUT.ID == BUTTON_ATTACKGROUND) and (BUT.STATE == BUTTONSTATE_DISABLED)
+                       and (STATE.CURHUMAN ~= nil) and (STATE.CURHUMAN.CLASS == class_bazooker)
+                       and (STATE.CURUNIT ~= nil) and not STATE.CURUNIT.ISINSIDE then
+                        -- Bazooker z bronia Lua (typ strzalu 32): exe wlacza AttackGround tylko
+                        -- dla typow 4, 6, 7, 15, 16, 17 i 21, a ATTACKGROUND bazooka ma w people.txt.
+                        BUT.STATE = BUTTONSTATE_NORMAL;
                     end;
                 end;      
 

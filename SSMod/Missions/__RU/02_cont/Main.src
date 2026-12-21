@@ -61,6 +61,7 @@ begin
 
 PrevMissionPrefix := '01_';
 MissionPrefix := '02_';
+SetSecretsTotal(1);
 
 VehicleCount := LoadVariable('01_VehiclesCount', 0);
 AmericansHeld := False;

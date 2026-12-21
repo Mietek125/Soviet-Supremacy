@@ -1,0 +1,29 @@
+Export Function InitRussian;
+begin
+
+     Uc_Side := 3;
+     Uc_Nation := 3;
+
+     Yakotich := PrepareUnit('Yakotich', (not debug), PrevMissionPrefix);
+     Mietek :=  PrepareUnit('Mietek', (not debug), PrevMissionPrefix);
+     Smirnovsky :=  PrepareUnit('Smirnovsky', (not debug), PrevMissionPrefix);
+     Kostyliev :=  PrepareUnit('Kostyliev', (not debug), PrevMissionPrefix);
+
+     ResetClass(Yakotich, 'Yakotich');
+     ResetClass(Mietek, 'Mietek');
+     ResetClass(Kostyliev, 'Maxim');
+     ResetClass(Smirnovsky, 'Smirnovsky');
+
+     PlaceUnitArea(Mietek,GuysSpawn, False); 
+     PlaceUnitArea(Kostyliev,GuysSpawn, False);
+     PlaceUnitArea(Smirnovsky,GuysSpawn, False);
+     PlaceHumanInUnit(Yakotich, MorozovBase);
+
+     ComTurnXY([Mietek, Smirnovsky, Kostyliev],185, 118);
+
+     ResetClassFilter([f_side, 3]);
+
+end;
+
+
+

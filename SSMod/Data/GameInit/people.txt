@@ -265,13 +265,7 @@ GAMEINIT
           FREQUENCY  1  140 
           DAMAGE 100 250 200
           EFF 10 25 20
-		ANIM  1  32  3
-		LUA_ID 202
-		LUA_WEAPONRANGETYPE 0
-		LUA_PHASE_END 0
-		LUA_WEAPONISBAZOOKA 1
-		RENDER_TYPE 4
-		ATTACKGROUND
+          ANIM  1  4  3 
         END_OF_ATTACK
         ATTACK 2 
           MINMAX_RANGE  4  13 
@@ -566,6 +560,37 @@ GAMEINIT
           ANIM  1  1  2 
         END_OF_ATTACK	
 		COMMBUTTONPAGE 93
+      CLASS 32 
+        NAME "E(Spy)C(Spy)"
+        CLASS_TYPE 1 
+		SIGHT_BONUS 1 2
+        SYMBOLS
+          a-m-sol
+          a-f-sol
+          a-m-sol
+          a-f-sol
+          a-m-sol
+          a-f-sol
+        FALL_DIRECTIONS
+           0 
+           5 
+           5 
+           1 
+           0 
+           2 
+        ANIM_COUNT 86 
+        SOUND_NAME machineGunAr
+        SOUND_CYCLE 0
+        ATTACKS 1 
+        ATTACK 1 
+          MINMAX_RANGE  1  8 
+          FREQUENCY  30  45 
+          DAMAGE 19 14 5
+          EFF 19 14 5
+          ANIM  1  1  2 
+        END_OF_ATTACK
+		COMMBUTTONPAGE 3		
+		CANCRAWL 1
     END_OF_CLASSES
   END_OF_PEOPLE
 END_OF_GAMEINIT

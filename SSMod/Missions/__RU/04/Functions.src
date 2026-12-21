@@ -1,6 +1,7 @@
 Every 1 trigger IsSelected(Janusz) or GetLives(Janusz) < 1000 do
 begin
 JanuszExp([1,2,3,4]);
+FoundSecret(1);
 Wait(0$05);
 Say(Janusz,'DJanusz-Secret-01');
 TeleportUnit(Janusz,145,70,500,True);
@@ -33,6 +34,7 @@ end;
 Every 1 trigger IsSelected(Jakes) or GetLives(Jakes) < 1000 do
 begin
 JakesExp([1,2,3,4]);
+FoundSecret(1);
 Wait(0$05);
 Say(Jakes,'DJakes-Secret-01');
 TeleportUnit(Jakes,140,70,500,True);
@@ -74,7 +76,7 @@ begin
 end;
 
 Every 0$01 trigger StartEnded do
-var crates, oil;
+var crates, oil, i;
 begin
 enable;
 
@@ -131,7 +133,9 @@ enable;
         begin
         ResourcesExtraDone := True;
         display_strings := ['#SkrTime', Gametime];
-        AddExperience_NoLimit(FilterAllUnits([[f_side, 3], [f_type, unit_human]]),2,1500);
+        // AddExperience_NoLimit przyjmuje jedna jednostke, nie liste
+        for i in FilterAllUnits([[f_side, 3], [f_type, unit_human]]) do
+            AddExperience_NoLimit(i, 2, 1500);
         ChangeMissionObjectives('Ob3Out');
         end;
 End;
@@ -173,27 +177,51 @@ enable;
 End;
 
 // po ucieczce Bukowa jego komora jedzie do fabryki polnocnego Lenina na rozbiorke,
-// a kierowca dolacza do obslugi polnocnego Lenina
-Every 0$1 trigger BukovEscaped do
-var i, driver;
-begin
+// a kierowca dolacza do obslugi polnocnego Lenina.
+// Rozkaz rozbiorki ponawiany co 0$3, dopoki komora istnieje.
+Export BukovCargoList;
 
-     for i in FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+Every 0$1 trigger BukovEscaped do
+var i;
+begin
+     BukovCargoList := FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_or, [f_weapon, ru_big_cargo_bay], [f_weapon, ru_cargo_bay]]]);
+
+     for i in BukovCargoList do
          begin
          SetSide(i, 6);
-         driver := IsDrivenBy(i);
 
-         if driver then
+         if IsDrivenBy(i) then
             begin
-            SetSide(driver, 6);
-            ComMoveXY(driver, 60, 99);
-            AddComUnload(driver);
-            AddComRecycle(driver, ruFac1);
-            LeninJoin(driver);
-            end
-         else
-            ComMoveXY(i, 60, 99);
+            SetSide(IsDrivenBy(i), 6);
+            LeninJoin(IsDrivenBy(i));
+            ComStop(IsDrivenBy(i));
+            end;
          end;
+End;
+
+Every 0$3 trigger BukovCargoList do
+var i, driver, alive;
+begin
+enable;
+
+alive := [];
+
+for i in BukovCargoList do
+    if IsOk(i) then
+       alive := alive ^ i;
+
+BukovCargoList := alive;
+
+for i in alive do
+    begin
+    driver := IsDrivenBy(i);
+
+    if not driver or HasTask(driver) or not IsOk(ruFac1) then
+       continue;
+
+    // od razu rozkaz rozbiorki w fabryce polnocnego Lenina (sam do niej dojezdza)
+    ComRecycle(driver, ruFac1);
+    end;
 End;
 
 // po ucieczce Bieriezowa jego komora przechodzi do polnocnego Lenina i zbiera tam skrzynie
@@ -245,15 +273,15 @@ end;
 
 // --------------------------------------------------------------------
 // Sojusznicy (Bukow 4, Lenin 6, Bieriezow 7) maja priorytet ataku na wszystkie arabskie pojazdy
-// (Heike 2, Omar 5, Bergkamp 8), zeby dobijali je do konca i nie zostawiali wrakow w korkach.
+// (Schulz 1, Heike 2, Omar 5, Bergkamp 8), zeby dobijali je do konca i nie zostawiali wrakow w korkach.
 // Co 0$2, bo pojazdy powstaja w wielu miejscach (fabryki, CreateVehicle w skryptach).
 // --------------------------------------------------------------------
-Every 0$2 trigger FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]) do
+Every 0$2 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]) do
 var veh, s;
 begin
 enable;
 
-veh := FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
+veh := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
 
 for s in [4, 6, 7] do
     PriorityAttack(s, veh);
@@ -262,12 +290,12 @@ End;
 // Silnik pomija w automatycznym celowaniu obiekty <= 250 HP (wraki), wiec PriorityAttack ich nie rusza.
 // Dlatego co 0$1: kazdy widoczny arabski wrak (< 300 HP) dostaje jawny ComAttackUnit
 // od 3 najblizszych sojusznikow w promieniu 12 (bez komor/dzwigow i czolgow uciekajacych dowodcow).
-Every 0$1 trigger FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]]]) do
+Every 0$1 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]]]) do
 var wrecks, allies, w, near, u, k;
 begin
 enable;
 
-wrecks := FilterAllUnits([[f_or, [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_ok], [f_not, [f_lives, 300]],
+wrecks := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_ok], [f_not, [f_lives, 300]],
                           [f_or, [f_see, 4], [f_see, 6], [f_see, 7]]]);
 
 if not wrecks then
@@ -301,4 +329,336 @@ for w in wrecks do
         allies := allies diff u;
         end;
     end;
+End;
+
+// --------------------------------------------------------------------
+// Dowodcy (Bieriezow, Bukow, Gajdar) po ucieczce: jesli dojechali czolgiem pod parking
+// (albo utkneli obok zajetego hexa), wysiadaja, zmieniaja strone na rozowa (6) razem z czolgiem.
+// Bukow i Gajdar ida do Centrum Operacyjnego, Bieriezow staje przed rozowym skladem (68,95, obrot na 68,98).
+// Gdy stoja bez rozkazu daleko od parkingu - trasa ponawiana.
+// [dowodca, flaga ucieczki, x, y parkingu, czolg]
+// --------------------------------------------------------------------
+Export CommandersDone;
+
+Every 0$2 trigger BerezovEscaped or BukovEscaped or GaydarEscaped do
+var c, list, u, veh, done;
+begin
+enable;
+
+if not CommandersDone then
+   CommandersDone := [];
+
+list := [[IvanBerezov, BerezovEscaped, 79, 114, BerezovTank], [Bukov, BukovEscaped, 82, 114, BukovTank], [Gaydar, GaydarEscaped, 85, 114, GaydarTank]];
+
+for c in list do
+    begin
+    u := c[1];
+
+    if not c[2] or not IsOk(u) or u in CommandersDone then
+       continue;
+
+    veh := IsInUnit(u);
+
+    // juz pieszo: Bieriezow przed sklad, reszta do Centrum Operacyjnego
+    if not veh then
+       begin
+       if HasTask(u) then
+          continue;
+
+       if GetSide(u) <> 6 then
+          SetSide(u, 6);
+
+       if IsOk(c[5]) and GetSide(c[5]) <> 6 then
+          SetSide(c[5], 6);
+
+       if u = IvanBerezov then
+          begin
+          if GetDistUnitXY(u, 68, 95) > 1 then
+             begin
+             ComMoveXY(u, 68, 95);
+             AddComTurnXY(u, 68, 98);
+             end
+          else
+             begin
+             ComTurnXY(u, 68, 98);
+             CommandersDone := CommandersDone ^ u;
+             end;
+          end
+       else
+          ComEnterUnit(u, MorozovBase);
+
+       continue;
+       end;
+
+    if GetType(veh) = unit_building then
+       begin
+       // juz w Centrum Operacyjnym
+       if veh = MorozovBase then
+          begin
+          if GetSide(u) <> 6 then
+             SetSide(u, 6);
+
+          CommandersDone := CommandersDone ^ u;
+          end;
+
+       continue;
+       end;
+
+    if GetDistUnitXY(veh, c[3], c[4]) <= 4 then
+       begin
+       if not HasTask(u) or GetDistUnitXY(veh, c[3], c[4]) <= 1 then
+          ComExitVehicle(u);
+       end
+    else if not HasTask(u) then
+       ComMoveXY(u, c[3], c[4]);
+    end;
+End;
+
+
+// --------------------------------------------------------------------
+// Respawn strat (Bergkamp, Omar)
+// --------------------------------------------------------------------
+// lista klas ludzi (z powtorzeniami), np. [class_soldier, class_soldier, class_engineer]
+Export Function UnitClasses(units);
+var i;
+begin
+     result := [];
+
+     for i in units do
+         if GetType(i) = unit_human then
+            result := Join(result, GetClass(i));
+End;
+
+// dla kazdej klasy z listy classes: ilu brakuje wsrod zywych ludzi strony side - tylu nowych
+// (max ilosc naraz) pojawia sie w strefie area. Zwraca liste nowych ludzi.
+Export Function RespawnLost(side, nation, classes, area, skill, limit, exclude);
+var alive, done, c, k, need, un, n;
+begin
+     result := [];
+     alive := FilterAllUnits([[f_side, side], [f_type, unit_human]]) diff exclude;
+     done := [];
+     n := 0;
+
+     for c in classes do
+         begin
+         if c in done then
+            continue;
+
+         done := Join(done, c);
+         need := 0;
+
+         for k in classes do
+             if k = c then
+                need := need + 1;
+
+         need := need - Count(UnitFilter(alive, [f_class, c]));
+
+         while need > 0 and n < limit do
+               begin
+               uc_side := side;
+               uc_nation := nation;
+               InitHc;
+               PrepareHuman(Rand(1, 2), c, skill);
+               un := CreateHuman;
+               PlaceUnitArea(un, area, False);
+               result := Join(result, un);
+               need := need - 1;
+               n := n + 1;
+               end;
+         end;
+End;
+
+// --------------------------------------------------------------------
+// Arabowie (Schulz 1, Heike 2, Omar 5, Bergkamp 8)
+// --------------------------------------------------------------------
+// wieze/bunkry bez broni: minute po zbudowaniu bron stawiana skryptem (np. Bergkamp nie ma arabskiej fabryki)
+Export ArTowerSeen;
+
+Every 0$5 do
+var b, k, found, keep, ws;
+begin
+     enable;
+
+     if not ArTowerSeen then
+        ArTowerSeen := [];
+
+     ws := [ar_gun, ar_rocket_launcher, ar_gun, ar_mortar];
+     keep := [];
+
+     for b in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_or, [f_btype, b_bunker], [f_btype, b_turret]]]) do
+         begin
+         found := 0;
+
+         for k in ArTowerSeen do
+             if k[1] = b then
+                found := k;
+
+         if not found then
+            keep := Join(keep, [b, GameTime])
+         else if GameTime > found[2] + 1$0 then
+            PlaceWeaponTurret(b, ws[Rand(1, 4)])
+         else
+            keep := Join(keep, found);
+         end;
+
+     ArTowerSeen := keep;
+End;
+
+// zbrojownie Arabow rozbudowywane do koszar (gdy sa surowce)
+Every 0$10 do
+var b, depot;
+begin
+     enable;
+
+     for b in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_ok], [f_not, [f_constructed]], [f_btype, b_armoury]]) do
+         begin
+         if BuildingStatus(b) <> bs_idle then
+            continue;
+
+         case GetSide(b) of
+              1: depot := YakotichBase;
+              2: depot := HeikeBase;
+              5: depot := BukovBase;
+              8: depot := BerezovBase;
+              end;
+
+         if IsOk(depot) and GetSide(depot) = GetSide(b) then
+            if CanBeBuiltOnlyResources(depot, b_barracks) then
+               ComUpgrade(b);
+         end;
+End;
+
+// puste bunkry/okopy: zolnierz z koszar/zbrojowni wychodzi i obsadza (po jednym na bunkier,
+// ponowny przydzial do tego samego bunkra najwczesniej po 0$20). Zwraca wyslanych zolnierzy.
+Export Function ManEmptyBunkers(sol, buildings);
+var b, i, free, cand;
+begin
+     result := [];
+
+     for b in UnitFilter(buildings, [[f_ok], [f_empty], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]]]) do
+         begin
+         if GetTag(b) and GameTime < GetTag(b) + 0$20 then
+            continue;
+
+         cand := [];
+
+         for i in UnitFilter(sol diff result, [[f_inside], [f_not, [f_hastask]]]) do
+             if GetType(IsInUnit(i)) = unit_building and GetBType(IsInUnit(i)) in [b_armoury, b_barracks] then
+                cand := Join(cand, i);
+
+         if not cand then
+            exit;
+
+         i := NearestUnitToUnit(cand, b);
+         ComExitBuilding(i);
+         AddComEnterUnit(i, b);
+         SetTag(b, GameTime);
+         result := Join(result, i);
+         end;
+End;
+
+// ile zdalnych pojazdow strona moze jeszcze podlaczyc: suma (umiejetnosc mechaniczna - podlaczone)
+// mechanikow siedzacych w wiezach kontrolnych
+Export Function FreeLinks(side);
+var b, m, k;
+begin
+     result := 0;
+
+     for b in FilterAllUnits([[f_side, side], [f_ok], [f_or, [f_btype, b_control_tower], [f_weapon, ar_control_tower]]]) do
+         for m in UnitsInside(b) do
+             begin
+             k := GetSkill(m, 3) - UnitsLinked(m);
+
+             if k > 0 then
+                result := result + k;
+             end;
+End;
+
+// --------------------------------------------------------------------
+// Piechota Arabow (Schulz, Heike, Omar, Bergkamp):
+// - wrog przy bazie: kto stoi na zewnatrz, atakuje najblizszego,
+// - mozdzierzysci ida do zbrojowni/koszar (z bunkra tez sie przenosza, jesli jest miejsce),
+// - zolnierze najpierw do pustych bunkrow/okopow (rowniez wychodzac ze zbrojowni), potem do zbrojowni,
+// - bez miejsca czekaja przy punkcie waitXY.
+// Bunkier dostaje kolejnego chetnego najwczesniej po 0$20 (tag = czas przydzialu).
+// --------------------------------------------------------------------
+Export Function ArInfantry(sol, buildings, enemy, waitXY);
+var i, cur, bunkers, arm, b;
+begin
+     bunkers := UnitFilter(buildings, [[f_ok], [f_empty], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]]]);
+     arm := UnitFilter(buildings, [[f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+     for b in bunkers do
+         if GetTag(b) and GameTime < GetTag(b) + 0$20 then
+            bunkers := bunkers diff b;
+
+     for i in sol do
+         begin
+         cur := IsInUnit(i);
+
+         if enemy and not cur then
+            begin
+            ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+            continue;
+            end;
+
+         if HasTask(i) then
+            continue;
+
+         if cur then
+            if GetType(cur) <> unit_building then
+               continue;
+
+         if GetClass(i) = class_mortar then
+            begin
+            if cur then
+               if GetBType(cur) in [b_armoury, b_barracks] then
+                  continue;
+
+            if arm then
+               begin
+               b := NearestUnitToUnit(arm, i);
+
+               if cur then
+                  ComExitBuilding(i);
+
+               AddComEnterUnit(i, b);
+               arm := arm diff b;
+               end
+            else if not cur and GetDistUnitXY(i, waitXY[1], waitXY[2]) > 6 then
+               ComMoveXY(i, waitXY[1], waitXY[2]);
+
+            continue;
+            end;
+
+         // zolnierz
+         if cur then
+            if GetBType(cur) in [b_bunker, b_breastwork] then
+               continue;
+
+         if bunkers then
+            begin
+            b := NearestUnitToUnit(bunkers, i);
+
+            if cur then
+               ComExitBuilding(i);
+
+            AddComEnterUnit(i, b);
+            SetTag(b, GameTime);
+            bunkers := bunkers diff b;
+            continue;
+            end;
+
+         if cur then
+            continue;
+
+         if arm then
+            begin
+            b := NearestUnitToUnit(arm, i);
+            ComEnterUnit(i, b);
+            arm := arm diff b;
+            end
+         else if GetDistUnitXY(i, waitXY[1], waitXY[2]) > 6 then
+            ComMoveXY(i, waitXY[1], waitXY[2]);
+         end;
 End;

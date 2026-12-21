@@ -9,7 +9,7 @@
 Export HeikeAIActive, HeikeRetreat, HeikeAttackers, HeikeConstructIndex, HeikeWeapons,
        HeikeMaxVehicles, HeikeWaveSize, HeikeWaveDelay, HeikeLastWave, HeikeGroupState, HeikeLeftovers, HeikeFirstWave,
        HeikePathCheckpoint, HeikePathLenin, HeikeRetreatPath, HeikeRetreatTime,
-       GaydarTurrets, GaydarGunTank, HeikeBurnPlaces;
+       GaydarTurrets, GaydarGunTank, HeikeBurnPlaces, HeikeRoads, HeikeBurner, HeikeBurnAssign;
 
 Export Function InitHeike;
 var b, i, n, un, skill, towers;
@@ -96,10 +96,13 @@ begin
      HeikeFirstWave := True;
      HeikeWaveDelay := [4$0, 3$30, 3$0][Difficulty];
      HeikeLastWave := 0;
-     HeikeRetreatTime := 75$0;
+     HeikeRetreatTime := 60$0;
 
      // obalone drzewa do wypalenia miotaczami [x, y] - wpisz hexy z edytora
      HeikeBurnPlaces := [];
+     HeikeBurner := [];
+     HeikeBurnAssign := [];
+     HeikePending := [];
 
      // trasy przyblizone - do poprawy w edytorze
      HeikePathCheckpoint := [[249, 119], [238, 152]];
@@ -114,15 +117,58 @@ begin
         exit;
 
      if GetControl(veh) = control_remote then
+        begin
         Connect(veh);
+        HeikePending := HeikePending ^ [[veh, GameTime]];
+        end;
 
      // pojazdy bojowe czekaja w bazie na zebranie fali (trigger atakow)
+End;
+
+// zdalny pojazd, ktory nie zostal podlaczony do wiezy w 0$15 od wyprodukowania, blokuje wyjazd
+// z fabryki - usuwamy go, zeby mogl wyjechac kolejny
+Export HeikePending;
+
+Every 0$1 trigger HeikePending do
+var p, keep;
+begin
+enable;
+
+keep := [];
+
+for p in HeikePending do
+    begin
+    if IsDead(p[1]) or GetSide(p[1]) <> 2 or IsControledBy(p[1]) then
+       continue;
+
+    if GameTime > p[2] + 0$15 then
+       begin
+       RemoveUnit(p[1]);
+       continue;
+       end;
+
+    Connect(p[1]);
+    keep := keep ^ [p];
+    end;
+
+HeikePending := keep;
+End;
+
+// Heike dostaje co minute 300 skrzyn i 100 ropy do skladu
+Every 1$0 trigger HeikeAIActive and not HeikeRetreat and IsOk(HeikeBase) and GetSide(HeikeBase) = 2 do
+var base;
+begin
+enable;
+
+base := GetBase(HeikeBase);
+SetResourceType(base, mat_cans, GetResourceType(base, mat_cans) + 300);
+SetResourceType(base, mat_oil, GetResourceType(base, mat_oil) + 100);
 End;
 
 // pojazdy bojowe (bez wiez kontrolnych i komor) - wszystkie ida do ataku
 Export Function HeikeCombatVehicles;
 begin
-     result := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]);
+     result := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]) diff HeikeBurner;
 End;
 
 Export Function HeikeTowers;
@@ -134,6 +180,22 @@ End;
 Export Function HeikeCheckpointAlive;
 begin
      result := not GaydarEscaped and FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_building]]);
+End;
+
+// ile pojazdow mozna jeszcze podlaczyc: suma (umiejetnosc mechaniczna - podlaczone) mechanikow w wiezach
+Export Function HeikeFreeLinks;
+var b, m, k;
+begin
+     result := 0;
+
+     for b in FilterAllUnits([[f_side, 2], [f_ok], [f_or, [f_btype, b_control_tower], [f_weapon, ar_control_tower]]]) do
+         for m in UnitsInside(b) do
+             begin
+             k := GetSkill(m, 3) - UnitsLinked(m);
+
+             if k > 0 then
+                result := result + k;
+             end;
 End;
 
 Export Function HeikeVehicles;
@@ -191,8 +253,9 @@ if fac and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(towers) 
           break;
           end;
    end
-else if fac and Count(veh) < HeikeMaxVehicles then
+else if fac and Count(veh) < HeikeMaxVehicles and HeikeFreeLinks > Count(HeikePending) then
    begin
+   // zdalny pojazd tylko, gdy jakis mechanik w wiezy ma wolne miejsce (inaczej stalby pod fabryka)
    if BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
       for j = 1 to Count(HeikeWeapons) do
           begin
@@ -252,6 +315,12 @@ for i in eng do
 if not damaged and not cr then
    UpgradeIdleBuildings(FilterAllUnits([f_side, 2]), HeikeBase);
 
+// piechota: mozdzierze do zbrojowni, zolnierze najpierw do bunkrow (ArInfantry w Functions.src)
+ArInfantry(FilterAllUnits([[f_side, 2], [f_type, unit_human], [f_or, [f_class, class_soldier], [f_class, class_mortar], [f_class, class_desert_warior]]]),
+           FilterAllUnits([[f_side, 2], [f_type, unit_building], [f_distxy, GetX(HeikeBase), GetY(HeikeBase), 25]]),
+           FilterAllUnits([[f_enemy, 2], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(HeikeBase), GetY(HeikeBase), 20]]),
+           [GetX(HeikeBase), GetY(HeikeBase) + 4]);
+
 End;
 
 // --------------------------------------------------------------------
@@ -263,30 +332,164 @@ End;
 // --------------------------------------------------------------------
 Export HeikeTowersLow;
 
-// wypalanie obalonych drzew: jeden wolny miotacz (spoza fali ataku) pali kolejne miejsce z listy,
-// az na hexie nie bedzie juz drzewa (IsEnvironment)
-Every 0$2 trigger HeikeAIActive and not HeikeRetreat and HeikeBurnPlaces do
-var p, flamers;
+// --------------------------------------------------------------------
+// Dopiero po ucieczce Gajdara (GaydarEscaped): wypalanie drzew, krzakow i grzybow w promieniu 3
+// od hexow 196,127 i 144,108 (HeikeRoads). Pala 2 miotacze (wylaczone z fal ataku, dopoki jest co
+// palic); drzewo palone 0$15 bez skutku wypada z listy. Kamienie pomijane.
+// --------------------------------------------------------------------
+Export Function HeikeBurnable(x, y);
+begin
+     result := False;
+
+     if not ValidHex(x, y) then
+        exit;
+
+     if IsEnvironment(x, y) then
+        if IsEnvironmentDestroyable(x, y) or GetEnvironmentType(x, y) = 19 then
+           result := True;
+End;
+
+Export Function HeikeInPlaces(list, x, y);
+var p;
+begin
+     result := False;
+
+     for p in list do
+         if p[1] = x and p[2] = y then
+            begin
+            result := True;
+            exit;
+            end;
+End;
+
+// miejsca wskazane przez Mietka: drzewa w promieniu 3 od tych hexow
+Every 0$30 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped do
+var c, dx, dy;
 begin
 enable;
 
-while HeikeBurnPlaces do
-      begin
-      p := HeikeBurnPlaces[1];
-
-      if IsEnvironment(p[1], p[2]) then
-         break;
-
-      HeikeBurnPlaces := Delete(HeikeBurnPlaces, 1);
-      end;
+if not HeikeRoads then
+   HeikeRoads := [[196, 127], [144, 108]];
 
 if not HeikeBurnPlaces then
+   HeikeBurnPlaces := [];
+
+for c in HeikeRoads do
+    for dx = -3 to 3 do
+        for dy = -3 to 3 do
+            // odleglosc heksowa <= 3 (rogi kwadratu odpadaja)
+            if dx - dy <= 3 and dy - dx <= 3 then
+            if HeikeBurnable(c[1] + dx, c[2] + dy) then
+               if not HeikeInPlaces(HeikeBurnPlaces, c[1] + dx, c[2] + dy) then
+                  HeikeBurnPlaces := Join(HeikeBurnPlaces, [c[1] + dx, c[2] + dy]);
+End;
+
+Every 0$2 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped do
+var p, places, flamers, i, a, assign, taken, best, d, bd, mine;
+begin
+enable;
+
+// zostaja tylko miejsca, na ktorych dalej cos stoi
+places := [];
+
+for p in HeikeBurnPlaces do
+    if HeikeBurnable(p[1], p[2]) then
+       places := Join(places, p);
+
+HeikeBurnPlaces := places;
+
+if not HeikeBurnPlaces then
+   begin
+   if HeikeBurner then
+      ComStop(HeikeBurner);
+
+   HeikeBurner := [];
+   HeikeBurnAssign := [];
    exit;
+   end;
 
-flamers := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_ok], [f_weapon, ar_flame_thrower], [f_not, [f_hastask]]]) diff HeikeAttackers;
+// 2 miotacze do palenia (najpierw te, ktore juz pala)
+flamers := FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_ok], [f_weapon, ar_flame_thrower]]);
+HeikeBurner := flamers diff (flamers diff HeikeBurner);
 
-if flamers then
-   ComAttackPlace(flamers[1], p[1], p[2]);
+for i in flamers diff HeikeBurner do
+    if Count(HeikeBurner) < 2 then
+       HeikeBurner := Join(HeikeBurner, i);
+
+// stare przydzialy [pojazd, x, y, start]
+assign := [];
+taken := [];
+
+for a in HeikeBurnAssign do
+    begin
+    if not (a[1] in HeikeBurner) then
+       continue;
+
+    mine := HeikeInPlaces(HeikeBurnPlaces, a[2], a[3]);
+
+    if mine and GameTime > a[4] + 0$15 then
+       begin
+       places := [];
+
+       for p in HeikeBurnPlaces do
+           if not (p[1] = a[2] and p[2] = a[3]) then
+              places := Join(places, p);
+
+       HeikeBurnPlaces := places;
+       mine := False;
+       end;
+
+    if mine then
+       begin
+       assign := Join(assign, a);
+       taken := Join(taken, [a[2], a[3]]);
+
+       if not HasTask(a[1]) then
+          ComAttackPlace(a[1], a[2], a[3]);
+       end
+    else
+       ComStop(a[1]);
+    end;
+
+HeikeBurnAssign := assign;
+
+for i in HeikeBurner do
+    begin
+    mine := False;
+
+    for a in HeikeBurnAssign do
+        if a[1] = i then
+           mine := True;
+
+    if mine then
+       continue;
+
+    best := 0;
+    bd := 0;
+
+    for p in HeikeBurnPlaces do
+        begin
+        if Count(taken) < Count(HeikeBurnPlaces) then
+           if HeikeInPlaces(taken, p[1], p[2]) then
+              continue;
+
+        d := GetDistUnitXY(i, p[1], p[2]);
+
+        if not best or d < bd then
+           begin
+           best := p;
+           bd := d;
+           end;
+        end;
+
+    if best then
+       begin
+       taken := Join(taken, best);
+       HeikeBurnAssign := Join(HeikeBurnAssign, [i, best[1], best[2], GameTime]);
+       SetTag(i, 0);
+       ComAttackPlace(i, best[1], best[2]);
+       end;
+    end;
 End;
 
 Every 0$1 trigger HeikeAIActive do

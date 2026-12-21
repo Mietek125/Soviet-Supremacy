@@ -1,4 +1,4 @@
-//Status: 15% done
+//Status: 60% done
 //Authors: Mietek & Rahol
 //Note: "Jak mia³em ciê¿ki okres, pomaga³aœ w niedoli - jedn¹ rêk¹ wali³aœ mi konia, drug¹ lepi³aœ pierogi" ~Diho
 
@@ -47,7 +47,7 @@ Export Morozov, Platonov, Popov, Gaydar, Yashin, Bukov, Sevi;                 //
 Export Oblukov, Kozlov, Furmanov, Scholtze, Kapitsova, Balei, Jaunzeme, Benko, Kuklajs, Kuzmov, Jaworska, Saseda, Kovalyuk, Gnyevko; //Ekipa po³udniowy Lenin (nasi potem)
 Export Natasha;                                                                                                   //Nasza
 Export Yakotich, Mietek, Kostyliev, Smirnovsky, Maxim, Tatiana, Dragunov;                                         //Nasi Ludzie
-Export IvanBerezov, Sharonova, Lesov, Aleinik, Korotajev, Bautin, Zakharov,                                       //Ekipa Bieriezowa
+Export IvanBerezov, Sharonova, Lesov, Aleinik, Korotajev, Bautin, Zakharov, Spirin,                                //Ekipa Bieriezowa
 Ozerov, Yembachtov, Umanets, Azarian, Kulikov, Fomchenko, Subkov, Pochinchuk;                                     //Ekipa Bieriezowa
 
 Export Heike, Omar, Schulz, Bergkamp;                         //Dowódcy Arabów
@@ -62,21 +62,24 @@ Export PrevMissionPrefix, MissionPrefix;
 Export StartEnded, BerezovEscaped, BukovEscaped, GaydarEscaped,
 BukovConvoysActive, CratesGathered, YakotichEscaped, SeenComputer,
 OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather,
-ResourcesObjDone, ResourcesExtraDone;
+ResourcesObjDone, ResourcesExtraDone, SeenApe, ComputerTurretBuilt, ComputerVehicleBuilt,
+StaticCraneBuilt, HeavyGunBuilt, CranesBuilt, CranesCount, HeavyGunCount, Ob6Given;
 
 
-Function Init;
+Export Function Init;
 begin
 
 SetAttitude(9,3,1,True);
 SetAttitude(9,4,1,True);
 SetAttitude(9,6,1,True);
 
+SetSecretsTotal(2);
+
 // liczby zgodne z tekstami celow: Ob3a/b/c (wg trudnosci) i Ob3 (cel z doswiadczeniem)
-OilToGather := [3500, 4000, 5000][Difficulty];
-CansToGather := [2500, 3000, 3500][Difficulty];
-CansToTransport := 2000;
-BarrelsToTransport := 3000;
+OilToGather := [2500, 3000, 3500][Difficulty];
+CansToGather := [1500, 1750, 2000][Difficulty];
+CansToTransport := 2500;
+BarrelsToTransport := 5000;
 
 PrevMissionPrefix := '03_';
 MissionPrefix := '04_';
@@ -95,6 +98,16 @@ OilGatheredExtra := False;
 ResourcesObjDone := False;
 ResourcesExtraDone := False;
 SeenComputer := False;
+SeenApe := False;
+ComputerTurretBuilt := False;
+ComputerVehicleBuilt := False;
+StaticCraneBuilt := False;
+HeavyGunBuilt := False;
+CranesBuilt := False;
+CranesCount := 0;
+HeavyGunCount := 0;
+Ob6Given := False;
+
 
 Side7Buildings := [[b_ext_rocket, 87, 40, 4],
                   [b_turret, 78, 38, 2],
@@ -113,7 +126,13 @@ Side8Buildings := [[b_armoury, 68,48, 1],
                   [b_bunker, 82, 62, 0],
                   [b_breastwork, 93, 32, 3]];
 
-Side5Buildings := [[b_armoury, 340,240, 5],
+Side5Buildings := [[b_workshop, 341, 240, 5],
+                  [b_ext_rocket, 337, 240, 4],
+                  [b_ext_gun, 341, 243, 3],
+                  [b_ext_radio, 345, 244, 2],
+                  [b_ext_track, 344, 240, 1],
+                  [b_ext_stitch, 341, 246, 0],
+                  [b_armoury, 340,240, 5],
                   [b_lab, 325, 241, 3],
                   [b_armoury, 319, 228, 2],
                   [b_bunker, 343, 222, 3],
@@ -131,11 +150,26 @@ Side6Buildings := [[b_armoury, 67, 111, 5],
                   [b_turret, 42, 76, 3],
                   [b_armoury, 56, 106, 1]];
 
-// polnocna kondygnacja Lenina (rozowi, strona 6) - [typ, x, y, kierunek], buduja po kolei (LeninAI.src)
-Side6Buildings := [];
+Side1Buildings := [[b_workshop, 175, 241, 5],
+                  [b_lab, 153, 241, 0],
+                  [b_oil_power, 148, 235, 3],
+                  [b_ext_rocket, 180, 246, 5],
+                  [b_ext_radio, 176, 245, 0],
+                  [b_ext_gun, 171, 242, 4],
+                  [b_ext_track, 179, 242, 1],
+                  [b_ext_stitch, 177, 238, 2],
+                  [b_oil_power, 163, 245, 5],
+                  [b_oil_power, 161, 239, 2],
+                  [b_oil_power, 159, 236, 3],
+                  [b_armoury, 157, 226, 2],
+                  [b_armoury, 170, 229, 3],
+                  [b_bunker, 152, 227, 2],
+                  [b_bunker, 150, 230, 2],
+                  [b_bunker, 161, 224, 2],
+                  [b_bunker, 175, 229, 3],
+                  [b_bunker, 167, 231, 3]];
 
 GameTime := 0$0;
-RetreatTime := 30$0;
 
 end;
 

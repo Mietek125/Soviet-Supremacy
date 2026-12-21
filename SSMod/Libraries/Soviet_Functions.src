@@ -838,6 +838,21 @@ for i in FilterAllUnits([[f_type, unit_human], filter]) do
        result := result + 1;
 End;
 
+Export Function ComExit(unit);
+var tmp;
+begin
+if not IsInUnit(unit) then
+   exit;
+
+tmp := IsInUnit(unit);
+
+if GetType(tmp) = unit_vehicle then
+   ComExitVehicle(unit)
+else
+   ComExitBuilding(unit);
+
+result := tmp;
+End;
 
 // ===================================================================
 // Licznik sekretow misji (Lua: lua/soviet_secrets.lua; mozna go wylaczyc w opcjach "Dodatki moda")

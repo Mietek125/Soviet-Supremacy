@@ -35,6 +35,23 @@ Soviet_VehicleConstructed(veh, fac); // waypoint fabryki (Soviet_WeaponsLogic)
      // pojazdy Bergkampa (komputerowe) trafiaja do puli atakujacych
      if GetSide(veh) = 8 then
         BergkampNewVehicle(veh);
+
+     // zdalne pojazdy Heike: podlaczenie do wiezy, a gdy w 0$15 sie nie uda - usuniecie (HeikeAI.src)
+     if GetSide(veh) = 2 then
+        HeikeNewVehicle(veh);
+
+     // cele dodatkowe gracza (Action.src): dzwigi, ciezkie dziala, pojazd komputerowy
+     if GetSide(veh) = 3 and StartEnded then
+        begin
+        if GetWeapon(veh) = ru_crane then
+           CranesCount := CranesCount + 1;
+
+        if GetWeapon(veh) = ru_heavy_gun then
+           HeavyGunCount := HeavyGunCount + 1;
+
+        if Ob6Given and GetControl(veh) = control_computer then
+           ComputerVehicleBuilt := True;
+        end;
 End;
 
 On BuildingComplete(b) do
@@ -57,13 +74,18 @@ begin
         Side7Buildings := Delete(Side7Buildings, 1);
 
 end;
-
+               
 On UnitGoesToRed(un) do
 begin
 if GetSide(un) = 8 and GetControl(un) = control_computer and not SeenComputer then
    begin
    SeenComputer := true;
    DialogSeenComputer(un);
+   end;
+if GetSide(un) = 8 and GetClass(un) = 15 and not SeenApe then
+   begin
+   SeenApe := True;
+   DialogSeenApe(un);
    end;
 End;
 
@@ -75,9 +97,25 @@ begin
      Say(Mietek, 'DMietek-05-01');
      Say(Smirnovsky, 'DVlad-05-02');
      Say(Yakotich, 'DYak-05-03');
-     Say(Platonov, 'DPlat-05-04');
+     SayRadio(Platonov, 'DPlat-05-04');
      DialogueOff;
 End;
+
+// see ape
+Export Function DialogSeenApe(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Kostyliev, 'DBog-Ape-01');
+     Say(Yakotich, 'DYak-Ape-02');
+     Say(Yakotich, 'DYak-Ape-03');
+     SayRadio(Popov, 'DPop-Ape-04');
+     SayRadio(Popov, 'DPop-Ape-05');
+     SayRadio(Popov, 'DPop-Ape-06');
+     SayRadio(Popov, 'DPop-Ape-07');
+     DialogueOff;
+End;
+
 
 On UnitDestroyed(un) do
 begin
@@ -86,38 +124,3 @@ begin
      YouLost('OfficerDead');
 
 end;
-
-// niesmiertelnosc stron 4/7 przed ucieczka: Functions.src, oddzialu Bergkampa w ataku: BergkampAI.src
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-{Every 0$1 Trigger FilterUnitsInArea(OCArea, [[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) > 0 do
-var unit;
-begin
-
-    enable;
-
-    CenterOnXY(79,139);
-    DialogueOn;
-    Say(Guard, 'DGuard-Stop');
-    DialogueOff;
-
-    for unit in FilterUnitsInArea(OCArea, [[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) do
-    begin
-    InGameOn;
-    ComMoveXY(unit,88,154);
-    Wait(0$3);
-    InGameOff;
-    end;
-end  }

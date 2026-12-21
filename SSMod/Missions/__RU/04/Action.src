@@ -52,7 +52,7 @@ begin
      Say(Yakotich, 'DYak-01-15');
      Say(IvanBerezov, 'DBer-01-16');
 
-     AddComMoveXY(Dragunov, 80, 106);
+     AddComMoveXY([Dragunov, Maxim], 80, 106);
      ComMoveXY(YakotichTeam, 79, 96);
      ComMoveXY(Yakotich, 68, 99);
      AddComTurnUnit(Yakotich, Platonov);
@@ -146,6 +146,7 @@ begin
      Say(Scholtze, 'DSch-01-37');
 
      SetSide(Dragunov, 6);
+     SouthLeninTeam := SouthLeninTeam ^ Dragunov;
      ComEnterUnit([Scholtze,Dragunov], lab2);
 
      AddComMoveXY(Yakotich, 168, 237);
@@ -219,7 +220,8 @@ begin
 
 end;
 
-Every 0$1 Trigger StartEnded and GameTime > 25$0 and FilterUnitsInArea(BerezovBaseArea,[f_side, 3]) do
+// tylko przed atakiem Bergkampa (po ucieczce Bieriezowa wolno wchodzic do bazy Zinowjewa)
+Every 0$1 Trigger StartEnded and GameTime > 25$0 and not BerezovEscaped and FilterUnitsInArea(BerezovBaseArea,[f_side, 3]) do
 var ru;
 begin
      InGameOn;
@@ -228,7 +230,8 @@ begin
      repeat;
      Wait(0$1);
      until
-     not IsInArea(BerezovBaseArea, ru);
+     not FilterUnitsInArea(BerezovBaseArea,[f_side, 3]);
+     InGameOff;
 end;
 
 Every 0$1 Trigger GameTime > 25$0 and FilterUnitsInArea(BerezovBaseArea,[f_side, 3]) = 0 do
@@ -264,7 +267,7 @@ begin
 
      SayRadio(Platonov, 'DPlat-04-04');
 
-     Wait(0$20);
+     Wait(0$15);
 
      CenterOnUnits(YakotichBase);
 
@@ -405,27 +408,9 @@ end;
 Every 0$1 Trigger GameTime > 31$0 do
      BukovEscaped := True;
 
-Every 0$1 Trigger PompaEscaped do
-begin
+Export EscapeStarted, EscapeForced, EscapeArrived;
 
-     InGameOn;
-     CenterOnXY(330, 232);
-
-     SayRadio(Bukov,'DBukov-07-01');   
-     SayRadio(Platonov,'DPlat-07-02');
-
-     CenterOnUnits(Yakotich);
-
-     SayRadio(Platonov,'DPlat-07-03');
-     Say(Yakotich,'DYak-07-04');
-     SayRadio(Platonov,'DPlat-07-05');
-
-     InGameOff;
-
-end;
-              
-Every 50$0 do
-var ru;
+Every 40$0 do
 begin
 
      DialogueOn;
@@ -439,60 +424,114 @@ begin
      ChangeMissionObjectives('Ob5');
      SetAreaMapShow(YakotichEscapeArea, 1);
      CenterOnXY(104,173);
-
      DialogueOff;
      InGameoff;
 
-     Wait(2$0);
+     EscapeStarted := True;
 
-     ru := FilterAllUnits([[f_side, 3], [f_type, unit_human]]);
+end;
 
-     If not FilterUnitsInArea(YakotichEscapeArea, ru) then
-     begin
-          InGameOn;
-          ComExitBuilding(ru);
-          AddComMoveXY(ru, 104, 175);
-          CenterOnXY(104,175);
-     repeat;
-          Wait(0$1);
-     until
-          IsInArea(YakotichEscapeArea, ru);
-     end;
-                                                 
-     if IsInArea(YakotichEscapeArea, ru) then
-     begin
+// ludzie gracza, ktorzy musza dojsc do YakotichEscapeArea
+Export Function EscapeUnits;
+begin
+result := FilterAllUnits([[f_side, 3], [f_type, unit_human]]) diff Dragunov;
+End;
 
-          ChangeMissionObjectives('Ob5Out');
-          SetAreaMapShow(YakotichEscapeArea, 0);
-          SetAreaMapShow(LeninCratesSend, 0);
+// czlowiek jest w arei sam albo w pojezdzie/budynku stojacym w arei
+Export Function EscapeUnitInArea(un);
+begin
+result := false;
 
-          Say(Maxim,'DMax-08-05');
-          Say(Tatiana,'DTat-08-06');
-          Say(Yakotich,'DYak-08-07');
+if IsInArea(un, YakotichEscapeArea) then
+   result := true
+else if IsInUnit(un) then
+     if IsInArea(IsInUnit(un), YakotichEscapeArea) then
+        result := true;
+End;
 
-          Wait(0$2);
+Export Function SendPeopleToArea;
+var i;
+begin
+for i in EscapeUnits do
+    if not EscapeUnitInArea(i) and not HasTask(i) then
+       begin
+       if IsInUnit(i) then
+          ComExit(i) // u¿ywa funkcji z SoSLib
+       else
+          ComMoveToArea(i, YakotichEscapeArea);
+       end;
+End;
 
-          Say(Platonov,'DPlat-08-08');
+// sprawdza co sekunde, czy wszyscy sa w arei; po 52$0 wymusza przejscie (InGameOn)
+Every 0$1 Trigger EscapeStarted and not EscapeArrived do
+var i, missing;
+begin
+missing := 0;
 
-          ComTurnUnit(Mietek,Yakotich);
-          ComTurnUnit(Yakotich,Mietek);
+for i in EscapeUnits do
+    if not EscapeUnitInArea(i) then
+       missing := missing + 1;
 
-          Say(Mietek,'DMietek-08-09');
-          Say(Yakotich,'DYak-08-10');
+if missing = 0 then
+   EscapeArrived := True
+else
+   begin
+   if GameTime >= 42$0 then
+      begin
+      if not EscapeForced then
+         begin
+         EscapeForced := True;
+         InGameOn;
+         CenterOnXY(104,175);
+         end;
 
-          ComExitBuilding(Platonov);
-          AddComTurnUnit(Platonov,Yakotich);
+      SendPeopleToArea;
+      end;
 
-          ComMoveToArea(Yakotich, PopovTalk);
-          AddComTurnUnit(Yakotich,Platonov);
-          ComMoveToArea(IvanBerezov,PopovTalk);
-          AddComTurnUnit(IvanBerezov,Platonov);
+   enable;
+   end;
+End;
 
-     end;
+Every 0$1 Trigger EscapeArrived do
+begin
 
-     if IsInArea(PopovTalk, Yakotich) then
+      InGameOn;
 
-     Say(Platonov,'DPlat-09-01');
+      ChangeMissionObjectives('Ob5Out');
+      SetAreaMapShow(YakotichEscapeArea, 0);
+      SetAreaMapShow(LeninCratesSend, 0);
+
+      Say(Maxim,'DMax-08-05');
+      Say(Tatiana,'DTat-08-06');
+      Say(Yakotich,'DYak-08-07');
+
+      Wait(0$2);
+
+      SayRadio(Platonov,'DPlat-08-08');
+
+      ComTurnUnit(Mietek,Yakotich);
+      ComTurnUnit(Yakotich,Mietek);
+
+      Say(Mietek,'DMietek-08-09');
+      Say(Yakotich,'DYak-08-10');
+
+      ComExitBuilding(Platonov);
+      AddComTurnUnit(Platonov,Yakotich);
+
+      ComMoveToArea(Yakotich, PopovTalk);
+      AddComTurnUnit(Yakotich,Platonov);
+      ComMoveToArea(IvanBerezov,PopovTalk);
+      AddComTurnUnit(IvanBerezov,Platonov);
+
+End;
+
+
+Every 0$1 Trigger IsInArea(Yakotich,PopovTalk) and IsInArea(IvanBerezov,PopovTalk) do
+var i, units;
+begin
+     units := FilterAllUnits([[f_side, 3], [f_type, unit_human]]);
+
+     Say(Platonov,'DPlat-09-01');                                      
      Say(Platonov,'DPlat-09-02');
      Say(Platonov,'DPlat-09-03');
      Say(Platonov,'DPlat-09-04');
@@ -507,17 +546,17 @@ begin
      ComMoveXY(IvanBerezov,67,95);
      AddComTurnUnit(IvanBerezov,Yakotich);
      ComMoveXY(Yakotich,97,163);
-     ComTurnXY(Yakotich,100,166);
+     AddComTurnXY(Yakotich,100,166);
 
      Say(Yakotich,'DYak-09-11');
 
      ComExitBuilding(SouthLeninTeam);
      Wait(0$0.1);
      ComExitVehicle(SouthLeninTeam);
-     ComExitVehicle(ru diff Yakotich);
+     ComExitVehicle(units diff Yakotich);
      Wait(0$0.1);
      ComTurnUnit(SouthLeninTeam, Yakotich);
-     ComTurnUnit(ru diff Yakotich, Yakotich);
+     ComTurnUnit(units diff Yakotich, Yakotich);
 
      Say(Yakotich,'DYak-09-12');
      Say(Yakotich,'DYak-09-13');
@@ -530,7 +569,7 @@ begin
      InGameOff;
 
      SetSide(SouthLeninTeam, 3);
-     SetSideBase(SouthLenin, 3);
+     SetSide(FilterUnitsInArea(SouthLeninArea, [[f_side, 3], [f_type, unit_building]]), 3);
 
      YakotichEscaped := True;
 
@@ -541,19 +580,46 @@ begin
      Say(Dragunov,'DDrag-10-05');
 
      ChangeMissionObjectives('Ob6');
+     Ob6Given := True;
+     SetTech(30, 3, state_researched);
+     SetTech(32, 3, state_researched);
+     SetTech(27, 3, state_researched);
+     SetTech(91, 3, state_enabled);
+     SetRestrict(24, 3, state_enabled);
+     SetRestrict(12, 3, state_enabled);
+     SetRestrict(14, 3, state_enabled);
 
-end;
-
-
-
-
-
-
-
-
-
-
+End;
 
 
+// --------------------------------------------------------------------
+// Cele dodatkowe (Txt04.wri): Ob2 - 3 dzwigi i 5 ciezkich dzial (licznik w VehicleConstructed),
+// Ob6 - dzwig stacjonarny oraz wiezyczka i pojazd komputerowy
+// --------------------------------------------------------------------
+Every 0$1 trigger StartEnded and not CranesBuilt and CranesCount >= 3 do
+begin
+     CranesBuilt := True;
+     ChangeMissionObjectives('Ob2a');
+End;
 
+Every 0$1 trigger StartEnded and not HeavyGunBuilt and HeavyGunCount >= 5 do
+begin
+     HeavyGunBuilt := True;
+     ChangeMissionObjectives('Ob2b');
+End;
 
+// dzwig stacjonarny = budynek gracza z bronia ru_static_crane
+Every 0$1 trigger Ob6Given and not StaticCraneBuilt
+          and FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_bweapon, ru_static_crane]]) do
+begin
+     StaticCraneBuilt := True;
+     ChangeMissionObjectives('Ob6bOut');
+End;
+
+// wiezyczka komputerowa (b_turret z bronia) - stawiana teraz albo juz stojaca
+Every 0$1 trigger Ob6Given and not ComputerTurretBuilt
+          and FilterAllUnits([[f_side, 3], [f_btype, b_turret], [f_not, [f_bweapon, 0]]]) do
+     ComputerTurretBuilt := True;
+
+Every 0$1 trigger Ob6Given and ComputerTurretBuilt and ComputerVehicleBuilt do
+     ChangeMissionObjectives('Ob6aOut');

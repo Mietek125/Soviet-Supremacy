@@ -16,10 +16,6 @@ Begin
 
      OtherTeam := CreateCharacterSet(PrevMissionPrefix & 'OtherSurvivors');
 
-     SetClass(Smirnovsky, 4);
-     SetCLass(Kostyliev, 3);
-     SetClass([Mietek, Yakotich, Maxim], 1);
-
      //SetClass(OtherTeam, 1);
 
      PlaceHumanInUnit(Yakotich, RuDepot);
@@ -47,6 +43,8 @@ Begin
           else
           PlaceUnitXYR(i, 92, 27, 3, false)
      end;
+
+     ResetClassFilter([f_side, 3]);
 
      if VehicleCount > 3 then
      VehicleCount = 3;

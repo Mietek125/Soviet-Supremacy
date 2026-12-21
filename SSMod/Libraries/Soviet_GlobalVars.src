@@ -4,7 +4,8 @@ Export ar_heavy_hovercraft, ru_minesweeper_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
 tech_StaticCrane, tech_CalliopeRocketry, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
 tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun;
-Export b_AdvancedTechExt, b_HovercraftExt, b_RemoteTurret, b_MiningFacility;
+Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility;
+Export class_sapper, class_officer, class_spy;
 
 Export Function InitGlobalVariables;
 begin
@@ -70,12 +71,18 @@ tech_PowerOptimizer           := 103;
 
 { ===== BUILDINGS ===== }
 //ar
-b_HovercraftExt               := 45;
+b_Hovercraft_Ext              := 45;
 b_RemoteTurret                := 46;
 //ru
 b_MiningFacility              := 47;
 //am
-b_AdvancedTechExt             := 44;
+b_AdvancedTech_Ext            := 44;
+
+{ ===== CLASSES ===== }
+//all nations
+class_sapper                  := 30;
+class_officer                 := 31;
+class_spy                     := 32;
 
 End;
 
