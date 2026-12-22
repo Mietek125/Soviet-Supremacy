@@ -1,0 +1,564 @@
+// Sowiecka Supremacja - okna fabularne i swiatla (pierwowzor: RHM, autor: Gelwe)
+// Lua: soviet_windows, soviet_caption, soviet_documents, soviet_journal, soviet_garage, soviet_lights.
+// Stan trzyma SAIL i co sekunde wysyla go do Lua, wiec po wczytaniu zapisu wszystko wraca samo.
+//
+// Wymaga biblioteki Soviet_Functions (PrepareVehicle).
+//
+// ===== Podpiecie w misji =====
+// 1. librarysources.txt:  ENABLED Soviet_Interface
+// 2. Przekazac zdarzenie (w misji moze byc tylko jedno On CustomCommand; obok oficerow po prostu
+//    druga linia). Bez tego misja nie dowie sie o zamknieciu dokumentow ani o zakupach w garazu:
+//      On CustomCommand(p1, p2, p3, p4, p5, p6) do
+//      begin
+//      Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+//      End;
+//
+// ===== Napis filmowy =====
+//      ShowCaption(15580, 6, 30);            // miejsce (numer tekstu) i "Godzina 06:30"
+//      ShowCaptionText(15580, 15581);        // dwa teksty, drugi moze byc 0
+//
+// ===== Dokumenty (tabela SS_DOCUMENTS w lua/soviet_documents.lua) =====
+//      ShowDocuments([1, 2], Mietek);        // pokazuje, zatrzymuje gre i dopisuje do dziennika;
+//                                            // Mietek = czyja twarz na legitymacji (albo 0)
+//      ShowDocumentsAndWait([1, 2], 0);      // to samo, ale skrypt czeka na zamkniecie
+//
+// ===== Dziennik =====
+//      AddJournalNote(15581);                // notatka
+//      SetJournalPerson(15583, 15584, Mietek);   // imie, opis, jednostka (twarz) albo 0
+//      ChangeRelation(15583, 1);             // relacja (od +2 dobra, od -2 zla)
+//      GetRelation(15583)                    // np. do warunkow w dialogach
+//      AddJournalDocument(1, 0);             // dokument bez pokazywania
+//      LoadJournal;                          // na poczatku misji: dziennik z poprzedniej
+//      SaveJournal;                          // na koncu misji, przed zmiana mapy
+//    Po LoadJournal twarze trzeba podac od nowa (SetJournalPerson), bo jednostki maja inne numery.
+//
+// ===== Punkty przy wyborze druzyny =====
+//      team := SelectTeamWithPoints('1', 3, 6, lista, klasy, 20, [[Mietek, 5], [Maxim, 3]]);
+//    Pierwsze piec wartosci jak w CharacterSelection, potem budzet i koszty postaci.
+//
+// ===== Garaz =====
+//      vehs := SelectGarage(30, [
+//              [15590, 8, [ru_medium_tracked, engine_combustion, control_manual, ru_heavy_gun]],
+//              [15591, 5, [ru_medium_wheeled, engine_combustion, control_manual, ru_gatling_gun]]
+//              ]);                           // [nazwa (numer tekstu), koszt, [podwozie, silnik, sterowanie, bron]]
+//      PlaceGarage(vehs, garageArea);        // stawia kupione pojazdy, zwraca ich liste
+//    Domyslnie pojazdy rosyjskie; inne: ssGarageNation := nation_american; przed SelectGarage.
+//
+// ===== Swiatla =====
+//      lamp := AddLamp(20, 30, 24, 30);      // lampa na heksie 20,30 swieci w strone 24,30
+//      glow := AddEonGlow(40, 40);           // zielona poswiata
+//      glow := AddGlow(40, 40, 255, 120, 40, 200);   // kolor RGB, szerokosc w pikselach
+//      GlowBurst(glow);  RemoveLight(lamp);  SetLightsPower(50);
+
+Export ssJournalNotes, ssJournalPeople, ssJournalDocs;
+Export ssDocSerial, ssDocList, ssDocUnit;
+Export ssGarageSerial, ssGarageBudget, ssGarageItems, ssGarageBought, ssGarageOpen, ssGarageNation;
+Export ssLights, ssLightLast, ssLightsPower;
+Export ssInterfaceTest;
+
+// ---------- Napis filmowy ----------
+Export Function ShowCaption(place, hour, minute);
+begin
+ToLua('ssCaption_Show(' & place & ',0,' & hour & ',' & minute & ');');
+End;
+
+Export Function ShowCaptionText(first, second);
+begin
+ToLua('ssCaption_Show(' & first & ',' & second & ',-1,0);');
+End;
+
+// ---------- Dziennik ----------
+Export Function SendJournalToLua;
+var i, notes, people, docs;
+begin
+notes := '';
+people := '';
+docs := '';
+
+for i in ssJournalNotes do
+    notes := notes & i & ',';
+
+// osoba: [imie, opis, jednostka, czy ma relacje, relacja]
+for i in ssJournalPeople do
+    begin
+    people := people & '{' & i[1] & ',' & i[2] & ',' & i[3];
+
+    if i[4] then
+       people := people & ',' & i[5];
+
+    people := people & '},';
+    end;
+
+for i in ssJournalDocs do
+    docs := docs & '{' & i[1] & ',' & i[2] & '},';
+
+ToLua('ssJournal_Sync({' & notes & '},{' & people & '},{' & docs & '});');
+End;
+
+Export Function AddJournalNote(id);
+begin
+result := false;
+
+if id in ssJournalNotes then
+   exit;
+
+ssJournalNotes := ssJournalNotes ^ [id];
+SendJournalToLua;
+ToLua('ssJournal_Notice(15553,0,0);');
+result := true;
+End;
+
+// pozycja osoby na liscie (0 = nie ma)
+Function JournalPersonIndex(nameId);
+var i;
+begin
+result := 0;
+
+for i := 1 to ssJournalPeople + 0 do
+    if ssJournalPeople[i][1] = nameId then
+       result := i;
+End;
+
+Export Function SetJournalPerson(nameId, noteId, unit);
+var i;
+begin
+i := JournalPersonIndex(nameId);
+
+if i then
+   ssJournalPeople := Replace(ssJournalPeople, i, [nameId, noteId, unit, ssJournalPeople[i][4], ssJournalPeople[i][5]])
+else
+   ssJournalPeople := ssJournalPeople ^ [[nameId, noteId, unit, false, 0]];
+
+SendJournalToLua;
+End;
+
+Export Function GetRelation(nameId);
+var i;
+begin
+result := 0;
+i := JournalPersonIndex(nameId);
+
+if i then
+   result := ssJournalPeople[i][5];
+End;
+
+Export Function ChangeRelation(nameId, change);
+var i, p;
+begin
+i := JournalPersonIndex(nameId);
+
+if not i or change = 0 then
+   exit;
+
+p := ssJournalPeople[i];
+ssJournalPeople := Replace(ssJournalPeople, i, [p[1], p[2], p[3], true, p[5] + change]);
+SendJournalToLua;
+
+if change > 0 then
+   ToLua('ssJournal_Notice(15551,' & nameId & ',1);')
+else
+   ToLua('ssJournal_Notice(15552,' & nameId & ',-1);');
+End;
+
+Export Function AddJournalDocument(id, unit);
+var i;
+begin
+for i in ssJournalDocs do
+    if i[1] = id then
+       exit;
+
+ssJournalDocs := ssJournalDocs ^ [[id, unit]];
+SendJournalToLua;
+End;
+
+Export Function SaveJournal;
+begin
+SaveVariable([ssJournalNotes, ssJournalPeople, ssJournalDocs], 'SS_Journal');
+End;
+
+Export Function LoadJournal;
+var data, i;
+begin
+data := LoadVariable('SS_Journal', 0);
+
+if not data then
+   exit;
+
+ssJournalNotes := data[1];
+ssJournalPeople := [];
+ssJournalDocs := [];
+
+// numery jednostek z poprzedniej misji nic juz nie znacza
+for i in data[2] do
+    ssJournalPeople := ssJournalPeople ^ [[i[1], i[2], 0, i[4], i[5]]];
+
+for i in data[3] do
+    ssJournalDocs := ssJournalDocs ^ [[i[1], 0]];
+
+SendJournalToLua;
+End;
+
+// ---------- Dokumenty ----------
+Export Function SendDocumentsToLua;
+var i, s;
+begin
+s := '';
+
+for i in ssDocList do
+    s := s & i & ',';
+
+ToLua('ssDocs_Show(' & ssDocSerial & ',' & ssDocUnit & ',{' & s & '});');
+End;
+
+Export Function ShowDocuments(list, unit);
+var i;
+begin
+for i in list do
+    AddJournalDocument(i, unit);
+
+// numer pokazu rosnie, zeby Lua odroznila nowy pokaz od powtorki
+if tick > ssDocSerial + 0 then
+   ssDocSerial := tick
+else
+   ssDocSerial := ssDocSerial + 1;
+
+ssDocList := list;
+ssDocUnit := unit;
+SendDocumentsToLua;
+End;
+
+Export Function ShowDocumentsAndWait(list, unit);
+begin
+ShowDocuments(list, unit);
+
+repeat
+   wait(0$0.3);
+until not ssDocList;
+End;
+
+// ---------- Punkty przy wyborze druzyny ----------
+Export Function SelectTeamWithPoints(ident, minimum, maximum, units, classes, budget, costs);
+var i, s;
+begin
+s := '';
+
+for i in costs do
+    s := s & '{' & i[1] & ',' & i[2] & '},';
+
+ToLua('ssPoints_Start(' & budget & ',{' & s & '});');
+result := CharacterSelection(ident, minimum, maximum, units, classes);
+ToLua('ssPoints_Stop();');
+End;
+
+// ---------- Garaz ----------
+Export Function SendGarageToLua;
+var i, s, letter;
+begin
+letter := 'r';
+
+if ssGarageNation = nation_american then
+   letter := 'u';
+
+if ssGarageNation = nation_arabian then
+   letter := 'a';
+
+s := '';
+
+for i in ssGarageItems do
+    s := s & '{' & i[1] & ',' & i[2] & ',"' & letter & '",' & i[3][1] & ',' & i[3][2] & ',' & i[3][3] & ',' & i[3][4] & '},';
+
+ToLua('ssGarage_Show(' & ssGarageSerial & ',' & ssGarageBudget & ',{' & s & '});');
+End;
+
+// zwraca liste kupionych pojazdow: [[podwozie, silnik, sterowanie, bron], ...]
+Export Function SelectGarage(budget, items);
+var i, j;
+begin
+result := [];
+
+if not items then
+   exit;
+
+if tick > ssGarageSerial + 0 then
+   ssGarageSerial := tick
+else
+   ssGarageSerial := ssGarageSerial + 1;
+
+ssGarageBudget := budget;
+ssGarageItems := items;
+ssGarageBought := [];
+ssGarageOpen := true;
+SendGarageToLua;
+
+repeat
+   wait(0$0.3);
+until not ssGarageOpen;
+
+for i in ssGarageBought do
+    for j := 1 to i[2] do
+        result := result ^ [ssGarageItems[i[1]][3]];
+End;
+
+Function CreateGarageVehicle(parts);
+begin
+uc_side := your_side;
+uc_nation := nation_russian;
+
+if ssGarageNation then
+   uc_nation := ssGarageNation;
+
+PrepareVehicle(parts[1], parts[2], parts[3], parts[4], 100);
+result := CreateVehicle;
+End;
+
+Export Function PlaceGarage(vehicles, area);
+var i, un;
+begin
+result := [];
+
+for i in vehicles do
+    begin
+    un := CreateGarageVehicle(i);
+    PlaceUnitArea(un, area, false);
+    result := result ^ [un];
+    end;
+End;
+
+// ---------- Swiatla ----------
+Export Function SendLightsToLua;
+var i, j, s, power;
+begin
+s := '';
+
+for i in ssLights do
+    begin
+    s := s & '{';
+
+    for j in i do
+        s := s & j & ',';
+
+    s := s & '},';
+    end;
+
+power := 100;
+
+if ssLightsPower then
+   power := ssLightsPower[1];
+
+ToLua('ssLights_Sync(' & power & ',{' & s & '});');
+End;
+
+Function AddLight(data);
+begin
+ssLightLast := ssLightLast + 1;
+ssLights := ssLights ^ [[ssLightLast] ^ data];
+SendLightsToLua;
+result := ssLightLast;
+End;
+
+Export Function AddLamp(x, y, toX, toY);
+begin
+result := AddLight([1, x, y, toX, toY]);
+End;
+
+Export Function AddGlow(x, y, red, green, blue, width);
+begin
+result := AddLight([2, x, y, red, green, blue, width]);
+End;
+
+Export Function AddEonGlow(x, y);
+begin
+result := AddGlow(x, y, 60, 255, 110, 170);
+End;
+
+Export Function RemoveLight(id);
+var i, tmp;
+begin
+tmp := [];
+
+for i in ssLights do
+    if i[1] <> id then
+       tmp := tmp ^ [i];
+
+ssLights := tmp;
+SendLightsToLua;
+End;
+
+Export Function GlowBurst(id);
+begin
+ToLua('ssLights_Burst(' & id & ');');
+End;
+
+// lista, bo samo 0 wygladaloby jak brak ustawienia
+Export Function SetLightsPower(percent);
+begin
+ssLightsPower := [percent];
+SendLightsToLua;
+End;
+
+// ---------- Komenda konsoli: maxexp ----------
+// Kazdy czlowiek strony dostaje w kazdej umiejetnosci tyle exp, ile zostalo mu z limitu misji
+// (nadwyzke obcina silnik w AddExperience). Postac bez limitu, takze w misji o numerze 0, dochodzi do 10.
+// 250000 * 30 to wiecej niz 7 200 000 punktow potrzebnych od poziomu 0 do 10.
+Export Function GiveMaxExperience(side);
+var i, j, people;
+begin
+people := FilterAllUnits([[f_side, side], [f_type, unit_human]]);
+
+for i in people do
+    for j := 1 to 4 do
+        if GetSkill(i, j) < 10 then
+           AddExperience(i, j, 250000);
+
+result := people + 0;
+End;
+
+// ---------- Komenda konsoli: syberytowka [wybuch] ----------
+// Stawia graczowi pojazd z rakieta syberytowa, gotowy do strzalu (komputer, wiec bez kierowcy).
+// Zwraca numer pojazdu albo 0, gdy w poblizu (5 heksow) nie ma miejsca.
+Export Function SpawnSiberiteRocket(x, y);
+var un, side, nation;
+begin
+result := 0;
+side := uc_side;
+nation := uc_nation;
+uc_side := your_side;
+uc_nation := nation_russian;
+
+PrepareVehicle(ru_heavy_tracked, engine_siberite, control_computer, ru_siberium_rocket, 100);
+un := CreateVehicle;
+
+uc_side := side;
+uc_nation := nation;
+
+if not un then
+   exit;
+
+// najpierw dokladnie srodek, potem losowy wolny heks obok
+if PlaceUnitXY(un, x, y, false) then
+   result := un
+else if PlaceUnitXYR(un, x, y, 5, false) then
+   result := un
+else
+   DestroyUnit(un);
+End;
+
+// strike: 0 = pojazd z rakieta, 1 = od razu uderzenie rakiety w to miejsce
+Export Function SiberiteRocketCommand(x, y, strike);
+var done;
+begin
+if strike then
+   done := SendSiberiteRocket(x, y)
+else
+   done := SpawnSiberiteRocket(x, y);
+
+if done then
+   ToLua('ssRocket_Done(true);')
+else
+   ToLua('ssRocket_Done(false);');
+End;
+
+// ---------- Rozkazy z Lua ----------
+Export Function Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+begin
+result := true;
+
+case p2 of
+     180: if p3 = ssDocSerial then
+             ssDocList := [];
+     181: if ssGarageOpen then
+             ssGarageBought := ssGarageBought ^ [[p3, p4]];
+     182: if p3 = ssGarageSerial then
+             ssGarageOpen := false;
+     183: ssInterfaceTest := p3;
+     184: ToLua('ssMaxExp_Done(' & GiveMaxExperience(your_side) & ');');
+     185: SiberiteRocketCommand(p3, p4, p5);
+     else
+          result := false;
+     end;
+End;
+
+// co sekunde, takze gdy nic nie ma (pusta lista sprzata po poprzedniej misji)
+Every 0$1 do
+begin
+enable;
+SendJournalToLua;
+SendLightsToLua;
+
+if ssDocList then
+   SendDocumentsToLua;
+
+if ssGarageOpen then
+   SendGarageToLua;
+End;
+
+// ---------- Testy z konsoli: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty] ----------
+Every 0$0.5 Trigger ssInterfaceTest do
+var test, un, x, y, i, list, costs, team;
+begin
+enable;
+
+test := ssInterfaceTest;
+ssInterfaceTest := 0;
+
+un := FilterAllUnits([[f_side, your_side], [f_type, unit_human]]);
+
+if not un then
+   exit;
+
+un := un[1];
+x := GetX(un);
+y := GetY(un);
+
+case test of
+     1: ShowCaption(15580, 6, 30);
+
+     2: begin
+        AddJournalNote(15581);
+        AddJournalNote(15582);
+        SetJournalPerson(15583, 15584, un);
+        ChangeRelation(15583, 1);
+        end;
+
+     3: ShowDocumentsAndWait([1, 2], un);
+
+     4: begin
+        list := SelectGarage(20, [
+                [15590, 8, [ru_medium_tracked, engine_combustion, control_manual, ru_heavy_gun]],
+                [15591, 5, [ru_medium_wheeled, engine_combustion, control_manual, ru_gatling_gun]],
+                [15592, 3, [ru_medium_tracked, engine_combustion, control_manual, ru_cargo_bay]]
+                ]);
+
+        for i in list do
+            PlaceUnitXYR(CreateGarageVehicle(i), x, y, 10, false);
+        end;
+
+     5: begin
+        AddLamp(x + 2, y, x + 6, y);
+        AddLamp(x - 2, y, x - 2, y + 4);
+        GlowBurst(AddEonGlow(x, y + 5));
+        end;
+
+     6: begin
+        list := [];
+        costs := [];
+        uc_side := your_side;
+        uc_nation := nation_russian;
+
+        for i := 1 to 4 do
+            begin
+            InitHc;
+            PrepareHuman(false, i, i + 1);
+            un := CreateHuman;
+            list := list ^ [un];
+            costs := costs ^ [[un, i * 2]];
+            end;
+
+        team := SelectTeamWithPoints('1', 1, 4, [sel_not_hired, sel_changeable] ^ list,
+                                     [class_soldier, class_engineer, class_mechanic, class_scientistic], 10, costs);
+
+        for i in team do
+            PlaceUnitXYR(i, x, y, 8, false);
+        end;
+     end;
+End;

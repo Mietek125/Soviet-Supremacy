@@ -13,9 +13,9 @@
 
 	Komendy do SAIL (OW_CUSTOM_COMMAND), 170-176 zajmuja oficerowie:
 	  180 dokumenty zamkniete, 181 pojazd z garazu (pozycja, ile), 182 garaz zatwierdzony,
-	  183 test z konsoli
+	  183 test z konsoli, 184 maxexp, 185 syberytowka
 
-	Konsola: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]  (misja musi miec
+	Konsola: maxexp, syberytowka [wybuch], okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]  (misja musi miec
 	biblioteke Soviet_Interface i Soviet_InterfaceCustomCommand w On CustomCommand).
 
 	Pierwowzor okien: RHM (autor: Gelwe).
@@ -25,6 +25,8 @@ SS_WIN_CMD_DOCS_CLOSED = 180;
 SS_WIN_CMD_GARAGE_ITEM = 181;
 SS_WIN_CMD_GARAGE_DONE = 182;
 SS_WIN_CMD_TEST        = 183;
+SS_WIN_CMD_MAXEXP      = 184;
+SS_WIN_CMD_ROCKET      = 185;
 
 ssWin = {
 	keys = {},        -- okna, ktore trzymaja pauze
@@ -122,4 +124,59 @@ end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
 	OW_CONSOLE_ADD_COMMAND('okna', ssWinConsole.okna, ssWinConsole, 'Test okien: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]');
+end;
+
+-- maxexp: ludzie strony gracza dostaja exp do limitu misji (GiveMaxExperience w Soviet_Interface.src)
+function ssWinConsole:maxexp()
+	if not ssWin.inGame() then
+		OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] maxexp dziala tylko w misji');
+		return;
+	end;
+
+	OW_CUSTOM_COMMAND(SS_WIN_CMD_MAXEXP, 0, 0, 0, 0);
+	OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] maxexp: wyslano (jesli nic sie nie dzieje, zamknij konsole)');
+end;
+
+-- odpowiedz z SAIL
+function ssMaxExp_Done(count)
+	OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] maxexp: exp do limitu misji, ludzi: ' .. count);
+end;
+
+if OW_CONSOLE_ADD_COMMAND ~= nil then
+	OW_CONSOLE_ADD_COMMAND('maxexp', ssWinConsole.maxexp, ssWinConsole, 'Max exp do limitu misji dla ludzi gracza');
+end;
+
+-- syberytowka: pojazd z rakieta syberytowa na srodku ekranu; syberytowka wybuch: samo uderzenie rakiety
+-- (SiberiteRocketCommand w Soviet_Interface.src)
+function ssWinConsole:syberytowka(PARAMETERS)
+	if not ssWin.inGame() then
+		OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] syberytowka dziala tylko w misji');
+		return;
+	end;
+
+	local name = PARAMETERS and PARAMETERS[1] and string.lower(PARAMETERS[1]) or '';
+
+	if name ~= '' and name ~= 'wybuch' then
+		OW_CONSOLE_CALL_CALLBACK(0, 'syberytowka [wybuch]');
+		return;
+	end;
+
+	local hex = OW_FINDHEX(math.floor(ScrWidth / 2), math.floor(ScrHeight / 2));
+
+	if hex == nil or not hex.FOUND then
+		OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] syberytowka: srodek ekranu jest poza mapa');
+		return;
+	end;
+
+	OW_CUSTOM_COMMAND(SS_WIN_CMD_ROCKET, hex.X, hex.Y, name == 'wybuch' and 1 or 0, 0);
+	OW_CONSOLE_CALL_CALLBACK(0, '[SSMOD] syberytowka: wyslano (jesli nic sie nie dzieje, zamknij konsole)');
+end;
+
+-- odpowiedz z SAIL
+function ssRocket_Done(ok)
+	OW_CONSOLE_CALL_CALLBACK(0, ok and '[SSMOD] syberytowka: gotowe' or '[SSMOD] syberytowka: nie udalo sie, brak miejsca');
+end;
+
+if OW_CONSOLE_ADD_COMMAND ~= nil then
+	OW_CONSOLE_ADD_COMMAND('syberytowka', ssWinConsole.syberytowka, ssWinConsole, 'Rakieta syberytowa na srodku ekranu: syberytowka [wybuch]');
 end;
