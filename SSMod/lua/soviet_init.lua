@@ -12,3 +12,5 @@ include('soviet_music');
 include('soviet_production');
 include('soviet_mines');
 include('soviet_ranges');
+include('soviet_windows');
+include('soviet_query');
