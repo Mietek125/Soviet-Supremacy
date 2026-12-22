@@ -206,11 +206,18 @@ End;
 // Zasiegi skladu, magazynu i broni wiezyczek (Lua: lua/soviet_ranges.lua)
 // ===================================================================
 // Lua nie zna pozycji budynkow, wiec co sekunde dostaje pozycje skladow, magazynow,
-// bunkrow i wiezyczek gracza oraz stan technologii 1-200 (1 = zbadana), po 50 w jednym tekscie.
+// bunkrow i wiezyczek gracza i sojusznikow oraz stan technologii 1-200 (1 = zbadana), po 50 w jednym tekscie.
 // Ulepszenia zasiegu sa opisane w Lua (SS_RANGE_UPGRADES, SS_RANGE_CUSTOM), wiec po dodaniu
 // nowego ulepszenia nie trzeba zmieniac SAIL ani kompilowac misji.
+// Lista konczy sie ssRangeSync: Lua kasuje wtedy wpisy, ktorych juz nie dostala
+// (budynek zniszczony, przejety albo strona przestala byc sojusznikiem).
+Function SW_FriendlySide(side);
+begin
+result := (side = your_side) or (GetAttitude(your_side, side) = att_friend);
+End;
+
 Every 0$1 do
-var i, j, s;
+var i, j, s, side;
 begin
 enable;
 
@@ -227,8 +234,28 @@ for i := 0 to 3 do
     ToLua('ssRangeTechs(' & (i * 50 + 1) & ',"' & s & '");');
     end;
 
-for i in FilterAllUnits([[f_side, your_side], [f_or, [f_btype, b_depot], [f_btype, b_warehouse], [f_btype, b_bunker], [f_btype, b_turret], [f_btype, 46]]]) do
-    ToLua('ssRangeBuilding(' & i & ',' & GetX(i) & ',' & GetY(i) & ');');
+for side := 1 to 8 do
+    if SW_FriendlySide(side) then
+       for i in FilterAllUnits([[f_side, side], [f_or, [f_btype, b_depot], [f_btype, b_warehouse], [f_btype, b_bunker], [f_btype, b_turret], [f_btype, 46]]]) do
+           ToLua('ssRangeBuilding(' & i & ',' & GetX(i) & ',' & GetY(i) & ',' & side & ');');
+
+ToLua('ssRangeSync("buildings");');
+End;
+
+// Pojazdy gracza i sojusznikow z radarem USA: zasieg wykrywania min (technologia 101). Pojazd jezdzi,
+// wiec pozycja idzie czesciej niz przy budynkach.
+Every 10 do
+var i, side;
+begin
+enable;
+
+for side := 1 to 8 do
+    if SW_FriendlySide(side) then
+       if GetTech(101, side) = state_researched then
+          for i in FilterAllUnits([[f_side, side], [f_weapon, us_radar]]) do
+              ToLua('ssRangeRadar(' & i & ',' & GetX(i) & ',' & GetY(i) & ',' & SW_MineDetectRange(i) & ',' & side & ');');
+
+ToLua('ssRangeSync("radars");');
 End;
 
 // ===================================================================
@@ -793,6 +820,13 @@ End;
 // ===================================================================
 // Wykrywanie min radarem USA
 // ===================================================================
+// Zasieg wykrywania w heksach. Zmieniac tylko tutaj: Lua dostaje te liczbe do rysowania.
+// Obszar to szesciokat o tym promieniu, patrz SW_MineHexesInRange.
+Function SW_MineDetectRange(unit);
+begin
+result := 10;
+End;
+
 Function Soviet_RevealMinesAround(unit);
 var side, i;
 begin
@@ -801,7 +835,7 @@ if not unit then
 
 side := GetSide(unit);
 
-for i in SW_MineHexesInRange(GetX(unit), GetY(unit), 8) do
+for i in SW_MineHexesInRange(GetX(unit), GetY(unit), SW_MineDetectRange(unit)) do
     begin
     ViewMineAtPos(i[1], i[2], side);
     Soviet_MineMarkerReveal(i[1], i[2], side);
@@ -810,6 +844,7 @@ for i in SW_MineHexesInRange(GetX(unit), GetY(unit), 8) do
 Soviet_SyncMineMarkers;
 End;
 
+// miny w odleglosci do r heksow od x, y (na skos |dx - dy| tez nie moze przekroczyc r)
 Function SW_MineHexesInRange(x, y, r);
 var min_x, min_y, max_x, max_y, _x, _y;
 begin
@@ -829,9 +864,10 @@ max_y := y + r;
 
 for _x := min_x to max_x do
     for _y := min_y to max_y do
-        if ValidHex(_x, _y) then
-           if MineAtPos(_x, _y) then
-              result := Insert(result, result + 1, [_x, _y]);
+        if (_x - x) - (_y - y) <= r and (_y - y) - (_x - x) <= r then
+           if ValidHex(_x, _y) then
+              if MineAtPos(_x, _y) then
+                 result := Insert(result, result + 1, [_x, _y]);
 End;
 
 Export Function Soviet_DetectMine(units);

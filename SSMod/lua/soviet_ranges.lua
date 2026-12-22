@@ -8,8 +8,12 @@
 	   dla broni z zasiegiem minimalnym takze wewnetrzne czerwone kolo.
 	3. Zasieg gotowego skladu / magazynu, gdy budynek jest zaznaczony.
 
+	4. Zasieg wykrywania min przez pojazd z radarem USA, gdy jest zaznaczony, a technologia
+	   Wykrywacz min (101) jest zbadana.
+
 	Pozycje skladow, magazynow, bunkrow i wiezyczek oraz zbadane technologie podaje SAIL
-	(Libraries/Soviet_WeaponsLogic.src) przez ToLua: ssRangeBuilding, ssRangeTechs.
+	(Libraries/Soviet_WeaponsLogic.src) przez ToLua: ssRangeBuilding, ssRangeTechs, ssRangeRadar, ssRangeSync.
+	SAIL wysyla tylko jednostki gracza i sojusznikow, wiec przy obcych nic sie nie rysuje.
 
 	Pomysl z RHM (ghostrange.lua, autor: Gelwe), kod napisany od nowa.
 	Przelacznik: 'ranges' w soviet_settings.lua.
@@ -51,6 +55,8 @@ SS_RANGE_CUSTOM = {
 
 SS_RANGE_KINDS   = { [32] = true, [33] = true, [46] = true };  -- bunkier, wiezyczka, zdalna wiezyczka
 
+SS_RANGE_RADAR      = 11;   -- numer broni: radar USA (us_radar)
+
 SS_RANGE_W     = 28;  -- wymiary heksu na mapie i tekstury Interface/SGUI/Ranges/hex.png
 SS_RANGE_H     = 24;
 SS_RANGE_ALPHA = 64;  -- 0..255; 64 = 75% przezroczystosci
@@ -64,9 +70,11 @@ ssRanges = {
 		builtDepot     = { COLOUR = RGBA(110, 255, 110, SS_RANGE_ALPHA), LIST = {}, COUNT = 0 },
 		builtWarehouse = { COLOUR = RGBA(255, 215, 90, SS_RANGE_ALPHA),  LIST = {}, COUNT = 0 },
 		weapon    = { COLOUR = RGBA(255, 215, 90, SS_RANGE_ALPHA),  LIST = {}, COUNT = 0 },
-		weaponMin = { COLOUR = RGBA(255, 90, 70, SS_RANGE_ALPHA),   LIST = {}, COUNT = 0 }
+		weaponMin = { COLOUR = RGBA(255, 90, 70, SS_RANGE_ALPHA),   LIST = {}, COUNT = 0 },
+		radar     = { COLOUR = RGBA(110, 200, 255, SS_RANGE_ALPHA), LIST = {}, COUNT = 0 }
 	},
-	buildings = {},    -- ID -> {X, Y}
+	buildings = {},    -- ID -> {X, Y, SIDE, SEEN}
+	radars = {},       -- ID pojazdu z radarem -> {X, Y, SIDE, SEEN, R}; SAIL sprawdza technologie 101
 	techs = {},        -- numer technologii -> true, gdy zbadana
 	techKey = '',      -- to samo jako tekst, do wykrywania zmian
 	techParts = {},
@@ -76,6 +84,7 @@ ssRanges = {
 	buildKey = nil,
 	weaponKey = nil,
 	builtKey = nil,
+	radarKey = nil,
 	children = nil,    -- ID przyciskow panelu rozkazow
 	buttons = nil      -- OW_GET_COMMPANEL_BUTTONS()
 };
@@ -342,8 +351,30 @@ function ssRanges.updateBuild(DT)
 end;
 
 -- wolane z SAIL co sekunde
-function ssRangeBuilding(ID, X, Y)
-	ssRanges.buildings[tonumber(ID)] = { tonumber(X), tonumber(Y) };
+function ssRangeBuilding(ID, X, Y, SIDE)
+	ssRanges.buildings[tonumber(ID)] = { tonumber(X), tonumber(Y), SIDE = tonumber(SIDE), SEEN = true };
+end;
+
+-- koniec listy z SAIL (LIST = 'buildings' albo 'radars'): usuwa wpisy, ktorych w niej nie bylo
+function ssRangeSync(LIST)
+	for id, u in pairs(ssRanges[LIST]) do
+		if u.SEEN then
+			u.SEEN = false;
+		else
+			ssRanges[LIST][id] = nil;
+		end;
+	end;
+end;
+
+-- wpis zaznaczonej jednostki; nil, gdy od ostatniej listy zmienila strone
+function ssRanges.position(LIST, UNIT)
+	local pos = ssRanges[LIST][tonumber(UNIT.ID) or 0];
+
+	if pos ~= nil and pos.SIDE ~= tonumber(UNIT.SIDE) then
+		return nil;
+	end;
+
+	return pos;
 end;
 
 function ssRanges.stopBuilt()
@@ -361,7 +392,7 @@ function ssRanges.updateBuilt()
 		kind = tonumber(u.KIND);
 
 		if kind == 0 or kind == 1 then
-			pos = ssRanges.buildings[tonumber(u.ID) or 0];
+			pos = ssRanges.position('buildings', u);
 		end;
 	end;
 
@@ -391,6 +422,47 @@ function ssRanges.updateBuilt()
 	else
 		ssRanges.draw('builtWarehouse', ssRanges.hexRing(pos[1], pos[2], SS_RANGE_DEPOT + SS_RANGE_DEPOT_BONUS, 1));
 	end;
+end;
+
+-- ---------------------------------------------------------------------
+-- WYKRYWANIE MIN RADAREM
+-- ---------------------------------------------------------------------
+
+-- wolane z SAIL kilka razy na sekunde
+function ssRangeRadar(ID, X, Y, R, SIDE)
+	ssRanges.radars[tonumber(ID)] = { tonumber(X), tonumber(Y), SIDE = tonumber(SIDE), SEEN = true, R = tonumber(R) };
+end;
+
+function ssRanges.stopRadar()
+	ssRanges.radarKey = nil;
+	ssRanges.hide('radar');
+end;
+
+function ssRanges.updateRadar()
+	local unit = ssRanges.selectedUnit();
+	local pos = nil;
+
+	if unit ~= nil and tonumber(unit.TYP) == 2 and tonumber(unit.WEAPON) == SS_RANGE_RADAR
+		and SS_SETTING('ranges') then
+		pos = ssRanges.position('radars', unit);
+	end;
+
+	if pos == nil then
+		if ssRanges.radarKey ~= nil then
+			ssRanges.stopRadar();
+		end;
+
+		return;
+	end;
+
+	local key = table.concat({ unit.ID, pos[1], pos[2], pos.R }, '_');
+
+	if key == ssRanges.radarKey then
+		return;
+	end;
+
+	ssRanges.radarKey = key;
+	ssRanges.draw('radar', ssRanges.hexRing(pos[1], pos[2], pos.R, 1));
 end;
 
 -- ---------------------------------------------------------------------
@@ -539,7 +611,7 @@ function ssRanges.updateWeapon()
 
 	if unit ~= nil and ssRanges.combo ~= nil and SS_RANGE_KINDS[tonumber(unit.KIND) or -1]
 		and getVisible(game.ui.commpanel3) then
-		pos = ssRanges.buildings[tonumber(unit.ID)];
+		pos = ssRanges.position('buildings', unit);
 	end;
 
 	if pos == nil then
@@ -602,6 +674,7 @@ function ssRanges.refresh()
 	ssRanges.stopBuild();
 	ssRanges.stopWeapon();
 	ssRanges.stopBuilt();
+	ssRanges.stopRadar();
 end;
 
 function ssRangesOnTick(FRAMETIME)
@@ -610,11 +683,13 @@ function ssRangesOnTick(FRAMETIME)
 	end;
 
 	if not getVisible(game) then
-		if ssRanges.buildKind ~= nil or ssRanges.weaponKey ~= nil or ssRanges.builtKey ~= nil then
+		if ssRanges.buildKind ~= nil or ssRanges.weaponKey ~= nil or ssRanges.builtKey ~= nil
+			or ssRanges.radarKey ~= nil then
 			ssRanges.refresh();
 		end;
 
 		ssRanges.buildings = {};
+		ssRanges.radars = {};
 		ssRanges.techs = {};
 		ssRanges.techParts = {};
 		ssRanges.techKey = '';
@@ -634,6 +709,7 @@ function ssRangesOnTick(FRAMETIME)
 	ssRanges.updateBuild(dt);
 	ssRanges.updateWeapon();
 	ssRanges.updateBuilt();
+	ssRanges.updateRadar();
 end;
 
 if (gamewindow ~= nil) and (gamewindow.overlay ~= nil) then

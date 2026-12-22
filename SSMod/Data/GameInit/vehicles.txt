@@ -1410,7 +1410,7 @@ GAMEINIT
         WEIGHT  1  3 
         PRODUCED_IN 20 
         TECHNOLOGY 6
-        COMMBUTTONPAGE 79
+        COMMBUTTONPAGE 96
       WEAPON_TYPE  12 
         NAME "E(Cargo bay)C(Cargo bay)"
         NATION American
