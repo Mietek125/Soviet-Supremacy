@@ -84,7 +84,7 @@ end;
 
 On EnterBuilding(b, un) do
 begin
-     if b = AmFactory1 or AmFactory2 and GetLives(un) < 1000 then
+     if b in [AmFactory1, AmFactory2] and GetSide(b) in [1, 4] and GetLives(un) < 1000 then
         SetLives(un, 1000);
 End;
 
