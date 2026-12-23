@@ -1658,7 +1658,7 @@ GAMEINIT
 		WEAPON_TYPE  86	
         NAME "E(Liquid Siberite-Thrower)C(Liquid Siberite-Thrower)"
         NATION Arabian
-        SYMBOL w-a-flame
+        SYMBOL w-a-sibflame
         OIL 45
         SIBERIUM 0
         CANS 20
