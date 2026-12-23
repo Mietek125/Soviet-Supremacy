@@ -2004,6 +2004,28 @@ function Weap_RocketLauncher_Example:doDrawAttack(TIME, X, Y, DIRECTION, STARTX,
 end;
 
 --[[
+ WYRZUTNIE DLUGICH RAKIET (LUA_ID 209): USA = bron 108, Rosja = bron 47 w vehicles.txt.
+ Dzialaja jak wyrzutnia rakiet, tylko z innym pociskiem (zaleznie od nacji)
+--]]
+
+Weap_LongRocket              = BasicWeapon.make();
+Weap_LongRocket.doFireWeapon = Weap_RocketLauncher.doFireWeapon;
+Weap_LongRocket.getAmount    = Weap_RocketLauncher.getAmount;
+Weap_LongRocket.doAttack     = Weap_RocketLauncher_Example.doAttack;
+
+function Weap_LongRocket:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
+	-- custom_projectiles.txt: 7 = american_rocket_long, 8 = russian_rocket_long
+	-- UNIT.NATION: 1 = USA, 2 = Arabowie, 3 = Rosja
+	local Proj = 7;
+
+	if UNIT.NATION == 3 then
+		Proj = 8;
+	end;
+
+	OW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, Proj, UNIT.SIDE, 10, 4, 0);
+end;
+
+--[[
  NOWA BAZOOKA ABY RAKIETY MIAŁY KOLORY
 --]]
 
@@ -2522,6 +2544,7 @@ WeaponList[205] = Weap_TimeLapserLua;    -- spowalniacz czasu, pole wlaczone (br
 WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (bron 106, atak 2)
 WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (bron 107, atak 1)
 WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 107, atak 2)
+WeaponList[209] = Weap_LongRocket;       -- wyrzutnie dlugich rakiet: USA (bron 108) i Rosja (bron 47)
 
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;

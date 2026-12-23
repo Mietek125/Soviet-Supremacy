@@ -9,7 +9,7 @@ import sys, os, struct, shutil, numpy as np
 T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T)
 from ow_sprites import read_gmz, decode, read_p16, write_png, upscale
 M = os.path.join(T, '..', '..', 'efects', 'missiles'); WZOR = 'american_bazooka'
-RAKIETY = ['american_rocket', 'arabian_rocket', 'russian_rocket', 'arabian_bazooka', 'russian_bazooka']
+RAKIETY = ['american_rocket', 'arabian_rocket', 'russian_rocket', 'arabian_bazooka', 'russian_bazooka', 'american_rocket_big', 'american_rocket_long', 'russian_rocket_long']
 A = np.radians(np.arange(72)*5); OS = np.stack([-np.sin(A), np.cos(A)*18/(28*3**.5/2)], 1); J = OS/np.hypot(*OS.T)[:, None]   # kierunek ogona na ekranie
 def ogon(n):      # koniec rakiety w kazdej klatce: elipsa dopasowana do wszystkich 72 klatek (bez drgan o piksel)
     K = []
