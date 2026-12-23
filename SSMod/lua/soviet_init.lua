@@ -15,3 +15,4 @@ include('soviet_ranges');
 include('soviet_windows');
 include('soviet_query');
 include('soviet_campmap');
+include('soviet_sigma');
