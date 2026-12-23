@@ -33,10 +33,10 @@ SS_CAMPMAP_H = 1440;
 SS_CAMPMAP_MISSIONS = {
 	Ru = {
 		[1] = { X = 1543, Y = 609, NAME = 15611, ABOVE = true },
-		[2] = { X = 1435, Y = 740, NAME = 15612, ABOVE = true },
+		[2] = { X = 1467, Y = 618, NAME = 15612 },
 		[3] = { X = 859,  Y = 564, NAME = 15613 },
 		[4] = { X = 1262, Y = 853, NAME = 15614, ABOVE = true },
-		[5] = { X = 1222, Y = 932, NAME = 15615 },
+		[5] = { X = 1136, Y = 517, NAME = 15615 },
 	},
 };
 
