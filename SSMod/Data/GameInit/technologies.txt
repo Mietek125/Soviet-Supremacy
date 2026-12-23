@@ -686,6 +686,335 @@ GAMEINIT
       REQUIRES 1 34 
       LAB  11 
       TIME 175	  
+
+      TECHNOLOGY  107 
+      NAME "Tesla power"
+      NATIONS 0 0 1
+      REQUIRES 0 
+      LAB  9 
+      TIME 15
+
+      TECHNOLOGY  108 
+      NAME "Tesla engine"
+      NATIONS 0 0 1
+      REQUIRES 1 107 
+      LAB  9 
+      TIME 30
+
+      TECHNOLOGY  109 
+      NAME "Tesla charge 6"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  110 
+      NAME "Tesla charge 7"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  111 
+      NAME "Tesla charge 8"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  112 
+      NAME "Tesla charge 9"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  113 
+      NAME "Tesla charge 10"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  114 
+      NAME "Tesla charge 11"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  115 
+      NAME "Tesla charge 12"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  116 
+      NAME "Tesla charge 13"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  117 
+      NAME "Tesla charge 14"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  118 
+      NAME "Tesla charge 15"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  119 
+      NAME "Tesla charge 16"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  120 
+      NAME "Tesla charge 17"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  121 
+      NAME "Tesla charge 18"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  122 
+      NAME "Tesla charge 19"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  123 
+      NAME "Tesla charge 20"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  124 
+      NAME "Tesla charge 21"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  125 
+      NAME "Tesla charge 22"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  126 
+      NAME "Tesla charge 23"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  127 
+      NAME "Tesla charge 24"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  128 
+      NAME "Tesla charge 25"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  129 
+      NAME "Tesla charge 26"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  130 
+      NAME "Tesla charge 27"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  131 
+      NAME "Tesla charge 28"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  132 
+      NAME "Tesla charge 29"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  133 
+      NAME "Tesla charge 30"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  134 
+      NAME "Tesla charge 31"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  135 
+      NAME "Tesla charge 32"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  136 
+      NAME "Tesla charge 33"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  137 
+      NAME "Tesla charge 34"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  138 
+      NAME "Tesla charge 35"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  139 
+      NAME "Tesla charge 36"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  140 
+      NAME "Tesla charge 37"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  141 
+      NAME "Tesla charge 38"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  142 
+      NAME "Tesla charge 39"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  143 
+      NAME "Tesla charge 40"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  144 
+      NAME "Tesla charge 41"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  145 
+      NAME "Tesla charge 42"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  146 
+      NAME "Tesla charge 43"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  147 
+      NAME "Tesla charge 44"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  148 
+      NAME "Tesla charge 45"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  149 
+      NAME "Tesla charge 46"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  150 
+      NAME "Tesla charge 47"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  151 
+      NAME "Tesla charge 48"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  152 
+      NAME "Tesla charge 49"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
+
+      TECHNOLOGY  153 
+      NAME "Tesla charge 50"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
       TECHNOLOGY  154 
       NAME "Rocket extension level 2"
       NATIONS 0 0 0

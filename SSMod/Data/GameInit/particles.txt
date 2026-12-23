@@ -5,5 +5,15 @@ GAMEINIT
     NAME "ohen\obl2"
     NAME "ohen\plamen"
     NAME "missiles\projektil_w-r-srock"
+    NAME "tesla\beam0"
+    NAME "tesla\beam1"
+    NAME "tesla\beam2"
+    NAME "tesla\beam3"
+    NAME "tesla\beam4"
+    NAME "tesla\beam5"
+    NAME "tesla\beam6"
+    NAME "tesla\beam7"
+    NAME "tesla\beam8"
+    NAME "tesla\beam9"
   END_OF_CUSTOMPARTICLES
 END_OF_GAMEINIT

@@ -1,0 +1,473 @@
+// Sowiecka Supremacja - Wieza Tesli i silnik Tesli (prototyp, bez zmian w exe)
+//
+// Wieza Tesli = budynek 123 (buildings.txt), rodzaj b_solar_power, tylko Rosjanie.
+// Silnik Tesli = silnik 4 (vehicles.txt). Gra nie umie go ladowac ani nim jezdzic, wiec pojazd normalnie
+// wyjezdza z fabryki (animacja nie zalezy od silnika), a gdy sie zatrzyma, jest w miejscu podmieniany na taki sam
+// z silnikiem engine_solar. Wyglada tak samo, zachowuje rozkazy i zaznaczenie. Baterie prowadzi ta biblioteka.
+// Kazdy rosyjski pojazd z engine_solar jest wiec traktowany jak pojazd Tesli (tak tez tworzyc je w misji:
+// PrepareVehicle(ru_medium_tracked, engine_solar, control_manual, ru_gun, 100)).
+//
+// Wymaga bibliotek: Soviet_GlobalVars (engine_tesla), Soviet_Functions (Count, Join), Soviet_WeaponsLogic (kolejka waypointow).
+// W misji wystarczy w librarysources.txt:  ENABLED Soviet_TeslaPower
+//
+// UWAGA: podmieniony pojazd ma nowy numer. Jesli misja zapamietuje pojazd z On VehicleConstructed,
+// aktualny numer zwraca Soviet_TeslaVehicle(stary_numer).
+//
+// Moc: technologie 109-153 to ukryte stopnie mocy 6-50 (upgrades.txt 112-117, custom_upgrades.txt).
+// Moc jest wspolna dla wszystkich wiez strony (srednia ich ladunku), bo gra liczy ja z technologii strony.
+
+Export soviet_teslaTowers;     // [[wieza, ladunek], ...]             7350 = 1 energia
+Export soviet_teslaBatteries;  // [[pojazd, bateria, x, y, tick ruchu, stoi, postep porcji], ...]   700000 = 100%
+Export soviet_teslaLevel;      // moc wiez dla stron 1-8
+Export soviet_teslaSwaps;      // [[stary numer, nowy numer], ...]
+Export soviet_teslaRange;      // zasieg ladowania w heksach
+Export soviet_teslaHum;        // tick, w ktorym zagra nastepny dzwiek ladowania
+Export soviet_teslaBeams;      // [[pojazd, wieza, chmura, tick konca], ...]  wiazki rysuje lua/particles/main.lua
+
+// pozycja jednostki na liscie wpisow, 0 = brak
+Function TeslaIndex(entries, unit);
+var i;
+begin
+result := 0;
+
+for i := 1 to Count(entries) do
+    if entries[i][1] = unit then
+       begin
+       result := i;
+       exit;
+       end;
+End;
+
+// podstawowa technologia 48 / 49 / 50 -> 1 / 2 / 3
+Function TeslaBasicTech(side);
+begin
+result := 0;
+
+if GetTech(50, side) = state_researched then
+   result := 3
+else if GetTech(49, side) = state_researched then
+   result := 2
+else if GetTech(48, side) = state_researched then
+   result := 1;
+End;
+
+Function TeslaInit;
+var i, side;
+begin
+soviet_teslaTowers := [];
+soviet_teslaBatteries := [];
+soviet_teslaSwaps := [];
+soviet_teslaBeams := [];
+soviet_teslaHum := 0;
+soviet_teslaLevel := [5, 5, 5, 5, 5, 5, 5, 5];
+
+if not soviet_teslaRange then
+   soviet_teslaRange := 8;
+
+for side := 1 to 8 do
+    for i := 109 to 153 do
+        SetTech(i, side, state_disabled);
+End;
+
+// aktualny numer pojazdu po podmianie silnika
+Export Function Soviet_TeslaVehicle(vehicle);
+var i;
+begin
+result := vehicle;
+i := TeslaIndex(soviet_teslaSwaps, vehicle);
+
+if i then
+   result := soviet_teslaSwaps[i][2];
+End;
+
+// ladunek wiezy w energii (0 = to nie jest gotowa wieza)
+Export Function Soviet_TeslaCharge(tower);
+var i;
+begin
+result := 0;
+i := TeslaIndex(soviet_teslaTowers, tower);
+
+if i then
+   result := soviet_teslaTowers[i][2] div 7350;
+End;
+
+// ===== Silnik: podmiana 4 -> engine_solar =====
+Function TeslaSwapEngine(old);
+var veh, driver, side, nation, chassis, control, weapon, lives, tag, dir, x, y, i, uc, vc, orders, selected;
+begin
+result := 0;
+driver := 0;
+
+side := GetSide(old);
+nation := GetNation(old);
+chassis := GetChassis(old);
+control := GetControl(old);
+weapon := GetWeapon(old);
+lives := GetLives(old);
+tag := GetTag(old);
+dir := GetDir(old);
+x := GetX(old);
+y := GetY(old);
+orders := GetTaskList(old);
+selected := [];
+
+// zaznaczenie gracza, zeby po podmianie nie zniknelo
+if IsSelected([old]) then
+   for i in FilterAllUnits([f_side, your_side]) do
+       if i <> old and IsSelected([i]) then
+          selected := Join(selected, i);
+
+if IsSelected([old]) then
+   selected := Join(selected, old);
+
+if control = control_manual then
+   driver := IsDrivenBy(old);
+
+// ustawienia uc_* i vc_* misji zostaja takie, jakie byly
+uc := [uc_side, uc_nation];
+vc := [vc_chassis, vc_engine, vc_control, vc_weapon, vc_fuel_battery];
+
+uc_side := side;
+uc_nation := nation;
+vc_chassis := chassis;
+vc_engine := engine_solar;
+vc_control := control;
+vc_weapon := weapon;
+vc_fuel_battery := 100;
+veh := CreateVehicle;
+
+uc_side := uc[1];
+uc_nation := uc[2];
+vc_chassis := vc[1];
+vc_engine := vc[2];
+vc_control := vc[3];
+vc_weapon := vc[4];
+vc_fuel_battery := vc[5];
+
+if not veh then
+   exit;
+
+if driver then
+   RemoveUnit(driver);
+
+RemoveUnit(old);
+SetDir(veh, dir);
+
+if not PlaceUnitXY(veh, x, y, false) then
+   PlaceUnitXYR(veh, x, y, 4, false);
+
+SetLives(veh, lives);
+SetTag(veh, tag);
+
+if driver then
+   PlaceHumanInUnit(driver, veh);
+
+// rozkazy wydane podczas wyjazdu z fabryki
+if orders then
+   SetTaskList(veh, orders);
+
+if selected then
+   SelectUnits(Replace(selected, Count(selected), veh));
+
+soviet_teslaSwaps := Join(soviet_teslaSwaps, [old, veh]);
+
+// waypoint fabryki czeka na pojazd pod starym numerem
+for i := 1 to Count(soviet_wpQueue) do
+    if soviet_wpQueue[i][1] = old then
+       soviet_wpQueue := Replace(soviet_wpQueue, i, Replace(soviet_wpQueue[i], 1, veh));
+
+result := veh;
+End;
+
+Every 3 trigger FilterAllUnits([[f_engine, 4], [f_placed]]) do
+var i;
+begin
+enable;
+
+if not soviet_teslaLevel then
+   TeslaInit;
+
+for i in FilterAllUnits([[f_engine, 4], [f_placed]]) do
+    // 25 = act_factory_leave: pojazd jeszcze wyjezdza z fabryki (150 tickow)
+    if GetUnitActivity(i) <> 25 then
+       TeslaSwapEngine(i);
+End;
+
+// ===== Wieza: ladunek i moc =====
+Function TeslaUpdateTowers(dt);
+var i, k, charge, basic, limit, tmp, gains, limits, nums;
+begin
+gains := [14, 21, 30, 42];
+limits := [20, 25, 35, 50];
+tmp := [];
+nums := [0, 0, 0, 0, 0, 0, 0, 0];
+
+// ile gotowych wiez ma kazda strona: 2 wieze zbieraja energie 2 razy szybciej, 3 wieze 3 razy itd.
+for i in FilterAllUnits([[f_btype, b_solar_power], [f_nation, nation_russian]]) do
+    if BuildingStatus(i) <> bs_build and GetSide(i) > 0 then
+       nums := Replace(nums, GetSide(i), nums[GetSide(i)] + 1);
+
+for i in FilterAllUnits([[f_btype, b_solar_power], [f_nation, nation_russian]]) do
+    if BuildingStatus(i) <> bs_build and GetSide(i) > 0 then
+       begin
+       k := TeslaIndex(soviet_teslaTowers, i);
+       charge := 5 * 7350;
+
+       if k then
+          charge := soviet_teslaTowers[k][2];
+
+       basic := TeslaBasicTech(GetSide(i));
+       // 1 energia co 15 / 10 / 7 / 5 s, najwyzej 20 / 25 / 35 / 50 (tempo dla jednej wiezy)
+       charge := charge + dt * gains[basic + 1] * nums[GetSide(i)];
+       limit := 7350 * limits[basic + 1];
+
+       if charge > limit then
+          charge := limit;
+
+       tmp := Join(tmp, [i, charge]);
+       end;
+
+soviet_teslaTowers := tmp;
+End;
+
+Function TeslaUpdatePower(side);
+var i, sum, num, level, old;
+begin
+sum := 0;
+num := 0;
+
+for i in soviet_teslaTowers do
+    if GetSide(i[1]) = side then
+       begin
+       sum := sum + (i[2] div 7350);
+       num := num + 1;
+       end;
+
+level := 5;
+
+if num then
+   level := sum div num;
+
+old := soviet_teslaLevel[side];
+
+if level = old then
+   exit;
+
+if old > 5 then
+   SetTech(103 + old, side, state_disabled);
+
+if level > 5 then
+   SetTech(103 + level, side, state_researched);
+
+soviet_teslaLevel := Replace(soviet_teslaLevel, side, level);
+
+// gra przelicza zasilanie bazy dopiero przy zmianie stanu budynku
+for i in soviet_teslaTowers do
+    if GetSide(i[1]) = side then
+       SetNoActivity(i[1]);
+End;
+
+// ===== Pojazdy: bateria =====
+// Wieza oddaje energie pelnymi porcjami: 1 punkt energii = 5% baterii jednego pojazdu.
+// Kazdy ladowany pojazd zabiera wlasny punkt, a ostatnich 5 punktow wieza nie oddaje.
+
+// najblizsza wieza tej samej strony z wolnym punktem ponad 5 (pozycja na liscie, 0 = brak)
+// busy[k] = ile pojazdow juz czeka w tym przebiegu na punkt z wiezy k
+Function TeslaFindTower(vehicle, busy);
+var i, dist, best;
+begin
+result := 0;
+best := soviet_teslaRange + 1;
+
+for i := 1 to Count(soviet_teslaTowers) do
+    if GetSide(soviet_teslaTowers[i][1]) = GetSide(vehicle) and (soviet_teslaTowers[i][2] div 7350) - busy[i] > 5 then
+       begin
+       dist := GetDistUnits(vehicle, soviet_teslaTowers[i][1]);
+
+       if dist < best then
+          begin
+          best := dist;
+          result := i;
+          end;
+       end;
+End;
+
+// ===== Wiazka z wiezy na ladowany pojazd =====
+// Zwraca numer chmury czasteczek. Pierwsza chmura podaje Lua tylko pozycje wiezy i kolor
+// (liczba czasteczek = strona + 1), druga jedzie z pojazdem.
+Function TeslaAddBeam(vehicle, tower);
+var id;
+begin
+id := AddParticleCloud_XY(GetX(tower), GetY(tower), GetSide(tower) + 1, 'TESLASRC');
+DeleteParticleCloud(id, true);
+result := AddParticleCloud_Unit(vehicle, 10 + 2 * GetDistUnits(vehicle, tower), 'TESLABEAM');
+End;
+
+// charging = [[pojazd, wieza], ...]. Kazda chmura zyje najwyzej 3 s i jest zastepowana nowa,
+// bo po wczytaniu zapisu gry chmury znikaja, a numery w soviet_teslaBeams sa juz nieaktualne
+Function TeslaUpdateBeams(charging);
+var i, k, keep, tmp;
+begin
+tmp := [];
+
+for i in charging do
+    begin
+    k := TeslaIndex(soviet_teslaBeams, i[1]);
+    keep := false;
+
+    if k then
+       keep := soviet_teslaBeams[k][2] = i[2] and tick < soviet_teslaBeams[k][4];
+
+    if keep then
+       tmp := Join(tmp, soviet_teslaBeams[k])
+    else
+       tmp := Join(tmp, [i[1], i[2], TeslaAddBeam(i[1], i[2]), tick + 0$3]);
+    end;
+
+// stare chmury kasujemy dopiero po dodaniu nowych, zeby wiazka nie mrugnela
+for i in soviet_teslaBeams do
+    begin
+    k := TeslaIndex(tmp, i[1]);
+    keep := false;
+
+    if k then
+       keep := tmp[k][3] = i[3];
+
+    if not keep then
+       DeleteParticleCloud(i[3], true);
+    end;
+
+soviet_teslaBeams := tmp;
+End;
+
+// Dzwiek ladowania slyszalny na mapie przy wiezy. Nagranie ma 2.5 s i gra co ok. 2 s (z zakladka),
+// a nie w petli, bo petli nie daloby sie zatrzymac po wczytaniu zapisu gry
+Function TeslaUpdateHum(charging);
+var i, towers;
+begin
+if not charging then
+   begin
+   soviet_teslaHum := 0;
+   exit;
+   end;
+
+if tick < soviet_teslaHum then
+   exit;
+
+soviet_teslaHum := tick + 0$2;
+towers := [];
+
+for i in charging do
+    if not i[2] in towers then
+       begin
+       towers := Join(towers, i[2]);
+
+       // wiez niewidocznych dla gracza nie slychac
+       if GetSide(i[2]) = your_side or See(your_side, i[2]) then
+          PlaySoundXY(GetX(i[2]), GetY(i[2]), 'Effects\Buildings\Work\teslacharge' & rand(1, 3));
+       end;
+End;
+
+Function TeslaUpdateVehicles(dt);
+var i, k, battery, x, y, moved, stopped, progress, percent, tmp, charging, busy;
+begin
+tmp := [];
+charging := [];
+busy := [];
+
+for i := 1 to Count(soviet_teslaTowers) do
+    busy := Join(busy, 0);
+
+for i in FilterAllUnits([[f_engine, engine_solar], [f_nation, nation_russian], [f_placed]]) do
+    begin
+    k := TeslaIndex(soviet_teslaBatteries, i);
+    x := GetX(i);
+    y := GetY(i);
+
+    if k then
+       begin
+       battery := soviet_teslaBatteries[k][2];
+       moved := soviet_teslaBatteries[k][5];
+       stopped := soviet_teslaBatteries[k][6];
+       progress := soviet_teslaBatteries[k][7];
+
+       if x <> soviet_teslaBatteries[k][3] or y <> soviet_teslaBatteries[k][4] then
+          moved := tick;
+       end
+    else
+       begin
+       battery := GetFuel(i) * 7000;
+       moved := 0;
+       stopped := false;
+       progress := 0;
+       end;
+
+    // postoj 1% na 10 s, jazda 1.75% na 10 s (polowa zuzycia silnika spalinowego)
+    if moved and tick - moved < 0$2 then
+       battery := battery - 35 * dt
+    else
+       battery := battery - 20 * dt;
+
+    if battery < 0 then
+       battery := 0;
+
+    // ladowanie: porcja zaczyna sie ponizej 95%, zeby cale 5% zmiescilo sie w baterii
+    k := 0;
+
+    if battery <= 665000 then
+       k := TeslaFindTower(i, busy);
+
+    if k then
+       begin
+       charging := Join(charging, [i, soviet_teslaTowers[k][1]]);
+
+       // im wiecej energii ma wieza, tym szybciej (przy 20 energii porcja trwa 5 s)
+       progress := progress + dt * 10 * (soviet_teslaTowers[k][2] div 7350);
+
+       if progress >= 35000 then
+          begin
+          progress := 0;
+          battery := battery + 35000;
+          soviet_teslaTowers := Replace(soviet_teslaTowers, k, [soviet_teslaTowers[k][1], soviet_teslaTowers[k][2] - 7350]);
+          end
+       else
+          busy := Replace(busy, k, busy[k] + 1);
+       end
+    else
+       progress := 0;
+
+    percent := battery div 7000;
+
+    // rozladowany pojazd staje i rusza dopiero powyzej 10%
+    if percent < 3 then
+       stopped := true
+    else if percent > 10 then
+       stopped := false;
+
+    if stopped then
+       SetFuel(i, 0)
+    else
+       SetFuel(i, percent);
+
+    tmp := Join(tmp, [i, battery, x, y, moved, stopped, progress]);
+    end;
+
+soviet_teslaBatteries := tmp;
+TeslaUpdateBeams(charging);
+TeslaUpdateHum(charging);
+End;
+
+Every 18 do
+var side;
+begin
+enable;
+
+if not soviet_teslaLevel then
+   TeslaInit;
+
+TeslaUpdateTowers(18);
+TeslaUpdateVehicles(18);
+
+for side := 1 to 8 do
+    TeslaUpdatePower(side);
+End;

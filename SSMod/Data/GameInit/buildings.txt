@@ -1782,5 +1782,23 @@ GAMEINIT
       IDENT wall
       TECHNOLOGY 32
       SINGLEDIRECTION 1
+    BUILDING  123 
+      NAME "E(Ru. Tesla power)C(Ru. Tesla power)"
+      NATION 3
+      KIND 27
+      OIL 0
+      SIBERIUM 0
+      CANS 45
+      TIME 130
+      POWER -5
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 0
+      SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      IDENT r-teslapower
+      TECHNOLOGY 107
    END_OF_BUILDINGS
 END_OF_GAMEINIT

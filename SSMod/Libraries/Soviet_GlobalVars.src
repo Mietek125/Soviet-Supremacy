@@ -3,8 +3,8 @@ ru_static_crane, ru_minesweeper, us_calliope_rocketry, us_long_rocket, us_siberi
 Export ar_heavy_hovercraft, ru_minesweeper_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
 tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
-tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun;
-Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility;
+tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine;
+Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility, b_TeslaTower;
 Export class_sapper, class_officer, class_spy;
 
 Export Function InitGlobalVariables;
@@ -61,6 +61,8 @@ tech_RussianRadar             := 94;
 tech_Minesweeper              := 100;
 tech_SiberiteOreProcessing    := 105;
 tech_DevastatorGun            := 106;
+tech_TeslaPower               := 107;
+tech_TeslaEngine              := 108;
 //us technologies
 tech_Artillery                := 80;
 tech_CalliopeRocketry         := 92;
@@ -77,6 +79,7 @@ b_Hovercraft_Ext              := 45;
 b_RemoteTurret                := 46;
 //ru
 b_MiningFacility              := 47;
+b_TeslaTower                  := 27; // building 123, shares kind with b_solar_power (Russian only)
 //am
 b_AdvancedTech_Ext            := 44;
 

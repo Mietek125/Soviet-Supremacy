@@ -304,6 +304,13 @@ age := tick - entry[5];
 if not IsOk(vehicle) or age > 0$30 then
    exit;
 
+// silnik Tesli: czekamy, az Soviet_TeslaPower podmieni pojazd (dostanie nowy numer)
+if GetEngine(vehicle) = 4 then
+   begin
+   result := false;
+   exit;
+   end;
+
 if GetControl(vehicle) = control_manual then
    begin
    driver := IsDrivenBy(vehicle);

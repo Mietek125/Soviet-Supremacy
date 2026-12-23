@@ -507,6 +507,18 @@ GAMEINIT
         WEIGHT 2  4
         PRODUCED_IN 21
         TECHNOLOGY 22
+      ENGINE_TYPE  4 
+        NAME "E(Tesla)C(Tesla)"
+        SYMBOL tesla
+        OIL 0
+        SIBERIUM 0
+        CANS 10
+        TIME 20
+        SOUND_NAME Solar
+        SOUND_TYPE 1
+        WEIGHT 2  3
+        PRODUCED_IN 2
+        TECHNOLOGY 108
     END_OF_ENGINES
 
     CONTROLS

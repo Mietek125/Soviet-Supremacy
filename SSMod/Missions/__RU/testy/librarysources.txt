@@ -2,6 +2,7 @@ SOURCE_CODES
   ENABLED Soviet_GlobalVars
   ENABLED Soviet_Functions
   ENABLED Soviet_WeaponsLogic
+  ENABLED Soviet_TeslaPower
   ENABLED Soviet_ClassLogic
   ENABLED Soviet_OfficerSystem
 END_OF_SOURCE_CODES

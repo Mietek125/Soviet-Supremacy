@@ -25,6 +25,8 @@ IT_LR_PowOpt = 103;
 IT_LR_OilOre = 104;
 IT_LR_SibOre = 105;
 IT_LR_Devastator = 106;
+IT_LR_TeslaPow = 107;
+IT_LR_TeslaEng = 108;
 
 -- buttons.txt
 SOS_TECH = {
@@ -135,6 +137,14 @@ SOS_TECH = {
     {
         TECH = IT_LR_Devastator,
         BUTTON = 202
+    },
+    {
+        TECH = IT_LR_TeslaPow,
+        BUTTON = 213
+    },
+    {
+        TECH = IT_LR_TeslaEng,
+        BUTTON = 214
     }				
 }
 
