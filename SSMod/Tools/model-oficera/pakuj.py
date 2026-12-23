@@ -4,8 +4,8 @@ import sys, os; HE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert
 from ow_sprites import *
 AX, AY = 104, 88
 def srgb(x): x = np.clip(x, 0, 1); return np.where(x <= .0031308, x*12.92, 1.055*x**(1/2.4)-.055)*255
-def finish(rgb, kl, sharp=.5, sat=1.25):
-    C = srgb(rgb).astype(np.float32); m = (kl == 0); s = np.zeros_like(C); n = np.zeros(m.shape+(1,), np.float32)
+def finish(rgb, kl, sharp=.32, sat=1.15):
+    C = (rgb*255*1.25).astype(np.float32); m = (kl == 0); s = np.zeros_like(C); n = np.zeros(m.shape+(1,), np.float32)
     for dy in (-1, 0, 1):
         for dx in (-1, 0, 1): mm = np.roll(m, (dy, dx), (0, 1))[..., None]; s += np.roll(C, (dy, dx), (0, 1))*mm; n += mm
     D = np.where(m[..., None], C+sharp*(C-s/np.maximum(n, 1)), C); g = D.mean(-1, keepdims=True); return np.clip(g+(D-g)*sat, 0, 255)
@@ -51,18 +51,32 @@ def rd(path, kind):
     d = open(path, 'rb').read(); assert d[6:7] == kind; N = struct.unpack_from('<H', d, 7)[0]; p = 9; F = []
     for _ in range(N): L = struct.unpack_from('<H', d, p)[0]; pt = struct.unpack_from('<%dh' % (L//2), d, p+2); w, h, s = struct.unpack_from('<HHI', d, p+2+L); F.append((pt, w, h, d[p+10+L:p+10+L+s])); p += 10+L+s
     assert p == len(d); return F
+def kwant(ref):       # kwantyle jasnosci oryginalu: indeksy ramp strony i skory, jasnosc ubrania
+    F = rd(HE+'/../../People/%s.gmz' % ref, b'Z'); p = read_p16(HE+'/../../People/%s.p16' % ref, {0: SIDE, 1: SKIN}).astype(float); I = np.concatenate([(lambda i: i[i > 0])(decode(f)[0]) for f in F]); fal = ref.endswith('fal'); g = I[I > (168 if fal else 48)]
+    Q = np.linspace(1, 99, 25); return {0: np.percentile(p[g].mean(1), Q), 1: np.percentile(I[I < 25], Q), 2: np.percentile(I[(I > 24) & (I < 49)]-24, Q), 3: np.percentile(I[(I > 24*WL) & (I < 25+24*WL)]-24*WL, Q) if fal else np.linspace(3, 20, 25)}
+def krzywe(fr, ref):       # krzywa: jasnosc renderu -> jasnosc oryginalu
+    q = kwant(ref); Q = np.linspace(1, 99, 25); o = {}
+    for k in range(4): v = np.concatenate([(c[l == k].mean(1) if k == 0 else c[l == k].max(1)) for c, l, *_ in fr]); o[k] = (np.maximum.accumulate(np.percentile(v, Q)+np.arange(25)*1e-3).tolist() if len(v) else [0, 1], np.asarray(q[k]).tolist() if len(v) else [0, 1])
+    return o
 def main(T, OUT, name=OFI):
     os.makedirs(OUT, exist_ok=True); K = [np.load(T+'/k%d.npz' % d) for d in range(6)]; K = [{k: z[k] for k in z.files} for z in K]
+    for z in K: s = z['cien']; z['cien'] = s | np.roll(s, 1, 1) | np.roll(s, -1, 1) | np.roll(s, 1, 2) | np.roll(s, -1, 2)      # cien w oryginale wystaje o piksel wokol stop
     for nm, rg, first, ref in ((name, range(86), 49, SOL), (name+'-fal', range(86, 98), 169, SOL+'-fal')):
         fr = [(finish(K[d]['rgb'][i], K[d]['kl'][i]), K[d]['kl'][i], K[d]['gl'][i], K[d]['cien'][i], K[d]['glowa'][i], K[d]['wylot'][i]) for d in range(6) for i in rg]
+        kp = HE+'/krzywa_%s%s.json' % (name, '-fal' if first > 97 else ''); import json
+        if name.endswith('ofi'): KRZ = krzywe(fr, ref); json.dump(KRZ, open(kp, 'w'))
+        else: KRZ = {int(a): b for a, b in json.load(open(kp)).items()}      # saper dostaje te sama krzywa co zolnierz
+        for c, k, *_ in fr:
+            y = c[k == 0]; m0 = np.maximum(y.mean(1), 1); c[k == 0] = np.clip(y*(np.interp(m0, *KRZ[0])/m0)[:, None], 0, 255)
         px = np.concatenate([c[k == 0] for c, k, *_ in fr]); ce = kmeans(px, 256-first); raw = np.frombuffer(open(HE+'/../../People/%s.p16' % ref, 'rb').read(), '<u2').copy().astype(int); v = to565(ce); raw[first:first+len(v)] = v
         pal = np.stack([(raw >> 11)*8, ((raw >> 5) & 63)*4, (raw & 31)*8], 1).astype(np.float32)
         # rampy: srednia jasnosc jak w oryginale (indeks ok. 13 z 24)
         st = {k: np.concatenate([c[q == k].max(1) for c, q, *_ in fr]) for k in (1, 2, 3)}; sc = {k: 14.5/max(1, s.mean()) if len(s) else 0 for k, s in st.items()}; rs = {1: 1, 2: 25, 3: 1+24*WL}
-        gz = bytearray(b'\xffG.Z\0\0Z'+struct.pack('<H', len(fr))); gs = bytearray(b'\xffGMS\0\0S'+struct.pack('<H', len(fr))); keep = []
+        gz = bytearray(b'\xffG.Z\0\0Z'+struct.pack('<H', len(fr))); gs = bytearray(b'\xffGMS\0\0S'+struct.pack('<H', len(fr))); keep = []; OR = rd(HE+'/../../People/%s.gmz' % ref, b'Z')
         for num, (c, k, g, s, h, m) in enumerate(fr):
             ix = np.zeros(k.shape, np.uint8); q = k == 0; ix[q] = first+near(c[q], pal[first:first+len(v)])
-            for j in (1, 2, 3): q = k == j; ix[q] = rs[j]+np.clip(np.rint(c[q].max(1)*sc[j]), 1, 23)
+            for j in (1, 2, 3): q = k == j; ix[q] = rs[j]-1+np.clip(np.rint(np.interp(c[q].max(1), *KRZ[j])), 1, 24).astype(int)
+            if first < 97 and name[4:] in ('sol', 'sap'): h, m = OR[num][0][2:5], OR[num][0][5:8]      # punkt glowy i wylotu wprost z oryginalu: pozy sa do niego dopasowane
             if first < 97: h = head_up(ix, g, h, num//86, num % 86)
             y0, y1, x0, x1 = crop(ix > 0); assert y0 > 0 and x0 > 0 and y1 < ix.shape[0] and x1 < ix.shape[1], 'klatka ucieta'
             pt = (x0-AX, y0-AY)+(() if first > 97 else tuple(int(round(float(t))) for t in (*h, *m))+(0, 0, 0)); b = enc_z(ix[y0:y1, x0:x1], g[y0:y1, x0:x1])

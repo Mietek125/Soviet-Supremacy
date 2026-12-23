@@ -3,7 +3,7 @@ Dla kazdej klatki: kolor, dane (glebia + rodzaj piksela) i cien; od razu zmniejs
 import bpy, sys, os, math, numpy as np
 from mathutils import Vector as V
 a = sys.argv[sys.argv.index('--')+1:]; OUT = a[0]; os.makedirs(OUT, exist_ok=True); SC = bpy.context.scene; AO = bpy.data.objects['Oficer_Szkielet']; TMP = os.path.join(OUT, 'tmp_%s.png' % a[1].replace(',', '_'))
-PX = 39.3; ELEV = math.asin(18/(28*math.sqrt(3)/2)); SHX, SHY = .55, .40     # cien zmierzony na r-m-sol-fal.gms
+PX = 39.3; ELEV = math.asin(18/(28*math.sqrt(3)/2)); SHX, SHY = .35, .45     # cien dopasowany do oryginalnych .gms (cien_dopasuj.py)
 W, H, AX, AY, K = 208, 144, 104, 88, 5
 r = SC.render; r.engine = 'BLENDER_EEVEE'; r.film_transparent = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.compression = 0; r.filepath = TMP
 def sun(d, e, sh=True):
@@ -17,7 +17,7 @@ def act(n, f):
 def shot():
     bpy.ops.render.render(write_still=True); im = bpy.data.images.load(TMP, check_existing=False); im.alpha_mode = 'CHANNEL_PACKED'; n = np.empty(im.size[0]*im.size[1]*4, np.float32); im.pixels.foreach_get(n); s = im.size[1], im.size[0]; bpy.data.images.remove(im); return n.reshape(*s, 4)[::-1]
 if len(a) > 2 and a[2] == 'pozy':        # duze podglady wybranych klatek
-    bg.inputs[1].default_value = .6; sun((.5, .8, -.8), 3); sun((-.8, .5, -.3), 1, False); sun((.2, -1, -.4), 1.2, False); r.resolution_x, r.resolution_y = 380, 330; SC.view_settings.view_transform = 'Standard'; SC.eevee.taa_render_samples = 16; res = []
+    bg.inputs[1].default_value = .6; sun((.5, .8, -.8), 3); sun((-.8, .5, -.3), 1, False); sun((.2, -1, -.4), 1.2, False); r.resolution_x, r.resolution_y = 380, 330; SC.view_settings.view_transform = 'Raw'; SC.eevee.taa_render_samples = 16; res = []
     for it in a[4:]:
         n, f = ('Upadek_12', int(it[1:])+1) if it[0] == 'u' else ('Gra_86', int(it)+1); act(n, f); row = []; low = n[0] == 'U' or 50 < f < 76
         for az, el in ((-90, 6), (50, 22)):
@@ -25,7 +25,17 @@ if len(a) > 2 and a[2] == 'pozy':        # duze podglady wybranych klatek
         res.append(np.vstack(row))
     np.savez_compressed(os.path.join(OUT, 'pozy_%s.npz' % a[3]), a=np.stack(res)); sys.exit()
 r.resolution_x, r.resolution_y = W*K, H*K; t = math.pi/2-ELEV; cam.rotation_euler = (t, 0, 0); cam.location = (0, -20*math.sin(t), 20*math.cos(t)); cd.ortho_scale = W/PX; cd.shift_x = (W/2-AX)/W; cd.shift_y = (AY-H/2)/W
-G = .42; bg.inputs[1].default_value = .3*G; sun((.38, -.12, -.92), 3.6*G); sun((.25, .75, -.6), 1.6*G, False)
+# swiatlo zmierzone na oryginale (swiatlo.py): jedno, z przodu z lewej (azymut -50, wysokosc 45), jasnosc = OT + KL*max(0, n.L) liczona wprost w kolorach ekranu
+OT, KL, AZ, WY = .30, .42, -50, 45; bg.inputs[0].default_value = (1, 1, 1, 1); bg.inputs[1].default_value = OT; _a, _e = math.radians(AZ), math.radians(WY); sun((-math.cos(_e)*math.sin(_a), math.cos(_e)*math.cos(_a), -math.sin(_e)), KL*math.pi)
+for m in bpy.data.materials:
+    if not m.node_tree: continue
+    nt = m.node_tree; o = next((q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL'), None); p = next((q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'), None)
+    if not (o and p): continue
+    df, tr, gm, mu, em = [nt.nodes.new('ShaderNode'+q) for q in ('BsdfDiffuse', 'ShaderToRGB', 'Gamma', 'VectorMath', 'Emission')]; df.inputs[0].default_value = (1, 1, 1, 1); bc, no = p.inputs['Base Color'], p.inputs['Normal']; gm.inputs[1].default_value = 1/2.2; mu.operation = 'MULTIPLY'
+    if bc.links: nt.links.new(bc.links[0].from_socket, gm.inputs[0])
+    else: gm.inputs[0].default_value = bc.default_value
+    if no.links: nt.links.new(no.links[0].from_socket, df.inputs['Normal'])
+    nt.links.new(df.outputs[0], tr.inputs[0]); nt.links.new(tr.outputs[0], mu.inputs[0]); nt.links.new(gm.outputs[0], mu.inputs[1]); nt.links.new(mu.outputs[0], em.inputs[0]); em.inputs[1].default_value = 1.35 if p.inputs['Metallic'].default_value > .3 else 1.; nt.links.new(em.outputs[0], o.inputs['Surface'])
 def scr(p): return p.x*PX, -(p.y*math.sin(ELEV)+p.z*math.cos(ELEV))*PX, p.z*PX*.5585
 FR = [('Gra_86', f) for f in range(1, 87)]+[('Upadek_12', f) for f in range(1, 13)]
 if os.environ.get('OF_KL'): FR = [FR[int(k)] for k in os.environ['OF_KL'].split(',')]      # proba na wybranych klatkach
@@ -34,7 +44,7 @@ obr = lambda n, f: math.radians(SC['upadek_obrot'][f-1]) if n == 'Upadek_12' and
 ng = bpy.data.node_groups['Ziemia'].nodes; blk = lambda q: q.reshape(H, K, W, K, -1).swapaxes(1, 2).reshape(H, W, K*K, -1)
 def lin(x): return np.where(x <= .04045, x/12.92, ((x+.055)/1.055)**2.4)
 kier = [int(x) for x in a[1].split(',')]; R = {}; ang = lambda d: math.radians([60, 0, -60, -120, 180, 120][d]+90)
-SC.view_settings.view_transform = 'Standard'; SC.eevee.taa_render_samples = 1; r.filter_size = .01   # nadprobkowanie 5x5 zalatwia wygladzanie
+SC.view_settings.view_transform = 'Raw'; SC.eevee.taa_render_samples = 1; r.filter_size = .01   # nadprobkowanie 5x5 zalatwia wygladzanie
 MZ = bpy.data.objects.get('pistolet_lufa')
 for d in kier:
     AO.rotation_euler.z = ang(d)
@@ -49,6 +59,10 @@ for m in bpy.data.materials:      # przebieg danych: R = wysokosc/2.5 m, G = rod
     nt.links.new(g.outputs['Position'], s.inputs[0]); nt.links.new(s.outputs['Z'], u.inputs[0]); nt.links.new(u.outputs[0], x.inputs[0]); x.inputs[1].default_value = {'ow_side': .25, 'ow_skin': .5, 'ow_hair': .75}.get(m.name, 0.); nt.links.new(x.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs['Surface'])
 SC.view_settings.view_transform = 'Raw'
 for sh in (0, 1):
+    if sh:      # oryginalny cien zawsze ma glowe, choc sama postac jej nie ma
+        for o in bpy.data.objects:
+            if o.name.startswith('glowa_'):
+                for at in ('hide_render', 'hide_viewport'): o.driver_remove(at); setattr(o, at, False)
     ng['S'].outputs[0].default_value = float(sh)
     for d in kier:
         for i, (n, f) in enumerate(FR):
@@ -56,8 +70,8 @@ for sh in (0, 1):
 for d in kier:
     o = {k: [] for k in ('rgb', 'kl', 'gl', 'cien', 'glowa', 'wylot')}
     for i in range(len(FR)):
-        c, h, m, dt, s = R[d, i]; al = c[..., 3] > .5; op = al.mean(2) > .5; kd = np.rint(dt[..., 1]*4).astype(int); cn = np.stack([((kd == k) & al).sum(2) for k in range(4)], -1)
+        c, h, m, dt, s = R[d, i]; al = c[..., 3] > .5; op = al.mean(2) > .30; kd = np.rint(dt[..., 1]*4).astype(int); cn = np.stack([((kd == k) & al).sum(2) for k in range(4)], -1)
         cl = np.where(cn[..., 1] >= PROG*K*K, 1, cn.argmax(-1)); ms = (kd == cl[..., None]) & al; nn = np.maximum(ms.sum(2), 1)
-        o['rgb'].append(((lin(c[..., :3])*ms[..., None]).sum(2)/nn[..., None]).astype(np.float32)); o['kl'].append(np.where(op, cl, -1).astype(np.int8)); o['gl'].append(np.where(op, np.clip(np.rint((dt[..., 0]*ms).sum(2)/nn*2.5*PX*.5585), 0, 255), 0).astype(np.uint8)); o['cien'].append(s); o['glowa'].append(h); o['wylot'].append(m)
+        o['rgb'].append(((c[..., :3]*ms[..., None]).sum(2)/nn[..., None]).astype(np.float32)); o['kl'].append(np.where(op, cl, -1).astype(np.int8)); o['gl'].append(np.where(op, np.clip(np.rint((dt[..., 0]*ms).sum(2)/nn*2.5*PX*.5585), 0, 255), 0).astype(np.uint8)); o['cien'].append(s); o['glowa'].append(h); o['wylot'].append(m)
     np.savez_compressed(os.path.join(OUT, 'k%d.npz' % d), **{k: np.array(x) for k, x in o.items()})
 os.remove(TMP)

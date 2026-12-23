@@ -45,8 +45,8 @@ GAMEINIT
         CLASS_TYPE 1 
         ARMOR_BONUS 2 5
         SYMBOLS
-          u-m-sol
-          u-f-sol
+          u-m-bez
+          u-f-bez
           a-m-sol
           a-f-sol
           r-m-sol
@@ -503,12 +503,12 @@ GAMEINIT
         SIGHT_BONUS 1 1
         SPEED_BONUS 9 -1			
         SYMBOLS
-          u-m-sol
-          u-f-sol
-          a-m-sol
-          a-f-sol
-          r-m-sol
-          r-f-sol
+          u-m-sap
+          u-f-sap
+          a-m-sap
+          a-f-sap
+          r-m-sap
+          r-f-sap
         FALL_DIRECTIONS
            0 
            5 
