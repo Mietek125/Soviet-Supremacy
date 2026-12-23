@@ -439,6 +439,7 @@ for o in OBJ: o.modifiers.new('Ziemia', 'NODES').node_group = ng
 HA = bpy.data.objects.new('HEAD_ANCHOR', None); COL.objects.link(HA); HA.empty_display_size = .05; HA.parent = AO; HA.parent_type = 'BONE'; HA.parent_bone = 'Neck'
 bpy.context.view_layer.update(); HA.matrix_world = Matrix.Translation((0, .0, 1.50))
 
+if os.environ.get('OF_PLEC') == 'K': exec(compile(open(os.path.join(HERE, 'kobieta.py'), encoding='utf8').read(), 'kobieta.py', 'exec'))
 if os.environ.get('OF_GLADKI') != '1': exec(compile(open(os.path.join(HERE, 'faldy.py'), encoding='utf8').read(), 'faldy.py', 'exec'))      # pomiety material; OF_GLADKI=1 = wersja gladka
 exec(compile(open(os.path.join(HERE, 'animacje.py'), encoding='utf8').read(), 'animacje.py', 'exec'))
 AO['opis'] = 'Oficer SSMod. Akcje: Gra_86 (klatki 1-86 = klatki gry 0-85), Upadek_12, Chod_16. ow_side = kolor strony, ow_skin = skora.'

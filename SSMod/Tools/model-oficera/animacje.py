@@ -146,6 +146,8 @@ def fall(n):
         splay('L', (.10, .10, .12, .22, .30)[k], 0, hy); splay('R', (.30, .28, .26, .16, .08)[k], 0, hy); PB['Spine'].rotation_euler.x = radians((-8, -3, 0, 2, 3)[k]); PB['Chest'].rotation_euler.x = radians((-10, -5, -1, 0, 0)[k]); PB['Neck'].rotation_euler = (radians((-8, -2, 4, 5, 6)[k]), radians((10, 20, 30, 40, 48)[k]), 0)
         y = (-1.30, -1.28, -1.24, -1.12, -1.02)[k]; limb('UpperArm.L', 'LowerArm.L', V((.36, y, .06)), (1, .2, .1)); hand('L', (.3, -.9, 0), (-.9, -.3, .2)); limb('UpperArm.R', 'LowerArm.R', V((-.38, -1.02+.05*k, .06)), (-1, .1, .1)); hand('R', (-.4, -.8, 0), (.8, -.4, .2)); pist(-.42, -.66, 40)
     P(glowa=1)
+if 'upadek_obrot' in SC:       # oficerka pada na plecy
+    import os; exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() and str(__file__).endswith('animacje.py') else HERE, 'upadek_kobieta.py'), encoding='utf8').read(), 'upadek_kobieta.py', 'exec'))
 for n in range(12): fall(n); key(n+1)
 # ============ sam chod do ogladania w petli ============
 act('Chod_16')

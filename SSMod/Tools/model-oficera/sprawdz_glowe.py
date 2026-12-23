@@ -1,8 +1,8 @@
 """python -B sprawdz_glowe.py <katalog wyjsciowy png>: jak glowa siedzi na szyi, oficer obok oryginalu, wszystkie klatki i kierunki"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pakuj import *
-PE = HE+'/../../People/'; HD = read_gmz(PE+'m-1head.gmz'); hp = read_p16(PE+'m-1head.p16', {0: (96, 48, 48), 1: SKIN, 2: HAIR, 3: SKIN, 4: SKIN, 5: SKIN, 6: SKIN})
-SETS = [('oryginal', rd(PE+'r-m-sol.gmz', b'Z'), read_p16(PE+'r-m-sol.p16', {0: SIDE, 1: SKIN})), ('oficer', rd(HE+'/do-gry/r-m-ofi.gmz', b'Z'), read_p16(HE+'/do-gry/r-m-ofi.p16', {0: SIDE, 1: SKIN}))]
+PE = HE+'/../../People/'; HD = read_gmz(PE+GL+'.gmz'); hp = read_p16(PE+GL+'.p16', {0: (96, 48, 48), 1: SKIN, 2: HAIR, 3: SKIN, 4: SKIN, 5: SKIN, 6: SKIN})
+SETS = [('oryginal', rd(PE+SOL+'.gmz', b'Z'), read_p16(PE+SOL+'.p16', {0: SIDE, 1: SKIN})), ('oficer', rd(HE+DG+'/'+OFI+'.gmz', b'Z'), read_p16(HE+DG+'/'+OFI+'.p16', {0: SIDE, 1: SKIN}))]
 N = 120
 def lay(f, k):
     pt = f[0]; b, bd = decode(f); B = np.zeros((N, N), int); Z = np.full((N, N), -999); y, x = np.nonzero(b); y2, x2 = y+pt[1]-pt[3]+60, x+pt[0]-pt[2]+60; q = (y2 >= 0) & (y2 < N) & (x2 >= 0) & (x2 < N); B[y2[q], x2[q]] = b[y[q], x[q]]; Z[y2[q], x2[q]] = bd[y[q], x[q]]

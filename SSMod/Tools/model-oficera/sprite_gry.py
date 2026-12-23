@@ -29,6 +29,8 @@ G = .42; bg.inputs[1].default_value = .3*G; sun((.38, -.12, -.92), 3.6*G); sun((
 def scr(p): return p.x*PX, -(p.y*math.sin(ELEV)+p.z*math.cos(ELEV))*PX, p.z*PX*.5585
 FR = [('Gra_86', f) for f in range(1, 87)]+[('Upadek_12', f) for f in range(1, 13)]
 if os.environ.get('OF_KL'): FR = [FR[int(k)] for k in os.environ['OF_KL'].split(',')]      # proba na wybranych klatkach
+PROG = .30 if 'upadek_obrot' in SC else .38      # jaka czesc piksela wystarcza na kolor strony; oficerka ma wezsze pagony
+obr = lambda n, f: math.radians(SC['upadek_obrot'][f-1]) if n == 'Upadek_12' and 'upadek_obrot' in SC else 0.      # obrot ciala w czasie upadku
 ng = bpy.data.node_groups['Ziemia'].nodes; blk = lambda q: q.reshape(H, K, W, K, -1).swapaxes(1, 2).reshape(H, W, K*K, -1)
 def lin(x): return np.where(x <= .04045, x/12.92, ((x+.055)/1.055)**2.4)
 kier = [int(x) for x in a[1].split(',')]; R = {}; ang = lambda d: math.radians([60, 0, -60, -120, 180, 120][d]+90)
@@ -37,7 +39,7 @@ MZ = bpy.data.objects.get('pistolet_lufa')
 for d in kier:
     AO.rotation_euler.z = ang(d)
     for i, (n, f) in enumerate(FR):
-        act(n, f); c = shot(); R[d, i] = [blk(c)]; M = AO.matrix_world; h = scr(bpy.data.objects['HEAD_ANCHOR'].matrix_world.translation)
+        AO.rotation_euler.z = ang(d)+obr(n, f); act(n, f); c = shot(); R[d, i] = [blk(c)]; M = AO.matrix_world; h = scr(bpy.data.objects['HEAD_ANCHOR'].matrix_world.translation)
         b = AO.pose.bones['Bron']; loc = b.bone.matrix_local.inverted()@MZ.data.vertices[-1].co; m = scr(M@(b.matrix@loc)) if AO['bron'] > .5 else (0, 0, 0); R[d, i] += [h, m]
 for m in bpy.data.materials:      # przebieg danych: R = wysokosc/2.5 m, G = rodzaj (strona, skora, wlosy)
     if not m.node_tree: continue
@@ -49,13 +51,13 @@ SC.view_settings.view_transform = 'Raw'
 for sh in (0, 1):
     ng['S'].outputs[0].default_value = float(sh)
     for d in kier:
-        AO.rotation_euler.z = ang(d); v = V((SHX, SHY, 0)); q = AO.rotation_euler.to_matrix().transposed()@v; ng['AX'].outputs[0].default_value, ng['AY'].outputs[0].default_value = q.x, q.y
-        for i, (n, f) in enumerate(FR): act(n, f); c = blk(shot()); R[d, i].append(c[..., 3].mean(2) > .5 if sh else c)
+        for i, (n, f) in enumerate(FR):
+            AO.rotation_euler.z = ang(d)+obr(n, f); v = V((SHX, SHY, 0)); q = AO.rotation_euler.to_matrix().transposed()@v; ng['AX'].outputs[0].default_value, ng['AY'].outputs[0].default_value = q.x, q.y; act(n, f); c = blk(shot()); R[d, i].append(c[..., 3].mean(2) > .5 if sh else c)
 for d in kier:
     o = {k: [] for k in ('rgb', 'kl', 'gl', 'cien', 'glowa', 'wylot')}
     for i in range(len(FR)):
         c, h, m, dt, s = R[d, i]; al = c[..., 3] > .5; op = al.mean(2) > .5; kd = np.rint(dt[..., 1]*4).astype(int); cn = np.stack([((kd == k) & al).sum(2) for k in range(4)], -1)
-        cl = np.where(cn[..., 1] >= .38*K*K, 1, cn.argmax(-1)); ms = (kd == cl[..., None]) & al; nn = np.maximum(ms.sum(2), 1)
+        cl = np.where(cn[..., 1] >= PROG*K*K, 1, cn.argmax(-1)); ms = (kd == cl[..., None]) & al; nn = np.maximum(ms.sum(2), 1)
         o['rgb'].append(((lin(c[..., :3])*ms[..., None]).sum(2)/nn[..., None]).astype(np.float32)); o['kl'].append(np.where(op, cl, -1).astype(np.int8)); o['gl'].append(np.where(op, np.clip(np.rint((dt[..., 0]*ms).sum(2)/nn*2.5*PX*.5585), 0, 255), 0).astype(np.uint8)); o['cien'].append(s); o['glowa'].append(h); o['wylot'].append(m)
     np.savez_compressed(os.path.join(OUT, 'k%d.npz' % d), **{k: np.array(x) for k, x in o.items()})
 os.remove(TMP)

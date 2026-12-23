@@ -22,7 +22,7 @@ HEADS = None
 def head_up(ix, g, h, d, i):       # glebia glowy: w przysiadzie, kleku i lezeniu podniesiona tak, by kolnierz nie zaslanial glowy (w oryginale nigdy nie zaslania)
     global HEADS
     if not 50 <= i < 81: return h
-    if HEADS is None: HEADS = read_gmz(HE+'/../../People/m-1head.gmz')
+    if HEADS is None: HEADS = read_gmz(HE+'/../../People/'+GL+'.gmz')
     f = HEADS[head_frame(d, i)]; hi, hd = decode(f); y, x = np.nonzero(hi); Y, X = y+AY+int(round(float(h[1])))+f[0][1], x+AX+int(round(float(h[0])))+f[0][0]; q = ix[Y, X] > 0
     n = int((g[Y, X][q].astype(int)-hd[y, x][q].astype(int)).max()) if q.any() else -999; return (h[0], h[1], max(int(round(float(h[2]))), n))
 def crop(m): y, x = np.nonzero(m); return y.min(), y.max()+1, x.min(), x.max()+1
@@ -51,14 +51,14 @@ def rd(path, kind):
     d = open(path, 'rb').read(); assert d[6:7] == kind; N = struct.unpack_from('<H', d, 7)[0]; p = 9; F = []
     for _ in range(N): L = struct.unpack_from('<H', d, p)[0]; pt = struct.unpack_from('<%dh' % (L//2), d, p+2); w, h, s = struct.unpack_from('<HHI', d, p+2+L); F.append((pt, w, h, d[p+10+L:p+10+L+s])); p += 10+L+s
     assert p == len(d); return F
-def main(T, OUT, name='r-m-ofi'):
+def main(T, OUT, name=OFI):
     os.makedirs(OUT, exist_ok=True); K = [np.load(T+'/k%d.npz' % d) for d in range(6)]; K = [{k: z[k] for k in z.files} for z in K]
-    for nm, rg, first, ref in ((name, range(86), 49, 'r-m-sol'), (name+'-fal', range(86, 98), 169, 'r-m-sol-fal')):
+    for nm, rg, first, ref in ((name, range(86), 49, SOL), (name+'-fal', range(86, 98), 169, SOL+'-fal')):
         fr = [(finish(K[d]['rgb'][i], K[d]['kl'][i]), K[d]['kl'][i], K[d]['gl'][i], K[d]['cien'][i], K[d]['glowa'][i], K[d]['wylot'][i]) for d in range(6) for i in rg]
         px = np.concatenate([c[k == 0] for c, k, *_ in fr]); ce = kmeans(px, 256-first); raw = np.frombuffer(open(HE+'/../../People/%s.p16' % ref, 'rb').read(), '<u2').copy().astype(int); v = to565(ce); raw[first:first+len(v)] = v
         pal = np.stack([(raw >> 11)*8, ((raw >> 5) & 63)*4, (raw & 31)*8], 1).astype(np.float32)
         # rampy: srednia jasnosc jak w oryginale (indeks ok. 13 z 24)
-        st = {k: np.concatenate([c[q == k].max(1) for c, q, *_ in fr]) for k in (1, 2, 3)}; sc = {k: 14.5/max(1, s.mean()) if len(s) else 0 for k, s in st.items()}; rs = {1: 1, 2: 25, 3: 97}
+        st = {k: np.concatenate([c[q == k].max(1) for c, q, *_ in fr]) for k in (1, 2, 3)}; sc = {k: 14.5/max(1, s.mean()) if len(s) else 0 for k, s in st.items()}; rs = {1: 1, 2: 25, 3: 1+24*WL}
         gz = bytearray(b'\xffG.Z\0\0Z'+struct.pack('<H', len(fr))); gs = bytearray(b'\xffGMS\0\0S'+struct.pack('<H', len(fr))); keep = []
         for num, (c, k, g, s, h, m) in enumerate(fr):
             ix = np.zeros(k.shape, np.uint8); q = k == 0; ix[q] = first+near(c[q], pal[first:first+len(v)])

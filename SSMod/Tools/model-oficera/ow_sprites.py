@@ -95,3 +95,7 @@ FAN = (25, 15, 5, -5, -15, -25)
 def head_frame(d, i=0):
     a = YAW_LEZY[i-52] if 52 <= i < 75 else FAN[i-25] if 25 <= i < 31 else FAN[i-75] if 75 <= i < 81 else 0
     return (d*6-int(round(a/10))) % 36+(36 if 51 <= i < 75 else 0)
+
+# OF_PLEC=K w srodowisku = wersja kobieca
+import os as _os
+KOB = _os.environ.get('OF_PLEC') == 'K'; GL, SOL, OFI, DG, WL = ('w-1head', 'r-f-sol', 'r-f-ofi', '/kobieta/do-gry', 3) if KOB else ('m-1head', 'r-m-sol', 'r-m-ofi', '/do-gry', 4)      # glowa, zolnierz, oficer, katalog, rampa wlosow w upadku

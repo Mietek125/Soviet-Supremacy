@@ -534,6 +534,7 @@ GAMEINIT
         NAME "E(Officer)C(Officer)"
         CLASS_TYPE 1 
         CLOTHES ofi
+        SIGHT_BONUS 1 3
         SPEED_BONUS 10 1
         SYMBOLS
           u-m-sol
@@ -541,7 +542,7 @@ GAMEINIT
           a-m-sol
           a-f-sol
           r-m-ofi
-          r-f-sol
+          r-f-ofi
         FALL_DIRECTIONS
            0 
            5 
@@ -550,17 +551,18 @@ GAMEINIT
            0 
            2 
         ANIM_COUNT 86 
-        SOUND_NAME machineGun
+        SOUND_NAME officerPistol
         SOUND_CYCLE 0
         ATTACKS 1 
         ATTACK 1 
-          MINMAX_RANGE  1  11 
-          FREQUENCY  1  35 
-          DAMAGE 30 20 10
-          EFF 30 20 10
+          MINMAX_RANGE  1  8 
+          FREQUENCY  4  46 
+          DAMAGE 80 50 20
+          EFF 16 10 4
           ANIM  1  1  2 
         END_OF_ATTACK	
 		COMMBUTTONPAGE 93
+		CANCRAWL 1
       CLASS 32 
         NAME "E(Spy)C(Spy)"
         CLASS_TYPE 1 

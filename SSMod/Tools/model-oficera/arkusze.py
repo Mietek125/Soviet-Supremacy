@@ -1,7 +1,7 @@
 """Podglad gotowych plikow gry obok oryginalu. python -B arkusze.py <katalog z r-m-ofi> <katalog wyjsciowy>"""
 import sys, os; HE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HE)
 from pakuj import *
-G, OUT = sys.argv[1:3]; PE = HE+'/../../People/'; HD = read_gmz(PE+'m-1head.gmz'); hp = read_p16(PE+'m-1head.p16', {0: (96, 48, 48), 1: SKIN, 2: HAIR, 3: SKIN, 4: SKIN, 5: SKIN, 6: SKIN})
+G, OUT = sys.argv[1:3]; PE = HE+'/../../People/'; HD = read_gmz(PE+GL+'.gmz'); hp = read_p16(PE+GL+'.p16', {0: (96, 48, 48), 1: SKIN, 2: HAIR, 3: SKIN, 4: SKIN, 5: SKIN, 6: SKIN})
 def cel(F, S, pal, fs, i, d, per, W, H, ax, ay, bg):
     c = np.full((H, W, 3), bg, np.uint8); k = d*per+i; s = S[fs[k]-1 if fs[k] else k]
     if s[1]: m = dec_s(s[3], s[1], s[2]); y, x = np.nonzero(m); y += ay+s[0][1]; x += ax+s[0][0]; q = (y >= 0) & (y < H) & (x >= 0) & (x < W); c[y[q], x[q]] = c[y[q], x[q]]//2
@@ -13,7 +13,7 @@ def cel(F, S, pal, fs, i, d, per, W, H, ax, ay, bg):
     return c
 def load(p): fs = open(p+'.fst', 'rb').read(); return rd(p+'.gmz', b'Z'), rd(p+'.gms', b'S'), np.frombuffer(fs, '<u2')[1:].astype(int)
 for suf, per, C in (('', 86, 16), ('-fal', 12, 12)):
-    a, b = load(PE+'r-m-sol'+suf), load(G+'/r-m-ofi'+suf); R = {0: SIDE, 1: SKIN}; R.update({4: HAIR} if suf else {}); pa, pb = read_p16(PE+'r-m-sol'+suf+'.p16', R), read_p16(G+'/r-m-ofi'+suf+'.p16', R); W, H, ax, ay = (100, 84, 46, 58) if not suf else (130, 100, 64, 62)
+    a, b = load(PE+SOL+suf), load(G+'/'+OFI+suf); R = {0: SIDE, 1: SKIN}; R.update({WL: HAIR} if suf else {}); pa, pb = read_p16(PE+SOL+suf+'.p16', R), read_p16(G+'/'+OFI+suf+'.p16', R); W, H, ax, ay = (100, 84, 46, 58) if not suf else (130, 100, 64, 62)
     for d in (range(6) if not suf else (0,)):
         rows = []
         for r in (range(0, per, C) if not suf else range(6)):
