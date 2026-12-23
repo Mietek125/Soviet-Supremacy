@@ -12,8 +12,9 @@
 	Naglowek kategorii pojawi sie sam w zakladce i w okienku w misji.
 
 	GDZIE WIDAC PRZELACZNIKI
-	  - menu glowne -> Opcje -> zakladka "Dodatki moda" (nowoczesny interfejs;
-	    zapis po kliknieciu OK, jak w innych zakladkach),
+	  - menu glowne -> Opcje -> przycisk "Dodatki moda" (klasyczny interfejs, wymuszony przez
+	    interface_switch.lua; dziala od razu, jak inne klasyczne opcje),
+	  - to samo jako zakladka w nowoczesnym interfejsie (zapis po OK; teraz nieuzywane),
 	  - w trakcie misji: okienko obok okna opcji (dziala od razu, w obu interfejsach).
 
 	Menu gry (lua/Menu/window_options.lua i lua/InGame/game_options.lua z Patch3.owp)
@@ -296,6 +297,99 @@ if createOptionTabs ~= nil and SS_OLD_CREATEOPTIONTABS == nil then
 		end;
 
 		return SS_OLD_SAVEMODSETTINGS();
+	end;
+end;
+
+-- ---------------------------------------------------------------------
+-- OKNO W OPCJACH (menu glowne, klasyczny interfejs)
+-- ---------------------------------------------------------------------
+
+-- przelacza dodatek; samo pole zmienia wyglad po kliknieciu, tak jak inne klasyczne opcje
+function ssSettings.toggle(key)
+	SS_SETTING_SET(key, not SS_SETTING(key));
+end;
+
+-- pokazuje okno dodatkow zamiast okna opcji (true) albo wraca do opcji (false)
+function ssSettings.showClassic(show)
+	local win = menu.window_options;
+
+	if show then
+		for i, s in ipairs(SS_SETTINGS) do
+			setChecked(win.ssmod.boxes[i], SS_SETTING(s.KEY));
+		end;
+	end;
+
+	setVisible(win.panel, not show);
+	setVisible(win.ssmod, show);
+end;
+
+function ssSettings.createClassic()
+	local W, ROW = 420, 26;
+	local BACK  = RGB(140, 133, 99);       -- kolory z tla klasycznych opcji
+	local FIELD = RGB(214, 206, 181);
+	local LIGHT = RGB(231, 227, 214);
+	local win = menu.window_options;
+
+	-- przycisk stoi w miejscu przelacznika interfejsu
+	setVisible(win.panel.shortcuts, false);
+	win.panel.ssmod = clButton(win.panel, 505, 560, 236, 30, loc(SS_SETTINGS_TAB), 'ssSettings.showClassic(true);', {});
+
+	local h = 40 + #SS_SETTING_GROUPS * 28 + #SS_SETTINGS * ROW + 46;
+
+	win.ssmod = getElementEX(win, anchorNone,
+		XYWH(math.floor((LayoutWidth - W) / 2), math.floor((LayoutHeight - h) / 2), W, h), false, {
+		colour1 = BACK,
+		bevel = true,
+		bevel_colour1 = LIGHT,
+		bevel_colour2 = BLACK(),
+	});
+	win.ssmod.boxes = {};
+
+	local function label(parent, x, y, w, height, font, text, colour)
+		getLabelEX(parent, anchorLT, XYWH(x, y, w, height), font, text, {
+			font_colour = colour,
+			text_valign = ALIGN_MIDDLE,
+			nomouseevent = true,
+		});
+	end;
+
+	label(win.ssmod, 14, 10, W - 28, 22, Tahoma_16B, loc(SS_SETTINGS_TAB), BLACK());
+
+	local y = 40;
+
+	for _, g in ipairs(SS_SETTING_GROUPS) do
+		label(win.ssmod, 14, y + 4, W - 28, 20, Tahoma_13B, loc(g.NAME), WHITE());
+		y = y + 28;
+
+		for _, s in ipairs(g.SETTINGS) do
+			local row = getElementEX(win.ssmod, anchorLT, XYWH(12, y, W - 24, ROW - 3), true, {
+				colour1 = FIELD,
+				hint = loc(s.DESC),
+			});
+
+			win.ssmod.boxes[#win.ssmod.boxes + 1] = clCheckbox(row, 5, 4, "ssSettings.toggle('" .. s.KEY .. "');", {
+				checked = SS_SETTING(s.KEY),
+				hint = loc(s.DESC),
+			});
+			label(row, 30, 0, W - 60, ROW - 3, Tahoma_13B, loc(s.NAME), BLACK());
+
+			y = y + ROW;
+		end;
+	end;
+
+	clButton(win.ssmod, math.floor((W - 236) / 2), h - 38, 236, 30, loc(TID_msg_Ok), 'ssSettings.showClassic(false);', {});
+end;
+
+-- klasyczne menu wczytuje interface_switch.lua, przed plikami moda
+if menu.window_options ~= nil and clButton ~= nil and showOptions ~= nil and SS_OLD_SHOWOPTIONS == nil then
+	ssSettings.createClassic();
+
+	SS_OLD_SHOWOPTIONS = showOptions;
+
+	-- po ponownym otwarciu opcje maja zaczynac sie od glownego okna, nie od okna dodatkow
+	function showOptions(mode)
+		ssSettings.showClassic(false);
+		SS_OLD_SHOWOPTIONS(mode);
 	end;
 end;
 

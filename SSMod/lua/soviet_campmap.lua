@@ -56,7 +56,8 @@ local ROW      = 32;
 local POPUP_W  = 316;
 local DELETE   = 18;
 local SIDE_W   = 230;
-local SIDE_H   = 620;
+local SIDE_H   = 200;
+local SIDE_UP  = 370;    -- o tyle w gore ida kontrolki klasycznego paska (nad nimi byl tylko opis drzewka)
 local GOLD     = RGB(230, 200, 90);
 local TEXT     = RGB(235, 235, 220);
 local DIM      = RGB(185, 185, 170);
@@ -412,6 +413,23 @@ end;
 -- RYSOWANIE
 -- ---------------------------------------------------------------------
 
+-- kontrolki paska klasycznego menu (classic_campaign.lua gry)
+local SIDE_ITEMS = {
+	'checkboxEasy', 'labelEasy', 'checkboxMedium', 'labelMedium', 'checkboxHard', 'labelHard',
+	'checkboxVHard', 'labelVHard', 'run', 'delete', 'back',
+};
+
+-- przesuwa kontrolki paska; opis drzewka jest widoczny tylko przy drzewku
+function ssCampMap.moveSidebar(sidebar, dy, showText)
+	for _, name in ipairs(SIDE_ITEMS) do
+		if sidebar[name] ~= nil then
+			setY(sidebar[name], getY(sidebar[name]) + dy);
+		end;
+	end;
+
+	setVisible(sidebar.text, showText);
+end;
+
 function ssCampMap.clear()
 	ssCampMap.hidePopup();
 
@@ -422,7 +440,7 @@ function ssCampMap.clear()
 		if panel ~= nil then
 			setParent(panel.sidebar, panel);
 			setXY(panel.sidebar, getWidth(panel) - 225, 0);
-			setVisible(panel.sidebar.text, true);
+			ssCampMap.moveSidebar(panel.sidebar, SIDE_UP, true);
 			setVisible(panel, true);
 		end;
 
@@ -510,9 +528,9 @@ function ssCampMap.drawMap()
 			XYWH(host.W - SIDE_W - 5, math.floor((host.H - SIDE_H) / 2), SIDE_W, SIDE_H), true, { colour1 = BLACKA(190) });
 		setBorder(side, BORDER_TYPE_OUTER, 1, FRAME);
 
-		setVisible(host.panel.sidebar.text, false);
 		setParent(host.panel.sidebar, side);
 		setXY(host.panel.sidebar, 0, 10);
+		ssCampMap.moveSidebar(host.panel.sidebar, -SIDE_UP, false);
 		setVisible(host.panel, false);
 	end;
 end;
