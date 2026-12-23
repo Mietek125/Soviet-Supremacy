@@ -4130,7 +4130,7 @@ END_OF_TECHS
 RESTRICTS
   PARAMS 0 90 9
   T T T F T T T T T T
-  T T T F T T T T T T
+  T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T

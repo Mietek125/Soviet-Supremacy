@@ -31,13 +31,15 @@ begin
         ComEnterUnit(Maxim, b);
 end;
 
-On BuildingCaptured(b, bf, cu) do
+// przejecie laboratorium Amerykanow (tylko raz)
+Every 0$1 Trigger GetSide(usLab) = 3 do
 begin
 
-     if GetBType(b) = b_lab_full and GetSide(bf) = 1 then
-     begin
-          ChangeMissionObjectives('ObLab2');
-     end;
+     DialogueOn;
+     Say(Mietek, 'DMietek-Lab-02');
+     Say(Mietek, 'DMietek-Lab-03');
+     ChangeMissionObjectives('ObLab2');
+     DialogueOff;
 
 end;
 
@@ -46,6 +48,7 @@ On VehicleConstructed(veh, f) do
 begin
 Soviet_VehicleConstructed(veh, f); // waypoint fabryki (Soviet_WeaponsLogic)
 AchVehicleConstructed(veh); // acziw: tylko silnik syberytowy (Achievs.src)
+AmAI_NewVehicle(veh); // zdalne pojazdy strony 1: podlaczenie do wiezy (AmericanAI.src)
 
      if GetSide(veh) = 3 and GetWeapon(veh) = ru_rocket_launcher and not FirstRocket then
      begin

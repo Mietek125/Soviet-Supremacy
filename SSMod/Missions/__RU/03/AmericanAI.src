@@ -15,6 +15,9 @@ Export amPatrols, amOtherVehicles, amSpecialSquad;
 Export amSkip, amTry;
 Export amTerminalLost, amDefenders;
 Export amNoEnter, ovsStage2, ovsList;
+Export amUpgTried, amUpgTarget, amFacOrder, amFacBad, amFacLast;
+Export amPending;
+Export amTowerGo;
 
 // malpa strony side w danej klasie (poziom 5); przywraca nacje amerykanska
 Export Function AmAI_CreateApe(side, class);
@@ -58,6 +61,13 @@ amDefenders := [];
 amNoEnter := [];
 ovsStage2 := false;
 ovsList := [];
+amUpgTried := [];
+amUpgTarget := [[1, 0, 0, 0], [4, 0, 0, 0]];
+amFacOrder := [];
+amFacBad := [];
+amFacLast := [];
+amPending := [];
+amTowerGo := [];
 
 // strefy baz: [x, y, promien]
 amZones := [[58, 66, 24], [84, 88, 16]];
@@ -234,15 +244,31 @@ for e in list do
     begin
     b := HexInfo(e[2], e[3]);
 
-    if b > 0 then
+    // warsztat z listy musi najpierw stac sie fabryka - do tego czasu nic innego sie nie buduje
+    if e[1] = b_workshop then
        begin
-       if GetType(b) = unit_building and GetSide(b) = side and IsOk(b) then
-          if e[1] = b_workshop and GetBType(b) = b_workshop then
+       if b > 0 and GetType(b) = unit_building and GetSide(b) = side then
+          begin
+          if GetBType(b) = b_factory and not IsConstructed(b) then
+             continue;
+
+          if GetBType(b) = b_workshop and IsOk(b) and not IsConstructed(b) then
              if BuildingStatus(b) = bs_idle and CanBeBuiltOnlyResources(depot, b_factory) then
                 ComUpgrade(b);
 
-       continue;
+          exit;
+          end;
+
+       // plac pod warsztat zajety albo zalesiony - czekamy (buldozer), nie bierzemy nastepnych budynkow
+       if b > 0 or IsEnvironment(e[2], e[3]) then
+          exit;
+
+       result := e;
+       exit;
        end;
+
+    if b > 0 then
+       continue;
 
     // drzewo na miejscu budowy - czeka na buldozer, bierze nastepny budynek
     if IsEnvironment(e[2], e[3]) then
@@ -323,6 +349,72 @@ for b in AmAI_InZones(side, zones, [[f_ok], [f_type, unit_building], [f_not, [f_
     end;
 End;
 
+// budynek strony, ktorego poziom inzynierowie maja teraz podnosic (0 = zaden); wolac raz na sekunde.
+// Poziom rosnie tylko od naprawiania budynku z pelnym zyciem przez inzyniera, ktory ma umiejetnosc
+// wyzsza niz poziom budynku (maks. 10). ComUpgrade zmienia tylko rodzaj budynku, nie poziom.
+// amUpgTarget = [[strona, budynek, poziom, sekundy bez postepu], ...]; jeden budynek az do konca
+Function AmAI_LevelTarget(side, zones, forces);
+var b, i, k, lvl, maxLvl, secs;
+begin
+k := 1;
+
+if side = 4 then
+   k := 2;
+
+maxLvl := 0;
+
+for i in UnitFilter(forces, [f_or, [f_class, class_engineer], [f_class, class_apeman_engineer]]) do
+    if GetTag(i) <> tHeal and GetSkill(i, 2) > maxLvl then
+       maxLvl := GetSkill(i, 2);
+
+if maxLvl > 10 then
+   maxLvl := 10;
+
+result := amUpgTarget[k][2];
+lvl := amUpgTarget[k][3];
+secs := amUpgTarget[k][4] + 1;
+
+if result then
+   if not IsOk(result) or GetSide(result) <> side or GetBLevel(result) >= maxLvl then
+      result := 0;
+
+if result then
+   if GetBLevel(result) > lvl then
+      begin
+      lvl := GetBLevel(result);
+      secs := 0;
+      end
+   else if secs > 90 then
+      begin
+      // nie da sie dojsc albo naprawiac - pomijany do czasu wyczyszczenia listy
+      amUpgTried := Join(amUpgTried, result);
+      result := 0;
+      end;
+
+// nowy budynek - o najnizszym poziomie
+if not result then
+   begin
+   lvl := maxLvl;
+   secs := 0;
+
+   for b in AmAI_InZones(side, zones, [[f_ok], [f_type, unit_building], [f_not, [f_constructed]]]) diff amUpgTried do
+       if GetBLevel(b) < lvl then
+          begin
+          result := b;
+          lvl := GetBLevel(b);
+          end;
+   end;
+
+amUpgTarget := Replace(amUpgTarget, k, [side, result, lvl, secs]);
+End;
+
+// pominiete budynki dostaja kolejna szanse co 5 minut
+Every 5$00 trigger amUpgTried do
+begin
+enable;
+amUpgTried := [];
+End;
+
 // bron na wiezyczkach bez broni: HG / DG z fabryki (rozkaz co 15 s); jesli po ~2 min dalej brak - bron stawiana skryptem
 Function AmAI_TowersWithoutWeapon(side, zones);
 begin
@@ -338,6 +430,10 @@ for t in AmAI_TowersWithoutWeapon(side, zones) do
        weapon := us_heavy_gun
     else
        weapon := us_double_gun;
+
+    // bez fabryki zadnej broni (rowniez awaryjnej)
+    if not FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_factory]]) then
+       continue;
 
     if GetTag(t) >= 120 then
        begin
@@ -383,11 +479,51 @@ begin
 result := [ShiftX(GetX(depot), GetDir(depot), 4), ShiftY(GetY(depot), GetDir(depot), 4)];
 End;
 
+// zolnierze strony side idacy do wiezyczek/bunkrow: amTowerGo = [[zolnierz, budynek], ...].
+// Gdy budynek zginal, zmienil strone, jest w budowie albo zajal go ktos inny, zolnierz staje
+// i jest wolny do nowego przydzialu. Zwraca pary, ktore sa dalej aktualne.
+Function AmAI_CheckTowerGo(side);
+var p, keep;
+begin
+result := [];
+keep := [];
+
+for p in amTowerGo do
+    begin
+    // zginal albo zmienil strone
+    if not IsOk(p[1]) or not (GetSide(p[1]) in [1, 4]) then
+       continue;
+
+    // para drugiej strony
+    if GetSide(p[1]) <> side then
+       begin
+       keep := keep ^ [p];
+       continue;
+       end;
+
+    // doszedl albo nigdzie juz nie idzie
+    if IsInUnit(p[1]) = p[2] or not HasTask(p[1]) then
+       continue;
+
+    if not IsOk(p[2]) or GetSide(p[2]) <> side or IsConstructed(p[2]) or UnitsInside(p[2]) then
+       begin
+       ComStop(p[1]);
+       SetTag(p[1], 0);
+       continue;
+       end;
+
+    keep := keep ^ [p];
+    result := result ^ [p];
+    end;
+
+amTowerGo := keep;
+End;
+
 // ===================================================================
 // Wspolny skrypt bazy (strona 1 i strona 4)
 // ===================================================================
 Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
-var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac, fullest, best, b;
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac, fullest, best, b, lvlB, going;
 begin
 if not IsOk(depot) or GetSide(depot) <> side then
    exit;
@@ -397,6 +533,7 @@ forces := UnitFilter(forces, [f_ok]);
 if not forces then
    exit;
 
+going := AmAI_CheckTowerGo(side);
 enemy := AmAI_EnemyInZones(side, zones);
 damaged := AmAI_InZones(side, zones, [[f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
 undone := AmAI_InZones(side, zones, [[f_type, unit_building], [f_constructed]]);
@@ -416,6 +553,14 @@ wantedB := [];
 soldiers := UnitFilter(forces, [[f_not, [f_class, class_engineer]], [f_not, [f_class, class_apeman_engineer]], [f_not, [f_class, class_scientistic]], [f_not, [f_class, class_mechanic]]]);
 walking := UnitFilter(soldiers, [[f_not, [f_inside]], [f_tag, tTower]]);
 freeOutside := UnitFilter(soldiers, [[f_not, [f_inside]], [f_lives, 1000], [f_not, [f_tag, tTower]]]);
+
+// do budynku, do ktorego ktos juz idzie, nie wysylamy nastepnego
+for i in going do
+    begin
+    emptyTowers := emptyTowers diff i[2];
+    freeOutside := freeOutside diff i[1];
+    walking := walking union i[1];
+    end;
 
 if canBuild then
    wantedB := AmAI_NextBuilding(side, buildList, depot);
@@ -449,6 +594,12 @@ AmAI_PlaceWeapons(side, zones);
 // nie ma wroga i nie ma na co wydac surowcow z listy budowy
 if not damaged and not undone and not enemy and (not wantedB or not CanBeBuiltOnlyResources(depot, wantedB[1])) then
    AmAI_Upgrades(side, zones, depot);
+
+// podnoszenie poziomu budynkow (naprawianie zdrowego budynku) - tez dopiero po naprawach i budowie
+lvlB := 0;
+
+if not damaged and not undone and not enemy then
+   lvlB := AmAI_LevelTarget(side, zones, forces);
 
 for i in forces do
     begin
@@ -539,6 +690,18 @@ for i in forces do
           continue;
           end;
 
+       // nic pilniejszego do roboty - podnosi poziom budynku
+       if lvlB then
+          if GetSkill(i, 2) > GetBLevel(lvlB) then
+             begin
+             if IsInUnit(i) then
+                ComExitBuilding(i)
+             else
+                ComRepairBuilding(i, lvlB);
+
+             continue;
+             end;
+
        if not IsInUnit(i) then
           ComEnterUnit(i, depot);
 
@@ -621,6 +784,7 @@ for i in forces do
           SetTag(i, tTower);
           ComExitBuilding(i);
           AddComEnterUnit(i, tmp);
+          amTowerGo := amTowerGo ^ [[i, tmp]];
           emptyTowers := emptyTowers diff tmp;
           walking := true;
           end;
@@ -648,6 +812,7 @@ for i in forces do
        ComStop(i);
        SetTag(i, tTower);
        ComEnterUnit(i, tmp);
+       amTowerGo := amTowerGo ^ [[i, tmp]];
        emptyTowers := emptyTowers diff tmp;
        walking := true;
        freeOutside := freeOutside diff i;
@@ -907,27 +1072,82 @@ else
    result := [3, 4, 5, 5][Difficulty];
 End;
 
+// ile zdalnych pojazdow strona moze jeszcze podlaczyc: suma (umiejetnosc mechaniczna - podlaczone)
+// mechanikow siedzacych w wiezach kontrolnych (z RU 04)
+Function AmAI_FreeLinks(side);
+var b, m, k;
+begin
+result := 0;
+
+for b in FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_control_tower]]) do
+    for m in UnitsInside(b) do
+        begin
+        k := GetSkill(m, 3) - UnitsLinked(m);
+
+        if k > 0 then
+           result := result + k;
+        end;
+End;
+
 // buduje w pierwszej fabryce strony 1, ktora moze to zrobic
+// buduje w fabryce strony 1, ktora jest wolna i ma mechanika; fabryki biora zlecenia na zmiane.
+// jesli fabryka po zleceniu dalej stoi bezczynna (brak rozszerzenia, surowcow itp.),
+// to zlecenie [fabryka, bron] trafia na 2 minuty do amFacBad i bierze je inna fabryka
 Function AmAI_TryConstruct(chassis, engine, control, weapon);
-var fac;
+var fac, list, k, bad;
 begin
 result := false;
 
-// bez CanBeConstructed (zwracalo falsz mimo rozszerzen) - po prostu zlecamy budowe
+// zdalny pojazd tylko, gdy jakis mechanik w wiezy ma wolne miejsce (inaczej stalby pod fabryka)
+if control = control_remote then
+   if AmAI_FreeLinks(1) <= Count(amPending) then
+      exit;
+
 // tylko fabryki - warsztat czeka na ulepszenie do fabryki
-for fac in FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok]]) do
-    if BuildingStatus(fac) = bs_idle then
-       begin
-       ComConstruct(fac, chassis, engine, control, weapon);
-       result := true;
-       exit;
-       end;
+list := FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_not, [f_constructed]]]);
+list := (list diff amFacOrder) ^ UnitFilter(amFacOrder, [f_ok]);
+
+for fac in list do
+    begin
+    if BuildingStatus(fac) <> bs_idle or not UnitsInside(fac) then
+       continue;
+
+    bad := false;
+
+    for k in amFacBad do
+        if k[1] = fac and k[2] = weapon then
+           bad := true;
+
+    if bad then
+       continue;
+
+    ComConstruct(fac, chassis, engine, control, weapon);
+    amFacOrder := (amFacOrder diff fac) ^ fac;
+    amFacLast := [fac, weapon];
+    result := true;
+    exit;
+    end;
+End;
+
+Every 2$00 trigger amFacBad do
+begin
+enable;
+amFacBad := [];
 End;
 
 Every 0$3 trigger PlayerGotControl and FilterAllUnits([[f_side, 1], [f_or, [f_btype, b_factory], [f_btype, b_workshop]], [f_ok]]) do
-var i, veh, w, weapons;
+var i, veh, w, weapons, busy;
 begin
 enable;
+
+// zlecenie sprzed 3 s nie ruszylo - ta fabryka nie umie tego zbudowac (na 2 min)
+if amFacLast then
+   begin
+   if IsOk(amFacLast[1]) and BuildingStatus(amFacLast[1]) = bs_idle then
+      amFacBad := Join(amFacBad, amFacLast);
+
+   amFacLast := [];
+   end;
 
 // przypisanie nowych pojazdow strony 1
 for veh in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok]]) do
@@ -950,7 +1170,19 @@ for veh in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok]]) do
 if AmAI_TowersWithoutWeapon(1, amZones) then
    exit;
 
+// buldozer i komora tylko po jednym: nie zlecamy, gdy ktoras fabryka juz cos produkuje
+busy := FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_not, [f_constructed]]]);
+busy := UnitFilter(busy, [f_not, [f_empty]]);
+i := false;
+
+for veh in busy do
+    if BuildingStatus(veh) <> bs_idle then
+       i := true;
+
 // 1. buldozer (ciezkie podwozie, zdalny) do karczowania lasu
+if not IsOk(amBulldozer) and not amBulldozerDone and i then
+   exit;
+
 if not IsOk(amBulldozer) and not amBulldozerDone then
    begin
    AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, us_bulldozer);
@@ -958,6 +1190,9 @@ if not IsOk(amBulldozer) and not amBulldozerDone then
    end;
 
 // 2. zdalna komora transportowa do zbierania skrzyn
+if not IsOk(amCargo) and i then
+   exit;
+
 if not IsOk(amCargo) then
    begin
    AmAI_TryConstruct(us_medium_tracked, engine_combustion, control_remote, us_cargo_bay);
@@ -974,14 +1209,69 @@ w := weapons[Rand(1, 3)];
 AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, w);
 End;
 
-// podlaczanie zdalnych pojazdow do mechanika w wiezy kontrolnej
-Every 0$1 trigger FilterAllUnits([[f_side, 1], [f_control, control_remote], [f_ok], [f_not, [f_linked]]]) do
+// ---------- podlaczanie zdalnych pojazdow do wiezy kontrolnej (z AI Heike, RU 04) ----------
+// amPending = [[pojazd, ile sekund czeka na podlaczenie], ...]
+// nowy pojazd z fabryki - wolane z On VehicleConstructed (Events.src)
+Export Function AmAI_NewVehicle(veh);
+begin
+if GetSide(veh) <> 1 or GetControl(veh) <> control_remote then
+   exit;
+
+Connect(veh);
+amPending := amPending ^ [[veh, 0]];
+End;
+
+// zdalny pojazd, ktory nie zostal podlaczony do wiezy w 0$15 od wyprodukowania, blokuje wyjazd
+// z fabryki - usuwamy go, zeby mogl wyjechac kolejny
+Every 0$1 trigger amPending do
+var p, keep;
+begin
+enable;
+
+keep := [];
+
+for p in amPending do
+    begin
+    if IsDead(p[1]) or GetSide(p[1]) <> 1 or IsControledBy(p[1]) then
+       continue;
+
+    if p[2] >= 15 then
+       begin
+       RemoveUnit(p[1]);
+       continue;
+       end;
+
+    // wraka nie podlaczamy (zob. odlaczanie nizej)
+    if GetLives(p[1]) > 250 then
+       Connect(p[1]);
+
+    keep := keep ^ [[p[1], p[2] + 1]];
+    end;
+
+amPending := keep;
+End;
+
+// pozostale niepodlaczone zdalne pojazdy (patrole, pojazdy po stracie mechanika)
+Every 0$3 trigger FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_control, control_remote]]) do
 var i;
 begin
 enable;
 
-for i in FilterAllUnits([[f_side, 1], [f_control, control_remote], [f_ok], [f_not, [f_linked]]]) do
-    Connect(i);
+for i in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_control, control_remote]]) do
+    if not IsControledBy(i) and GetLives(i) > 250 then
+       Connect(i);
+End;
+
+// pojazd na czerwonym (do 250 HP) odlacza sie od mechanika w wiezy kontrolnej, zeby zwolnic
+// miejsce dla sprawnych (z RU 04, Functions.src); po naprawie podlaczy go wyzwalacz wyzej
+Every 0$1 trigger FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 251]]]) do
+var i;
+begin
+enable;
+
+for i in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 251]]]) do
+    if IsControledBy(i) then
+       ComUnlink(i);
 End;
 
 // paliwo dla pojazdow AI (zeby nie stawaly w polu)
