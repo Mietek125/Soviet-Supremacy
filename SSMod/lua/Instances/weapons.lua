@@ -2081,7 +2081,8 @@ function Weap_Artillery:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
 		Proj = 2;
 	end;
 
-	OW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, 9, 0, 2, 4, 75);
+	-- 9 = american_artillery_shell w custom_projectiles.txt; tryb 11 = wlasny pocisk (tryb 2 zawsze rysuje mozdzierz)
+	OW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, 9, 0, 11, 4, 75);
 end;
 
 --[[

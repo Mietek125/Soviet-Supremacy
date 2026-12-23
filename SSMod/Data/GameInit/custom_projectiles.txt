@@ -17,7 +17,7 @@ GAMEINIT
 	ID 8
 	NAME "missiles\russian_rocket_long"	
 	ID 9
-	NAME "missiles\projektil_mortar"	
+	NAME "missiles\american_artillery_shell"	
 	ID 10
 	NAME "missiles\liquid_siberite"		
     ID 11
