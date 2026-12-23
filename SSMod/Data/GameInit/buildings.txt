@@ -1688,7 +1688,7 @@ GAMEINIT
       ICON 2FE_Solar
       IDENT a-solarext
       TECHNOLOGY 87	  
-	BUILDING  99 
+	BUILDING  100 
       NAME "E(Ar. remote turret)C(Ar. remote turret)"
       NATION 2
       KIND 46
@@ -1704,7 +1704,7 @@ GAMEINIT
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
       FLEK_TYPE 1
       ENTRANCES 3   -1 -2  0 -2  1 -1
-      IDENT a-bunker
+      IDENT a-remoteturret
       TECHNOLOGY 32
 	  COMMBUTTONPAGE 85
     BUILDING  99 
@@ -1727,7 +1727,7 @@ GAMEINIT
       ICON 2FE_Solar
       IDENT u-silo
       TECHNOLOGY 87	  	  
-    BUILDING  100 
+    BUILDING  101 
       NAME "E(Ru. Alaskite Mining Facility)C(Ru. Alaskite mining facility)"
       NATION 3
       KIND 47
