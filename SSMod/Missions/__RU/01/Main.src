@@ -37,11 +37,15 @@ American_Attack, End_Of_The_Mission;
 
 Export Timer_Start;
 
+// acziwy: ile pojazdow zbudowano; czy zginal juz ktos z oddzialu szturmowego Amerykanow
+Export AchVehicles, AchAmLost;
+
 Export Function Init;
 Begin
 
 SetBName(RuDepot, 'OutpostG1');
 SetSecretsTotal(1);
+SetMissionAchievs(1); // acziwy: tabela w lua/soviet_achiev.lua
 
 MissionPrefix := '01_';
 //Debug := True;
@@ -63,6 +67,9 @@ End_Of_The_Mission := False;
 
 Timer_Start := False;
 
+AchVehicles := 0;
+AchAmLost := False;
+
 Timer := [10$0, 9$0, 8$0][Difficulty];
 Timer2 := [3$0, 2$30, 2$00][Difficulty];
 MaximTime := 2$0;
@@ -79,3 +86,9 @@ begin
      TurnFogOff();
      FogOff(3);
 end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

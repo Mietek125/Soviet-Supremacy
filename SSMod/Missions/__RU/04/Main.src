@@ -32,6 +32,7 @@ ComHold(Janusz);
 ComHold(Jakes);
 
 InitGlobalVariables;
+InitAchievs; // acziwy (Achievs.src)
 InitRussian;
 InitHeike;
 InitAction;
@@ -64,15 +65,15 @@ Export StartEnded, BerezovEscaped, BukovEscaped, GaydarEscaped,
 BukovConvoysActive, CratesGathered, YakotichEscaped, SeenComputer,
 OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather,
 ResourcesObjDone, ResourcesExtraDone, SeenApe, ComputerTurretBuilt, ComputerVehicleBuilt,
-StaticCraneBuilt, HeavyGunBuilt, CranesBuilt, CranesCount, HeavyGunCount, Ob6Given;
+StaticCraneBuilt, HeavyGunBuilt, CranesBuilt, CranesCount, HeavyGunCount, Ob6Given, PlayerLosses, CounterStrikeStarted, ImmortalSides, LeninHGPhase, LeninDefenceEnded, BotsHold;
 
 
 Export Function Init;
 begin
 
-SetAttitude(9,3,1,True);
-SetAttitude(9,4,1,True);
-SetAttitude(9,6,1,True);
+SetAttitude(7,3,1,True);
+SetAttitude(7,4,1,True);
+SetAttitude(7,6,1,True);
 
 SetSecretsTotal(2);
 
@@ -88,6 +89,8 @@ MissionPrefix := '04_';
 
 StartEnded := False;
 BerezovEscaped := False;
+// niesmiertelnosc na czas cutscenek (Functions.src, SetImmortal): 5 Omar, 7 Bieriezow, 8 Bergkamp
+ImmortalSides := [5, 7, 8];
 GaydarEscaped := False;
 BukovEscaped := False;
 YakotichEscaped := False;
@@ -108,6 +111,11 @@ CranesBuilt := False;
 CranesCount := 0;
 HeavyGunCount := 0;
 Ob6Given := False;
+PlayerLosses := 0;
+LeninHGPhase := False;
+LeninDefenceEnded := False;
+BotsHold := False; // przegrupowanie w Leninie (ucieczka Jakoticza) - boty nie atakuja
+CounterStrikeStarted := False;
 
 
 Side7Buildings := [[b_ext_rocket, 87, 40, 4],
@@ -127,12 +135,14 @@ Side8Buildings := [[b_armoury, 68,48, 1],
                   [b_bunker, 82, 62, 0],
                   [b_breastwork, 93, 32, 3]];
 
+// rozbudowy: miejsca wg geometrii fabryki z mapy (fabryka kierunek 5 -> sloty: 345,244 k5 / 341,243 k0 /
+// 337,240 k1 / 341,236 k3 / 344,240 k4); kierunek rozbudowy musi pasowac do slotu
 Side5Buildings := [[b_workshop, 341, 240, 5],
-                  [b_ext_rocket, 337, 240, 4],
-                  [b_ext_gun, 341, 243, 3],
-                  [b_ext_radio, 345, 244, 2],
-                  [b_ext_track, 344, 240, 1],
-                  [b_ext_stitch, 341, 246, 0],
+                  [b_ext_rocket, 337, 240, 1],
+                  [b_ext_gun, 341, 243, 0],
+                  [b_ext_radio, 345, 244, 5],
+                  [b_ext_track, 344, 240, 4],
+                  [b_ext_stitch, 341, 236, 3],
                   [b_armoury, 340,240, 5],
                   [b_lab, 325, 241, 3],
                   [b_armoury, 319, 228, 2],
@@ -154,11 +164,12 @@ Side6Buildings := [[b_armoury, 67, 111, 5],
 Side1Buildings := [[b_workshop, 175, 241, 5],
                   [b_lab, 153, 241, 0],
                   [b_oil_power, 148, 235, 3],
-                  [b_ext_rocket, 180, 246, 5],
-                  [b_ext_radio, 176, 245, 0],
-                  [b_ext_gun, 171, 242, 4],
-                  [b_ext_track, 179, 242, 1],
-                  [b_ext_stitch, 177, 238, 2],
+                  // rozbudowy poprawione do slotow fabryki 175,241 k5 (stare miejsca nie pasowaly)
+                  [b_ext_rocket, 179, 245, 5],
+                  [b_ext_radio, 175, 244, 0],
+                  [b_ext_gun, 171, 241, 1],
+                  [b_ext_track, 178, 241, 4],
+                  [b_ext_stitch, 175, 237, 3],
                   [b_oil_power, 163, 245, 5],
                   [b_oil_power, 161, 239, 2],
                   [b_oil_power, 159, 236, 3],
@@ -174,4 +185,8 @@ GameTime := 0$0;
 
 end;
 
-
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

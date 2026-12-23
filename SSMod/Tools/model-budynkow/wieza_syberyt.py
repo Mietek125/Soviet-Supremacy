@@ -1,6 +1,6 @@
 """Wieza z kratownicy (elektrownia syberytowa USA z bety). Wymiary z klatki 3 sprite'a b-u-siberiumpower i ze screena Mietka.
 blender.exe -b --factory-startup --python wieza_syberyt.py -- <pietra 3|2> <katalog wyjsciowy> [zapisz.blend]
-pietra=2 + niebieska korona = wersja z gry, sluzy do porownania liczbowego z oryginalem."""
+pietra=2 = wersja z gry, sluzy do porownania liczbowego z oryginalem."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scena import *
 a = sys.argv[sys.argv.index('--')+1:]; P = int(a[0]); OUT = a[1]; os.makedirs(OUT, exist_ok=True); SC = czysto()
@@ -27,7 +27,7 @@ for k, c in enumerate((0, 120, 240)):          # kratownice miedzy skrzyniami
     a0, a1 = c-60+HW, c+60-HW; n = 'Krata%d_' % k
     for p in range(P+1):
         z = min(p*T, Z-4.2)
-        if P == 2 and p == P:
+        if p == P:                             # niebieska korona (kolor strony) jak na starej elektrowni
             for q0, q1 in ((a0, c-10), (c+10, a1)): luk(n+'korona%d' % q0, R-1.8, R+.5, q0, q1, Z-3, Z+.6, strona, 10, .6)
             luk(n+'drut_gora', R-.6, R+.4, a0, a1, Z-1.6, Z-.6, drut)
         else: luk(n+'obrecz%d' % p, R-(3 if p == P else 1.6), R+.6, a0, a1, z, z+4.4, obr, 20, .7)

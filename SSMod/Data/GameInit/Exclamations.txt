@@ -114,6 +114,19 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  0
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -131,7 +144,42 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
      PROB  4
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -149,6 +197,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  2 
      NAME RB
      LOG 0 
@@ -169,6 +239,7 @@ GAMEINIT
        ITEM  113  1
        ITEM  114  1
        ITEM  115  1
+       ITEM  116  -1
        ITEM  120  1
        ITEM  121  0
        ITEM  122  1
@@ -221,6 +292,7 @@ GAMEINIT
        ITEM  113  0
        ITEM  114  1
        ITEM  115  0
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -446,6 +518,7 @@ GAMEINIT
        ITEM  113  1
        ITEM  114  1
        ITEM  115  1
+       ITEM  116  -1
        ITEM  120  1
        ITEM  121  0
        ITEM  122  1
@@ -498,6 +571,7 @@ GAMEINIT
        ITEM  113  -1
        ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -557,6 +631,7 @@ GAMEINIT
        ITEM  113  1
        ITEM  114  1
        ITEM  115  1
+       ITEM  116  -1
        ITEM  120  1
        ITEM  121  0
        ITEM  122  1
@@ -607,7 +682,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -665,6 +742,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -717,6 +795,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -769,6 +848,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -811,15 +891,217 @@ GAMEINIT
        ITEM  16  -1
        ITEM  255  -1
      PROB  4
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
+       ITEM  115  -1
        ITEM  116  0
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
 	 PROB  5
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
 	 PROB  6
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
 	 PROB  7
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  7 
      NAME MA
      LOG 0 
@@ -838,6 +1120,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  6
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  6
        ITEM  116  0
        ITEM  120  0
@@ -890,6 +1173,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -932,7 +1216,18 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
        ITEM  113  0   
+       ITEM  114  -1
+       ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
        ITEM  121  0
@@ -951,7 +1246,42 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
      PROB  4
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  -1
        ITEM  122  0
@@ -969,6 +1299,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  8 
      NAME MB
      LOG 0 
@@ -982,12 +1334,14 @@ GAMEINIT
        ITEM  103  7
        ITEM  104  7
        ITEM  105  0
-       ITEM  106  7
-       ITEM  107  7
+       ITEM  106  6
+       ITEM  107  6
        ITEM  108  7
        ITEM  109  6
        ITEM  113  7
+       ITEM  114  -1
        ITEM  115  7
+       ITEM  116  -1
        ITEM  120  7
        ITEM  121  0
        ITEM  122  7
@@ -1008,12 +1362,12 @@ GAMEINIT
        ITEM  211  7
        ITEM  202  7
        ITEM  203  7
-       ITEM  204  7
-       ITEM  205  7
+       ITEM  204  6
+       ITEM  205  6
        ITEM  206  7
        ITEM  207  7
-       ITEM  208  7
-       ITEM  209  7
+       ITEM  208  6
+       ITEM  209  6
        ITEM  1  7
        ITEM  2  7
        ITEM  3  7
@@ -1038,7 +1392,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -1096,6 +1452,7 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  6 
+       ITEM  114  -1
        ITEM  115  6 
        ITEM  116  -1
        ITEM  120  0   
@@ -1148,6 +1505,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -1200,6 +1558,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -1259,6 +1618,7 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  6
        ITEM  116  0
        ITEM  120  0
@@ -1311,7 +1671,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1369,6 +1731,7 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  6
        ITEM  116  0
        ITEM  120  0
@@ -1421,7 +1784,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1479,7 +1844,9 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  6
+       ITEM  114  -1
        ITEM  115  6
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1530,7 +1897,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1588,7 +1957,9 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  6
+       ITEM  114  -1
        ITEM  115  6
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1639,7 +2010,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -1697,7 +2070,9 @@ GAMEINIT
        ITEM  108  6
        ITEM  109  6
        ITEM  113  6
+       ITEM  114  -1
        ITEM  115  6
+       ITEM  116  -1
        ITEM  120  6
        ITEM  121  0
        ITEM  122  6
@@ -1748,7 +2123,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -1806,6 +2183,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -1858,6 +2236,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -1900,9 +2279,21 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB 3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
-       ITEM  121  -1
+       ITEM  121  0
        ITEM  122  0
        ITEM  123  0
        ITEM  124  0
@@ -1918,6 +2309,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  16 
      NAME FA
      LOG 0 
@@ -1936,6 +2349,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -1988,6 +2402,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -2030,6 +2445,19 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB 3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -2047,6 +2475,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  17 
      NAME FB
      LOG 0 
@@ -2065,6 +2515,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2117,6 +2568,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -2159,7 +2611,19 @@ GAMEINIT
        ITEM  16  -1
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -2177,6 +2641,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  18 
      NAME FC
      LOG 0 
@@ -2195,6 +2681,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2247,6 +2734,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -2306,6 +2794,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2358,6 +2847,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  -1
        ITEM  120  0
@@ -2417,6 +2907,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2469,6 +2960,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -2528,6 +3020,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2580,6 +3073,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -2639,6 +3133,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2691,7 +3186,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -2749,6 +3246,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -2801,6 +3299,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  -1
@@ -2860,7 +3359,9 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  16
+       ITEM  114  -1
        ITEM  115  16
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -2911,7 +3412,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -2969,6 +3472,9 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  16
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  16
        ITEM  121  0
        ITEM  122  16
@@ -2986,7 +3492,6 @@ GAMEINIT
        ITEM  134  16
        ITEM  135  16
        ITEM  136  16
-       ITEM  115  -1
        ITEM  211  -1
        ITEM  202  -1
        ITEM  203  -1
@@ -3020,7 +3525,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -3078,6 +3585,9 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  16
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  16
        ITEM  121  0
        ITEM  122  16
@@ -3095,7 +3605,6 @@ GAMEINIT
        ITEM  134  16
        ITEM  135  16
        ITEM  136  16
-       ITEM  115  -1
        ITEM  211  -1
        ITEM  202  -1
        ITEM  203  -1
@@ -3129,7 +3638,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  0
        ITEM  122  -1
@@ -3187,6 +3698,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -3239,6 +3751,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  -1
@@ -3298,6 +3811,7 @@ GAMEINIT
        ITEM  108  16
        ITEM  109  16
        ITEM  113  16
+       ITEM  114  -1
        ITEM  115  16
        ITEM  116  0
        ITEM  120  0
@@ -3350,7 +3864,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -3408,6 +3924,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -3460,6 +3977,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -3512,7 +4030,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  -1
        ITEM  122  0
@@ -3570,6 +4090,7 @@ GAMEINIT
        ITEM  108  29
        ITEM  109  29
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  29
        ITEM  116  0
        ITEM  120  29
@@ -3622,6 +4143,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  -1
@@ -3664,7 +4186,58 @@ GAMEINIT
        ITEM  16  -1
        ITEM  255  -1
 	 PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  31 
      NAME BC
      LOG 0 
@@ -3683,6 +4256,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  29
        ITEM  116  0
        ITEM  120  0
@@ -3735,6 +4309,7 @@ GAMEINIT
        ITEM  108  29
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -3794,6 +4369,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  29
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -3838,15 +4414,16 @@ GAMEINIT
      PROB  2 
        ITEM  111  0
        ITEM  102  0
-       ITEM  103  30
-       ITEM  104  30
-       ITEM  105  30
+       ITEM  103  29
+       ITEM  104  29
+       ITEM  105  29
        ITEM  106  29
-       ITEM  107  30
-       ITEM  108  30
-       ITEM  109  30
+       ITEM  107  29
+       ITEM  108  29
+       ITEM  109  29
        ITEM  113  0
-       ITEM  115  30
+       ITEM  114  -1
+       ITEM  115  29
        ITEM  116  0
        ITEM  120  0
        ITEM  121  0
@@ -3866,26 +4443,26 @@ GAMEINIT
        ITEM  135  0
        ITEM  136  0
        ITEM  211  0
-       ITEM  202  30
-       ITEM  203  30
-       ITEM  204  30
-       ITEM  205  30
-       ITEM  206  30
-       ITEM  207  30
-       ITEM  208  30
-       ITEM  209  30
-       ITEM  1  30
+       ITEM  202  29
+       ITEM  203  29
+       ITEM  204  29
+       ITEM  205  29
+       ITEM  206  29
+       ITEM  207  29
+       ITEM  208  29
+       ITEM  209  29
+       ITEM  1  29
        ITEM  2  30
        ITEM  3  0
-       ITEM  4  30
+       ITEM  4  29
        ITEM  5  30
-       ITEM  6  30
-       ITEM  11  30
+       ITEM  6  29
+       ITEM  11  29
        ITEM  12  30
-       ITEM  13  30
-       ITEM  14  30
+       ITEM  13  29
+       ITEM  14  29
        ITEM  15  30
-       ITEM  16  30
+       ITEM  16  29
        ITEM  255  -1
    EXCL  33 
      NAME BE
@@ -3905,6 +4482,7 @@ GAMEINIT
        ITEM  108  29
        ITEM  109  29
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  29
        ITEM  116  0
        ITEM  120  0
@@ -3949,15 +4527,17 @@ GAMEINIT
      PROB  2 
        ITEM  111  32
        ITEM  102  30
-       ITEM  103  30
-       ITEM  104  30
-       ITEM  105  30
-       ITEM  106  30
-       ITEM  107  30
-       ITEM  108  30
-       ITEM  109  30
+       ITEM  103  29
+       ITEM  104  29
+       ITEM  105  29
+       ITEM  106  29
+       ITEM  107  29
+       ITEM  108  29
+       ITEM  109  29
        ITEM  113  30
-       ITEM  115  30
+       ITEM  114  -1
+       ITEM  115  29
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -3976,26 +4556,26 @@ GAMEINIT
        ITEM  135  0
        ITEM  136  0
        ITEM  211  30
-       ITEM  202  30
-       ITEM  203  30
-       ITEM  204  30
-       ITEM  205  30
-       ITEM  206  30
-       ITEM  207  30
-       ITEM  208  30
-       ITEM  209  30
-       ITEM  1  30
+       ITEM  202  29
+       ITEM  203  29
+       ITEM  204  29
+       ITEM  205  29
+       ITEM  206  29
+       ITEM  207  29
+       ITEM  208  29
+       ITEM  209  29
+       ITEM  1  29
        ITEM  2  30
        ITEM  3  0
-       ITEM  4  30
+       ITEM  4  29
        ITEM  5  30
-       ITEM  6  30
-       ITEM  11  30
+       ITEM  6  29
+       ITEM  11  29
        ITEM  12  30
        ITEM  13  0
-       ITEM  14  30
+       ITEM  14  29
        ITEM  15  30
-       ITEM  16  30
+       ITEM  16  29
        ITEM  255  -1
    EXCL  34 
      NAME KA
@@ -4015,6 +4595,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4067,7 +4648,9 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4108,6 +4691,19 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4125,6 +4721,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  35 
      NAME HA
      LOG 0 
@@ -4143,6 +4761,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4195,6 +4814,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4237,6 +4857,19 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  0
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4254,6 +4887,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  36 
      NAME WA
      LOG 0 
@@ -4272,6 +4927,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4324,6 +4980,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -4366,6 +5023,19 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4383,6 +5053,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  37 
      NAME UA
      LOG 0 
@@ -4401,6 +5093,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4453,6 +5146,7 @@ GAMEINIT
        ITEM  108  37
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -4495,6 +5189,19 @@ GAMEINIT
        ITEM  16  36
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4512,6 +5219,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  38 
      NAME IA
      LOG 1 
@@ -4530,6 +5259,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  16
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4582,6 +5312,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4624,7 +5355,18 @@ GAMEINIT
        ITEM  16  0
        ITEM  255  -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
+       ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
        ITEM  121  0
@@ -4643,7 +5385,42 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
      PROB 4
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
+       ITEM  113  -1
+       ITEM  114  -1
+       ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -4661,6 +5438,28 @@ GAMEINIT
        ITEM  134  0
        ITEM  135  0
        ITEM  136  0
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  39 
      NAME EA
      LOG 1 
@@ -4679,6 +5478,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4731,6 +5531,7 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -4773,9 +5574,58 @@ GAMEINIT
        ITEM  16  -1
        ITEM  255 -1
      PROB  3
+       ITEM  111  -1
+       ITEM  102  -1
+       ITEM  103  -1
+       ITEM  104  -1
+       ITEM  105  -1
+       ITEM  106  -1
+       ITEM  107  -1
+       ITEM  108  -1
+       ITEM  109  -1
        ITEM  113  0
+       ITEM  114  -1
+       ITEM  115  -1
        ITEM  116  0
+       ITEM  120  -1
 	   ITEM  121  0
+       ITEM  122  -1
+       ITEM  123  -1
+       ITEM  124  -1
+       ITEM  125  -1
+       ITEM  126  -1
+       ITEM  127  -1
+       ITEM  128  -1
+       ITEM  129  -1
+       ITEM  130  -1
+       ITEM  131  -1
+       ITEM  132  -1
+       ITEM  133  -1
+       ITEM  134  -1
+       ITEM  135  -1
+       ITEM  136  -1
+       ITEM  211  -1
+       ITEM  202  -1
+       ITEM  203  -1
+       ITEM  204  -1
+       ITEM  205  -1
+       ITEM  206  -1
+       ITEM  207  -1
+       ITEM  208  -1
+       ITEM  209  -1
+       ITEM  1  -1
+       ITEM  2  -1
+       ITEM  3  -1
+       ITEM  4  -1
+       ITEM  5  -1
+       ITEM  6  -1
+       ITEM  11  -1
+       ITEM  12  -1
+       ITEM  13  -1
+       ITEM  14  -1
+       ITEM  15  -1
+       ITEM  16  -1
+       ITEM  255  -1
    EXCL  40 
      NAME EB
      LOG 1 
@@ -4794,6 +5644,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4846,6 +5697,7 @@ GAMEINIT
        ITEM  108  40
        ITEM  109  40
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  40
        ITEM  116  0
        ITEM  120  0
@@ -4905,6 +5757,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -4957,6 +5810,7 @@ GAMEINIT
        ITEM  108  41
        ITEM  109  41
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  41
        ITEM  116  0
        ITEM  120  0
@@ -5016,6 +5870,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5068,6 +5923,7 @@ GAMEINIT
        ITEM  108  42
        ITEM  109  42
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  42
        ITEM  116  0
        ITEM  120  0
@@ -5109,6 +5965,59 @@ GAMEINIT
        ITEM  15  0
        ITEM  16  0
        ITEM  255  -1
+     PROB  3 
+       ITEM  111  42
+       ITEM  102  42
+       ITEM  103  42
+       ITEM  104  42
+       ITEM  105  42
+       ITEM  106  42
+       ITEM  107  42
+       ITEM  108  42
+       ITEM  109  42
+       ITEM  113  42
+       ITEM  114  -1
+       ITEM  115  42
+       ITEM  116  42
+       ITEM  120  42
+       ITEM  121  0
+       ITEM  122  42
+       ITEM  123  42
+       ITEM  124  42
+       ITEM  125  42
+       ITEM  126  42
+       ITEM  127  42
+       ITEM  128  42
+       ITEM  129  42
+       ITEM  130  42
+       ITEM  131  42
+       ITEM  132  42
+       ITEM  133  42
+       ITEM  134  42
+       ITEM  135  42
+       ITEM  136  42
+       ITEM  211  42
+       ITEM  202  42
+       ITEM  203  42
+       ITEM  204  42
+       ITEM  205  42
+       ITEM  206  42
+       ITEM  207  42
+       ITEM  208  42
+       ITEM  209  42
+       ITEM  1  42
+       ITEM  2  42
+       ITEM  3  42
+       ITEM  4  42
+       ITEM  5  42
+       ITEM  6  42
+       ITEM  11  42
+       ITEM  12  42
+       ITEM  13  42
+       ITEM  14  42
+       ITEM  15  42
+       ITEM  16  42
+       ITEM  255  -1
    EXCL  43 
      NAME EE
      LOG 1 
@@ -5127,6 +6036,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5179,6 +6089,7 @@ GAMEINIT
        ITEM  108  43
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -5238,6 +6149,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5290,6 +6202,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5349,6 +6262,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5401,6 +6315,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5460,6 +6375,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5512,6 +6428,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5571,6 +6488,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5623,6 +6541,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5682,6 +6601,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5734,6 +6654,7 @@ GAMEINIT
        ITEM  108  48
        ITEM  109  48
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -5793,6 +6714,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5845,6 +6767,7 @@ GAMEINIT
        ITEM  108  49
        ITEM  109  49
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  -1
        ITEM  120  -1
@@ -5904,6 +6827,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -5956,7 +6880,9 @@ GAMEINIT
        ITEM  108  50
        ITEM  109  50
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  0
        ITEM  121  0
        ITEM  122  0
@@ -6014,6 +6940,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  0
        ITEM  120  0
@@ -6066,6 +6993,7 @@ GAMEINIT
        ITEM  108  51
        ITEM  109  51
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -6125,6 +7053,7 @@ GAMEINIT
        ITEM  108  0
        ITEM  109  0
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  0
        ITEM  116  -1
        ITEM  120  0
@@ -6177,6 +7106,7 @@ GAMEINIT
        ITEM  108  52
        ITEM  109  52
        ITEM  113  0
+       ITEM  114  -1
        ITEM  115  -1
        ITEM  116  0
        ITEM  120  0
@@ -6236,7 +7166,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  -1
        ITEM  122  -1
@@ -6263,18 +7195,18 @@ GAMEINIT
        ITEM  207  -1
        ITEM  208  -1
        ITEM  209  -1
-       ITEM  1  17
-       ITEM  2  17
-       ITEM  3  17
-       ITEM  4  17
-       ITEM  5  17
-       ITEM  6  17
-       ITEM  11  17
-       ITEM  12  17
-       ITEM  13  17
-       ITEM  14  17
-       ITEM  15  17
-       ITEM  16  17
+       ITEM  1  16
+       ITEM  2  16
+       ITEM  3  16
+       ITEM  4  16
+       ITEM  5  16
+       ITEM  6  16
+       ITEM  11  16
+       ITEM  12  16
+       ITEM  13  16
+       ITEM  14  16
+       ITEM  15  16
+       ITEM  16  16
        ITEM  255  -1
      PROB  2 
        ITEM  111  -1
@@ -6287,7 +7219,9 @@ GAMEINIT
        ITEM  108  -1
        ITEM  109  -1
        ITEM  113  -1
+       ITEM  114  -1
        ITEM  115  -1
+       ITEM  116  -1
        ITEM  120  -1
        ITEM  121  -1
        ITEM  122  -1

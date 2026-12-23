@@ -134,6 +134,7 @@ begin
      CanDismantleGun := True;
      DialogueOff;
      SetSide(Tatiana, 3);
+     GiveAchiev('SS_02_TATIANA'); // znaleziona, zanim sama przyszla (TatianaMad)
 end;
 
 Every 0$1 Trigger AmericansHeld and FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_type, unit_human]]) = 0 do
@@ -178,6 +179,16 @@ Every 0$1 Trigger EndOfMission do
 var unit;
 begin
 
+     // acziwy liczone przez cala misje (flagi: Events.src)
+     If not AchBuildingLost then
+        GiveAchiev('SS_02_BUILDINGS');
+
+     If not AchVehicleBuilt then
+        GiveAchiev('SS_02_NOVEHICLES');
+
+     If ConvoyEscapedMembers = 0 then
+        GiveAchiev('SS_02_CONVOY');
+
      If GetSide(Tatiana) = 3 and not TatianaMad then
           AddMedal('TatianaMedal', 1)
      else
@@ -196,7 +207,7 @@ begin
         ConvoyEscapedMembers <= [5,3,2][Difficulty] then
          AddMedal('AmericansMedal',2)
      else
-         AddMedal('ResearchMedal',-1);
+         AddMedal('AmericansMedal',-1);
 
      If GunBuilt and CargoBuilt and BunkerBuilt then
         AddMedal('SideQuestsMedal',1)

@@ -37,4 +37,5 @@ end;
 On CustomCommand(p1, p2, p3, p4, p5, p6) do
 begin
 Soviet_OfficerCustomCommand(p1, p2, p3, p4, p5, p6);
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
 End;

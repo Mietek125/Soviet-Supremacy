@@ -11,7 +11,7 @@ def rysuj(C, G_, kat, id_, d, st, cx, cy, cien):
     f = fr[st]; i, z = decode(f); a = rgba(f, read_p16(b+'.p16', {0: (30, 60, 220)})); yy, xx = np.nonzero(i); Y, X = yy+f[0][1]+cy, xx+f[0][0]+cx; g = Y+z[yy, xx]/GLEB*KZ; ok = g >= G_[Y, X]; C[Y[ok], X[ok]] = a[yy[ok], xx[ok], :3]; G_[Y[ok], X[ok]] = g[ok]
 w = []
 for F in range(6):
-    C = np.full((470, 560, 3), (110, 120, 90), float); G_ = np.full(C.shape[:2], -1.); cx, cy = 280, 250; L = [(SPR, 'u-factory', F, KF, cx, cy)]
+    C = np.full((470, 560, 3), (110, 120, 90), float); G_ = np.full(C.shape[:2], -1.); cx, cy = 280, 250; L = [(SPR, 'r-factory' if ID.startswith('r-') else 'u-factory', F, KF, cx, cy)]
     for a, n, o in ST: h = HX[(F+a) % 6]; L.append((NOW, ID, (F+o) % 6, KL, cx+h[0]*n, cy+h[1]*n))
     for c in (True, False):
         for q in L: rysuj(C, G_, *q, c)

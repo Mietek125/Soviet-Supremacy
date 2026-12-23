@@ -9,7 +9,7 @@
 Export HeikeAIActive, HeikeRetreat, HeikeAttackers, HeikeConstructIndex, HeikeWeapons,
        HeikeMaxVehicles, HeikeWaveSize, HeikeWaveDelay, HeikeLastWave, HeikeGroupState, HeikeLeftovers, HeikeFirstWave,
        HeikePathCheckpoint, HeikePathLenin, HeikeRetreatPath, HeikeRetreatTime,
-       GaydarTurrets, GaydarGunTank, HeikeBurnPlaces, HeikeRoads, HeikeBurner, HeikeBurnAssign;
+       GaydarTurrets, GaydarGunTank, HeikeBurnPlaces, HeikeRoads, HeikeBurner, HeikeBurnAssign, HeikeBurnUntil, HeikeBurnDone;
 
 Export Function InitHeike;
 var b, i, n, un, skill, towers;
@@ -363,10 +363,14 @@ begin
 End;
 
 // miejsca wskazane przez Mietka: drzewa w promieniu 3 od tych hexow
-Every 0$30 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped do
+Every 0$30 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped and not HeikeBurnDone do
 var c, dx, dy;
 begin
 enable;
+
+// na wypalanie miotacze maja 5 minut, potem i tak ida do ataku
+if not HeikeBurnUntil then
+   HeikeBurnUntil := GameTime + 5$0;
 
 if not HeikeRoads then
    HeikeRoads := [[196, 127], [144, 108]];
@@ -384,10 +388,24 @@ for c in HeikeRoads do
                   HeikeBurnPlaces := Join(HeikeBurnPlaces, [c[1] + dx, c[2] + dy]);
 End;
 
-Every 0$2 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped do
+Every 0$2 trigger HeikeAIActive and not HeikeRetreat and GaydarEscaped and not HeikeBurnDone do
 var p, places, flamers, i, a, assign, taken, best, d, bd, mine;
 begin
 enable;
+
+// po 5 minutach koniec wypalania - miotacze dolaczaja do fal ataku (HeikeCombatVehicles)
+if HeikeBurnUntil and GameTime > HeikeBurnUntil then
+   begin
+   if HeikeBurner then
+      ComStop(HeikeBurner);
+
+   HeikeBurner := [];
+   HeikeBurnAssign := [];
+   HeikeBurnPlaces := [];
+   HeikeBurnDone := True;
+   disable;
+   exit;
+   end;
 
 // zostaja tylko miejsca, na ktorych dalej cos stoi
 places := [];
@@ -548,6 +566,13 @@ else
        if not HasTask(i) and GetDistUnitXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]) > 6 then
           ComMoveXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]);
 
+// przegrupowanie w Leninie - bez atakow
+if BotsHold then
+   begin
+   HeikeHoldNow;
+   exit;
+   end;
+
 if HeikeAttackers then
    HeikeGroupState := AttackPathGroup(HeikeAttackers, HeikeGroupState, path, area, [], 8);
 
@@ -661,4 +686,12 @@ begin
         end;
 
      AddComEnterUnit(Gaydar, MorozovBase);
+End;
+
+
+// BotsHold: fale Heike czekaja na punkcie zbiorki
+Export Function HeikeHoldNow;
+begin
+     if HeikeAttackers or HeikeLeftovers then
+        HoldUnits(HeikeAttackers union HeikeLeftovers, HeikePathCheckpoint[1]);
 End;

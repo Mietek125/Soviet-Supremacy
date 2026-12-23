@@ -27,6 +27,10 @@ IT_LR_SibOre = 105;
 IT_LR_Devastator = 106;
 IT_LR_TeslaPow = 107;
 IT_LR_TeslaEng = 108;
+IT_LR_Criogenic = 156;
+IT_LR_Automation = 160;
+IT_LR_RSS = 161;
+IT_LR_LongGun = 162;
 
 -- buttons.txt
 SOS_TECH = {
@@ -145,6 +149,22 @@ SOS_TECH = {
     {
         TECH = IT_LR_TeslaEng,
         BUTTON = 214
+    },
+    {
+        TECH = IT_LR_Criogenic,
+        BUTTON = 21
+    },
+    {
+        TECH = IT_LR_Automation,
+        BUTTON = 230
+    },
+    {
+        TECH = IT_LR_RSS,
+        BUTTON = 231
+    },
+    {
+        TECH = IT_LR_LongGun,
+        BUTTON = 232
     }				
 }
 
@@ -198,6 +218,8 @@ bud_ext_hovercraft = 45;
 bud_ext_criogenic  = 47;
 bud_ext_criogenic2 = 50; -- budynek 104 (wieza cisnien)
 bud_lab_chemical   = 53; -- budynki 107 i 108
+bud_lab_hangar     = 49; -- budynek 103
+bud_lab_glass      = 52; -- budynek 106
 
 IT_FE_Track     = IT_FE_Track     or 166;
 IT_FE_Gun       = IT_FE_Gun       or 167;
@@ -217,6 +239,8 @@ SOVIET_BUD_ICONS = {
     [502] = 211, -- rozbudowa kriogeniczna (FE_Criogenic)
     [503] = 218, -- laboratorium chemiczne (LabChemical)
     [504] = 215, -- rozbudowa kriogeniczna, budynek 104
+    [505] = 20, -- laboratorium hangarowe (LabHangar)
+    [506] = 21, -- laboratorium szklane (LabGlass)
 };
 
 SOVIET_EXT_ICON_TYPE = {
@@ -254,12 +278,16 @@ function GetExtensionIcon(KIND)
     return SOVIET_EXT_ICON_TYPE[KIND] or -1;
 end;
 
--- Ikona laboratorium chemicznego w panelu informacji (oryginalna BudLab2IT zna tylko rodzaje 9-15).
+-- Ikony laboratorium chemicznego, hangarowego i szklanego w panelu informacji (oryginalna BudLab2IT zna tylko rodzaje 9-15).
 SOVIET_OLD_BudLab2IT = BudLab2IT;
 
 function BudLab2IT(KIND)
     if (KIND == bud_lab_chemical) then
         return 503;
+    elseif (KIND == bud_lab_hangar) then
+        return 505;
+    elseif (KIND == bud_lab_glass) then
+        return 506;
     end;
 
     return SOVIET_OLD_BudLab2IT(KIND);

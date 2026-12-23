@@ -1,0 +1,253 @@
+GAMEINIT
+  CUSTOM_UPGRADES
+      ID 52
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPON 10
+       VALUES 100 100 100
+      ID 52
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPON 10
+       VALUES 100 100 100
+      ID 53
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 10
+       VALUE 100   
+      ID 53
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 10
+       VALUE 100   
+      ID 61
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPONS 3 2 26 91
+       VALUE 100
+      ID 61
+       TYP RANGE
+       UNIT BUILDING
+       WEAPONS 3 2 26 91
+       VALUE 100
+      ID 62
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPONS 4 2 26 91 86
+       VALUES 0 0 100
+      ID 62
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPONS 4 2 26 91 86
+       VALUES 0 0 100
+      ID 63
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPONS 4 2 26 91 86
+       VALUES 0 100 0
+      ID 63
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPONS 4 2 26 91 86
+       VALUES 0 100 0
+      ID 64
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPONS 4 2 26 91 86
+       VALUES 100 0 0
+      ID 64
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPONS 4 2 26 91 86
+       VALUES 100 0 0
+      ID 65
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPONS 4 3 4 25 43
+       VALUES 100 0 0 
+      ID 65
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPONS 4 3 4 25 43
+       VALUES 100 0 0 
+      ID 66
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPONS 4 3 4 25 43
+       VALUES 0 100 0
+      ID 66
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPONS 4 3 4 25 43
+       VALUES 0 100 0
+      ID 67
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPONS 4 3 4 25 43
+       VALUE 100
+      ID 67
+       TYP RANGE
+       UNIT BUILDING
+       WEAPONS 4 3 4 25 43
+       VALUE 100
+      ID 68
+       TYP ACCURACY_MISSRANGE
+       UNIT VEHICLE
+       WEAPONS 4 3 7 28 45
+       VALUE 100
+      ID 68
+       TYP ACCURACY_MISSRANGE
+       UNIT BUILDING
+       WEAPONS 4 3 7 28 45
+       VALUE 100
+      ID 83
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 84
+       VALUE 100
+      ID 83
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 84
+       VALUE 100
+      ID 89
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       VALUE 100
+      ID 90
+       TYP SIBERITE_MINING
+       VALUE 2
+      ID 91
+       TYP OIL_MINING
+       VALUE 2
+      ID 92
+       TYP OIL_POWER
+       UNIT BUILDING
+       VALUE 100
+      ID 93
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPON 104
+       VALUES 100 100 100
+      ID 93
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPON 104
+       VALUES 100 100 100
+      ID 94
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 104
+       VALUE 100
+      ID 94
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 104
+       VALUE 100
+      ID 100
+       TYP SIGHT
+       UNIT VEHICLE
+       WEAPON 92
+       VALUES -22 -24 -25
+      ID 100
+       TYP SIGHT
+       UNIT BUILDING
+       WEAPON 92
+       VALUES 22 24 25
+      ID 101
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPON 95
+       VALUES 100 100 100
+      ID 101
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPON 95
+       VALUES 100 100 100
+      ID 102
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 95
+       VALUES 100 100 100
+      ID 102
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 95
+       VALUES 100 100 100
+      ID 103
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPON 105
+       VALUES 100 100 100
+      ID 103
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPON 105
+       VALUES 100 100 100
+      ID 104
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 105
+       VALUES 100 100 100      
+      ID 104
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 105
+       VALUES 100 100 100      
+      ID 107
+       TYP RANGE
+       UNIT VEHICLE
+       WEAPON 102
+       VALUE 100
+      ID 107
+       TYP RANGE
+       UNIT BUILDING
+       WEAPON 102
+       VALUE 100
+      ID 108
+       TYP DAMAGE
+       UNIT VEHICLE
+       WEAPON 103
+       VALUES 100 100 100
+      ID 108
+       TYP DAMAGE
+       UNIT BUILDING
+       WEAPON 103
+       VALUES 100 100 100
+      ID 111
+       TYP AIMINGTIME
+       UNIT HUMAN
+       PROFESSION 31
+       VALUES 100 100 100
+      ID 112
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+      ID 113
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+      ID 114
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+      ID 115
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+      ID 116
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+      ID 117
+       TYP SOLAR_POWER
+       UNIT BUILDING
+       WEAPON 123
+       VALUE 100
+  END_OF_CUSTOM_UPGRADES
+END_OF_GAMEINIT

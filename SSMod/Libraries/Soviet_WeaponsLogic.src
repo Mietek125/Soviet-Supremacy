@@ -50,6 +50,9 @@
 // 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
 // 111  = CommPanelCommand p1: rozbudowa dobudowki rakietowej (przycisk UpgradeRocketExt)
 // 112  = CommPanelCommand p1: laboratorium chemiczne (przycisk LabChemical)
+// 113  = CommPanelCommand p1: laboratorium szklane, USA (przycisk LabGlass)
+// 114  = CommPanelCommand p1: laboratorium hangarowe, USA (przycisk LabHangar)
+// 115  = CommPanelCommand p1: drugi poziom elektrowni syberytowej, USA (przycisk UpgradeSibPower)
 // 106  = CommPanelCommand p1: bazooker - zwykla rakieta na stale (przycisk ChangeBazookaType1)
 // 107  = CommPanelCommand p1: bazooker - rakieta przestrzenna na stale (ChangeBazookaType2)
 // 108  = CommPanelCommand p1: bazooker - rakieta czasowa na stale (ChangeBazookaType3)
@@ -1055,10 +1058,14 @@ for i in list do
        ComUpgrade(i);
 End;
 
-// Przycisk LabChemical (strona rozbudowy laboratorium, Arabowie i Rosjanie): modul chemiczny (rodzaj 53).
-Export Function Soviet_UpgradeLabChemical(units);
+// Przyciski LabChemical (Arabowie i Rosjanie, rodzaj 53), LabGlass (USA, rodzaj 52) i LabHangar (USA, rodzaj 49) na stronie
+// zamiany laboratorium: zamienia pierwsza polowke w modul podanego rodzaju. nations = nacje, ktore moga go miec.
+Export Function Soviet_UpgradeLabCustom(units, kind, nations);
 var i, lab, list;
 begin
+if GetTech(900, 0) = state_researched then // wylaczone w misjach kampanii (Soviet_HideNewContent)
+   exit;
+
 list := [];
 
 for i in units do
@@ -1074,9 +1081,26 @@ for i in units do
     end;
 
 for lab in list do
-    if GetBType(lab) in [b_lab, b_lab_half] and GetNation(lab) in [nation_arabian, nation_russian] then
-       if GetLabKind(lab, 1) <> 53 and BuildingStatus(lab) <> bs_build then
-          ComUpgradeLab(lab, 53);
+    if GetBType(lab) in [b_lab, b_lab_half] and GetNation(lab) in nations then
+       if GetLabKind(lab, 1) <> kind and BuildingStatus(lab) <> bs_build then
+          ComUpgradeLab(lab, kind);
+End;
+
+// Przycisk UpgradeSibPower: ulepsza amerykanska elektrownie syberytowa do drugiego poziomu. Pracujaca elektrownia
+// nie zaczyna zleconego ulepszenia, wiec po ComUpgrade trzeba przerwac jej prace (SetNoActivity). Potem pracuje dalej sama.
+Export Function Soviet_UpgradeSibPower(units);
+var i;
+begin
+if GetTech(900, 0) = state_researched then // wylaczone w misjach kampanii (Soviet_HideNewContent)
+   exit;
+
+for i in units do
+    if GetType(i) = unit_building then
+       if GetBType(i) = b_siberite_power and GetNation(i) = nation_american and BuildingStatus(i) <> bs_build then
+          begin
+          ComUpgrade(i);
+          SetNoActivity(i);
+          end;
 End;
 
 Export Function Soviet_CommPanelCommand(units, p1, p2, p3, p4, p5);
@@ -1103,7 +1127,16 @@ if p1 = 111 then
    Soviet_UpgradeRocketExt(units);
 
 if p1 = 112 then
-   Soviet_UpgradeLabChemical(units);
+   Soviet_UpgradeLabCustom(units, b_LabChemical, [nation_arabian, nation_russian]);
+
+if p1 = 113 then
+   Soviet_UpgradeLabCustom(units, b_LabGlass, [nation_american]);
+
+if p1 = 114 then
+   Soviet_UpgradeLabCustom(units, b_LabHangar, [nation_american]);
+
+if p1 = 115 then
+   Soviet_UpgradeSibPower(units);
 
 if p1 in [106, 107, 108] then
    Soviet_BazookaType(units, p1 - 105);

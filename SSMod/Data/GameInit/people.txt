@@ -557,8 +557,8 @@ GAMEINIT
         ATTACK 1 
           MINMAX_RANGE  1  8 
           FREQUENCY  4  46 
-          DAMAGE 80 50 20
-          EFF 16 10 4
+          DAMAGE 100 50 25
+          EFF 20 10 5
           ANIM  1  1  2 
         END_OF_ATTACK	
 		COMMBUTTONPAGE 93

@@ -18,7 +18,7 @@ Export SchulzStarted, SchulzAIActive, SchulzCleanup, SchulzBuildQueue, SchulzSki
        SchulzWeapons, SchulzConstructIndex, SchulzMaxVehicles, SchulzMaxTowers, SchulzWaveSize,
        SchulzAttackers, SchulzLeftovers, SchulzGroupState, SchulzGatherSince, SchulzAttackPath,
        SchulzTowersLow, SchulzClasses, SchulzRespawnTime, SchulzFled, SchulzFleeXY, SchulzSafeXY,
-       SchulzFacUpgradeTime, SchulzPending;
+       SchulzFacUpgradeTime, SchulzPending, SchulzStartTime;
 
 Export Function InitSchulzVars;
 begin
@@ -69,6 +69,14 @@ begin
          RemoveUnit(b);
 
      SetSideBase(YakotichBase, 1);
+
+     // gdyby SetSideBase nie przestawil skladu (np. ktos jeszcze w srodku) - na sile
+     if GetSide(YakotichBase) <> 1 then
+        begin
+        ComExitBuilding(UnitsInside(YakotichBase));
+        SetSide(YakotichBase, 1);
+        end;
+
      SetSide(FilterUnitsInArea(YakotichBaseArea, [f_btype, b_oil_mine]), 1);
 
      base := GetBase(YakotichBase);
@@ -88,7 +96,7 @@ begin
          InitHc;
          PrepareEngineer(Rand(1, 2), skill);
          un := CreateHuman;
-         PlaceUnitArea(un, YakotichBaseArea, False);
+         PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
 
      for i = 1 to 6 do
@@ -96,7 +104,7 @@ begin
          InitHc;
          PrepareMechanic(Rand(1, 2), skill);
          un := CreateHuman;
-         PlaceUnitArea(un, YakotichBaseArea, False);
+         PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
 
      for i = 1 to 3 do
@@ -104,7 +112,7 @@ begin
          InitHc;
          PrepareScientist(Rand(1, 2), skill);
          un := CreateHuman;
-         PlaceUnitArea(un, YakotichBaseArea, False);
+         PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
 
      // piechota 10/12/15, w tym 3/4/5 mozdzierzystow
@@ -118,12 +126,13 @@ begin
             PrepareSoldier(Rand(1, 2), skill);
 
          un := CreateHuman;
-         PlaceUnitArea(un, YakotichBaseArea, False);
+         PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
 
      SchulzTeam := FilterAllUnits([[f_side, 1], [f_type, unit_human]]);
      // bez respawnu ludzi (Mietek)
 
+     SchulzStartTime := GameTime;
      SchulzStarted := True;
      SchulzAIActive := True;
 End;
@@ -605,7 +614,7 @@ End;
 // Upadek bazy: przy skladzie nie ma juz zadnego czlowieka Schulza -> sklad przechodzi na gracza.
 // Po utracie skladu (tak czy inaczej) AI wylaczone, wieze kontrolne uciekaja za mape.
 // --------------------------------------------------------------------
-Every 0$1 trigger SchulzStarted and IsOk(YakotichBase) and GetSide(YakotichBase) = 1
+Every 0$1 trigger SchulzStarted and GameTime > SchulzStartTime + 0$30 and IsOk(YakotichBase) and GetSide(YakotichBase) = 1
           and not FilterAllUnits([[f_side, 1], [f_type, unit_human], [f_distxy, GetX(YakotichBase), GetY(YakotichBase), 25]]) do
      SetSideBase(YakotichBase, 3);
 

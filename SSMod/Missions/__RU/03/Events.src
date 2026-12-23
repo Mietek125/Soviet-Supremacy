@@ -45,6 +45,7 @@ end;
 On VehicleConstructed(veh, f) do
 begin
 Soviet_VehicleConstructed(veh, f); // waypoint fabryki (Soviet_WeaponsLogic)
+AchVehicleConstructed(veh); // acziw: tylko silnik syberytowy (Achievs.src)
 
      if GetSide(veh) = 3 and GetWeapon(veh) = ru_rocket_launcher and not FirstRocket then
      begin

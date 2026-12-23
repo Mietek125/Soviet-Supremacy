@@ -1,7 +1,7 @@
 """dodaj_do_gry.py <katalog renderow> <katalog z spakuj.py> [--zapisz]: dopisuje budynki z budynki.py jako nowe wpisy (buildings.txt, buildings_anim.bin, buildings_anim_cfg.txt, BuildNames.wri) i kopiuje obrazki. PO NIM zawsze uruchom funkcje_budynkow.py --zapisz (koszty, ulepszenie 27->102, rozbudowa 104).
 Czyta aktualne pliki z dysku i zmienia tylko wlasne numery. Mozna uruchamiac wielokrotnie. Bez --zapisz tylko sprawdza. Dym i ogien wg ../model-wiezyczki/DYM-I-OGIEN.md."""
 import sys, os, re, math, time, shutil, struct, importlib.util
-T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T); from gm_zapis import klatka, KY, KZ, GLEB, AX, AY, np; from budynki import B
+T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T); from gm_zapis import klatka, KY, KZ, GLEB, AX, AY, np; from budynki import B as B_; B = {k: q for k, q in B_.items() if not q.get('osobno')}
 sp = importlib.util.spec_from_file_location('wiez', T+'/../model-wiezyczki/dodaj_do_gry.py'); W = importlib.util.module_from_spec(sp); sp.loader.exec_module(W)
 G, TXT, BIN, CFG, WZOR = W.G, W.TXT, W.BIN, W.CFG, 27; WRI = [G+'BuildNames.wri', G+'#POL/BuildNames.wri']      # wzor = elektrownia syberytowa USA (3 etapy budowy, 3 stany)
 EF = {'M2': [(0, 199, 0), (1, 153, 0)], 'M3': [(0, 138, -4), (1, 136, -4), (2, 131, -3), (0, 200, 4), (3, 199, 2)]}      # (ktora dziura, numer efektu, przesuniecie w pionie)

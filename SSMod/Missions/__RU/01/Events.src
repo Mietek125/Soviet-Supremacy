@@ -113,6 +113,15 @@ begin
      if un = Mietek then
      YouLost('MietekDead');
 
+     // acziw: dowodca Amerykanow ma zginac jako pierwszy z calego szturmu
+     if un = AmCommander then
+        begin
+        if not AchAmLost then
+           GiveAchiev('SS_01_COMMANDER');
+        end
+     else if GetSide(un) = 4 then
+        AchAmLost := True;
+
 end;
 
 
@@ -121,4 +130,13 @@ end;
 On VehicleConstructed(vehicle, factory) do
 begin
 Soviet_VehicleConstructed(vehicle, factory);
+
+// acziw: 5 zbudowanych pojazdow (zniszczone tez sie licza)
+if GetSide(vehicle) = 3 then
+   begin
+   AchVehicles := AchVehicles + 1;
+
+   if AchVehicles >= 5 then
+      GiveAchiev('SS_01_VEHICLES');
+   end;
 End;

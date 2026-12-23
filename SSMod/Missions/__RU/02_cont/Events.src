@@ -9,23 +9,38 @@ begin
      end;
 end;
 
+// pierwsze wlasne dzialo: na pojezdzie albo na wiezyczce
+Function FirstGunBuilt(un);
+begin
+     GunBuilt := True;
+     InGameOn;
+     CenterOnUnits(un);
+     Wait(0$3);
+     DialogueOn;
+     Say(Tatiana, 'DTat-08-01');
+     Say(Yakotich, 'DYak-08-02');
+     ChangeMissionObjectives('Ob4a');
+     DialogueOff;
+     InGameOff;
+end;
+
+// dzialo zamontowane na wiezyczce tez zalicza cel Guns (acziw bez pojazdow nie moze go blokowac)
+On WeaponPlaced(building, factory) do
+begin
+     if not GunBuilt and GetSide(building) = 3 and GetSide(Tatiana) = 3 and GetBWeapon(building) = 44 then
+        FirstGunBuilt(building);
+end;
+
 On VehicleConstructed(vehicle, building) Do
 begin
 Soviet_VehicleConstructed(vehicle, building); // waypoint fabryki (Soviet_WeaponsLogic)
 
+     // acziw: zadnego pojazdu poza komora ladunkowa
+     if GetSide(vehicle) = 3 and not (GetWeapon(vehicle) in [51, 89, 90]) then
+        AchVehicleBuilt := True;
+
      if not GunBuilt and GetWeapon(vehicle) = 44 then
-     begin
-          InGameOn;
-          CenterOnUnits(vehicle);
-          Wait(0$3);
-          DialogueOn;
-          Say(Tatiana, 'DTat-08-01');
-          Say(Yakotich, 'DYak-08-02');
-          ChangeMissionObjectives('Ob4a');
-          GunBuilt := True;
-          DialogueOff;
-          InGameOff;
-     end;
+        FirstGunBuilt(vehicle);
 
      if GetWeapon(vehicle) = 51 or GetWeapon(vehicle) = 90 then
      begin
@@ -55,6 +70,15 @@ SetTech(39,3,1);
 SetRestrict(17,3,1);
 
 end;
+
+// acziw: 5 rozmontowanych amerykanskich pojazdow
+if Side = 3 and Nation = 1 then
+   begin
+   AchScrapped := AchScrapped + 1;
+
+   if AchScrapped >= 5 then
+      GiveAchiev('SS_02_SCRAP');
+   end;
 
 end;
 
@@ -104,6 +128,13 @@ begin
      if un = Mietek then
      YouLost('MietekDead');
 
+end;
+
+// acziw: zaden budynek nie stracony; rozebranie wlasnego budynku sie nie liczy (sprawca nie jest wrogiem)
+On UnitDestroyed_Extra(un, killerSide, killerUnit) do
+begin
+     if GetType(un) = unit_building and GetSide(un) = 3 and killerSide in [1, 4] then
+        AchBuildingLost := True;
 end;
 
 Every 0$1 Trigger GetSide(Tatiana) = 3 do

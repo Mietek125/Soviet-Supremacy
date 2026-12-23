@@ -29,7 +29,7 @@ def etap(SC, root, et, op):
             o.data.update()
         # zweglone belki i stropy w srodku, widac je przez dziury
         from mathutils.geometry import convex_hull_2d
-        q = [V((p.x, p.y)) for p in pts if p.z < h*.7]; hu = [q[i] for i in convex_hull_2d(q)]; sr = sum(hu, V((0, 0)))/len(hu); mb_ = [material('bez_belka%d' % i, C(*k), .5, .4) for i, k in enumerate(((74, 66, 60), (128, 126, 126), (54, 50, 48)))]
+        q = [V((p.x, p.y)) for p in pts if p.z < h*.7]; hu = [q[i] for i in convex_hull_2d(q)] if 'wnetrze' not in op else [V((op['wnetrze']*math.cos(w_*math.pi/8), op['wnetrze']*math.sin(w_*math.pi/8))) for w_ in range(16)]; sr = sum(hu, V((0, 0)))/len(hu); mb_ = [material('bez_belka%d' % i, C(*k), .5, .4) for i, k in enumerate(((74, 66, 60), (128, 126, 126), (54, 50, 48)))]
         gr = lambda x, y: h*.8 if not skos else min(h*.8, skos[0]+(R.inverted() @ V((x, y, 0))).to_2d().dot(V(skos[1:]))-2)
         for i in range(10 if et == 'M2' else 26):
             a, b = [sr+(rnd.choice(hu)-sr)*rnd.uniform(.35, .8) for _ in 'ab']; za, zb = [rnd.uniform(.25, 1)*max(8, gr(*c)) for c in (a, b)]; pret('bez_belka', (*a, za), (*b, zb), rnd.uniform(.6, 1.5), rnd.choice(mb_), 5)

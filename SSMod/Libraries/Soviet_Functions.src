@@ -794,6 +794,44 @@ ssCharUnits := Replace(ssCharUnits, ssCharUnits + 1, un);
 ssCharIdents := Replace(ssCharIdents, ssCharIdents + 1, ident);
 End;
 
+// rejestruje postaci z zestawu (CreateCharacterSet); ident = imie postaci zapisane w zestawie.
+// Postac z zestawu dopasowuje po kolei, sprawdzajac plec i atrybuty (pomija np. polegle wpisy).
+//    OtherTeam := CreateCharacterSet(PrevMissionPrefix & 'OtherSurvivors');
+//    RegisterCharacterSet(OtherTeam, PrevMissionPrefix & 'OtherSurvivors');
+// zwraca liczbe zarejestrowanych postaci; czysci hc_* (InitHc)
+Export Function RegisterCharacterSet(units, setIdent);
+var i, j, n;
+begin
+result := 0;
+n := CheckCharacterSet(setIdent);
+j := 1;
+
+for i in units do
+    begin
+    while j <= n do
+          begin
+          InitHc;
+
+          if PrepareOneCharacterFromSet(setIdent, j) then
+             if hc_sex = GetSex(i) and hc_attr[1] = GetAttr(i, 1) and hc_attr[2] = GetAttr(i, 2) then
+                begin
+                if hc_name <> '' then
+                   begin
+                   RegisterCharacter(i, hc_name);
+                   result := result + 1;
+                   end;
+
+                j := j + 1;
+                break;
+                end;
+
+          j := j + 1;
+          end;
+    end;
+
+InitHc;
+End;
+
 // ident postaci: z rejestru, a gdy jej tam nie ma, z GetIdent
 Export Function GetCharacterIdent(un);
 var i;
@@ -916,19 +954,68 @@ End;
 
 
 // ===================================================================
+// Osiagniecia (Lua: lua/soviet_achiev.lua, tam jest tabela wszystkich acziwow)
+// Uzycie w skrypcie misji:
+//   GiveAchiev('SS_TEST');           przyznaje acziw; zwraca true przy pierwszym wywolaniu
+//                                    w tej misji. Zdobyty wczesniej (takze w innej grze)
+//                                    drugi raz sie nie pokaze: pilnuje tego zapis w gs.ini
+//   AddAchievProgress('SS_...', 1);  postep acziwu z GOAL: ile dodac, wynik albo nr zadania
+//                                    (zalezy od TYPE w tabeli)
+//   SetMissionAchievs(1);            raz, na starcie misji: przycisk na pasku pokazuje
+//                                    acziwy z MISSION = 1
+// Nie uzywac do tego wbudowanego SetAchievement: bez moda przyznaje osiagniecia Steam.
+// ===================================================================
+Export soviet_achievsGiven, soviet_achievsMission;
+
+Export Function GiveAchiev(id);
+begin
+result := false;
+
+if not soviet_achievsGiven then
+   soviet_achievsGiven := [];
+
+if id in soviet_achievsGiven then
+   exit;
+
+soviet_achievsGiven := Join(soviet_achievsGiven, id);
+result := true;
+ToLua('ssAchiev.give("' & id & '");');
+End;
+
+Export Function AddAchievProgress(id, n);
+begin
+ToLua('ssAchiev.progress("' & id & '",' & n & ');');
+End;
+
+Export Function SetMissionAchievs(nr);
+begin
+soviet_achievsMission := nr;
+End;
+
+// co sekunde, bo gra czysci liste przy kazdym wczytaniu
+Every 0$1 do
+begin
+enable;
+
+if soviet_achievsMission then
+   ToLua('ssAchiev.mission(' & soviet_achievsMission & ');');
+End;
+
+// ===================================================================
 // Nowe budynki i badania z grudnia 2026 (na razie tylko na mapach testowych)
 //   Soviet_HideNewContent();   raz, na starcie misji (zaraz po Init): zadna strona nie zbuduje
 //                              i nie zbada ponizszych rzeczy. Gdy cos ma wejsc do fabuly,
 //                              usun wywolanie z misji albo odblokuj to potem przez SetRestrict / SetTech.
 // Rodzaje: 49 hangar, 50 rozbudowa kriogeniczna, 52 budynek ze szklanym dachem, 53 laboratorium chemiczne.
-// Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej.
+// Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej,
+// 156 kriogenika, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe.
 // ===================================================================
-Export soviet_newContentHidden;
-
 Export Function Soviet_HideNewContent();
 var i, side;
 begin
-soviet_newContentHidden := true;
+// znak dla panelu rozkazow (commpanel.lua, isNewContentHidden): chowa przyciski LabChemical i UpgradeRocketExt.
+// ToLua tam nie siega. Technologia 900 nie istnieje, a strona 0 jest neutralna, wiec w grze nic to nie zmienia.
+SetTech(900, 0, state_researched);
 
 for side := 1 to 8 do
     begin
@@ -937,16 +1024,11 @@ for side := 1 to 8 do
 
     for i := 107 to 154 do
         SetTech(i, side, state_disabled);
+
+    SetTech(156, side, state_disabled);
+
+    for i := 160 to 162 do
+        SetTech(i, side, state_disabled);
     end;
 End;
 
-// co sekunde, bo gra czysci Lua przy kazdym wczytaniu; chowa przyciski LabChemical i UpgradeRocketExt (commpanel.lua)
-Every 0$1 do
-begin
-enable;
-
-if soviet_newContentHidden then
-   ToLua('SS_NEW_CONTENT_HIDDEN = true;')
-else
-   ToLua('SS_NEW_CONTENT_HIDDEN = false;');
-End;

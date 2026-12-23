@@ -5,6 +5,14 @@ InGameOn;
 
 Init;
 Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
+
+// misja szpiegowska: Rosjanie (strony 3 i 6) nie moga zbadac ani zbudowac Dewastatora
+SetTech(162, 3, state_disabled);
+SetTech(162, 6, state_disabled);
+// rosyjska rozbudowa zaawansowana (rodzaj 44), wymagana do Dewastatora
+SetRestrict(44, 3, false);
+SetRestrict(44, 6, false);
+
 //InitRussian;
 //InitBackground;
 
@@ -24,4 +32,8 @@ debug := True;
 
 end;
 
-
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

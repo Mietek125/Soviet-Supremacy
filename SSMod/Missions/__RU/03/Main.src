@@ -59,6 +59,7 @@ SetBName(Terminal, 'Terminal');
 SetBName(Delta, 'Delta2');
 
 SetSecretsTotal(1);
+InitAchievs; // acziwy (Achievs.src)
 
 SetAttitude(9,3,1,True);
 
@@ -134,4 +135,8 @@ begin
 
 end;
 
-
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

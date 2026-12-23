@@ -146,6 +146,9 @@ begin
      DialogueOff;
      ChangeMissionObjectives('Ob4');
 
+     if AchOvsTime <= 10$0 then
+        GiveAchiev('SS_03_OVSYENKO'); // czas od utraty kopalni liczy Achievs.src
+
 end;
 
 Every 0$1 Trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_type, unit_human]]) = 0 and OvsyenkoRecovered and SiberiteGathered do
@@ -179,6 +182,9 @@ end;
 Every 0$1 Trigger EndOfMission do
 var unit;
 begin
+
+     if AchSibVehicles > 0 and not AchOtherEngine then
+        GiveAchiev('SS_03_SIBERITE');
 
      If not OvsyenkoDestroyed then
           AddMedal('OvsyenkoMedal', 1)

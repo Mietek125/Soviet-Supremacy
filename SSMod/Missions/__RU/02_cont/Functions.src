@@ -222,6 +222,7 @@ Every 1 trigger IsSelected(Jarcin) or GetLives(Jarcin) < 1000 do
 begin
 JarcinExp([1,2,3,4]);
 FoundSecret(1);
+GiveAchiev('SS_02_JARCIN');
 Wait(0$05);
 Say(Jarcin,'DJarcin-Secret-01');
 TeleportUnit(Jarcin,78,0,300,True);

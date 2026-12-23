@@ -255,8 +255,17 @@ TAG_ROCKETEXT_LEVEL2 = 511;
 -- Numer budynku drugiego poziomu (buildings.txt). Zaznaczona dobudowke panel rozpoznaje po nim sam, bez skryptu misji.
 BUILDING_ROCKETEXT_LEVEL2 = 105;
 
+-- Misje kampanii chowaja nowe rzeczy przez Soviet_HideNewContent (Soviet_Functions.src). ToLua nie siega do tego
+-- pliku (osobne Lua panelu), wiec znakiem jest technologia 900 zbadana przez neutralna strone 0.
+TECH_NEW_CONTENT_HIDDEN = 900;
+
+function isNewContentHidden()
+    local T = GET_TECH(TECH_NEW_CONTENT_HIDDEN, 0);
+    return (T ~= nil) and T.researched;
+end;
+
 function canUpgradeRocketExt(STATE)
-    if (SS_NEW_CONTENT_HIDDEN == true) then -- misje kampanii, Soviet_HideNewContent w Soviet_Functions
+    if isNewContentHidden() then
         return false;
     end;
     local U = STATE.CURUNIT;
@@ -280,23 +289,42 @@ function canUpgradeRocketExt(STATE)
     return false;
 end;
 
--- Laboratorium chemiczne (rodzaj 53). Silnik nie zna jego przycisku badan, wiec po rozbudowie
--- polowki zostalby stary przycisk rozbudowy (198, 199). Chowamy go do czasu dodania technologii.
-BUTTON_LABCHEMICAL = 323;
-bud_lab_chemical   = 53;
+-- Ulepszenie elektrowni syberytowej USA (rodzaj 28) do drugiego poziomu: przycisk UpgradeSibPower (SAIL 115). Zwykly UpgradeBuilding
+-- gra pokazuje tylko przy bezczynnym budynku, a elektrownia pracuje bez przerwy.
+BUTTON_UPGRADE_SIBPOWER = 329;
+BUILDING_SIBPOWER_LEVEL2 = 102; -- numer budynku drugiego poziomu (buildings.txt)
 
-function isChemicalLabButton(STATE, BUTTONID)
-    if (BUTTONID == BUTTON_LABCHEMICAL) and (SS_NEW_CONTENT_HIDDEN == true) then
+function isSibPowerButtonHidden(STATE)
+    local U = STATE.CURUNIT;
+    return isNewContentHidden() or (U == nil) or (U.NATION ~= nation_am) or (U.BUILDINGID == BUILDING_SIBPOWER_LEVEL2)
+        or not isInArray(U.ACTIVITY, {act_none, act_make_power, act_suspend, act_stand_by});
+end;
+
+-- Nowe moduly laboratorium: hangarowe 49 i szklane 52 (USA), chemiczne 53 (Arabowie, Rosjanie). Silnik nie zna ich przyciskow badan, wiec po rozbudowie
+-- polowki zostalby stary przycisk rozbudowy (198, 199). Chowamy go do czasu dodania technologii.
+BUTTON_LABHANGAR   = 321;
+BUTTON_LABGLASS    = 322;
+BUTTON_LABCHEMICAL = 323;
+BUTTON_FE_ADVANCEDRU = 324; -- rosyjska rozbudowa zaawansowana (budynek 109), w kampanii schowana
+NEW_LAB_KINDS      = { [49] = BUTTON_LABHANGAR, [52] = BUTTON_LABGLASS, [53] = BUTTON_LABCHEMICAL };
+
+-- Czy przycisk ma zniknac: nowe moduly w kampanii, przycisk modulu juz postawionego i przycisk badan modulu bez badan.
+function isNewLabButton(STATE, BUTTONID)
+    local NEWLAB = (BUTTONID == BUTTON_LABHANGAR) or (BUTTONID == BUTTON_LABGLASS) or (BUTTONID == BUTTON_LABCHEMICAL);
+    if NEWLAB and isNewContentHidden() then
         return true;
     end;
     local U = STATE.CURUNIT;
     if (U == nil) then
         return false;
     end;
-    if (BUTTONID == 198) or (BUTTONID == BUTTON_LABCHEMICAL) then
-        return (U.KIND ~= 6) and (U.KIND1 == bud_lab_chemical);
+    if NEWLAB then
+        return (U.KIND ~= 6) and (U.KIND1 ~= nil) and (NEW_LAB_KINDS[U.KIND1] == BUTTONID);
     end;
-    return (BUTTONID == 199) and (U.KIND2 == bud_lab_chemical);
+    if (BUTTONID == 198) then
+        return (U.KIND ~= 6) and (U.KIND1 ~= nil) and (NEW_LAB_KINDS[U.KIND1] ~= nil);
+    end;
+    return (BUTTONID == 199) and (U.KIND2 ~= nil) and (NEW_LAB_KINDS[U.KIND2] ~= nil);
 end;
 
 -- Usuwa przycisk ze strony tak, jak gra oznacza puste pole. Potrzebne przy przyciskach, ktorym exe
@@ -321,7 +349,7 @@ TECHGROUP_BUTTONS = {
     [245] = { [1] = {1,2},                  [2] = {1,2,11},               [3] = {1,2,11} },                  -- LabApeTech
     [246] = { [1] = {82,83,84,85,86,91,103}, [2] = {82,83,84,85,87,91,104}, [3] = {82,83,84,85,86,87,91,105} }, -- LabNonCombatTech
     [264] = { [1] = {35,45,46,47},          [2] = {35,45,46,47},          [3] = {46,47,107,108} },                   -- LabEngineTech
-    [271] = { [1] = {34,39,80,98},          [2] = {34,39,41,88},          [3] = {34,39,106} },               -- LabGunTech
+    [271] = { [1] = {34,39,98,162},         [2] = {34,39,41,88},           [3] = {34,39,162} },              -- LabGunTech
     [272] = { [1] = {40,92,71},             [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
     [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
     [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
@@ -421,7 +449,7 @@ function getButtons(BUTTONS,STATE,PAGEID)
                         -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
                         -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
                         hideButton(BUT);
-                    elseif isChemicalLabButton(STATE, BUT.ID) then
+                    elseif ((BUT.ID == BUTTON_UPGRADE_SIBPOWER) and isSibPowerButtonHidden(STATE)) or isNewLabButton(STATE, BUT.ID) or ((BUT.ID == BUTTON_FE_ADVANCEDRU) and isNewContentHidden()) then
                         removeButton(BUT);
                     elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
                         -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.
@@ -1079,7 +1107,7 @@ function isTechResearched(TECH, SIDE)
 	end;
 
 	local T = GET_TECH(TECH, SIDE);
-	return (T ~= nil) and (T.researched == true);
+	return (T ~= nil) and T.researched;
 end;
 
 -- Wspolne warunki dla klas specjalnych (Szejk, Saper):

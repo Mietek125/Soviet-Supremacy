@@ -1,0 +1,112 @@
+// Mapa testowa Wiezy Tesli i silnika Tesli (Libraries/Soviet_TeslaPower.src)
+
+Export tDepot, testTowers, testVehicles;
+
+Starting
+begin
+PrepareTest;
+end;
+
+// stawia budynek na najblizszym wolnym miejscu
+Function TestBuilding(btype, x, y, dir);
+var r, i, xx, yy;
+begin
+result := 0;
+
+for r := 0 to 8 do
+    for i := 0 to 5 do
+        begin
+        if result then
+           exit;
+
+        xx := ShiftX(x, i, r);
+        yy := ShiftY(y, i, r);
+
+        uc_side := your_side;
+        uc_nation := nation_russian;
+        bc_type := btype;
+        bc_level := 3;
+
+        if btype = b_lab_full then
+           begin
+           bc_kind1 := b_lab_basic;
+           bc_kind2 := b_lab_weapon;
+           end;
+
+        if CanCreateBuildingXYD(xx, yy, dir) then
+           result := CreateAndPlaceBuildingXYD(xx, yy, dir);
+
+        InitBc;
+        end;
+End;
+
+Function TestHumans(cls, num, b);
+var i, un;
+begin
+for i := 1 to num do
+    begin
+    uc_side := your_side;
+    uc_nation := nation_russian;
+    PrepareHuman(0, cls, 8);
+    un := CreateHuman;
+
+    if b then
+       PlaceHumanInUnit(un, b)
+    else
+       PlaceUnitXYR(un, 46, 50, 5, false);
+    end;
+End;
+
+Function TestVehicle(x, y, fuel);
+begin
+uc_side := your_side;
+uc_nation := nation_russian;
+PrepareVehicle(ru_medium_tracked, engine_solar, control_computer, ru_heavy_machine_gun, fuel);
+result := CreateVehicle;
+PlaceUnitXYR(result, x, y, 3, false);
+End;
+
+Export Function PrepareTest;
+var i, base, factory, lab;
+begin
+// wszystko zbadane oprocz podstawowych 1-3 (48, 49, 50), zeby zobaczyc zmiane mocy i tempa,
+// i oprocz 103 (amerykanska optymalizacja mocy), bo podnosi moc wiezy o polowe
+for i := 1 to 108 do
+    if (i < 48 or i > 50) and i <> 103 then
+       SetTech(i, your_side, state_researched);
+
+tDepot := TestBuilding(b_depot, 45, 47, 0);
+factory := TestBuilding(b_factory, 54, 50, 0);
+lab := TestBuilding(b_lab_full, 45, 56, 0);
+TestBuilding(b_oil_power, 37, 46, 0);
+testTowers := [TestBuilding(b_solar_power, 53, 58, 0)];
+
+base := GetBase(testDepot);
+
+for i := 1 to 3 do
+    SetResourceType(base, i, 2000);
+
+TestHumans(class_mechanic, 4, factory);
+TestHumans(class_scientistic, 6, lab);
+TestHumans(class_engineer, 5, 0);
+
+// pierwszy stoi przy wiezy, drugi daleko poza zasiegiem
+testVehicles := [TestVehicle(56, 60, 30), TestVehicle(76, 56, 60)];
+CenterNowOnUnits(testDepot);
+End;
+
+// podglad w rogu ekranu
+Every 0$1 do
+var i, s;
+begin
+enable;
+s := [];
+
+for i in FilterAllUnits([[f_side, your_side], [f_nation, nation_russian], [f_btype, b_solar_power]]) do
+    s := s ^ ['Wieza ' & i & ': energia ' & Soviet_TeslaCharge(i)];
+
+for i in FilterAllUnits([[f_side, your_side], [f_nation, nation_russian], [f_engine, engine_solar], [f_placed]]) do
+    s := s ^ ['Pojazd ' & i & ': bateria ' & GetFuel(i) & '%'];
+
+display_strings := s;
+End;

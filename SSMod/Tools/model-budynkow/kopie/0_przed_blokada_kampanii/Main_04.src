@@ -1,0 +1,191 @@
+//Status: 60% done
+//Authors: Mietek & Rahol
+//Note: "Jak mia³em ciê¿ki okres, pomaga³aœ w niedoli - jedn¹ rêk¹ wali³aœ mi konia, drug¹ lepi³aœ pierogi" ~Diho
+
+Starting
+var b, n;
+begin
+
+ResetFog;
+Init;
+
+SetBname(NorthLenin,'lenin');
+SetBname(SouthLenin,'lenin');
+SetBname(MorozovBase,'OperationCentre');
+SetBname(YakotichBase,'Kamenev');
+SetBname(BukovBase,'Kotovsky');
+SetBname(BerezovBase,'Zinoviev');
+
+AnimateTrees(true);
+
+Randomize;
+RandomizeAll;
+
+for b in FilterUnitsInArea(SouthLeninArea,[[f_type, unit_building]]) do
+    ComLinkToBase(SouthLenin, b);
+
+for n in FilterUnitsInArea(NorthLeninArea,[[f_type, unit_building]]) do
+    ComLinkToBase(NorthLenin, n);
+
+ComHold(Janusz);
+ComHold(Jakes);
+
+InitGlobalVariables;
+InitAchievs; // acziwy (Achievs.src)
+InitRussian;
+InitHeike;
+InitAction;
+
+
+end;
+
+Export YakotichTeam, BerezovTeam, PompaTeam, BukovTeam, GaydarTeam, NorthLeninTeam, SouthLeninTeam, CheckpointsTeam, SouthCheckpointTeam, HeikeTeam, OmarTeam, BergkampTeam, SchulzTeam, OtherTeam, OldCrewTeam; //Ekipy
+Export Tank, Cargo1, Cargo2;                                  //Tranport z 03
+Export Pompa, Mielnik, Petrov, Konajev, Radenko;              //Ekipa Pompy
+Export Morozov, Platonov, Popov, Gaydar, Yashin, Bukov, Sevi;                 //Dowódcy Ruskich
+
+
+Export Oblukov, Kozlov, Furmanov, Scholtze, Kapitsova, Balei, Jaunzeme, Benko, Kuklajs, Kuzmov, Jaworska, Saseda, Kovalyuk, Gnyevko; //Ekipa po³udniowy Lenin (nasi potem)
+Export Natasha;                                                                                                   //Nasza
+Export Yakotich, Mietek, Kostyliev, Smirnovsky, Maxim, Tatiana, Dragunov;                                         //Nasi Ludzie
+Export IvanBerezov, Sharonova, Lesov, Aleinik, Korotajev, Bautin, Zakharov, Spirin,                                //Ekipa Bieriezowa
+Ozerov, Yembachtov, Umanets, Azarian, Kulikov, Fomchenko, Subkov, Pochinchuk;                                     //Ekipa Bieriezowa
+
+Export Heike, Omar, Schulz, Bergkamp;                         //Dowódcy Arabów
+
+Export RetreatTime, GameTime;
+
+Export CansToTransport, BarrelsToTransport, OurGuys, Side7Buildings, Side8Buildings, Side5Buildings, Side1Buildings, Side6Buildings;
+
+export Debug; //tests only!
+
+Export PrevMissionPrefix, MissionPrefix;
+Export StartEnded, BerezovEscaped, BukovEscaped, GaydarEscaped,
+BukovConvoysActive, CratesGathered, YakotichEscaped, SeenComputer,
+OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather,
+ResourcesObjDone, ResourcesExtraDone, SeenApe, ComputerTurretBuilt, ComputerVehicleBuilt,
+StaticCraneBuilt, HeavyGunBuilt, CranesBuilt, CranesCount, HeavyGunCount, Ob6Given, PlayerLosses, CounterStrikeStarted, ImmortalSides, LeninHGPhase, LeninDefenceEnded, BotsHold;
+
+
+Export Function Init;
+begin
+
+SetAttitude(7,3,1,True);
+SetAttitude(7,4,1,True);
+SetAttitude(7,6,1,True);
+
+SetSecretsTotal(2);
+
+// liczby zgodne z tekstami celow: Ob3a/b/c (wg trudnosci) i Ob3 (cel z doswiadczeniem)
+OilToGather := [2500, 3000, 3500][Difficulty];
+CansToGather := [1500, 1750, 2000][Difficulty];
+CansToTransport := 2500;
+BarrelsToTransport := 5000;
+
+PrevMissionPrefix := '03_';
+MissionPrefix := '04_';
+//Debug := True;
+
+StartEnded := False;
+BerezovEscaped := False;
+// niesmiertelnosc na czas cutscenek (Functions.src, SetImmortal): 5 Omar, 7 Bieriezow, 8 Bergkamp
+ImmortalSides := [5, 7, 8];
+GaydarEscaped := False;
+BukovEscaped := False;
+YakotichEscaped := False;
+BukovConvoysActive := False;
+CratesGathered := False;
+OilGathered := False;
+CratesGatheredExtra := False;
+OilGatheredExtra := False;
+ResourcesObjDone := False;
+ResourcesExtraDone := False;
+SeenComputer := False;
+SeenApe := False;
+ComputerTurretBuilt := False;
+ComputerVehicleBuilt := False;
+StaticCraneBuilt := False;
+HeavyGunBuilt := False;
+CranesBuilt := False;
+CranesCount := 0;
+HeavyGunCount := 0;
+Ob6Given := False;
+PlayerLosses := 0;
+LeninHGPhase := False;
+LeninDefenceEnded := False;
+BotsHold := False; // przegrupowanie w Leninie (ucieczka Jakoticza) - boty nie atakuja
+CounterStrikeStarted := False;
+
+
+Side7Buildings := [[b_ext_rocket, 87, 40, 4],
+                  [b_turret, 78, 38, 2],
+                  [b_turret, 104, 64, 5],
+                  [b_turret, 99, 59, 5],
+                  [b_turret, 76, 61, 0],
+                  [b_turret, 70, 56, 0],
+                  [b_turret, 84, 35, 3],
+                  [b_turret, 108, 63, 5],
+                  [b_turret, 87, 30, 2]];
+
+Side8Buildings := [[b_armoury, 68,48, 1],
+                  [b_lab, 74, 30, 2],
+                  [b_bunker, 72, 36, 2],
+                  [b_bunker, 96, 60, 5],
+                  [b_bunker, 82, 62, 0],
+                  [b_breastwork, 93, 32, 3]];
+
+// rozbudowy: miejsca wg geometrii fabryki z mapy (fabryka kierunek 5 -> sloty: 345,244 k5 / 341,243 k0 /
+// 337,240 k1 / 341,236 k3 / 344,240 k4); kierunek rozbudowy musi pasowac do slotu
+Side5Buildings := [[b_workshop, 341, 240, 5],
+                  [b_ext_rocket, 337, 240, 1],
+                  [b_ext_gun, 341, 243, 0],
+                  [b_ext_radio, 345, 244, 5],
+                  [b_ext_track, 344, 240, 4],
+                  [b_ext_stitch, 341, 236, 3],
+                  [b_armoury, 340,240, 5],
+                  [b_lab, 325, 241, 3],
+                  [b_armoury, 319, 228, 2],
+                  [b_bunker, 343, 222, 3],
+                  [b_bunker, 328, 222, 3],
+                  [b_armoury, 322, 221, 3]];
+
+Side6Buildings := [[b_armoury, 67, 111, 5],
+                  [b_armoury, 55, 85, 2],
+                  [b_ext_computer, 56, 101, 0],
+                  [b_ext_rocket, 61, 103, 5],
+                  [b_turret, 61, 75, 3],
+                  [b_turret, 69, 83, 3],
+                  [b_turret, 92, 115, 4],
+                  [b_armoury, 80, 103, 4],
+                  [b_turret, 42, 76, 3],
+                  [b_armoury, 56, 106, 1]];
+
+Side1Buildings := [[b_workshop, 175, 241, 5],
+                  [b_lab, 153, 241, 0],
+                  [b_oil_power, 148, 235, 3],
+                  // rozbudowy poprawione do slotow fabryki 175,241 k5 (stare miejsca nie pasowaly)
+                  [b_ext_rocket, 179, 245, 5],
+                  [b_ext_radio, 175, 244, 0],
+                  [b_ext_gun, 171, 241, 1],
+                  [b_ext_track, 178, 241, 4],
+                  [b_ext_stitch, 175, 237, 3],
+                  [b_oil_power, 163, 245, 5],
+                  [b_oil_power, 161, 239, 2],
+                  [b_oil_power, 159, 236, 3],
+                  [b_armoury, 157, 226, 2],
+                  [b_armoury, 170, 229, 3],
+                  [b_bunker, 152, 227, 2],
+                  [b_bunker, 150, 230, 2],
+                  [b_bunker, 161, 224, 2],
+                  [b_bunker, 175, 229, 3],
+                  [b_bunker, 167, 231, 3]];
+
+GameTime := 0$0;
+
+end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

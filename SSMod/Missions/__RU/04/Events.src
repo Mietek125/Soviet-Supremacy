@@ -1,3 +1,4 @@
+
 On BuildingCaptured(building, old_side, human) Do
 begin
 
@@ -66,6 +67,8 @@ begin
         begin
         if GetNation(b) = 2 then
            AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)])
+        else if GetSide(b) = 6 and LeninHGPhase then
+           AddComPlaceWeapon(b, ru_heavy_gun) // Bieriezow po przejeciu pd. Lenina: tylko ciezkie dziala (LeninAI.src)
         else
            AddComPlaceWeapon(b, RuWeapons[Rand(1, RuWeapons)]);
         end;
@@ -123,4 +126,37 @@ begin
      if un = Gaydar or un = Yashin or un = Sevi or un = Popov or un = Morozov or un = Bukov or un = Pompa or un = Radenko or un = IvanBerezov then
      YouLost('OfficerDead');
 
+     // LossesMedal: polegli ludzie gracza (bez malp)
+     if GetSide(un) = 3 and GetType(un) = unit_human and GetClass(un) <> class_apeman_soldier then
+        PlayerLosses := PlayerLosses + 1;
+
 end;
+
+Every 0$1 trigger StartEnded and not CranesBuilt and CranesCount >= 3 do
+begin
+     CranesBuilt := True;
+     ChangeMissionObjectives('Ob2a');
+End;
+
+Every 0$1 trigger StartEnded and not HeavyGunBuilt and HeavyGunCount >= 5 do
+begin
+     HeavyGunBuilt := True;
+     ChangeMissionObjectives('Ob2b');
+End;
+
+// dzwig stacjonarny = budynek gracza z bronia ru_static_crane
+Every 0$1 trigger Ob6Given and not StaticCraneBuilt
+          and FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_bweapon, ru_static_crane]]) do
+begin
+     StaticCraneBuilt := True;
+     ChangeMissionObjectives('Ob6bOut');
+End;
+
+// wiezyczka komputerowa (b_turret z bronia) - stawiana teraz albo juz stojaca
+Every 0$1 trigger Ob6Given and not ComputerTurretBuilt
+          and FilterAllUnits([[f_side, 3], [f_btype, b_turret], [f_not, [f_bweapon, 0]]]) do
+     ComputerTurretBuilt := True;
+
+Every 0$1 trigger Ob6Given and ComputerTurretBuilt and ComputerVehicleBuilt do
+     ChangeMissionObjectives('Ob6aOut');
+

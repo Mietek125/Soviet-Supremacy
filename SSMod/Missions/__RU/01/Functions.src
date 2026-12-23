@@ -2,6 +2,7 @@ Every 1 trigger IsSelected(Pezet) or GetLives(Pezet) < 1000 do
 begin
 PezetExp([1,2,3,4]);
 FoundSecret(1);
+GiveAchiev('SS_01_PEZET');
 Wait(0$05);
 Say(Pezet,'DPezet-Secret-01');
 TeleportUnit(Pezet,153,108,150,True);

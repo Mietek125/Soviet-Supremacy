@@ -724,7 +724,7 @@ end;
 
 -- Nazwa budynku bierze sie z jego rodzaju (BuildNames.wri), a rozbudowa rakietowa poziomu 2 (budynek 105)
 -- ma ten sam rodzaj 18 co poziom 1, wiec jej wlasna nazwe podstawiamy tutaj.
-SS_BUILDING_NAMES = { [105] = 25019 };
+SS_BUILDING_NAMES = { [105] = 25019, [102] = 25022 }; -- 102 = elektrownia syberytowa USA poziomu 2 (rodzaj 28 jak poziom 1)
 
 function ssBuildingName(Data)
     if (Data == nil) then return; end;

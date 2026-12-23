@@ -11,7 +11,7 @@ B = {21: ('1LabWeapon', 'u-weaponlab', 2), 22: ('1LabSiberium', 'u-siberiumlab',
      81: ('3LabWeapon', 'r-weaponlab', 2), 82: ('3LabSiberium', 'r-siberiumlab', 2), 83: ('3LabComputer', 'r-computerlab', 2), 84: ('3LabSpacetime', 'r-spacetimelab', 2), 108: ('3LabChemical', 'r-chemicallab', 2),
      # 97, 98, 121, 122, 43 i 93 maja obrazki Mietka (1FE_Solar, 2FE_Solar, 1FE_Radio, 2FE_Radio, 2FE_Stitch, 3FE_Radar), ich nie robimy
      104: ('1FE_Criogenic', 'u-watertower', 0), 105: ('1FE_Rocket2', 'u-rockettower', 2), 102: ('1PowerPlantSiberium2', 'u-betapower', 2), 103: ('1Hangar', 'u-hangar', 2), 106: ('1GlassBuilding', 'u-glasshouse', 2),
-     100: ('2RemoteTurret', 'a-remoteturret', 2), 123: ('3PowerPlantTesla', 'r-teslapower', 2)}
+     100: ('2RemoteTurret', 'a-remoteturret', 2), 123: ('3PowerPlantTesla', 'r-teslapower', 2), 109: ('3FE_Advanced', 'r-advancedext', 0)}
 KN = {1: {9: 'u-basiclab', 10: 'u-weaponlab', 11: 'u-siberiumlab', 12: 'u-computerlab', 15: 'u-optolab', 49: 'u-hangar', 52: 'u-glasshouse'}, 2: {9: 'a-basiclab', 10: 'a-weaponlab', 11: 'a-siberiumlab', 13: 'a-biologicallab', 15: 'a-optolab', 53: 'a-chemicallab'},
       3: {9: 'r-basiclab', 10: 'r-weaponlab', 11: 'r-siberiumlab', 12: 'r-computerlab', 14: 'r-spacetimelab', 53: 'r-chemicallab'}}
 LAB = {18: (1, 10, 9), 19: (1, 10, 12), 49: (2, 10, 9), 50: (2, 10, 13), 78: (3, 10, 9), 79: (3, 10, 12)}; DL = 0

@@ -1,0 +1,100 @@
+// ===================================================================
+// Acziwy misji 03 (tabela: lua/soviet_achiev.lua)
+//   SS_03_OVSYENKO  kopalnia odbita w 10 minut od utraty (przyznaje Action.src)
+//   SS_03_SIBERITE  wszystkie zbudowane pojazdy na silniku syberytowym (przyznaje Action.src)
+//   SS_03_TREES     50 drzew wykarczowanych buldozerem
+//   SS_03_PATROLS   wszystkie patrole rozbite przed upadkiem Terminala
+//   SS_03_KVANTOVY  sekret (przyznaje Functions.src)
+// ===================================================================
+Export AchOvsTime, AchSibVehicles, AchOtherEngine;
+Export AchTrees, AchTreesNear, AchTreeTypes, AchPatrolsOut;
+
+Export Function InitAchievs;
+begin
+SetMissionAchievs(3);
+
+AchOvsTime := 0$0;
+AchSibVehicles := 0;
+AchOtherEngine := False;
+AchTrees := 0;
+AchTreesNear := [];
+AchPatrolsOut := False;
+
+// numery SET z map.txt tej misji: same drzewa, bez krzakow, kamieni i grzybow
+AchTreeTypes := [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 21, 22, 23, 24, 25, 26, 27, 28, 29,
+                 31, 32, 35, 37, 40, 41, 42, 43, 44, 47, 48];
+End;
+
+// czas od utraty kopalni Owsiejenki; staje po jej odbiciu
+Every 0$1 trigger PlayerGotControl and not OvsyenkoRecovered do
+begin
+AchOvsTime := AchOvsTime + 0$1;
+enable;
+End;
+
+// wolane z On VehicleConstructed (Events.src)
+Export Function AchVehicleConstructed(veh);
+begin
+if GetSide(veh) <> 3 then
+   exit;
+
+if GetEngine(veh) = engine_siberite then
+   AchSibVehicles := AchSibVehicles + 1
+else
+   AchOtherEngine := True;
+End;
+
+Function AchIsTree(x, y);
+begin
+result := False;
+
+if not ValidHex(x, y) then
+   exit;
+
+if not IsEnvironment(x, y) then
+   exit;
+
+result := (GetEnvironmentType(x, y) in AchTreeTypes) and IsEnvironmentDestroyable(x, y);
+End;
+
+// Kilka razy na sekunde zapamietuje drzewa tuz przy buldozerach gracza (x * 1000 + y)
+// i liczy te, ktore od poprzedniego sprawdzenia padly.
+Every 5 trigger AchTreesNear or FilterAllUnits([[f_side, 3], [f_ok], [f_or, [f_weapon, ru_bulldozer], [f_weapon, us_bulldozer]]]) do
+var i, un, dx, dy, x, y, tmp;
+begin
+for i in AchTreesNear do
+    if not AchIsTree(i div 1000, i mod 1000) then
+       AchTrees := AchTrees + 1;
+
+if AchTrees >= 50 then
+   begin
+   GiveAchiev('SS_03_TREES');
+   exit;
+   end;
+
+tmp := [];
+
+for un in FilterAllUnits([[f_side, 3], [f_ok], [f_or, [f_weapon, ru_bulldozer], [f_weapon, us_bulldozer]]]) do
+    if not IsInUnit(un) then
+       for dx := -2 to 2 do
+           for dy := -2 to 2 do
+               if (dx - dy <= 2) and (dy - dx <= 2) then
+                  begin
+                  x := GetX(un) + dx;
+                  y := GetY(un) + dy;
+
+                  if not ((x * 1000 + y) in tmp) then
+                     if AchIsTree(x, y) then
+                        tmp := Join(tmp, x * 1000 + y);
+                  end;
+
+AchTreesNear := tmp;
+enable;
+End;
+
+// amPatrols (AmericanAI.src) = patrole, ktore jeszcze jezdza; po upadku Terminala lista jest czyszczona
+Every 0$1 trigger amPatrols do
+     AchPatrolsOut := True;
+
+Every 0$1 trigger AchPatrolsOut and not amPatrols and not amTerminalLost do
+     GiveAchiev('SS_03_PATROLS');

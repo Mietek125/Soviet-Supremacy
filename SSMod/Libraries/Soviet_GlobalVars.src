@@ -4,9 +4,10 @@ ar_siberite_thrower, ru_time_lapser_field, ru_time_accelerator;
 Export ar_heavy_hovercraft, ru_minesweeper_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
 tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteRocketLevel2, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
-tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine;
+tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine,
+tech_Cryogenics, tech_Automation, tech_ReinforcedStructure, tech_LongBarreledGuns;
 Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility, b_Rocket_Ext_2,
-b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_Hangar, b_Criogenic_Ext, b_GlassBuilding;
+b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_LabHangar, b_Criogenic_Ext, b_LabGlass;
 Export class_sapper, class_officer, class_spy;
 
 Export Function InitGlobalVariables;
@@ -59,6 +60,8 @@ tech_RadMat                   := 81;
 tech_MultiBarrels             := 88;
 tech_RemoteControlledTurrets  := 95;
 tech_Miner                    := 102;
+tech_ReinforcedStructure      := 161;
+tech_LongBarreledGuns         := 162;
 tech_ReinforcedPumps          := 104;
 //ru technologies
 tech_StaticCrane              := 91;
@@ -78,6 +81,8 @@ tech_SalvoGun                 := 98;
 tech_IonLaser                 := 99;
 tech_MineDetector             := 101;
 tech_PowerOptimizer           := 103;
+tech_Cryogenics               := 156;
+tech_Automation               := 160;
 
 { ===== BUILDINGS ===== }
 //ar
@@ -92,9 +97,9 @@ b_LabChemical                 := 53; // lab module, buildings 107 (ar) and 108 (
 b_AdvancedTech_Ext            := 44;
 b_Rocket_Ext_2                := -105; // building number, only for bc_type; GetBType returns b_ext_rocket (18) for both levels
 b_SiberiumPower_2             := -102; // building number, only for bc_type; GetBType returns b_siberium_power (28) for both levels
-b_Hangar                      := 49;
+b_LabHangar                      := 49; // lab module, building 103 (us)
 b_Criogenic_Ext               := 50; // factory extension, building 104 (water tower)
-b_GlassBuilding               := 52;
+b_LabGlass               := 52; // lab module, building 106 (us)
 
 { ===== CLASSES ===== }
 //all nations

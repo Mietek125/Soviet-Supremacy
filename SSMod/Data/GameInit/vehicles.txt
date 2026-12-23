@@ -23,7 +23,8 @@ GAMEINIT
        TRACK 24 1 wh-r-heavtrack
        TRACK 25 1 wh-r-behemoth
        HOVER 26 1 wh-a-hehoverentire
-       TRACK 27 1 wh-r-minesweep
+       TRACK 27 1 wh-r-minesweepl
+       TRACK 28 1 wh-r-minesweepr
     END_OF_WHEELS_AND_TRACKS
 
     CHASSIS
@@ -446,7 +447,7 @@ GAMEINIT
 		PRODUCED_IN 45
 		DENY_ENGINE 1 2
 		DENY_ENGINE_HINT 6887
-        TECHNOLOGY 87
+        TECHNOLOGY 161
 		CHASSIS_TYPE  33 
         NAME "E(MineSweeper Chassis)C(MineSweeper Chassis)"
         NATION Russian
@@ -459,8 +460,8 @@ GAMEINIT
         SOUND_NAME heavyTrack
         SOUND_TYPE 1
         SEL_XY 0 -30
-        DEFEND 250
-        PROTECTION 500
+        DEFEND 85
+        PROTECTION 125
         SPEED 3
         MOVEMENT_TYPE Tracked
         ANIM_ENGINE 1 1 3 10 10 10
@@ -468,7 +469,7 @@ GAMEINIT
         UNIT_SIZE 10
         TRAMPLE Big 3 3  0 3
         VEHICLE_TYPE Combined
-        WHEELS 2   27  27
+        WHEELS 2   27  28
         PRODUCED_IN 16
         PRODUCED_IN_EX 19
         TECHNOLOGY 100
@@ -517,8 +518,8 @@ GAMEINIT
         SYMBOL tesla
         OIL 0
         SIBERIUM 0
-        CANS 10
-        TIME 20
+        CANS 15
+        TIME 25
         SOUND_NAME Solar
         SOUND_TYPE 1
         WEIGHT 2  3
@@ -1199,7 +1200,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  8  23 
           FREQUENCY  2  210
-          DAMAGE 200 60 80
+          DAMAGE 80 40 160
           EFF 40 20 80
           ANIM  0  32  4 
           ACCURACY 2 3 1
@@ -1233,7 +1234,8 @@ GAMEINIT
           EFF 999 999 999
           ANIM  1  23  4 
         END_OF_ATTACK
-        PRODUCED_IN 21 
+        PRODUCED_IN 21
+        PRODUCED_IN_EX 44
         TECHNOLOGY 25 
       WEAPON_TYPE  49 
         NAME "E(Time lapser)C(Time lapser)"
@@ -1577,6 +1579,7 @@ GAMEINIT
           ANIM 0 0 0
         END_OF_ATTACK
         PRODUCED_IN 23
+        PRODUCED_IN_EX 22
         TECHNOLOGY 102		
 		COMMBUTTONPAGE 75
       WEAPON_TYPE  82
@@ -1680,6 +1683,8 @@ GAMEINIT
           ANIM 1  2  3
         END_OF_ATTACK
         BASE_WEAPON 6
+        PRODUCED_IN 17
+        TECHNOLOGY 39
 		WEAPON_TYPE  86	
         NAME "E(Liquid Siberite-Thrower)C(Liquid Siberite-Thrower)"
         NATION Arabian
@@ -1842,8 +1847,9 @@ GAMEINIT
           EFF 35 75 50
           ANIM  4  2  3 
         END_OF_ATTACK
-        PRODUCED_IN 17 
-        TECHNOLOGY 106 		
+        PRODUCED_IN 17
+        PRODUCED_IN_EX 44
+        TECHNOLOGY 162 		
       WEAPON_TYPE  96 
         NAME "E(Time lapser)C(Time lapser)"
         NATION Russian
@@ -1938,7 +1944,7 @@ GAMEINIT
 		CANSHOOTWHILEMOVING 0
         PRODUCED_IN 17
         PRODUCED_IN_EX 44
-        TECHNOLOGY 80
+        TECHNOLOGY 162
 		DENY_CHASSIS 1 2 3 5
         DENY_CHASSIS_HINT 477
       WEAPON_TYPE  101 
@@ -2079,7 +2085,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  8  23
           FREQUENCY  2  210
-          DAMAGE 200 60 80
+          DAMAGE 80 40 160
           EFF 40 20 80
           ANIM  2  32  3
           ACCURACY 2 3 1

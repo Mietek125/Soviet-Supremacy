@@ -21,8 +21,9 @@ begin
      Dragunov := PrepareUnit('Dragunov', (not debug), PrevMissionPrefix);
 
      YakotichTeam := CreateCharacterSet(PrevMissionPrefix & 'YakotichTeam');
+     RegisterCharacterSet(YakotichTeam, PrevMissionPrefix & 'YakotichTeam');
 
-     ResetClassFilter([f_side, 3]);
+     ResetClassUnits([Yakotich, Mietek, Maxim, Smirnovsky, Kostyliev, Tatiana, Dragunov] ^ YakotichTeam);
     //  SetClass([Smirnovsky, Tatiana, Dragunov],  4);
     // SetCLass(Kostyliev, 3);
     //  SetClass([Mietek, Yakotich, Maxim], 1);
@@ -53,14 +54,14 @@ begin
      Natasha := NewCharacter('Natasha');
 
      OtherTeam := CreateCharacterSet('02_OtherTeam');
+     RegisterCharacterSet(OtherTeam, '02_OtherTeam');
+     ResetClassUnits(OtherTeam);
 
      for i in OtherTeam do
      PlaceUnitXYR(i,157,232,3,False);
 
      PlaceUnitXY(Natasha,171,243,False);
      ComTurnUnit(Natasha, Yakotich);
-
-     ResetClassFilter([f_side, 3]);
 
      {===== EKIPA BUKOWA (jasnoniebiescy) =====}
 
@@ -152,10 +153,10 @@ begin
      for i in BerezovTeam do
      begin
           case GetClass(i) of
-          class_soldier: tmp := FilterAllUnits([[f_side, 9], [f_not, [f_full]], [f_btype, b_breastwork]]) ^ FilterAllUnits([[f_side, 9], [f_not, [f_full]], [f_btype, b_bunker]]) ^ FilterUnitsInArea(BerezovBaseArea, [[f_side, 9], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
-          class_scientistic: tmp := FilterAllUnits([[f_side, 9], [f_not, [f_full]], [f_btype, b_lab_full]]);
-          class_mechanic: tmp := FilterAllUnits([[f_side, 9], [f_not, [f_full]], [f_btype, b_factory]]);
-          class_engineer: tmp := FilterAllUnits([[f_side, 9], [f_not, [f_full]], [f_btype, b_depot]]);
+          class_soldier: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_breastwork]]) ^ FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_bunker]]) ^ FilterUnitsInArea(BerezovBaseArea, [[f_side, 7], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+          class_scientistic: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_lab_full]]);
+          class_mechanic: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_factory]]);
+          class_engineer: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_depot]]);
      end;
 
      if tmp then
@@ -259,7 +260,6 @@ begin
      PlaceUnitXY(Popov,65,100,False);
      ComTurnUnit([Morozov,Platonov,Popov],Yakotich);
 
-     SetSide(FilterAllUnits([f_side, 9]), 7);
      SetBLevel(FilterAllUnits([[f_side, 7], [f_type, unit_building]]), 10);
      SetBLevel(FilterAllUnits([[f_side, 6], [f_type, unit_building]]), 10);
      SetBLevel(FilterAllUnits([[f_side, 3], [f_type, unit_building]]), 10);

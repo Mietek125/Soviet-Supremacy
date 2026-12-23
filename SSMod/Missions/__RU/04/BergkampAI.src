@@ -93,13 +93,7 @@ End;
 // --------------------------------------------------------------------
 // 1. Niesmiertelnosc podczas ataku i cutscenki
 // --------------------------------------------------------------------
-// do konca cutscenki ucieczki Bieriezowa: kto z Arabow spadnie ponizej 500 HP, dostaje 1000
-Every 1 trigger not BerezovEscaped and FilterAllUnits([[f_side, 8], [f_not, [f_type, unit_building]], [f_not, [f_lives, 500]]]) do
-begin
-     enable;
-
-     SetLives(FilterAllUnits([[f_side, 8], [f_not, [f_type, unit_building]], [f_not, [f_lives, 500]]]), 1000);
-End;
+// niesmiertelnosc do konca cutscenki ucieczki Bieriezowa: ImmortalSides (Functions.src)
 
 // --------------------------------------------------------------------
 // 2. Wolane w cutscence ucieczki Bieriezowa (Action.src)
@@ -564,6 +558,13 @@ begin
             if not HasTask(i) and GetDistUnitXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]) > 6 then
                ComMoveXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]);
 
+     // przegrupowanie w Leninie - bez atakow
+     if BotsHold then
+        begin
+        BergkampHoldNow;
+        exit;
+        end;
+
      if BergkampAttackers then
         BergkampGroupState := AttackPathGroup(BergkampAttackers, BergkampGroupState, BergkampAttackPath, NorthLeninArea, [], 8);
 
@@ -629,7 +630,11 @@ for i in BergkampApes do
        alive := alive ^ i;
 
 BergkampApes := alive;
-AttackPathArea(alive, BergkampApePath, NorthLeninArea, [], 3);
+
+if BotsHold then
+   HoldUnits(alive, BergkampApePath[1])
+else
+   AttackPathArea(alive, BergkampApePath, NorthLeninArea, [], 3);
 End;
 
 
@@ -688,3 +693,14 @@ Every 0$1 trigger BergkampPlaced and IsOk(BerezovBase) and GetSide(BerezovBase) 
           and not FilterAllUnits([[f_side, 8], [f_type, unit_human], [f_not, [f_class, class_apeman_soldier]],
                                   [f_distxy, GetX(BerezovBase), GetY(BerezovBase), 25]]) do
      SetSideBase(BerezovBase, 3);
+
+
+// BotsHold: fale i malpy Bergkampa wracaja na punkty zbiorki
+Export Function BergkampHoldNow;
+begin
+     if BergkampAttackers or BergkampLeftovers then
+        HoldUnits(BergkampAttackers union BergkampLeftovers, BergkampAttackPath[1]);
+
+     if BergkampApes then
+        HoldUnits(BergkampApes, BergkampApePath[1]);
+End;

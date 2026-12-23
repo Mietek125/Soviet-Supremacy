@@ -2,6 +2,7 @@ Every 1 trigger IsSelected(Janusz) or GetLives(Janusz) < 1000 do
 begin
 JanuszExp([1,2,3,4]);
 FoundSecret(1);
+GiveAchiev('SS_04_JANUSZ');
 Wait(0$05);
 Say(Janusz,'DJanusz-Secret-01');
 TeleportUnit(Janusz,145,70,500,True);
@@ -34,7 +35,8 @@ end;
 Every 1 trigger IsSelected(Jakes) or GetLives(Jakes) < 1000 do
 begin
 JakesExp([1,2,3,4]);
-FoundSecret(1);
+FoundSecret(2);
+GiveAchiev('SS_04_JAKES');
 Wait(0$05);
 Say(Jakes,'DJakes-Secret-01');
 TeleportUnit(Jakes,140,70,500,True);
@@ -246,30 +248,50 @@ begin
 End;
 
 
-// sojusznicy sa niesmiertelni do swojej ucieczki: Bukow (4) do ucieczki Bukowa, Bieriezow (7) do ucieczki Bieriezowa
+// --------------------------------------------------------------------
+// Niesmiertelnosc na czas cutscenek (wzor: misja 03, CutsceneOn).
+// ImmortalSides = strony, ktorych ludzie i pojazdy (razem z kierowcami) co tick dostaja 1000 HP.
+// Start (Main.src): [5, 7, 8]. W cutscence wystarczy SetImmortal(strona, True) / SetImmortal(strona, False).
+//   7 i 8 - do konca cutscenki ucieczki Bieriezowa (Action.src, BerezovEscaped)
+//   5     - do przejecia Kujbyszewa i dialogu (OmarAI.src, OmarAIActive); potem tylko Omar z mastodontem
+// --------------------------------------------------------------------
+// uwaga: "on" jest w SAIL slowem zarezerwowanym (On Event...) - parametr nazywa sie immortal
+// Nietykalnosc ustawia silnik (SetInvulnrability - flaga na jednostce), wiec dziala tez w cutscenkach,
+// gdy wyzwalacze stoja. Wyzwalacz ponizej dokleja ja tylko nowym jednostkom tych stron.
+Export Function ImmortalUnits(side);
+begin
+     result := FilterAllUnits([[f_side, side], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]);
+End;
 
-Every 0$1 Trigger not BerezovEscaped do
+Export Function SetImmortal(side, immortal);
+var i;
+begin
+     if immortal then
+        begin
+        if not (side in ImmortalSides) then
+           ImmortalSides := Join(ImmortalSides, side);
+        end
+     else
+        ImmortalSides := ImmortalSides diff [side];
+
+     for i in ImmortalUnits(side) do
+         SetInvulnrability(i, immortal);
+End;
+
+Every 0$1 trigger ImmortalSides do
+var s, i;
 begin
      enable;
 
-     SetLives(FilterAllUnits([[f_side, 7], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
-     SetLives(FilterAllUnits([[f_side, 8], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
+     for s in ImmortalSides do
+         for i in ImmortalUnits(s) do
+             begin
+             SetInvulnrability(i, True);
 
-     if BerezovEscaped then
-     disable;
-
-end;
-
-Every 0$1 Trigger not BukovEscaped do
-begin
-     enable;
-
-     SetLives(FilterAllUnits([[f_side, 5], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
-
-     if BukovEscaped then
-     disable;
-
-end;
+             if GetLives(i) < 1000 then
+                SetLives(i, 1000);
+             end;
+End;
 
 // --------------------------------------------------------------------
 // Sojusznicy (Bukow 4, Lenin 6, Bieriezow 7) maja priorytet ataku na wszystkie arabskie pojazdy
@@ -596,6 +618,14 @@ begin
          begin
          cur := IsInUnit(i);
 
+         // smycz: piechota nie goni wroga daleko od bazy (np. po pominietej cutscence Bergkampa
+         // gonili gracza przez pol mapy) - dalej niz 25 od punktu czekania wraca do bazy
+         if not cur and GetDistUnitXY(i, waitXY[1], waitXY[2]) > 25 then
+            begin
+            ComMoveXY(i, waitXY[1], waitXY[2]);
+            continue;
+            end;
+
          if enemy and not cur then
             begin
             ComAttackUnit(i, NearestUnitToUnit(enemy, i));
@@ -661,4 +691,110 @@ begin
          else if GetDistUnitXY(i, waitXY[1], waitXY[2]) > 6 then
             ComMoveXY(i, waitXY[1], waitXY[2]);
          end;
+End;
+
+
+// Czy jednostka (albo pojazd/budynek, w ktorym siedzi) jest w strefie.
+// Bezpieczne dla 0 i martwych jednostek - SAIL liczy wszystkie warunki "and" naraz,
+// wiec w wyzwalaczu nie mozna polegac na IsOk przed IsInArea.
+Export Function UnitOrVehicleInArea(un, area);
+begin
+     result := False;
+
+     if not un then
+        exit;
+
+     if not IsOk(un) then
+        exit;
+
+     if IsInUnit(un) then
+        result := IsInArea(IsInUnit(un), area)
+     else
+        result := IsInArea(un, area);
+End;
+
+
+// --------------------------------------------------------------------
+// Cel DontGoFar (do Ob7): jednostki gracza, ktore weszly do DontGoArea (poza Jaszinem i Sewim
+// oraz ich pojazdami), sa zawracane do poludniowego Lenina. InGameOn na 3 s, potem gracz znow steruje.
+// --------------------------------------------------------------------
+Export Function DontGoUnits;
+var i, excl;
+begin
+     result := [];
+     excl := [];
+
+     if Yashin then
+        excl := Join(excl, Yashin);
+
+     if Sevi then
+        excl := Join(excl, Sevi);
+
+     for i in FilterUnitsInArea(DontGoArea, [[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) do
+         begin
+         if i in excl then
+            continue;
+
+         // ludzie w pojazdach/budynkach - jedzie caly pojazd (albo zostaja w budynku)
+         if GetType(i) = unit_human and IsInUnit(i) then
+            continue;
+
+         // pojazd z Jaszinem albo Sewim w srodku
+         if GetType(i) = unit_vehicle then
+            if Count(UnitsInside(i) diff excl) < Count(UnitsInside(i)) then
+               continue;
+
+         result := Join(result, i);
+         end;
+End;
+
+Every 0$1 trigger StartEnded and not CounterStrikeStarted and DontGoUnits do
+var un;
+begin
+     enable;
+
+     un := DontGoUnits;
+
+     InGameOn;
+     CenterOnUnits(un[1]);
+
+     ComMoveToArea(un, SouthLeninArea);
+
+     Wait(0$3);
+     InGameOff;
+End;
+
+
+// --------------------------------------------------------------------
+// Arabowie ze zdalnymi pojazdami (Schulz 1, Heike 2, Omar 5): pojazd na czerwonym (<250 HP)
+// odlacza sie od mechanika w wiezy kontrolnej, zeby zwolnic miejsce dla sprawnych (wzor: SoS, Macro).
+// --------------------------------------------------------------------
+Every 0$1 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5]], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 250]]]) do
+var i;
+begin
+     enable;
+
+     for i in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5]], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 250]]]) do
+         if IsControledBy(i) then
+            ComUnlink(i);
+End;
+
+
+// --------------------------------------------------------------------
+// BotsHold (Main.src): od EscapeStarted do YakotichEscaped boty nie atakuja - jednostki z fal
+// wracaja na punkt zbiorki (HeikeHoldNow / OmarHoldNow / BergkampHoldNow w plikach AI).
+// --------------------------------------------------------------------
+Export Function HoldUnits(units, xy);
+var i;
+begin
+     for i in units do
+         if IsOk(i) and not IsInUnit(i) and GetDistUnitXY(i, xy[1], xy[2]) > 6 then
+            ComMoveXY(i, xy[1], xy[2]);
+End;
+
+Export Function BotsHoldNow;
+begin
+     HeikeHoldNow;
+     OmarHoldNow;
+     BergkampHoldNow;
 End;

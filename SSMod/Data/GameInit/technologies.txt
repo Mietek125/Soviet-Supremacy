@@ -507,7 +507,7 @@ GAMEINIT
 
       TECHNOLOGY  80
       NAME "Artillery"
-      NATIONS 1 0 0
+      NATIONS 0 0 0
       REQUIRES 1 34
       LAB  10
       TIME 450
@@ -682,7 +682,7 @@ GAMEINIT
 	  
       TECHNOLOGY  106 
       NAME "'Devastator' Gun"
-      NATIONS 0 0 1
+      NATIONS 0 0 0
       REQUIRES 1 34 
       LAB  11 
       TIME 175	  
@@ -1027,5 +1027,37 @@ GAMEINIT
       REQUIRES 0 
       LAB  9 
       TIME 1
+      TECHNOLOGY  156 
+      NAME "Cryogenics"
+      NATIONS 1 0 0
+      REQUIRES 1 21
+      LAB  11 
+      TIME 100
+      HINT 25021
+
+      TECHNOLOGY  160 
+      NAME "Automation"
+      NATIONS 1 0 0
+      REQUIRES 1 27
+      LAB  12 
+      TIME 250
+      HINT 6958
+
+      TECHNOLOGY  161 
+      NAME "Reinforced support structure"
+      NATIONS 0 1 0
+      REQUIRES 1 87
+      LAB  10 
+      TIME 150
+      HINT 6959
+
+      TECHNOLOGY  162 
+      NAME "Long-barreled cannons"
+      NATIONS 1 0 1
+      REQUIRES 1 34
+      LAB  10 
+      TIME 200
+      HINT 6960
+
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT

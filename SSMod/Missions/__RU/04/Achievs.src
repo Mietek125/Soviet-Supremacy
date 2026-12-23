@@ -1,0 +1,60 @@
+// ===================================================================
+// Acziwy misji 04 (tabela: lua/soviet_achiev.lua)
+//   SS_04_GAYDAR      posterunek Gajdara stoi, gdy dostajemy rozkaz odwrotu
+//   SS_04_RESOURCES   dodatkowe surowce dostarczone do Lenina
+//   SS_04_ZINOVIEV    Zinowjew odzyskany przed rozkazem odwrotu
+//   SS_04_BLITZKRIEG  wszystkie 3 bazy w 15 minut od poczatku kontrataku
+//   SS_04_VEHICLES    50 pojazdow wroga zniszczonych przez gracza
+//   SS_04_NOLOSSES    zaden czlowiek gracza nie zginal
+//   SS_04_JANUSZ, SS_04_JAKES  sekrety (przyznaje Functions.src)
+// ===================================================================
+Export AchEnemyVehicles, AchBlitzTime;
+
+Export Function InitAchievs;
+begin
+SetMissionAchievs(4);
+
+AchEnemyVehicles := 0;
+AchBlitzTime := 0$0;
+End;
+
+On UnitDestroyed_Extra(un, killerSide, killerUnit) do
+begin
+if GetType(un) = unit_vehicle and killerSide = 3 and GetSide(un) in [1, 2, 5, 8] then
+   begin
+   AchEnemyVehicles := AchEnemyVehicles + 1;
+
+   if AchEnemyVehicles >= 50 then
+      GiveAchiev('SS_04_VEHICLES');
+   end;
+End;
+
+// EscapeStarted = rozkaz odwrotu do Lenina (Action.src, 40 minuta)
+Every 0$1 trigger EscapeStarted do
+begin
+if not GaydarEscaped then
+   GiveAchiev('SS_04_GAYDAR');
+End;
+
+Every 0$1 trigger BerezovEscaped and not EscapeStarted and GetSide(BerezovBase) = 3 do
+     GiveAchiev('SS_04_ZINOVIEV');
+
+Every 0$1 trigger ResourcesExtraDone do
+     GiveAchiev('SS_04_RESOURCES');
+
+// czas od rozkazu kontrataku (cel Ob7)
+Every 0$1 trigger CounterStrikeStarted do
+begin
+AchBlitzTime := AchBlitzTime + 0$1;
+enable;
+End;
+
+// wolane na poczatku finalu (Action.src), gdy wszystkie 3 bazy sa nasze
+Export Function AchVictory;
+begin
+if AchBlitzTime <= 15$0 then
+   GiveAchiev('SS_04_BLITZKRIEG');
+
+if PlayerLosses = 0 then
+   GiveAchiev('SS_04_NOLOSSES');
+End;

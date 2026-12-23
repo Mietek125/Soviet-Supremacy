@@ -1692,6 +1692,7 @@ GAMEINIT
       KIND 44
       ICON 1FE_Solar
       IDENT u-solarext
+      TECHNOLOGY 160
     BUILDING  98 
       NAME "E(Ar. hovercraft ext)C(Ar. hovercraft ext)"
       NATION 2
@@ -1827,21 +1828,21 @@ GAMEINIT
       ICON 1PowerPlantSiberium2
       IDENT u-betapower
     BUILDING  103 
-      NAME "E(Am. hangar)C(Am. hangar)"
+      NAME "E(Am. hangar lab)C(Am. hangar lab)"
       NATION 1
       KIND 49
       OIL 0
-      SIBERIUM 0
+      SIBERIUM 5
       CANS 30
-      TIME 100
-      POWER 0
+      TIME 120
+      POWER 30
       ATTACK 0
-      DEFENSE 60
+      DEFENSE 70
       HUMANS 0
-      OBSTACLE 1
-      SHAPE 16   -1 -3  -1 -2  0 -2  1 -2  -1 -1  0 -1  1 -1  -1 0  0 0  1 0  -1 1  0 1  1 1  -1 2  0 2  1 2
+      OBSTACLE 0
+      SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
-      ENTRANCES 0
+      ENTRANCES 3   -1 -3  0 -2  1 -2
       ICON 1Hangar
       IDENT u-hangar
     BUILDING  104 
@@ -1864,6 +1865,7 @@ GAMEINIT
       KIND 50
       ICON 1FE_Criogenic
       IDENT u-watertower
+      TECHNOLOGY 156
     BUILDING  105 
       NAME "E(Am. rocket tower)C(Am. rocket tower)"
       NATION 1
@@ -1884,21 +1886,21 @@ GAMEINIT
       ICON 1FE_Rocket2
       IDENT u-rockettower
     BUILDING  106 
-      NAME "E(Am. glass building)C(Am. glass building)"
+      NAME "E(Am. glass lab)C(Am. glass lab)"
       NATION 1
       KIND 52
       OIL 0
-      SIBERIUM 0
+      SIBERIUM 5
       CANS 30
-      TIME 100
-      POWER 0
+      TIME 120
+      POWER 30
       ATTACK 0
-      DEFENSE 60
+      DEFENSE 70
       HUMANS 0
-      OBSTACLE 1
-      SHAPE 13   -1 -2  0 -2  -1 -1  0 -1  1 -1  -1 0  0 0  1 0  -1 1  0 1  1 1  0 2  1 2
+      OBSTACLE 0
+      SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
-      ENTRANCES 0
+      ENTRANCES 3   -1 -3  0 -2  1 -2
       ICON 1GlassBuilding
       IDENT u-glasshouse
     BUILDING  107 
@@ -1937,5 +1939,25 @@ GAMEINIT
       ENTRANCES 3   -1 -3  0 -2  1 -2
       ICON 3LabChemical
       IDENT r-chemicallab
+    BUILDING  109 
+      NAME "E(Ru. advanced ext)C(Ru. advanced ext)"
+      NATION 3
+      KIND 44
+      OIL 0
+      SIBERIUM 0
+      CANS 50
+      TIME 150
+      POWER 20
+      ATTACK 0
+      DEFENSE 75
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      ISEXTENSION
+      KIND 44
+      ICON 3FE_Advanced
+      IDENT r-advancedext
    END_OF_BUILDINGS
 END_OF_GAMEINIT

@@ -2,6 +2,7 @@ Every 1 trigger IsSelected(Kvantovy) or GetLives(Kvantovy) < 1000 do
 begin
 KvantovyExp([1,2,3,4]);
 FoundSecret(1);
+GiveAchiev('SS_03_KVANTOVY');
 Wait(0$05);
 Say(Kvantovy,'DKvantovy-Secret-01');
 TeleportUnit(Kvantovy,231,232,300,True);

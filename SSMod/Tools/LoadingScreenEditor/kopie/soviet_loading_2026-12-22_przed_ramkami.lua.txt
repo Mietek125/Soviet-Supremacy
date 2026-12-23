@@ -1,0 +1,83 @@
+--[[
+	Sowiecka Supremacja - ekran wczytywania misji na caly ekran (FullHD i wiecej).
+
+	Wzor: rhm/lua/InGame/game_loading.lua (Gulwe). Bez zmian w .exe i bez zmian w misjach.
+
+	Oryginal pokazuje obraz 1024x768 na srodku czarnego ekranu. Tutaj obraz, ramki i napisy sa
+	powiekszane razem, wiec teksty zawsze trafiaja w ramki narysowane na obrazie.
+	Pozycje tekstow (piksele obrazu 1024x768) sa w Loading_SidePos (interface.lua gry).
+
+	Grafiki: Interface/LoadImgs/1024. Moga byc wieksze niz 1024x768 (np. 1920x1440),
+	byle w proporcjach 4:3 i z ramkami w tych samych miejscach.
+]]--
+
+-- false = obraz zachowuje proporcje 4:3 (po bokach czarne tlo, takie samo jak na grafikach)
+-- true  = obraz rozciagniety na cala szerokosc, jak w RHM (mapa robi sie szersza)
+SS_LOADING_STRETCH = false;
+
+local BASE_W = 1024;
+local BASE_H = 768;
+
+ssLoading = { side = 2 };
+
+-- czcionki .DFF maja rozmiar po pierwszym sredniku; inne zostaja bez zmian
+function ssLoading.font(name, scale)
+	local size = string.match(name, '%.[dD][fF][fF];([%d%.]+)');
+	if size == nil then
+		return name;
+	end;
+	return (string.gsub(name, ';[%d%.]+', string.format(';%.3f', tonumber(size) * scale), 1));
+end;
+
+function ssLoading.layout()
+	local sw, sh = ScrWidth, ScrHeight;
+	if sw < BASE_W or sh < BASE_H then
+		return; -- maly ekran: zostaje uklad gry
+	end;
+
+	local kx, ky = sw / BASE_W, sh / BASE_H;
+	local k = math.min(kx, ky);
+	if not SS_LOADING_STRETCH then
+		kx, ky = k, k;
+	end;
+
+	local function put(el, r)
+		setXYWH(el, XYWH(math.floor(r.X * kx + 0.5), math.floor(r.Y * ky + 0.5),
+		                 math.floor(r.W * kx + 0.5), math.floor(r.H * ky + 0.5)));
+	end;
+
+	-- najpierw obraz: napisy sa do niego zakotwiczone i ruszaja sie razem z nim
+	local w, h = math.floor(BASE_W * kx + 0.5), math.floor(BASE_H * ky + 0.5);
+	setXYWH(loading.img, XYWH(math.floor((sw - w) / 2), math.floor((sh - h) / 2), w, h));
+
+	local pos = Loading_SidePos[ssLoading.side] or Loading_SidePos[2];
+	put(loading_name, pos.Name);
+	put(loading_coord, pos.Coord);
+	put(loading_brief, pos.Brief);
+	put(loading_text, XYWH(0, 696, BASE_W, 30));
+	put(loading_phase, XYWH(0, 726, BASE_W, 20));
+	put(loading.textName, XYWH(0, 10, BASE_W, 30));
+	put(loading.textGameType, XYWH(0, 40, BASE_W, 30));
+
+	setFontName(loading_name, ssLoading.font(Trebuchet_20, k));
+	setFontName(loading_coord, ssLoading.font(Trebuchet_20, k));
+	setFontName(loading_brief, ssLoading.font(Tahoma_13, k));
+	setFontName(loading_text, ssLoading.font(Tahoma_30B, k));
+	setFontName(loading_phase, ssLoading.font(Trebuchet_20, k));
+end;
+
+if SS_LOADING_OLD_TEXT == nil then
+	SS_LOADING_OLD_TEXT  = FROMOW_SETLOADINGTEXT;
+	SS_LOADING_OLD_IMAGE = FROMOW_SETLOADIMAGE;
+end;
+
+function FROMOW_SETLOADINGTEXT(Side, Name, Coord, Brief)
+	SS_LOADING_OLD_TEXT(Side, Name, Coord, Brief);
+	ssLoading.side = Side;
+	ssLoading.layout();
+end;
+
+function FROMOW_SETLOADIMAGE(filename)
+	ssLoading.layout();
+	SS_LOADING_OLD_IMAGE(filename);
+end;

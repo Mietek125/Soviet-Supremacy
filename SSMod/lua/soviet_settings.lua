@@ -45,6 +45,9 @@ SS_SETTING_GROUPS = {
 		{ KEY = 'secrets',    NAME = 15531, DESC = 15532, DEFAULT = true, APPLY = 'applySecrets' },
 		{ KEY = 'ranges',     NAME = 15534, DESC = 15535, DEFAULT = true, APPLY = 'applyRanges' },
 	} },
+	{ NAME = 15536, SETTINGS = {   -- Dialogi
+		{ KEY = 'portraits',  NAME = 15537, DESC = 15538, DEFAULT = true, APPLY = 'applyPortraits' },
+	} },
 };
 
 -- plaska lista wszystkich przelacznikow (w kolejnosci kategorii)
@@ -149,6 +152,11 @@ end;
 
 function ssSettings.applyRanges()
 	ssRanges.refresh();
+end;
+
+-- takze w srodku scenki: uklad zmienia sie przy nastepnej klatce
+function ssSettings.applyPortraits()
+	ssSay.enabled = nil;
 end;
 
 -- ---------------------------------------------------------------------

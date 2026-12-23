@@ -1,9 +1,9 @@
-"""ikony_budynkow.py [--zapisz] [--nadpisz]: ikony 215 wieza cisnien (rozbudowa kriogeniczna), 218 laboratorium chemiczne.
+"""ikony_budynkow.py [--laby] [--zapisz] [--nadpisz]: ikony 215 wieza cisnien (rozbudowa kriogeniczna), 218 laboratorium chemiczne.
 Uzywa malowania z Tools/model-tesla/ikony.py (tylko czyta ten plik) z innymi numerami i ksztaltami; podglad: rendery/ikony_podglad.png"""
-import os, sys
+import os, sys; LABY = '--laby' in sys.argv      # --laby: tymczasowe ikony 216 laboratorium hangarowe i 217 szklane
 T0 = os.path.dirname(os.path.abspath(__file__)); TE = os.path.dirname(T0)+'/model-tesla'; sys.path.insert(0, TE); os.makedirs(T0+'/rendery', exist_ok=True)
 k = open(TE+'/ikony.py', encoding='utf-8').read(); assert k.count('NR = (213, 214)') == 1 and k.count('(wieza, silnik)') == 2 and k.count('T = os.path.dirname(os.path.abspath(__file__))') == 1
-k = k.replace('NR = (213, 214)', 'NR = (215, 218)').replace('(wieza, silnik)', '(cisnien, kolba)').replace('T = os.path.dirname(os.path.abspath(__file__))', 'T = T0')
+k = k.replace('NR = (213, 214)', 'NR = (216, 217)' if LABY else 'NR = (215, 218)').replace('(wieza, silnik)', '(hangar, szklany)' if LABY else '(cisnien, kolba)').replace('T = os.path.dirname(os.path.abspath(__file__))', 'T = T0')
 F = '''
 def troj(X, Y, x0, x1, yd, yg): c = (x0+x1)/2; return (Y < yd) & (Y > yg) & (np.abs(X-c) < (x1-x0)/2*(Y-yg)/(yd-yg))
 def cisnien(X, Y):

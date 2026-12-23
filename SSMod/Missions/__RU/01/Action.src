@@ -161,6 +161,7 @@ Begin
      Begin
           ChangeMissionObjectives('ReconOut');
           Recon_Done = True;
+          GiveAchiev('SS_01_RECON'); // jaskinia, wzgorze i droga przed dojsciem do posterunku
      end;
 
      SaveForQuickRestart;
@@ -304,6 +305,7 @@ Begin;
       SetSide(Stefan, 3);
       Stefan_Rescued := True;
       DialogueOff;
+      GiveAchiev('SS_01_STEFAN');
 
 end;
 
