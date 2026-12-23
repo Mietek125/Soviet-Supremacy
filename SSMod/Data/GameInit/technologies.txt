@@ -493,7 +493,7 @@ GAMEINIT
 
       TECHNOLOGY  71
       NAME "Advanced rocketry"
-      NATIONS 0 0 1
+      NATIONS 1 0 1
       REQUIRES 1 40
       LAB  10
       TIME 140
@@ -686,5 +686,11 @@ GAMEINIT
       REQUIRES 1 34 
       LAB  11 
       TIME 175	  
+      TECHNOLOGY  154 
+      NAME "Rocket extension level 2"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT

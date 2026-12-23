@@ -48,6 +48,7 @@
 // 105  = CommPanelCommand p1: wlacz spowalniacz czasu (przycisk LapserOn)
 // 109  = CommPanelCommand p1: wylacz przyspieszacz czasu (przycisk AccelOff)
 // 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
+// 111  = CommPanelCommand p1: rozbudowa dobudowki rakietowej (przycisk UpgradeRocketExt)
 // 106  = CommPanelCommand p1: bazooker - zwykla rakieta na stale (przycisk ChangeBazookaType1)
 // 107  = CommPanelCommand p1: bazooker - rakieta przestrzenna na stale (ChangeBazookaType2)
 // 108  = CommPanelCommand p1: bazooker - rakieta czasowa na stale (ChangeBazookaType3)
@@ -56,6 +57,7 @@
 Export soviet_factoryWaypoints;
 Export soviet_initMiner, soviet_minersList, soviet_minerMinesList, soviet_minesLimitPerVehicle;
 Export soviet_mineMarkers, soviet_mineMarkersSyncCounter;
+Export soviet_rocketExtList;
 
 // ===================================================================
 // Pomocnicze (lokalne, zeby nie wymagac SOS_Functions.src)
@@ -1013,6 +1015,38 @@ for i in units do
        SetUnitAttackType(i, attack);
 End;
 
+// Przycisk UpgradeRocketExt (panel amerykanskiej fabryki): rozbudowa dobudowki rakietowej na drugi poziom.
+// Panel dobudowki podlaczonej do fabryki to panel fabryki, wiec wbudowany przycisk ulepszenia tu nie dziala.
+// Gdy w fabryce ktos jest, gra podaje tu ludzi ze srodka, a nie fabryke, wiec bierzemy budynek, w ktorym sa.
+Export Function Soviet_UpgradeRocketExt(units);
+var i, j, ext, list;
+begin
+list := [];
+
+for j in units do
+    begin
+    i := j;
+
+    if GetType(j) = unit_human then
+       i := IsInUnit(j);
+
+    if not i then
+       continue;
+
+    if GetBType(i) = b_ext_rocket and not SW_IndexOf(list, i) then
+       list := Join(list, i);
+
+    if GetBType(i) = b_factory then
+       for ext in FilterAllUnits([[f_side, GetSide(i)], [f_btype, b_ext_rocket]]) do
+           if GetDistUnits(i, ext) <= 4 and not SW_IndexOf(list, ext) then
+              list := Join(list, ext);
+    end;
+
+for i in list do
+    if GetNation(i) = nation_american and not SW_IndexOf(soviet_rocketExtList, i) and BuildingStatus(i) <> bs_build then
+       ComUpgrade(i);
+End;
+
 Export Function Soviet_CommPanelCommand(units, p1, p2, p3, p4, p5);
 begin
 if not units then
@@ -1032,6 +1066,9 @@ if p1 = 109 then
 
 if p1 = 110 then
    Soviet_AccelToggle(units, true);
+
+if p1 = 111 then
+   Soviet_UpgradeRocketExt(units);
 
 if p1 in [106, 107, 108] then
    Soviet_BazookaType(units, p1 - 105);
@@ -1333,6 +1370,57 @@ if changed or soviet_mineMarkersSyncCounter >= 10 then
 End;
 
 // ===================================================================
+// Drugi poziom amerykanskiej dobudowki rakietowej (budynek 105)
+// ===================================================================
+// Wyrzutnia dlugich rakiet (bron 108) wymaga technologii pomocniczej 154, ktorej nie da sie badac.
+// Strona ma ja, gdy zbadala technologie 71 i ma choc jedna gotowa dobudowke drugiego poziomu.
+// Gra podaje numer budynku (105) tylko w zdarzeniu UpgradeStarted, GetBType daje 18 na obu poziomach.
+// Dobudowke drugiego poziomu postawiona od razu na mapie trzeba zglosic w skrypcie misji:
+//   Soviet_RocketExtLevel2(budynek);
+Export Function Soviet_RocketExtLevel2(building);
+var i;
+begin
+if not soviet_rocketExtList then
+   soviet_rocketExtList := [];
+
+for i in soviet_rocketExtList do
+    if i = building then
+       exit;
+
+soviet_rocketExtList := Join(soviet_rocketExtList, building);
+End;
+
+Every 10 trigger soviet_rocketExtList do
+var i, side, ready, tmp;
+begin
+enable;
+
+tmp := [];
+ready := [0, 0, 0, 0, 0, 0, 0, 0];
+
+for i in soviet_rocketExtList do
+    if IsLive(i) and GetBType(i) = b_ext_rocket then
+       begin
+       tmp := Join(tmp, i);
+       side := GetSide(i);
+
+       if side >= 1 and side <= 8 and BuildingStatus(i) <> bs_build then
+          ready := Replace(ready, side, 1);
+       end;
+
+soviet_rocketExtList := tmp;
+
+for side := 1 to 8 do
+    if ready[side] and GetTech(71, side) = state_researched then
+       begin
+       if GetTech(154, side) <> state_researched then
+          SetTech(154, side, state_researched);
+       end
+    else if GetTech(154, side) = state_researched then
+       SetTech(154, side, state_disabled);
+End;
+
+// ===================================================================
 // Domyslne handlery zdarzen
 // Jezeli mapa ma juz wlasny handler ktoregos z ponizszych zdarzen, NIE zostawiaj
 // tu drugiego - usun go i dopisz wywolanie funkcji Soviet_... w handlerze mapy.
@@ -1366,4 +1454,10 @@ End;
 On MineDetonated(unit, x, y) do
 begin
 Soviet_MineMarkerRemove(x, y);
+End;
+
+On UpgradeStarted(building, oldType, newType, oldLab1, newLab1, oldLab2, newLab2) do
+begin
+if newType = 105 then
+   Soviet_RocketExtLevel2(building);
 End;

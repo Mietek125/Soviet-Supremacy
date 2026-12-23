@@ -2038,6 +2038,36 @@ GAMEINIT
           LUA_ID 208
         END_OF_ATTACK
         COMMBUTTONPAGE 93
+      WEAPON_TYPE  108
+        NAME "E(Long rocket launcher)C(Long rocket launcher)"
+        NATION American
+        SYMBOL w-u-longrocket
+        OIL 0
+        SIBERIUM 0
+        CANS 60
+        TIME 90
+        SOUND_NAME longrocket
+        SOUND_TYPE 0
+        SEL_XY 0 0
+        ROTATE_TYPE Free_gyro
+        SIGHT 9
+        WEIGHT 2  4
+        ATTACK
+          MINMAX_RANGE  8  23
+          FREQUENCY  2  210
+          DAMAGE 200 60 80
+          EFF 40 20 80
+          ANIM  2  32  3
+          ACCURACY 2 3 1
+          LUA_ID 209
+          LUA_WEAPONRANGETYPE 1
+          LUA_PHASE_END 0
+          LUA_WEAPONISROCKET 1
+          LUA_ANIM_TYPE 1
+          ATTACKGROUND
+        END_OF_ATTACK
+        PRODUCED_IN 18
+        TECHNOLOGY 154
 	END_OF_WEAPONS
   END_OF_VEHICLES
 END_OF_GAMEINIT

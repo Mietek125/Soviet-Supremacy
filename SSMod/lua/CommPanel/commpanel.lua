@@ -244,6 +244,30 @@ function isAlreadyClassOrChanging(STATE, CLASS)
     return (H.CLASS == CLASS) or ((H.ACTIVITY ~= nil) and (H.ACTIVITY == act_change_class));
 end;
 
+-- Przycisk "UpgradeRocketExt" (CommButtons.dat, SAIL 111): widoczny tylko, gdy amerykanska fabryka ma
+-- dobudowke rakietowa i nic nie buduje. Stoi wtedy w miejscu przycisku wstrzymania / wznowienia
+-- (srodek panelu), bo dolny rzad panelu fabryki zaslaniaja listy podzespolow pojazdu.
+BUTTON_UPGRADE_ROCKETEXT = 320;
+
+function canUpgradeRocketExt(STATE)
+    local U = STATE.CURUNIT;
+    if (U == nil) or (U.NATION ~= nation_am) or (U.ACTIVITY ~= act_none) then
+        return false;
+    end;
+    if (U.KIND == bud_ext_rocket) then
+        return true;
+    end;
+    if (U.KIND ~= bud_factory) or (type(U.EXTENSIONS) ~= 'table') then
+        return false;
+    end;
+    for _, E in pairs(U.EXTENSIONS) do
+        if (type(E) == 'table') and (E.ID == bud_ext_rocket) then
+            return true;
+        end;
+    end;
+    return false;
+end;
+
 function hideButton(BUT)
     BUT.STATE = BUTTONSTATE_HIDDEN;
     BUT.ID    = -BUT.ID;
@@ -258,7 +282,7 @@ TECHGROUP_BUTTONS = {
     [246] = { [1] = {82,83,84,85,86,91,103}, [2] = {82,83,84,85,87,91,104}, [3] = {82,83,84,85,86,87,91,105} }, -- LabNonCombatTech
     [264] = { [1] = {35,45,46,47},          [2] = {35,45,46,47},          [3] = {46,47} },                   -- LabEngineTech
     [271] = { [1] = {34,39,80,98},          [2] = {34,39,41,88},          [3] = {34,39,106} },               -- LabGunTech
-    [272] = { [1] = {40,92},                [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
+    [272] = { [1] = {40,92,71},             [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
     [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
     [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
 };
@@ -1099,6 +1123,10 @@ BUTTON_OVERRIDES[COMMAND_LR_COMP3] = {func=compUpgradeButton};
 
 BUTTON_OVERRIDES[COMMAND_ACTIONRESUME] = {
 									func=function (STATE,BUTTONID)
+										if canUpgradeRocketExt(STATE) then
+											return BUTTON_UPGRADE_ROCKETEXT;
+										end;
+
 										if (STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and (STATE.CURUNIT.ACTIVITY ~= act_stand_by) then
 											return BUTTON_ACTIONPAUSE;
 										end;
