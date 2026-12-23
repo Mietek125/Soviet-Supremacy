@@ -913,3 +913,40 @@ begin
 enable;
 SendSecretsToLua;
 End;
+
+
+// ===================================================================
+// Nowe budynki i badania z grudnia 2026 (na razie tylko na mapach testowych)
+//   Soviet_HideNewContent();   raz, na starcie misji (zaraz po Init): zadna strona nie zbuduje
+//                              i nie zbada ponizszych rzeczy. Gdy cos ma wejsc do fabuly,
+//                              usun wywolanie z misji albo odblokuj to potem przez SetRestrict / SetTech.
+// Rodzaje: 49 hangar, 50 rozbudowa kriogeniczna, 52 budynek ze szklanym dachem, 53 laboratorium chemiczne.
+// Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej.
+// ===================================================================
+Export soviet_newContentHidden;
+
+Export Function Soviet_HideNewContent();
+var i, side;
+begin
+soviet_newContentHidden := true;
+
+for side := 1 to 8 do
+    begin
+    for i in [49, 50, 52, 53] do
+        SetRestrict(i, side, false);
+
+    for i := 107 to 154 do
+        SetTech(i, side, state_disabled);
+    end;
+End;
+
+// co sekunde, bo gra czysci Lua przy kazdym wczytaniu; chowa przyciski LabChemical i UpgradeRocketExt (commpanel.lua)
+Every 0$1 do
+begin
+enable;
+
+if soviet_newContentHidden then
+   ToLua('SS_NEW_CONTENT_HIDDEN = true;')
+else
+   ToLua('SS_NEW_CONTENT_HIDDEN = false;');
+End;

@@ -666,7 +666,7 @@ local function setIcon(box, item)
 		setXYWH(el, { X = r.X + math.floor((r.W - s) / 2), Y = r.Y + math.floor((r.H - s) / 2), W = s, H = s });
 
 		if (idx or -1) >= 0 then
-			setInterfaceTexture(el, 'Buttons Small.png');
+			setInterfaceTexture(el, ssSmallButtons());
 			setSubTexture(el, true);
 			setSubCoords(el, SUBCOORD(0, idx * 28, 28, 28));
 			setVisible(el, true);

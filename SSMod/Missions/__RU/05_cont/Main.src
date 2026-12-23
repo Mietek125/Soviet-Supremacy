@@ -4,6 +4,7 @@ begin
 InGameOn;
 
 Init;
+Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 //InitRussian;
 //InitBackground;
 

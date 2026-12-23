@@ -250,6 +250,9 @@ end;
 BUTTON_UPGRADE_ROCKETEXT = 320;
 
 function canUpgradeRocketExt(STATE)
+    if (SS_NEW_CONTENT_HIDDEN == true) then -- misje kampanii, Soviet_HideNewContent w Soviet_Functions
+        return false;
+    end;
     local U = STATE.CURUNIT;
     if (U == nil) or (U.NATION ~= nation_am) or (U.ACTIVITY ~= act_none) then
         return false;
@@ -266,6 +269,34 @@ function canUpgradeRocketExt(STATE)
         end;
     end;
     return false;
+end;
+
+-- Laboratorium chemiczne (rodzaj 53). Silnik nie zna jego przycisku badan, wiec po rozbudowie
+-- polowki zostalby stary przycisk rozbudowy (198, 199). Chowamy go do czasu dodania technologii.
+BUTTON_LABCHEMICAL = 323;
+bud_lab_chemical   = 53;
+
+function isChemicalLabButton(STATE, BUTTONID)
+    if (BUTTONID == BUTTON_LABCHEMICAL) and (SS_NEW_CONTENT_HIDDEN == true) then
+        return true;
+    end;
+    local U = STATE.CURUNIT;
+    if (U == nil) then
+        return false;
+    end;
+    if (BUTTONID == 198) or (BUTTONID == BUTTON_LABCHEMICAL) then
+        return (U.KIND ~= 6) and (U.KIND1 == bud_lab_chemical);
+    end;
+    return (BUTTONID == 199) and (U.KIND2 == bud_lab_chemical);
+end;
+
+-- Usuwa przycisk ze strony tak, jak gra oznacza puste pole. Potrzebne przy przyciskach, ktorym exe
+-- po Lua liczy stan od nowa (np. UpgradeLab1 i 2, komendy 182 i 183), bo hideButton na nie nie dziala.
+BUTTON_EMPTY = -99999;
+
+function removeButton(BUT)
+    BUT.STATE = BUTTONSTATE_HIDDEN;
+    BUT.ID    = BUTTON_EMPTY;
 end;
 
 function hideButton(BUT)
@@ -381,6 +412,8 @@ function getButtons(BUTTONS,STATE,PAGEID)
                         -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
                         -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
                         hideButton(BUT);
+                    elseif isChemicalLabButton(STATE, BUT.ID) then
+                        removeButton(BUT);
                     elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
                         -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.
                         BUT.STATE = BUTTONSTATE_INVENTED;

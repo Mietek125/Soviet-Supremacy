@@ -164,6 +164,7 @@ GAMEINIT
       SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
       FLEK_TYPE 1
       ENTRANCES 0
+      UPGRADED_TO -105
       IDENT u-rocketext
       TECHNOLOGY 40
     BUILDING  10 
@@ -235,6 +236,7 @@ GAMEINIT
       SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
       ENTRANCES 0
       FLEK_TYPE 1
+      ICON 1FE_Radio
       IDENT u-radioext
       TECHNOLOGY 15
     BUILDING  15 
@@ -307,6 +309,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabHalf
       IDENT u-bridgeupg
     BUILDING  19 
       NAME "E(Am. upgraded bridge full)C(Am. upgraded bridge full)"
@@ -324,6 +327,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabFull
       IDENT u-bridgeupg
     BUILDING  20 
       NAME "E(Am. basic lab)C(Am. basic lab)"
@@ -358,6 +362,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabWeapon
       IDENT u-weaponlab
     BUILDING  22 
       NAME "E(Am. siberium lab)C(Am. siberium lab)"
@@ -375,6 +380,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabSiberium
       IDENT u-siberiumlab
     BUILDING  23 
       NAME "E(Am. computer lab)C(Am. computer lab)"
@@ -392,6 +398,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabComputer
       IDENT u-computerlab
     BUILDING  24 
       NAME "E(Am. opto lab )C(Am. opto lab )"
@@ -409,6 +416,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 1LabOpto
       IDENT u-optolab
     BUILDING  25 
       NAME "E(Am. oil power)C(Am. oil power)"
@@ -462,6 +470,7 @@ GAMEINIT
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
       FLEK_TYPE 1
       ENTRANCES 0
+      UPGRADED_TO -102
       IDENT u-siberiumpower
       TECHNOLOGY 21
     BUILDING  28 
@@ -799,6 +808,7 @@ GAMEINIT
       SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
       ENTRANCES 0
       FLEK_TYPE 1
+      ICON 2FE_Radio
       IDENT a-radioext
       TECHNOLOGY 15
     BUILDING  44 
@@ -890,6 +900,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabHalf
       IDENT a-bridgeupg
     BUILDING  50 
       NAME "E(Ar. upgraded bridge full)C(Ar. upgraded bridge full)"
@@ -907,6 +918,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabFull
       IDENT a-bridgeupg
     BUILDING  51 
       NAME "E(Ar. basic lab)C(Ar. basic lab)"
@@ -941,6 +953,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabWeapon
       IDENT a-weaponlab
     BUILDING  53 
       NAME "E(Ar. siberium lab)C(Ar. siberium lab)"
@@ -958,6 +971,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabSiberium
       IDENT a-siberiumlab
     BUILDING  54 
       NAME "E(Ar. biological lab)C(Ar. biological lab)"
@@ -975,6 +989,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabBio
       IDENT a-biologicallab
     BUILDING  55 
       NAME "E(Ar. opto lab )C(Ar. opto lab )"
@@ -992,6 +1007,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabOpto
       IDENT a-optolab
     BUILDING  56 
       NAME "E(Ar. oil power)C(Ar. oil power)"
@@ -1386,6 +1402,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabHalf
       IDENT r-bridgeupg
     BUILDING  79 
       NAME "E(Ru. upgraded bridge full)C(Ru. upgraded bridge full)"
@@ -1403,6 +1420,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabFull
       IDENT r-bridgeupg
     BUILDING  80 
       NAME "E(Ru. basic lab)C(Ru. basic lab)"
@@ -1437,6 +1455,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabWeapon
       IDENT r-weaponlab
     BUILDING  82 
       NAME "E(Ru. siberium lab)C(Ru. siberium lab)"
@@ -1454,6 +1473,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabSiberium
       IDENT r-siberiumlab
     BUILDING  83 
       NAME "E(Ru. computer lab)C(Ru. computer lab)"
@@ -1471,6 +1491,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabComputer
       IDENT r-computerlab
     BUILDING  84 
       NAME "E(Ru. space-time lab)C(Ru. space-time lab)"
@@ -1488,6 +1509,7 @@ GAMEINIT
       SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
       FLEK_TYPE 2
       ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabSpacetime
       IDENT r-spacetimelab
     BUILDING  85 
       NAME "E(Ru. oil power)C(Ru. oil power)"
@@ -1647,6 +1669,7 @@ GAMEINIT
       SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
       FLEK_TYPE 1
       ENTRANCES 0
+      ICON 3FE_Radar
       IDENT r-radarext
       TECHNOLOGY 89
     BUILDING  97 
@@ -1666,6 +1689,7 @@ GAMEINIT
       FLEK_TYPE 1
       ENTRANCES 0
       ISEXTENSION
+      KIND 44
       ICON 1FE_Solar
       IDENT u-solarext
     BUILDING  98 
@@ -1685,6 +1709,7 @@ GAMEINIT
       FLEK_TYPE 1
       ENTRANCES 0
       ISEXTENSION
+      KIND 45
       ICON 2FE_Solar
       IDENT a-solarext
       TECHNOLOGY 87	  
@@ -1704,29 +1729,10 @@ GAMEINIT
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
       FLEK_TYPE 1
       ENTRANCES 3   -1 -2  0 -2  1 -1
+      ICON 2RemoteTurret
       IDENT a-remoteturret
       TECHNOLOGY 32
 	  COMMBUTTONPAGE 85
-    BUILDING  99 
-      NAME "E(Am. criogenic ext)C(Am. criogenic ext)"
-      NATION 1
-      KIND 47
-      OIL 0
-      SIBERIUM 0
-      CANS 20
-      TIME 100
-      POWER 10
-      ATTACK 0
-      DEFENSE 35
-      HUMANS 0
-      OBSTACLE 1
-      SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
-      FLEK_TYPE 1
-      ENTRANCES 0
-      ISEXTENSION
-      ICON 2FE_Solar
-      IDENT u-silo
-      TECHNOLOGY 87	  	  
     BUILDING  101 
       NAME "E(Ru. Alaskite Mining Facility)C(Ru. Alaskite mining facility)"
       NATION 3
@@ -1798,7 +1804,138 @@ GAMEINIT
       SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
       FLEK_TYPE 1
       ENTRANCES 0
+      ICON 3PowerPlantTesla
       IDENT r-teslapower
       TECHNOLOGY 107
+    BUILDING  102 
+      NAME "E(Am. siberium power level 2)C(Am. siberium power level 2)"
+      NATION 1
+      KIND 28
+      OIL 0
+      SIBERIUM 10
+      CANS 15
+      TIME 120
+      POWER -55
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 0
+      SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      UPGRADED_FROM 28
+      ICON 1PowerPlantSiberium2
+      IDENT u-betapower
+    BUILDING  103 
+      NAME "E(Am. hangar)C(Am. hangar)"
+      NATION 1
+      KIND 49
+      OIL 0
+      SIBERIUM 0
+      CANS 30
+      TIME 100
+      POWER 0
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 16   -1 -3  -1 -2  0 -2  1 -2  -1 -1  0 -1  1 -1  -1 0  0 0  1 0  -1 1  0 1  1 1  -1 2  0 2  1 2
+      FLEK_TYPE 2
+      ENTRANCES 0
+      ICON 1Hangar
+      IDENT u-hangar
+    BUILDING  104 
+      NAME "E(Am. criogenic ext)C(Am. criogenic ext)"
+      NATION 1
+      KIND 50
+      OIL 0
+      SIBERIUM 0
+      CANS 20
+      TIME 100
+      POWER 10
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      ISEXTENSION
+      KIND 50
+      ICON 1FE_Criogenic
+      IDENT u-watertower
+    BUILDING  105 
+      NAME "E(Am. rocket tower)C(Am. rocket tower)"
+      NATION 1
+      KIND 18
+      OIL 0
+      SIBERIUM 0
+      CANS 30
+      TIME 100
+      POWER 10
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 9   -2 -1  -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1  2 1
+      FLEK_TYPE 1
+      ENTRANCES 0
+      UPGRADED_FROM 18
+      ICON 1FE_Rocket2
+      IDENT u-rockettower
+    BUILDING  106 
+      NAME "E(Am. glass building)C(Am. glass building)"
+      NATION 1
+      KIND 52
+      OIL 0
+      SIBERIUM 0
+      CANS 30
+      TIME 100
+      POWER 0
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 1
+      SHAPE 13   -1 -2  0 -2  -1 -1  0 -1  1 -1  -1 0  0 0  1 0  -1 1  0 1  1 1  0 2  1 2
+      FLEK_TYPE 2
+      ENTRANCES 0
+      ICON 1GlassBuilding
+      IDENT u-glasshouse
+    BUILDING  107 
+      NAME "E(Ar. chemical lab)C(Ar. chemical lab)"
+      NATION 2
+      KIND 53
+      OIL 0
+      SIBERIUM 5
+      CANS 25
+      TIME 110
+      POWER 30
+      ATTACK 0
+      DEFENSE 60
+      HUMANS 0
+      OBSTACLE 0
+      SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
+      FLEK_TYPE 2
+      ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 2LabChemical
+      IDENT a-chemicallab
+    BUILDING  108 
+      NAME "E(Ru. chemical lab)C(Ru. chemical lab)"
+      NATION 3
+      KIND 53
+      OIL 0
+      SIBERIUM 5
+      CANS 30
+      TIME 130
+      POWER 30
+      ATTACK 0
+      DEFENSE 75
+      HUMANS 0
+      OBSTACLE 0
+      SHAPE 29   -3 -3  -2 -3  -3 -2  -2 -2  -1 -2  -3 -1  -2 -1  -1 -1  0 -1  1 -1  2 -1  -3 0  -2 0  -1 0  0 0  1 0  2 0  3 0  -2 1  -1 1  0 1  1 1  2 1  3 1  1 2  2 2  3 2  2 3  3 3
+      FLEK_TYPE 2
+      ENTRANCES 3   -1 -3  0 -2  1 -2
+      ICON 3LabChemical
+      IDENT r-chemicallab
    END_OF_BUILDINGS
 END_OF_GAMEINIT

@@ -49,6 +49,7 @@
 // 109  = CommPanelCommand p1: wylacz przyspieszacz czasu (przycisk AccelOff)
 // 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
 // 111  = CommPanelCommand p1: rozbudowa dobudowki rakietowej (przycisk UpgradeRocketExt)
+// 112  = CommPanelCommand p1: laboratorium chemiczne (przycisk LabChemical)
 // 106  = CommPanelCommand p1: bazooker - zwykla rakieta na stale (przycisk ChangeBazookaType1)
 // 107  = CommPanelCommand p1: bazooker - rakieta przestrzenna na stale (ChangeBazookaType2)
 // 108  = CommPanelCommand p1: bazooker - rakieta czasowa na stale (ChangeBazookaType3)
@@ -1054,6 +1055,30 @@ for i in list do
        ComUpgrade(i);
 End;
 
+// Przycisk LabChemical (strona rozbudowy laboratorium, Arabowie i Rosjanie): modul chemiczny (rodzaj 53).
+Export Function Soviet_UpgradeLabChemical(units);
+var i, lab, list;
+begin
+list := [];
+
+for i in units do
+    begin
+    lab := i;
+
+    if GetType(i) = unit_human then
+       lab := IsInUnit(i);
+
+    if lab and not SW_IndexOf(list, lab) then
+       if GetType(lab) = unit_building then
+          list := Join(list, lab);
+    end;
+
+for lab in list do
+    if GetBType(lab) in [b_lab, b_lab_half] and GetNation(lab) in [nation_arabian, nation_russian] then
+       if GetLabKind(lab, 1) <> 53 and BuildingStatus(lab) <> bs_build then
+          ComUpgradeLab(lab, 53);
+End;
+
 Export Function Soviet_CommPanelCommand(units, p1, p2, p3, p4, p5);
 begin
 if not units then
@@ -1076,6 +1101,9 @@ if p1 = 110 then
 
 if p1 = 111 then
    Soviet_UpgradeRocketExt(units);
+
+if p1 = 112 then
+   Soviet_UpgradeLabChemical(units);
 
 if p1 in [106, 107, 108] then
    Soviet_BazookaType(units, p1 - 105);

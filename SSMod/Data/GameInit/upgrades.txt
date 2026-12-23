@@ -536,5 +536,12 @@ GAMEINIT
        TECHEX 7 151
        TECHEX 8 152
        TECHEX 9 153
+     UPGRADE 118
+       LEVEL  0  158
+       LEVEL  1  145
+       LEVEL  2  134
+       LEVEL  3  123
+       TECH 54 55 56
+       UBP
   END_OF_UPGRADES 
 END_OF_GAMEINIT

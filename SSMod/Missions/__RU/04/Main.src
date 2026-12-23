@@ -8,6 +8,7 @@ begin
 
 ResetFog;
 Init;
+Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 
 SetBname(NorthLenin,'lenin');
 SetBname(SouthLenin,'lenin');

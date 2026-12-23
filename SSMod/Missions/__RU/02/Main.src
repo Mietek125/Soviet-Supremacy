@@ -2,6 +2,7 @@ Starting
 begin
      ResetFog;
      Init;
+     Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 
      AnimateTrees(true);
 

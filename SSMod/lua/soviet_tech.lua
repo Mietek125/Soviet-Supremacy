@@ -196,6 +196,8 @@ bud_ext_laser     = bud_ext_laser     or 25;
 bud_ext_advanced   = 44;
 bud_ext_hovercraft = 45;
 bud_ext_criogenic  = 47;
+bud_ext_criogenic2 = 50; -- budynek 104 (wieza cisnien)
+bud_lab_chemical   = 53; -- budynki 107 i 108
 
 IT_FE_Track     = IT_FE_Track     or 166;
 IT_FE_Gun       = IT_FE_Gun       or 167;
@@ -213,6 +215,8 @@ SOVIET_BUD_ICONS = {
     [500] = 126, -- rozbudowa zaawansowana (FE_Advanced)
     [501] = 173, -- rozbudowa poduszkowcow (FE_Hovercraft)
     [502] = 211, -- rozbudowa kriogeniczna (FE_Criogenic)
+    [503] = 218, -- laboratorium chemiczne (LabChemical)
+    [504] = 215, -- rozbudowa kriogeniczna, budynek 104
 };
 
 SOVIET_EXT_ICON_TYPE = {
@@ -229,6 +233,7 @@ SOVIET_EXT_ICON_TYPE = {
     [bud_ext_advanced]   = 500,
     [bud_ext_hovercraft] = 501,
     [bud_ext_criogenic]  = 502,
+    [bud_ext_criogenic2] = 504,
 };
 
 function getIconTypeIndex(IT)
@@ -247,4 +252,15 @@ function GetExtensionIcon(KIND)
     end;
 
     return SOVIET_EXT_ICON_TYPE[KIND] or -1;
+end;
+
+-- Ikona laboratorium chemicznego w panelu informacji (oryginalna BudLab2IT zna tylko rodzaje 9-15).
+SOVIET_OLD_BudLab2IT = BudLab2IT;
+
+function BudLab2IT(KIND)
+    if (KIND == bud_lab_chemical) then
+        return 503;
+    end;
+
+    return SOVIET_OLD_BudLab2IT(KIND);
 end;

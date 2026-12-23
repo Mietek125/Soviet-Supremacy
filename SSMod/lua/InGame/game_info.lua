@@ -11,6 +11,10 @@ game.ui.infopanel.inner.img.icon  = getBlankImage(game.ui.infopanel.inner.img,an
 game.ui.infopanel.inner.img.flagBG  = getElementEX(game.ui.infopanel.inner.img,anchorLRB,XYWH(0,getHeight(game.ui.infopanel.inner.img)-16,getWidth(game.ui.infopanel.inner.img),20),false,{colour1=BLACKA(100)});
 game.ui.infopanel.inner.img.flag  = getElementEX(game.ui.infopanel.inner.img.flagBG,anchorLT,XYWH(2,1,14,16),true,{});
 game.ui.infopanel.inner.img.flagText = getLabelEX(game.ui.infopanel.inner.img.flagBG,anchorLT,XYWH(16,2,30,14),Tahoma_12,'0%',{});
+-- Obrazek laboratorium z konkretnymi modulami (ssLabPicture), lezy na zwyklym obrazku budynku.
+-- labimg = tlo moda (editor/xx_bud.png, to samo, ktore exe daje pod inne budynki), labimg.lab = samo laboratorium.
+game.ui.infopanel.inner.labimg = getElementEX(game.ui.infopanel.inner,anchorLT,XYWH(0,0,64,64),false,{nomouseevent=true});
+game.ui.infopanel.inner.labimg.lab = getImageEX(game.ui.infopanel.inner.labimg,anchorLT,XYWH(0,0,64,64),true,false,{nomouseevent=true});
 game.ui.infopanel.inner.driverimg = getBlankImage(game.ui.infopanel.inner,anchorLT,false,false);
 game.ui.infopanel.inner.passengerimg = {};
 
@@ -707,7 +711,63 @@ function FROMOW_INFO_COMMCOMBO_VISIBLITY(PLACE,CONSTRUCT)
 	end;
 end;
 
+-- Male ikony (28x28). Arkusze moda nazywaja sie "Buttons_Small.png" (tak zapisuje je eksport z PSD),
+-- a gra bierze pod nazwa ze spacja swoj stary arkusz, ktory ma tylko 171 ikon: nowsze numery
+-- pokazywaly wtedy przypadkowy obrazek (218 -> 47, zolnierz).
+function ssSmallButtons()
+    local SIDE = (interface.current or {}).side;
+    if (SIDE == 'Rus') or (SIDE == 'Amer') or (SIDE == 'Arab') then
+        return 'Buttons_Small.png';
+    end;
+    return 'Buttons Small.png';
+end;
+
+-- Nazwa budynku bierze sie z jego rodzaju (BuildNames.wri), a rozbudowa rakietowa poziomu 2 (budynek 105)
+-- ma ten sam rodzaj 18 co poziom 1, wiec jej wlasna nazwe podstawiamy tutaj.
+SS_BUILDING_NAMES = { [105] = 25019 };
+
+function ssBuildingName(Data)
+    if (Data == nil) then return; end;
+    local T = SS_BUILDING_NAMES[Data.BUILDINGID or -1];
+    if (T ~= nil) and (Data.TYP == 3) then
+        Data.KINDNAME = loc(T);
+        if (type(Data.INFO) == 'table') then
+            Data.INFO[1] = Data.KINDNAME;
+        end;
+    end;
+end;
+
+-- Exe zna tylko numer budynku, wiec kazde ulepszone laboratorium mialoby ten sam obrazek.
+-- Tutaj wybieramy obrazek wedlug nacji i rodzajow obu modulow (Interface/SGUI/labs/<nacja>_<modul 1>_<modul 2>.png,
+-- robi je Tools/model-budynkow/obrazki_budynkow.py). Zwraca nil, gdy ma zostac obrazek z exe.
+SS_LAB_PICTURES = {
+    [1] = {[9] = true, [10] = true, [11] = true, [12] = true, [15] = true, [49] = true, [52] = true},
+    [2] = {[9] = true, [10] = true, [11] = true, [13] = true, [15] = true, [53] = true},
+    [3] = {[9] = true, [10] = true, [11] = true, [12] = true, [14] = true, [53] = true}
+};
+
+function ssLabPicture(Data)
+    if (Data.TYP ~= 3) or (Data.KIND ~= 7 and Data.KIND ~= 8) then return nil; end;
+    local MODULES = SS_LAB_PICTURES[Data.NATION or 0];
+    if (MODULES == nil) then return nil; end;
+    local K1, K2 = Data.KIND1 or 0, Data.KIND2 or 0;
+    -- Pusty modul to podstawowe laboratorium (9)
+    if (K1 == 0) then K1 = 9; end;
+    if (K2 == 0) then K2 = 9; end;
+    if (not MODULES[K1]) or (not MODULES[K2]) or (K1 == 9 and K2 == 9) then return nil; end;
+    return '/SGUI/labs/' .. Data.NATION .. '_' .. K1 .. '_' .. K2 .. '.png';
+end;
+
+-- Tlo wybierane tak jak w exe: wedlug interfejsu gracza, nie nacji budynku
+function ssBuildingBackground()
+    local SIDE = (interface.current or {}).side;
+    if (SIDE == 'Arab') then return '%custom%/editor/ar_bud.png'; end;
+    if (SIDE == 'Rus') then return '%custom%/editor/ru_bud.png'; end;
+    return '%custom%/editor/us_bud.png';
+end;
+
 function game_info.Update(Data)
+	ssBuildingName(Data);
 
 
 -- if Data.TYP == 1 and Data.SKILLSTEXT then
@@ -898,6 +958,16 @@ function game_info.Update(Data)
 		-- Awatar pojazdu
 		setXYWHV(inner.img,13,start+5,infoimgsizes[Data.TYP].w,infoimgsizes[Data.TYP].h);
 
+		-- Laboratorium: obrazek z jego modulami
+		local labPicture = ssLabPicture(Data);
+		if (labPicture ~= nil) then
+			setTexture(inner.labimg,ssBuildingBackground());
+			setTexture(inner.labimg.lab,labPicture);
+			setWHV(inner.labimg.lab,infoimgsizes[Data.TYP].w,infoimgsizes[Data.TYP].h);
+			setXYWHV(inner.labimg,13,start+5,infoimgsizes[Data.TYP].w,infoimgsizes[Data.TYP].h);
+		end;
+		setVisible(inner.labimg,labPicture ~= nil);
+
 		-- Awatar kierowcy (z tyłu)
 		if (IsVehicle and (Data.ID2 > 0)) then
 			setTextureFromID(inner.driverimg,Data.TEXTURE2,infoimgsizes[1].w,infoimgsizes[1].h,infoimgsizes[1].w,infoimgsizes[1].h);
@@ -1059,7 +1129,7 @@ function game_info.Update(Data)
 							setVisible(game.ui.infopanel.inner.queue.icons[i],false);
 						else
 							setVisible(game.ui.infopanel.inner.queue.icons[i],true);
-							setInterfaceTexture(game.ui.infopanel.inner.queue.icons[i],'Buttons Small.png');
+							setInterfaceTexture(game.ui.infopanel.inner.queue.icons[i],ssSmallButtons());
 							setHint(game.ui.infopanel.inner.queue.icons[i],Data.QUEUE[i].NAME);
 							setSubTexture(game.ui.infopanel.inner.queue.icons[i],true);
 							setSubCoords(game.ui.infopanel.inner.queue.icons[i],SUBCOORD(0,GetLabQueueIcon(Data.QUEUE[i].ID)*28,28,28));
@@ -1085,7 +1155,7 @@ function game_info.Update(Data)
 						else
 							setVisible(game.ui.infopanel.inner.queue.icons[i],true);
 							if Data.QUEUE[i].IMG == 'PLACEWEAPON' then
-								setInterfaceTexture(game.ui.infopanel.inner.queue.icons[i],'Buttons Small.png');
+								setInterfaceTexture(game.ui.infopanel.inner.queue.icons[i],ssSmallButtons());
 								setSubTexture(game.ui.infopanel.inner.queue.icons[i],true);
 								setSubCoords(game.ui.infopanel.inner.queue.icons[i],SUBCOORD(0,getIconTypeIndex(GetExtensionIcon(bud_ext_gun))*28,28,28));
 							else
@@ -1190,7 +1260,7 @@ function DoInterfaceChange_Info()
 	setWHV(inner,getWidth(game.ui.infopanel),getHeight(game.ui.infopanel)); -- Make sure its the same size!
 
 	inner.paramIcons:reloadTextures();
-	setInterfaceTexture(inner.img.icon,'Buttons Small.png');
+	setInterfaceTexture(inner.img.icon,ssSmallButtons());
 	setWHV(inner.img.icon,28,28);
 
 	for i=1,4 do
@@ -1211,8 +1281,8 @@ function DoInterfaceChange_Info()
 
         setImageBarTexture(game.ui.infopanel.inner.queue.progress,'ProgressBar Construct.png');
 
-        setInterfaceTexture(game.ui.infopanel.inner.icon_lab1,'Buttons Small.png');
-        setInterfaceTexture(game.ui.infopanel.inner.icon_lab2,'Buttons Small.png');
+        setInterfaceTexture(game.ui.infopanel.inner.icon_lab1,ssSmallButtons());
+        setInterfaceTexture(game.ui.infopanel.inner.icon_lab2,ssSmallButtons());
 
 	setY(inner.paramIcons,getHeight(inner)-36+interface.current.game.ui.paramoff);
 
@@ -1221,7 +1291,7 @@ function DoInterfaceChange_Info()
 		setFontColourBoth(inner.values[i],ui.infocolour);
 		setFontColourBoth(inner.budbars[i].label,ui.infocolour);
 
-		setInterfaceTexture(game.ui.infopanel.inner.extensions.icons[i],'Buttons Small.png');
+		setInterfaceTexture(game.ui.infopanel.inner.extensions.icons[i],ssSmallButtons());
 	end;
 
 	for i=1,3 do
