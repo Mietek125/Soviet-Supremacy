@@ -539,7 +539,7 @@ GAMEINIT
           u-f-sol
           a-m-sol
           a-f-sol
-          r-m-sol
+          r-m-ofi
           r-f-sol
         FALL_DIRECTIONS
            0 
