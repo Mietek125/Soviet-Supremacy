@@ -144,6 +144,7 @@ GAMEINIT
         VEHICLE_TYPE Combined
         WHEELS 4   5  5  5  5
         PRODUCED_IN 44
+        PRODUCED_IN_EX 16
         TECHNOLOGY 36
       CHASSIS_TYPE  11 
         NAME "E(Hovercraft)C(Hovercraft)"
@@ -167,7 +168,7 @@ GAMEINIT
         TRAMPLE Hover 1 5  0 2
         VEHICLE_TYPE Combined
         WHEELS 4   12  11  12  11
-        PRODUCED_IN 3
+        PRODUCED_IN 45
         TECHNOLOGY 87
       CHASSIS_TYPE  12 
         NAME "E(Light trike)C(Light trike)"
@@ -443,6 +444,8 @@ GAMEINIT
         VEHICLE_TYPE Combined
         WHEELS 1   26
 		PRODUCED_IN 45
+		DENY_ENGINE 1 2
+		DENY_ENGINE_HINT 6887
         TECHNOLOGY 87
 		CHASSIS_TYPE  33 
         NAME "E(MineSweeper Chassis)C(MineSweeper Chassis)"
@@ -467,6 +470,7 @@ GAMEINIT
         VEHICLE_TYPE Combined
         WHEELS 2   27  27
         PRODUCED_IN 16
+        PRODUCED_IN_EX 19
         TECHNOLOGY 100
     END_OF_CHASSIS
 
@@ -747,8 +751,9 @@ GAMEINIT
           EFF 999 999 999
           ANIM  1  23  0 
         END_OF_ATTACK
-        PRODUCED_IN 21 
-        TECHNOLOGY 25 
+        PRODUCED_IN 18
+        PRODUCED_IN_EX 21 44
+        TECHNOLOGY 155 
       WEAPON_TYPE  9 
         NAME "E(Laser)C(Laser)"
         NATION American
@@ -793,7 +798,8 @@ GAMEINIT
           EFF 20 30 20
           ANIM  1  17  0 
         END_OF_ATTACK
-        PRODUCED_IN 25 
+        PRODUCED_IN 25
+        PRODUCED_IN_EX 44 21
         TECHNOLOGY 14 
       WEAPON_TYPE  14 
         NAME "E(Bulldozer)C(Bulldozer)"
@@ -1698,7 +1704,8 @@ GAMEINIT
           LUA_ID 203
           LUA_WEAPONRANGETYPE 1		  
         END_OF_ATTACK
-        PRODUCED_IN 23 
+        PRODUCED_IN 23
+        PRODUCED_IN_EX 21
         TECHNOLOGY 70 
 		CANDESTROYENV 1
         COMMBUTTONPAGE 86	
@@ -1837,6 +1844,70 @@ GAMEINIT
         END_OF_ATTACK
         PRODUCED_IN 17 
         TECHNOLOGY 106 		
+      WEAPON_TYPE  96 
+        NAME "E(Time lapser)C(Time lapser)"
+        NATION Russian
+        SYMBOL w-r-lapser
+        OIL 0
+        SIBERIUM 15
+        CANS 25
+        TIME 50
+        SOUND_NAME timeLapser
+        SOUND_TYPE 1
+        SEL_XY 0 0
+        ROTATE_TYPE Firm
+        SIGHT 9
+        WEIGHT  2  3 
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 205
+        END_OF_ATTACK
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 206
+        END_OF_ATTACK
+        PRODUCED_IN 21 
+        TECHNOLOGY 31 
+        COMMBUTTONPAGE 91
+      WEAPON_TYPE  97 
+        NAME "E(Time accelerator)C(Time accelerator)"
+        NATION Russian
+        SYMBOL w-r-lapser
+        OIL 0
+        SIBERIUM 15
+        CANS 25
+        TIME 50
+        SOUND_NAME timeLapser
+        SOUND_TYPE 1
+        SEL_XY 0 0
+        ROTATE_TYPE Firm
+        SIGHT 9
+        WEIGHT  2  3 
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 207
+        END_OF_ATTACK
+        ATTACK
+          MINMAX_RANGE  1  45 
+          FREQUENCY  1  1 
+          DAMAGE 0 0 0
+          EFF 0 0 0
+          ANIM  0  32  0 
+          LUA_ID 208
+        END_OF_ATTACK
+        COMMBUTTONPAGE 93
        WEAPON_TYPE  100 
         NAME "E(Artillery)C(Artillery)"
         NATION American
@@ -1865,7 +1936,8 @@ GAMEINIT
           ATTACKGROUND
         END_OF_ATTACK
 		CANSHOOTWHILEMOVING 0
-        PRODUCED_IN 44
+        PRODUCED_IN 17
+        PRODUCED_IN_EX 44
         TECHNOLOGY 80
 		DENY_CHASSIS 1 2 3 5
         DENY_CHASSIS_HINT 477
@@ -1938,6 +2010,7 @@ GAMEINIT
         DENY_ENGINE 1 2
         DENY_ENGINE_HINT 6884        
         PRODUCED_IN 44
+        PRODUCED_IN_EX 17 21
         TECHNOLOGY 93
 		WEAPON_TYPE  104 
         NAME "E(Salvo Gun)C(Salvo Gun)"
@@ -1961,7 +2034,8 @@ GAMEINIT
           EFF 25 50 30
           ANIM  1  2  3 
         END_OF_ATTACK
-        PRODUCED_IN 44
+        PRODUCED_IN 24
+        PRODUCED_IN_EX 44 17
         TECHNOLOGY 98
 		WEAPON_TYPE  105
         NAME "E(Ion Laser)C(Ion Laser)"
@@ -1984,74 +2058,11 @@ GAMEINIT
           EFF 35 35 17
           ANIM 1  8  0
         END_OF_ATTACK
-        PRODUCED_IN 44
-        TECHNOLOGY 98
+        PRODUCED_IN 25
+        PRODUCED_IN_EX 44
+        TECHNOLOGY 99
 		CUSTOMLASER 4
-      WEAPON_TYPE  106 
-        NAME "E(Time lapser)C(Time lapser)"
-        NATION Russian
-        SYMBOL w-r-lapser
-        OIL 0
-        SIBERIUM 15
-        CANS 25
-        TIME 50
-        SOUND_NAME timeLapser
-        SOUND_TYPE 1
-        SEL_XY 0 0
-        ROTATE_TYPE Firm
-        SIGHT 9
-        WEIGHT  2  3 
-        ATTACK
-          MINMAX_RANGE  1  45 
-          FREQUENCY  1  1 
-          DAMAGE 0 0 0
-          EFF 0 0 0
-          ANIM  0  32  0 
-          LUA_ID 205
-        END_OF_ATTACK
-        ATTACK
-          MINMAX_RANGE  1  45 
-          FREQUENCY  1  1 
-          DAMAGE 0 0 0
-          EFF 0 0 0
-          ANIM  0  32  0 
-          LUA_ID 206
-        END_OF_ATTACK
-        PRODUCED_IN 21 
-        TECHNOLOGY 31 
-        COMMBUTTONPAGE 91
-      WEAPON_TYPE  107 
-        NAME "E(Time accelerator)C(Time accelerator)"
-        NATION Russian
-        SYMBOL w-r-lapser
-        OIL 0
-        SIBERIUM 15
-        CANS 25
-        TIME 50
-        SOUND_NAME timeLapser
-        SOUND_TYPE 1
-        SEL_XY 0 0
-        ROTATE_TYPE Firm
-        SIGHT 9
-        WEIGHT  2  3 
-        ATTACK
-          MINMAX_RANGE  1  45 
-          FREQUENCY  1  1 
-          DAMAGE 0 0 0
-          EFF 0 0 0
-          ANIM  0  32  0 
-          LUA_ID 207
-        END_OF_ATTACK
-        ATTACK
-          MINMAX_RANGE  1  45 
-          FREQUENCY  1  1 
-          DAMAGE 0 0 0
-          EFF 0 0 0
-          ANIM  0  32  0 
-          LUA_ID 208
-        END_OF_ATTACK
-        COMMBUTTONPAGE 93
-      WEAPON_TYPE  108
+      WEAPON_TYPE  106
         NAME "E(Long rocket launcher)C(Long rocket launcher)"
         NATION American
         SYMBOL w-u-longrocket

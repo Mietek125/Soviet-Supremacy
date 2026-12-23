@@ -368,6 +368,20 @@ for i in charging do
        end;
 End;
 
+// ===== Migoczace swiatlo przy wiazce =====
+// Wysyla do lua/soviet_tesla.lua pelna liste ladowan widocznych dla gracza (pusta tez, wtedy swiatla gasna)
+Function TeslaUpdateLights(charging);
+var i, s;
+begin
+s := '';
+
+for i in charging do
+    if GetSide(i[2]) = your_side or See(your_side, i[2]) then
+       s := s & '{' & i[2] & ',' & GetX(i[2]) & ',' & GetY(i[2]) & ',' & GetSide(i[2]) & ',' & i[1] & ',' & GetX(i[1]) & ',' & GetY(i[1]) & '},';
+
+ToLua('ssTeslaLight_Sync({' & s & '});');
+End;
+
 Function TeslaUpdateVehicles(dt);
 var i, k, battery, x, y, moved, stopped, progress, percent, tmp, charging, busy;
 begin
@@ -454,6 +468,7 @@ for i in FilterAllUnits([[f_engine, engine_solar], [f_nation, nation_russian], [
 
 soviet_teslaBatteries := tmp;
 TeslaUpdateBeams(charging);
+TeslaUpdateLights(charging);
 TeslaUpdateHum(charging);
 End;
 

@@ -3,7 +3,7 @@ ru_static_crane, ru_minesweeper, us_calliope_rocketry, us_long_rocket, us_siberi
 ar_siberite_thrower, ru_time_lapser_field, ru_time_accelerator;
 Export ar_heavy_hovercraft, ru_minesweeper_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
-tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
+tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteRocketLevel2, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
 tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine;
 Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility, b_Rocket_Ext_2,
 b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_Hangar, b_Criogenic_Ext, b_GlassBuilding;
@@ -26,8 +26,8 @@ ru_radar                      := 92;
 ru_static_crane               := 93;
 ru_minesweeper                := 94;
 ru_devastator_gun             := 95;
-ru_time_lapser_field          := 106;
-ru_time_accelerator           := 107;
+ru_time_lapser_field          := 96;
+ru_time_accelerator           := 97;
 //us weapons
 us_artillery                  := 100;
 us_hack                       := 101;
@@ -35,7 +35,7 @@ us_calliope_rocketry          := 102;
 us_siberite_gun               := 103;
 us_salvo_gun                  := 104;
 us_ion_laser                  := 105;
-us_long_rocket                := 108;
+us_long_rocket                := 106;
 
 { ===== CHASSIS ===== }
 //ar chassis
@@ -72,6 +72,7 @@ tech_TeslaEngine              := 108;
 tech_Artillery                := 80;
 tech_CalliopeRocketry         := 92;
 tech_RocketExtLevel2          := 154;
+tech_SiberiteRocketLevel2     := 155;
 tech_SiberiteGun              := 93;
 tech_SalvoGun                 := 98;
 tech_IonLaser                 := 99;

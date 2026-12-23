@@ -18,8 +18,8 @@
 //  - bomba biologiczna (ar_bio_bomb): skazenie po zniszczeniu / kamikaze
 //  - wykrywanie min radarem USA (CommPanelCommand p1 = 103)
 //  - kolorowe znaczki min wg rodzaju (Lua: lua/soviet_mines.lua, zdarzenia MinePlaced / MineDetonated)
-//  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 106, atak 1 <-> 2)
-//  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 107, atak 1 <-> 2)
+//  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 96, atak 1 <-> 2)
+//  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 97, atak 1 <-> 2)
 //  - staly wybor pocisku bazookera (CommPanelCommand p1 = 106 / 107 / 108, atak 1 / 2 / 3)
 //  - pozycje skladow, magazynow, bunkrow i wiezyczek do rysowania zasiegow (Lua: lua/soviet_ranges.lua)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
@@ -940,11 +940,11 @@ for i in scaners do
 End;
 
 // ===================================================================
-// Przelacznik spowalniacza czasu (bron 106, spowalniacz Lua)
+// Przelacznik spowalniacza czasu (bron 96, spowalniacz Lua)
 // ===================================================================
 // Pole spowolnienia, ktore stawia sam silnik, dziala tylko dla broni nr 49
 // i nie da sie go wylaczyc jednej jednostce. Dlatego spowalniacz z fabryki
-// to bron 106: bron Lua (weapons.lua, Weap_TimeLapserLua) z dwoma atakami:
+// to bron 96: bron Lua (weapons.lua, Weap_TimeLapserLua) z dwoma atakami:
 //  - atak 1 (LUA_ID 205): pole wlaczone, Lua co kilkanascie tickow stawia
 //    strefe spowolnienia czasu wokol pojazdu,
 //  - atak 2 (LUA_ID 206): pole wylaczone, nic nie robi.
@@ -956,7 +956,7 @@ Export Function Soviet_LapserToggle(units, turnOn);
 var i;
 begin
 for i in units do
-    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 106 then
+    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 96 then
        begin
        if turnOn then
           SetUnitAttackType(i, 1)
@@ -965,7 +965,7 @@ for i in units do
        end;
 End;
 
-// Przelacznik przyspieszacza czasu (bron 107, przyspieszacz Lua, model spowalniacza).
+// Przelacznik przyspieszacza czasu (bron 97, przyspieszacz Lua, model spowalniacza).
 // Atak 1 (LUA_ID 207): pole wlaczone, atak 2 (LUA_ID 208): pole wylaczone.
 // 109 = CommPanelCommand p1: wylacz przyspieszacz (atak 2)
 // 110 = CommPanelCommand p1: wlacz przyspieszacz (atak 1)
@@ -973,7 +973,7 @@ Export Function Soviet_AccelToggle(units, turnOn);
 var i;
 begin
 for i in units do
-    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 107 then
+    if GetType(i) in [unit_vehicle, unit_building] and GetWeapon(i) = 97 then
        begin
        if turnOn then
           SetUnitAttackType(i, 1)
@@ -983,8 +983,8 @@ for i in units do
 End;
 
 // Dzwiek zaznaczonego spowalniacza. Silnik gra Effects\Vehicles\Select\TimeLapser.wav
-// tylko broni 49, wiec dla broni 106 gramy kopie z Sound\TimeLapserSelect.wav w petli,
-// dopoki jakis spowalniacz 106 jest zaznaczony. Zaznaczenie jest tylko u gracza na tym
+// tylko broni 49, wiec dla broni 96 gramy kopie z Sound\TimeLapserSelect.wav w petli,
+// dopoki jakis spowalniacz 96 jest zaznaczony. Zaznaczenie jest tylko u gracza na tym
 // komputerze, a blok niczego w grze nie zmienia (sam dzwiek).
 Export soviet_lapserSound, soviet_lapserSoundOn;
 
@@ -993,7 +993,7 @@ var sel;
 begin
 enable;
 
-sel := IsSelected(FilterAllUnits([f_or, [f_weapon, 106], [f_weapon, 107]]));
+sel := IsSelected(FilterAllUnits([f_or, [f_weapon, 96], [f_weapon, 97]]));
 
 if sel and not soviet_lapserSoundOn then
    begin
@@ -1407,7 +1407,8 @@ End;
 // ===================================================================
 // Drugi poziom amerykanskiej dobudowki rakietowej (budynek 105)
 // ===================================================================
-// Wyrzutnia dlugich rakiet (bron 108) wymaga technologii pomocniczej 154, ktorej nie da sie badac.
+// Wyrzutnia dlugich rakiet (bron 106) wymaga technologii pomocniczej 154, ktorej nie da sie badac.
+// Tak samo rakieta z syberytem (bron 8) wymaga technologii 155 (zbadana technologia 25 i drugi poziom).
 // Strona ma ja, gdy zbadala technologie 71 i ma choc jedna gotowa dobudowke drugiego poziomu.
 // Gra podaje numer budynku (105) tylko w zdarzeniu UpgradeStarted, GetBType daje 18 na obu poziomach.
 // Dobudowki postawione od razu na mapie wykrywa Lua (lua/soviet_rocketext.lua, komenda 186 w On CustomCommand misji).
@@ -1506,6 +1507,16 @@ for side := 1 to 8 do
        end
     else if GetTech(154, side) = state_researched then
        SetTech(154, side, state_disabled);
+
+// rakieta z syberytem (bron 8) ma technologie 155: potrzebna technologia 25 i dobudowka drugiego poziomu
+for side := 1 to 8 do
+    if ready[side] and GetTech(25, side) = state_researched then
+       begin
+       if GetTech(155, side) <> state_researched then
+          SetTech(155, side, state_researched);
+       end
+    else if GetTech(155, side) = state_researched then
+       SetTech(155, side, state_disabled);
 End;
 
 // ===================================================================

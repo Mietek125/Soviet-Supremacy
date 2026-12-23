@@ -389,14 +389,14 @@ function getButtons(BUTTONS,STATE,PAGEID)
                     end;
                 end;
 
-                -- Spowalniacz czasu Lua (bron 106): przy wylaczonym polu (aktywny atak 2)
+                -- Spowalniacz czasu Lua (bron 96): przy wylaczonym polu (aktywny atak 2)
                 -- zamiast LapserOff pokazujemy LapserOn. Przelacza SAIL (Soviet_LapserToggle).
                 if (BUT.ID == BUTTON_LAPSER_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
                     BUTTONS[b][h] = GET_BUTTON(BUTTON_LAPSER_ON);
                     BUT           = BUTTONS[b][h];
                 end;
 
-                -- Przyspieszacz czasu Lua (bron 107): tak samo, AccelOff -> AccelOn przy ataku 2.
+                -- Przyspieszacz czasu Lua (bron 97): tak samo, AccelOff -> AccelOn przy ataku 2.
                 if (BUT.ID == BUTTON_ACCEL_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
                     BUTTONS[b][h] = GET_BUTTON(BUTTON_ACCEL_ON);
                     BUT           = BUTTONS[b][h];

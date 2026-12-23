@@ -2004,7 +2004,7 @@ function Weap_RocketLauncher_Example:doDrawAttack(TIME, X, Y, DIRECTION, STARTX,
 end;
 
 --[[
- WYRZUTNIE DLUGICH RAKIET (LUA_ID 209): USA = bron 108, Rosja = bron 47 w vehicles.txt.
+ WYRZUTNIE DLUGICH RAKIET (LUA_ID 209): USA = bron 106, Rosja = bron 47 w vehicles.txt.
  Dzialaja jak wyrzutnia rakiet, tylko z innym pociskiem (zaleznie od nacji)
 --]]
 
@@ -2211,7 +2211,7 @@ end;
 
 
 --[[
- Spowalniacz czasu jako bron Lua (bron 106 w vehicles.txt, dwa ataki):
+ Spowalniacz czasu jako bron Lua (bron 96 w vehicles.txt, dwa ataki):
    atak 1, LUA_ID 205 = Weap_TimeLapserLua    -> pole wlaczone
    atak 2, LUA_ID 206 = Weap_TimeLapserLuaOff -> pole wylaczone
  Przycisk na karcie komend (SAIL Soviet_LapserToggle) przelacza tylko aktywny atak.
@@ -2376,7 +2376,7 @@ function Weap_TimeLapserLua:doProcessActivity()
 					end;
 				end;
 
-				-- pole przyspieszacza czasu (bron 107) znosi spowolnienie z Lua-spowalniacza
+				-- pole przyspieszacza czasu (bron 97) znosi spowolnienie z Lua-spowalniacza
 				if best and (sum >= SETTING_LAPSER_MINLIMIT) and not accelCovers(x, y, tick) then
 					OW_REGISTER_SPECIAL_ATTACK(duration,WEAPONTYPE_TIMESLOWDOWN,x,y,0,0);
 					OW_REGISTER_TIMESHIFTING(x,y,0);
@@ -2398,7 +2398,7 @@ function Weap_TimeLapserLuaOff:doProcessActivity()
 end;
 
 --[[
- Przyspieszacz czasu jako bron Lua (bron 107 w vehicles.txt, dwa ataki, model spowalniacza):
+ Przyspieszacz czasu jako bron Lua (bron 97 w vehicles.txt, dwa ataki, model spowalniacza):
    atak 1, LUA_ID 207 = Weap_TimeAccelLua    -> pole wlaczone
    atak 2, LUA_ID 208 = Weap_TimeAccelLuaOff -> pole wylaczone
  Przycisk na karcie komend (SAIL Soviet_AccelToggle, CommPanelCommand 109/110) przelacza atak.
@@ -2407,7 +2407,7 @@ end;
  najwyzej 1 tick na tick gry (spowolnienie X >= 0, szansa (1000-X)/1000). Prawdziwe
  przyspieszenie wymaga latki OwarOGL_SGUI.exe. Do tego czasu pole przyspieszacza:
    - wpisuje sie do ACCEL_REG (X, Y, sila S jak u spowalniacza, promien),
-   - znosi strefy Lua-spowalniacza (bron 106) na heksach w swoim polu (accelCovers),
+   - znosi strefy Lua-spowalniacza (bron 96) na heksach w swoim polu (accelCovers),
    - accelValueAt(X,Y) oddaje sume sil pol na heksie (pod przyszla latke exe).
  Pola spowalniacza 49 (stare, z silnika) i strzalow czasowych nie znosi.
 --]]
@@ -2540,11 +2540,11 @@ WeaponList[201] = Weap_RocketLauncher_Example_AHEAD;
 WeaponList[202] = Weap_Bazooka_Example;
 WeaponList[203] = Weap_SibFlame;
 WeaponList[204] = Weap_Artillery;
-WeaponList[205] = Weap_TimeLapserLua;    -- spowalniacz czasu, pole wlaczone (bron 106, atak 1)
-WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (bron 106, atak 2)
-WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (bron 107, atak 1)
-WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 107, atak 2)
-WeaponList[209] = Weap_LongRocket;       -- wyrzutnie dlugich rakiet: USA (bron 108) i Rosja (bron 47)
+WeaponList[205] = Weap_TimeLapserLua;    -- spowalniacz czasu, pole wlaczone (bron 96, atak 1)
+WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (bron 96, atak 2)
+WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (bron 97, atak 1)
+WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 97, atak 2)
+WeaponList[209] = Weap_LongRocket;       -- wyrzutnie dlugich rakiet: USA (bron 106) i Rosja (bron 47)
 
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;

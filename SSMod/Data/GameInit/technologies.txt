@@ -1021,5 +1021,11 @@ GAMEINIT
       REQUIRES 0 
       LAB  9 
       TIME 1
+      TECHNOLOGY  155 
+      NAME "Siberite rocket level 2"
+      NATIONS 0 0 0
+      REQUIRES 0 
+      LAB  9 
+      TIME 1
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT
