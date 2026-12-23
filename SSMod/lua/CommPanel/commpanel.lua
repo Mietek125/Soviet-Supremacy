@@ -249,6 +249,12 @@ end;
 -- (srodek panelu), bo dolny rzad panelu fabryki zaslaniaja listy podzespolow pojazdu.
 BUTTON_UPGRADE_ROCKETEXT = 320;
 
+-- Znacznik budynku bez przycisku, bo dobudowka ma juz drugi poziom. Nadaje go Soviet_WeaponsLogic.src (SetTag).
+TAG_ROCKETEXT_LEVEL2 = 511;
+
+-- Numer budynku drugiego poziomu (buildings.txt). Zaznaczona dobudowke panel rozpoznaje po nim sam, bez skryptu misji.
+BUILDING_ROCKETEXT_LEVEL2 = 105;
+
 function canUpgradeRocketExt(STATE)
     if (SS_NEW_CONTENT_HIDDEN == true) then -- misje kampanii, Soviet_HideNewContent w Soviet_Functions
         return false;
@@ -257,8 +263,11 @@ function canUpgradeRocketExt(STATE)
     if (U == nil) or (U.NATION ~= nation_am) or (U.ACTIVITY ~= act_none) then
         return false;
     end;
+    if (U.ID ~= nil) and (GET_TAG(U.ID) == TAG_ROCKETEXT_LEVEL2) then
+        return false;
+    end;
     if (U.KIND == bud_ext_rocket) then
-        return true;
+        return U.BUILDINGID ~= BUILDING_ROCKETEXT_LEVEL2;
     end;
     if (U.KIND ~= bud_factory) or (type(U.EXTENSIONS) ~= 'table') then
         return false;

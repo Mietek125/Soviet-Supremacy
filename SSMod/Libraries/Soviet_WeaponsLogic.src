@@ -1410,8 +1410,8 @@ End;
 // Wyrzutnia dlugich rakiet (bron 108) wymaga technologii pomocniczej 154, ktorej nie da sie badac.
 // Strona ma ja, gdy zbadala technologie 71 i ma choc jedna gotowa dobudowke drugiego poziomu.
 // Gra podaje numer budynku (105) tylko w zdarzeniu UpgradeStarted, GetBType daje 18 na obu poziomach.
-// Dobudowke drugiego poziomu postawiona od razu na mapie trzeba zglosic w skrypcie misji:
-//   Soviet_RocketExtLevel2(budynek);
+// Dobudowki postawione od razu na mapie wykrywa Lua (lua/soviet_rocketext.lua, komenda 186 w On CustomCommand misji).
+// W misji bez Soviet_InterfaceCustomCommand trzeba je zglosic w skrypcie: Soviet_RocketExtLevel2(budynek);
 Export Function Soviet_RocketExtLevel2(building);
 var i;
 begin
@@ -1423,6 +1423,58 @@ for i in soviet_rocketExtList do
        exit;
 
 soviet_rocketExtList := Join(soviet_rocketExtList, building);
+End;
+
+// Panel (commpanel.lua) nie odroznia poziomow dobudowki i dziala w osobnym Lua, do ktorego ToLua nie siega.
+// Czyta za to znaczniki (GET_TAG), wiec znacznik 511 dostaja budynki bez przycisku rozbudowy: dobudowki drugiego
+// poziomu i fabryki, ktore maja przy sobie tylko takie dobudowki. Innych znacznikow (np. z misji) nie ruszamy.
+Export Function Soviet_MarkRocketExtLevel2();
+var i, ext, done, basic;
+begin
+for i in soviet_rocketExtList do
+    if GetTag(i) = 0 then
+       SetTag(i, 511);
+
+for i in FilterAllUnits([[f_nation, nation_american], [f_btype, b_factory]]) do
+    begin
+    done := false;
+    basic := false;
+
+    for ext in FilterAllUnits([[f_side, GetSide(i)], [f_btype, b_ext_rocket]]) do
+        if GetDistUnits(i, ext) <= 4 then
+           if SW_IndexOf(soviet_rocketExtList, ext) then
+              done := true
+           else
+              basic := true;
+
+    if done and not basic then
+       begin
+       if GetTag(i) = 0 then
+          SetTag(i, 511);
+       end
+    else if GetTag(i) = 511 then
+       SetTag(i, 0);
+    end;
+End;
+
+// Co sekunde Lua sprawdza numery budynkow amerykanskich dobudowek rakietowych, ktorych nie ma jeszcze na liscie.
+Every 0$1 do
+var i, text, found;
+begin
+enable;
+
+text := '';
+found := false;
+
+for i in FilterAllUnits([[f_nation, nation_american], [f_btype, b_ext_rocket]]) do
+    if not SW_IndexOf(soviet_rocketExtList, i) then
+       begin
+       text := text & i & ',';
+       found := true;
+       end;
+
+if found then
+   ToLua('ssRocketExtCheck({' & text & '});');
 End;
 
 Every 10 trigger soviet_rocketExtList do
@@ -1444,6 +1496,7 @@ for i in soviet_rocketExtList do
        end;
 
 soviet_rocketExtList := tmp;
+Soviet_MarkRocketExtLevel2;
 
 for side := 1 to 8 do
     if ready[side] and GetTech(71, side) = state_researched then

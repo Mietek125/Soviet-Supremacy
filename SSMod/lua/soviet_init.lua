@@ -17,3 +17,4 @@ include('soviet_query');
 include('soviet_campmap');
 include('soviet_sigma');
 include('soviet_tesla');
+include('soviet_rocketext');

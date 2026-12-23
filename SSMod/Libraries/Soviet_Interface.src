@@ -472,6 +472,8 @@ case p2 of
              ssGarageOpen := false;
      183: ssInterfaceTest := p3;
      184: ToLua('ssMaxExp_Done(' & GiveMaxExperience(your_side) & ');');
+     186: if IsLive(p3) and GetBType(p3) = b_ext_rocket then
+             Soviet_RocketExtLevel2(p3);
      185: SiberiteRocketCommand(p3, p4, p5);
      else
           result := false;
