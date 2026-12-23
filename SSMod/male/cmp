@@ -3368,6 +3368,17 @@ COMPONENTS
       PICFILE 2 Asnip_s02
       REF 2   -117 -23
     END_OF_COMP
+    COMP Ruofi
+      SOURCE Tools\portret-oficera\
+      CETNOST 10
+      PICFILE 1 Ruofi_s01
+      PICFILE 2 Ruofi_s02
+      REF 1   -50 -48
+      REF 2   -123 -44
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
   END_OF_TYP
   TYP BRYLE
     PATH bry

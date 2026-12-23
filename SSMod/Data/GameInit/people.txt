@@ -533,6 +533,7 @@ GAMEINIT
       CLASS 31 
         NAME "E(Officer)C(Officer)"
         CLASS_TYPE 1 
+        CLOTHES ofi
         SPEED_BONUS 10 1
         SYMBOLS
           u-m-sol
