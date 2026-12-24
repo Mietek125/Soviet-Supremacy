@@ -3,6 +3,8 @@ Begin
 
      InGameOn;
 
+     CenterNowOnUnits(Yakotich);
+
      ComMoveXY(Yakotich, 194, 216);
      ComMoveXY(Mietek, 197, 217);
      ComMoveXY([Smirnovsky, Maxim, Kostyliev, Tatiana], 197, 225);
