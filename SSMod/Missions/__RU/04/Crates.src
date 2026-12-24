@@ -29,14 +29,17 @@ begin
 
 enable;
 
-CreateCratesArea(5, LeninCratesSend, True);
+// limit lezacych skrzyn (lista = x, y na zmiane, czyli 20 stosow)
+if GetListOfCratesInArea(LeninCratesSend) < 40 then
+   CreateCratesArea(5, LeninCratesSend, True);
 
 end;
 
 Every 2$0 Trigger PompaEscaped do
 begin
 
-     CreateCratesArea(5, BukovBaseArea, True);
+     if GetListOfCratesInArea(BukovBaseArea) < 40 then
+        CreateCratesArea(5, BukovBaseArea, True);
      enable;
 
 end;

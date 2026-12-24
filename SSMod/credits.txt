@@ -45,12 +45,14 @@ Jakub "Kao" R.
 Adam "Prażanin" O.
 Michał "Rahol" K.
 Maciej "Zębatka" D.
+Mateusz "Gelwe" F.
 
 
 :C>T TID_Credits_SupportT
 Stuart "Stucuk" C.
 Michał "Serpent" F.
 Adam "Prażanin" O.
+Mateusz "Gelwe" F.
 
 
 :C>T TID_Credits_SupportMed
@@ -61,11 +63,12 @@ YouTube: "El Autismo"
 Jakub "Kao" R.
 
 :C>T TID_Credits_Models
-Szymon "Platonov" Z.
+Daniel "Mietek" R.
 Jacek "Jacok" H.
 Adam "Prażanin" O.
 Maciej "Zębatka" D.
 "Hector"
+Mateusz "Gelwe" F.
 
 :C>T TID_Credits_Voice_Actors
 Stojan Jakoticz - Adam "Prażanin" O.
@@ -85,6 +88,7 @@ Jakub "Kao" R.
 Michał "Rahol" K.
 Adam "Prażanin" O.
 Daniel "Mietek" R.
+Kacper "Bobek" B.
 
 
 

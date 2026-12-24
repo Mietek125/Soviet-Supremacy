@@ -11,6 +11,7 @@ Starting
 begin
 
 ResetFog;
+InitGlobalVariables; // od razu, zeby stale z Soviet_GlobalVars byly gotowe juz w tym bloku
 Init;
 Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 
@@ -25,7 +26,8 @@ PrepareSouthBase;
 PrepareNorthBase;
 
 InitRussian;
-InitAction;
+
+// przed InitAction - tam gra czeka, az gracz znajdzie posterunek
 InitDeadSoldiers;
 
 SetBName(AmDep1,'mi');
@@ -34,6 +36,7 @@ SetBName(RuDepot,'OutpostG2');
 
 SetAttitude(9,3,1,True);
 
+InitAction;
 
 End;
 
@@ -55,6 +58,7 @@ Export Debug;
 
 Export PrevMissionPrefix, MissionPrefix;
 Export AmericansHeld, BaseCaptured, TatianaMad, BunkerBuilt, CargoBuilt, GunBuilt, CanDismantleGun, GunDismantled, EndOfMission, AmericansGotAway, FirstContact;
+Export LabDialogDone, GatlingBuilt; // rozmowa o gatlingu po rozbudowie laboratorium, cel Ob3
 
 // acziwy: stracony budynek, zbudowany pojazd inny niz komora ladunkowa, rozmontowane amerykanskie pojazdy
 Export AchBuildingLost, AchVehicleBuilt, AchScrapped;
@@ -68,7 +72,7 @@ MissionPrefix := '02_';
 SetSecretsTotal(1);
 SetMissionAchievs(2); // acziwy: tabela w lua/soviet_achiev.lua
 
-VehicleCount := LoadVariable('01_VehiclesCount', 0);
+VehicleCount := Count(LoadVariable('01_VehiclesCount', 0)); // Count: starsze zapisy trzymaja liste pojazdow
 AmericansHeld := False;
 BaseCaptured := False;
 TatianaMad := False;
@@ -85,6 +89,9 @@ AchVehicleBuilt := False;
 AchScrapped := 0;
 
 AmericansGotAway := 0;
+ConvoyEscapedMembers := 0;
+LabDialogDone := False;
+GatlingBuilt := False;
 
 UsSoldMinLevel := 3;
 UsSoldMaxLevel := 4;

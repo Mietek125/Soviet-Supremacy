@@ -31,7 +31,7 @@ GAMEINIT
 
       TECHNOLOGY  5
       NAME "Stimulation drugs"
-      NATIONS 0 1 0
+      NATIONS 1 1 0
       REQUIRES 0
       LAB  13
       TIME 50
@@ -52,7 +52,7 @@ GAMEINIT
 
       TECHNOLOGY  8
       NAME "Biodetection"
-      NATIONS 0 1 0
+      NATIONS 1 1 0
       REQUIRES 1 6
       LAB  13
       TIME 30
@@ -458,21 +458,21 @@ GAMEINIT
 
       TECHNOLOGY  66
       NAME "Biotechnology upgrade 1"
-      NATIONS 0 1 0
+      NATIONS 1 1 0
       REQUIRES 0
       LAB  13
       TIME 100
 
       TECHNOLOGY  67
       NAME "Biotechnology upgrade 2"
-      NATIONS 0 1 0
+      NATIONS 1 1 0
       REQUIRES 1 66
       LAB  13
       TIME 200
 
       TECHNOLOGY  68
       NAME "Biotechnology upgrade 3"
-      NATIONS 0 1 0
+      NATIONS 1 1 0
       REQUIRES 1 67
       LAB  13
       TIME 400
@@ -1030,10 +1030,34 @@ GAMEINIT
       TECHNOLOGY  156 
       NAME "Cryogenics"
       NATIONS 1 0 0
-      REQUIRES 1 21
-      LAB  11 
-      TIME 100
+      REQUIRES 0
+      LAB  53 
+      TIME 125
       HINT 25021
+
+      TECHNOLOGY  157 
+      NAME "Chemical upgrade 1"
+      NATIONS 1 1 1
+      REQUIRES 0
+      LAB  53 
+      TIME 100
+      HINT 25031
+
+      TECHNOLOGY  158 
+      NAME "Chemical upgrade 2"
+      NATIONS 1 1 1
+      REQUIRES 1 157
+      LAB  53 
+      TIME 200
+      HINT 25032
+
+      TECHNOLOGY  159 
+      NAME "Chemical upgrade 3"
+      NATIONS 1 1 1
+      REQUIRES 1 158
+      LAB  53 
+      TIME 400
+      HINT 25033
 
       TECHNOLOGY  160 
       NAME "Automation"
@@ -1058,6 +1082,14 @@ GAMEINIT
       LAB  10 
       TIME 200
       HINT 6960
+
+      TECHNOLOGY  163 
+      NAME "Liquid siberite thrower"
+      NATIONS 0 1 0
+      REQUIRES 2 70 26
+      LAB  53 
+      TIME 150
+      HINT 25027
 
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT

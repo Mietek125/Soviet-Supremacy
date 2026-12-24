@@ -8,6 +8,7 @@ var tmp;
 begin
      Uc_Side := 1;
 
+     Hc_Sex := sex_male;
      Hc_Name := 'Peter Williams';
      Hc_Gallery := 'SecondCharsGal';
      Hc_Face_Number := 80;
@@ -20,6 +21,7 @@ begin
      Hc_Face_Number := 3;
      Mike := CreateHuman;
 
+     Hc_Sex := sex_female;
      Hc_Name := 'Julia Phillips';
      Hc_Gallery := 'SecondCharsGal';
      Hc_Face_Number := 81;

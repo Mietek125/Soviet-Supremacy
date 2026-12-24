@@ -21,9 +21,9 @@ Begin
 
      YakotichTeam := CreateCharacterSet(MissionPrefix & 'YakotichTeam');
 
-     Russians := FilterAllUnits([[f_side, 3], [f_or, [f_type, unit_human], f_type, unit_vehicle]]);
+     Russians := FilterAllUnits([[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]);
      for i in Russians do
-     SetDir(Russians, 4);
+     SetDir(i, 4);
 
      SetClass(Smirnovsky, 4);
      SetClass(Kostyliev, 3);
@@ -32,14 +32,16 @@ Begin
      If VehicleCount >= 3 then
      VehicleCount = 3;
 
-     if VehicleCount = 3 then
-     begin
+     // ustawienia pojazdu wspolne dla 1, 2 i 3 pojazdow
      uc_nation = nation_russian;
      vc_chassis = ru_medium_wheeled;
      vc_control = control_manual;
      vc_engine = engine_combustion;
      vc_fuel_battery = 75;
      vc_weapon = ru_heavy_machine_gun;
+
+     if VehicleCount = 3 then
+     begin
      Tank1 = CreateVehicle;
      Tank2 = CreateVehicle;
      Tank3 = CreateVehicle;

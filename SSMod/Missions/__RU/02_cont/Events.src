@@ -1,12 +1,44 @@
-On BuildingComplete(building) do
+// rozmowa o gatlingu: raz, gdy laboratorium ma juz modul uzbrojenia (rozbudowa zglasza UpgradeComplete)
+Function GatlingLab(building);
 begin
+     if LabDialogDone or GetSide(building) <> 3 then
+        exit;
 
-     if GetSide(building) = 3 and GetBType(building) = b_lab_half then
-     begin
+     if not (GetBType(building) in [b_lab_half, b_lab_full]) then
+        exit;
+
+     if GetLabKind(building, 1) <> b_lab_weapon and GetLabKind(building, 2) <> b_lab_weapon then
+        exit;
+
+     LabDialogDone := True;
      Say(Smirnovsky, 'DVlad-05-01');
      Say(Yakotich, 'DYak-05-02');
      ChangeMissionObjectives('Ob3');
-     end;
+
+     if GatlingBuilt then
+        ChangeMissionObjectives('Ob3a');
+end;
+
+On UpgradeComplete(building) do
+begin
+     GatlingLab(building);
+end;
+
+On BuildingComplete(building) do
+begin
+     GatlingLab(building);
+end;
+
+// pierwszy wlasny gatling (pojazd albo wiezyczka) odhacza cel Ob3
+Function GatlingCheck(side, weapon);
+begin
+     if GatlingBuilt or side <> 3 or weapon <> ru_gatling_gun then
+        exit;
+
+     GatlingBuilt := True;
+
+     if LabDialogDone then
+        ChangeMissionObjectives('Ob3a');
 end;
 
 // pierwsze wlasne dzialo: na pojezdzie albo na wiezyczce
@@ -27,6 +59,8 @@ end;
 // dzialo zamontowane na wiezyczce tez zalicza cel Guns (acziw bez pojazdow nie moze go blokowac)
 On WeaponPlaced(building, factory) do
 begin
+     GatlingCheck(GetSide(building), GetBWeapon(building));
+
      if not GunBuilt and GetSide(building) = 3 and GetSide(Tatiana) = 3 and GetBWeapon(building) = 44 then
         FirstGunBuilt(building);
 end;
@@ -34,6 +68,8 @@ end;
 On VehicleConstructed(vehicle, building) Do
 begin
 Soviet_VehicleConstructed(vehicle, building); // waypoint fabryki (Soviet_WeaponsLogic)
+
+     GatlingCheck(GetSide(vehicle), GetWeapon(vehicle));
 
      // acziw: zadnego pojazdu poza komora ladunkowa
      if GetSide(vehicle) = 3 and not (GetWeapon(vehicle) in [51, 89, 90]) then
@@ -54,7 +90,8 @@ Soviet_VehicleConstructed(vehicle, building); // waypoint fabryki (Soviet_Weapon
 
 end;
 
-Every 0$1 Trigger FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_btype, b_bunker]]) >= 3 do
+// tylko ukonczone (f_constructed = w budowie)
+Every 0$1 Trigger FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_btype, b_bunker], [f_not, [f_constructed]]]) >= 3 do
 begin
      ChangeMissionObjectives('Ob2b');
      BunkerBuilt := True;
@@ -82,17 +119,19 @@ if Side = 3 and Nation = 1 then
 
 end;
 
+// pierwszy kontakt z Amerykanami - raz, z widokiem na wroga
 On Contact(side1,side2) do
 var i;
 begin
-    if (side1 = 4 and side2 = 3) or (side1 = 1 and side2 = 3) and not FirstContact then
+    if ((side1 = 4 and side2 = 3) or (side1 = 1 and side2 = 3)) and not FirstContact then
     begin
-        for i in side1 do
-        begin
-        CenterOnUnits(i);
-        Say(Yakotich, 'DYak-06-01');
         FirstContact := True;
-        end;
+        i := FilterAllUnits([[f_side, side1], [f_see, 3]]);
+
+        if i then
+           CenterOnUnits(i[1]);
+
+        Say(Yakotich, 'DYak-06-01');
     end;
 end;
 
@@ -100,9 +139,9 @@ end;
 On EvacuateVehicle(driver, veh, p1, p2) do
 begin
 
-     if GetSide(veh) = 1 and driver in usMobile then
+     if GetSide(veh) = 1 and veh in usMobile then
         ComEnterUnit(driver, AmFactory1);
-     if GetSide(veh) = 4 and driver in usMobile then
+     if GetSide(veh) = 4 and veh in usMobile then
         ComEnterUnit(driver, AmFactory2);
 end;
 

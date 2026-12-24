@@ -209,7 +209,7 @@ begin
      GiveMedals('Medals');
 
      if GetSide(uslab) = 3 then
-        SaveVariable('OptoLabCaptured', 1);
+        SaveVariable(1, 'OptoLabCaptured');
 
      RewardPeople(FilterAllUnits([[f_side, 3], [f_nation, 3], [f_type, unit_human]]));
 

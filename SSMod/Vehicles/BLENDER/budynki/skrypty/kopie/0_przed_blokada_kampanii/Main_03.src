@@ -1,0 +1,141 @@
+{
+
+Status: 100% done
+Authors: Mietek, Rahol & Serpent
+
+Global Variables:
+- OptoLabCaptured //1 means you captured AmLab, 0 means you didn't
+
+}
+
+Starting
+begin
+     ResetFog;
+     Init;
+
+     AnimateTrees(true);
+     ComHold(Kvantovy);
+     PlaceEnvironment(194, 224, 54, 1);
+
+     InitRussian;
+     InitAmericans;
+     InitAmericanAI;
+     InitAction;
+
+     DebugMode; 
+end;
+
+Export Yakotich, Mietek, Smirnovsky, Kostyliev, Maxim, Tatiana;
+Export Dragunov, Dimitri, Plotkov, Cholgovsky, Kula;
+Export Platonov;
+Export Burlak, Titov, Petrovova, Karamazov, Dolgov, Petrosyan, Lipshchin, Gleb;
+
+Export BurlakVeh, BurlakVehicles, BurlakCargoBay;
+
+Export Sikorsky, Gary, Cyrus, Bobby, Lynch, Turner, Jillian, McCreery, Walker;
+Export VanHouten, Steve, Naoma, Magdalene;
+
+Export YakotichTeam, OtherTeam, SikorskyCrew, DimitriTeam;
+
+Export Debug;
+
+Export MissionPrefix, PrevMissionPrefix;
+Export MissionStarted, BeenInMine, CameBackToBase, PlayerGotControl, CutsceneOn, CutsceneOnDepot,
+RocketLaunchersConstructed, SibEngineConstructed, SibPowerComplete, OvsyenkoRecovered, FirstRocket,
+OvsyenkoDestroyed, EndOfMission, SiberiteGathered, SeenRemote, SeenApe;
+
+Export Side6Buildings, Side1Buildings,Side4Buildings;
+
+Export SibNeededToWin;
+Export OptoLabCaptured;
+
+Export Function Init;
+Begin
+
+SetBName(Ovsyenko, 'Ovsyenko');
+SetBName(Voroshilov, 'Voroshilov');
+SetBName(Terminal, 'Terminal');
+SetBName(Delta, 'Delta2');
+
+SetSecretsTotal(1);
+InitAchievs; // acziwy (Achievs.src)
+
+SetAttitude(9,3,1,True);
+
+MissionPrefix := '03_';
+PrevMissionPrefix := '02_';
+//Debug := True;
+MissionStarted := False;
+BeenInMine := False;
+CameBackToBase := False;
+PlayerGotControl := False;
+SibPowerComplete := False;
+SibEngineConstructed := False;
+RocketLaunchersConstructed := 0;
+OvsyenkoRecovered := False;
+FirstRocket := False;
+OvsyenkoDestroyed := False;
+EndOfMission := False;
+SiberiteGathered := False;
+SeenRemote := False;
+
+SibNeededToWin := 300;
+
+Side6Buildings := [[b_workshop, 165, 222, 0],
+                  [b_lab, 179, 224, 5],
+                  [b_oil_mine, 187, 219, 3],
+                  [b_oil_power, 187, 223, 3],
+                  [b_oil_power, 184, 210, 3],
+                  [b_armoury, 152, 204, 2],
+                  [b_armoury, 178, 207, 3],
+                  [b_bunker, 157, 204, 2],
+                  [b_bunker, 159, 202, 2],
+                  [b_bunker, 173, 209, 3],
+                  [b_bunker, 166, 203, 3],
+                  [b_oil_power, 150, 213, 3]];
+
+Side1Buildings := [[b_bunker, 74, 92, 0],
+                  [b_bunker, 80, 93, 0],
+                  [b_bunker, 84, 94, 0],
+                  [b_armoury, 91, 96, 5],
+                  [b_bunker, 95, 91, 4],
+                  [b_bunker, 90, 81, 4],
+                  [b_workshop, 80, 85, 2],
+                  [b_oil_power, 73, 95, 2],
+                  [b_ext_noncombat, 80, 89, 0],
+                  [b_ext_track, 77, 85, 1],
+                  [b_ext_radar, 76, 81, 2],
+                  [b_ext_radio, 80, 82, 3],
+                  [b_ext_gun, 84, 85, 4]];
+
+Side4Buildings := [[b_workshop, 109, 85, 4],
+                  [b_ext_gun, 109, 82, 3],
+                  [b_bunker, 127, 131, 0],
+                  [b_bunker, 131, 134, 5],
+                  [b_bunker, 135, 132, 5],
+                  [b_bunker, 122, 126, 1],
+                  [b_armoury, 128, 115, 3],
+                  [b_oil_power, 125, 117, 2],
+                  [b_oil_power, 135, 126, 2],
+                  [b_oil_power, 102, 90, 2],
+                  [b_siberite_mine, 136, 123, 3]];
+
+end;
+
+Export Function DebugMode;
+var i;
+begin
+     if not debug then
+     exit;
+
+     Difficulty := 3;
+     TurnFogOff();
+     FogOff(3);
+
+end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

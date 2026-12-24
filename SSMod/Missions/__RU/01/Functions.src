@@ -42,7 +42,7 @@ Begin
      SaveVariable(1,'HintyON');
      end;
    2:begin
-     exit;
+     SaveVariable(0,'HintyON');
      end;
   end;
 end;
@@ -75,6 +75,7 @@ begin
 
      if Difficulty = 1 do
      Hc_agressivity
+   }
 
 
 

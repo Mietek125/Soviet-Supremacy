@@ -103,7 +103,7 @@ Begin
 
           Wait(0$2);
 
-          ComAttackUnit(Sikorsky, NearestUnitToUnit(Sikorsky, FilterAllUnits([[f_side, 6], [f_type, unit_human], [f_class, 1]])));
+          ComAttackUnit(Sikorsky, NearestUnitToUnit(FilterAllUnits([[f_side, 6], [f_type, unit_human], [f_class, 1]]), Sikorsky));
           AddComAttackUnit(Sikorsky, Ovsyenko);
 
           Say(Yakotich, 'DYak-02-15');

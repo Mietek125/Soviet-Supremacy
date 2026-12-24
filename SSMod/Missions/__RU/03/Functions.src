@@ -103,12 +103,11 @@ for i in bases do
 End;
 
 Every 0$01 trigger OvsyenkoRecovered do
-var siberite, mine;
+var siberite;
 begin
 enable;
 
      siberite := GetSiberiteAmount(3);
-     mine := FilterUnitsInArea(OvsyenkoArea, [[f_side, 3], [f_btype, b_siberite_mine]]);
 
      if siberite < 0 then
         siberite := 0;
@@ -117,10 +116,11 @@ enable;
 
      if siberite >= SibNeededToWin then
      begin
-          Say(Mietek,'DMietek-Mine-03');
-          display_strings := '';
-          SiberiteGathered := True;
+          // najpierw wylaczenie, bo w czasie dialogu wyzwalacz odpalalby sie co sekunde od nowa
           disable;
+          display_strings := '';
+          Say(Mietek,'DMietek-Mine-03');
+          SiberiteGathered := True;
      end;
 
 End;

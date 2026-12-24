@@ -28,11 +28,15 @@ IT_LR_Devastator = 106;
 IT_LR_TeslaPow = 107;
 IT_LR_TeslaEng = 108;
 IT_LR_Criogenic = 156;
+IT_LR_Chem1 = 157;
+IT_LR_Chem2 = 158;
+IT_LR_Chem3 = 159;
 IT_LR_Automation = 160;
 IT_LR_RSS = 161;
 IT_LR_LongGun = 162;
+IT_LR_SibThrower = 163;
 
--- buttons.txt
+-- numery ikon musza byc takie same jak w CommButtons.dat (Buttons_Small.png ma te sama kolejnosc co buttons.png)
 SOS_TECH = {
 	{
 		TECH = IT_LR_Artillery,
@@ -40,7 +44,7 @@ SOS_TECH = {
 	},
 	{
 		TECH = IT_LR_RadMat,
-		BUTTON = 56
+		BUTTON = 199
 	},
     {
         TECH = IT_LR_NonCombat,
@@ -116,7 +120,7 @@ SOS_TECH = {
     },
     {
         TECH = IT_LR_MineSweeper,
-        BUTTON = 114
+        BUTTON = 230
     },
     {
         TECH = IT_LR_MineDetector,
@@ -144,27 +148,43 @@ SOS_TECH = {
     },
     {
         TECH = IT_LR_TeslaPow,
-        BUTTON = 213
+        BUTTON = 218
     },
     {
         TECH = IT_LR_TeslaEng,
-        BUTTON = 214
+        BUTTON = 219
     },
     {
         TECH = IT_LR_Criogenic,
-        BUTTON = 21
+        BUTTON = 220
+    },
+    {
+        TECH = IT_LR_Chem1,
+        BUTTON = 221
+    },
+    {
+        TECH = IT_LR_Chem2,
+        BUTTON = 222
+    },
+    {
+        TECH = IT_LR_Chem3,
+        BUTTON = 223
+    },
+    {
+        TECH = IT_LR_SibThrower,
+        BUTTON = 200
     },
     {
         TECH = IT_LR_Automation,
-        BUTTON = 230
+        BUTTON = 213
     },
     {
         TECH = IT_LR_RSS,
-        BUTTON = 231
+        BUTTON = 214
     },
     {
         TECH = IT_LR_LongGun,
-        BUTTON = 232
+        BUTTON = 216
     }				
 }
 
@@ -197,7 +217,7 @@ end;
 -- w przyciskach budowy z CommButtons.dat:
 --   FE_Advanced   (278) -> ikona 126   KIND 44 "Am. advanced ext"
 --   FE_Hovercraft (279) -> ikona 173   KIND 45 "Ar. hovercraft ext"
---   FE_Criogenic  (310) -> ikona 211   KIND 47 "Am. criogenic ext"
+--   FE_Criogenic  (310) -> ikona 220   KIND 47 "Am. criogenic ext"
 -- Wzorowane na sos_custom_tech.lua z SoS.
 -- ==========================================================================
 
@@ -217,9 +237,7 @@ bud_ext_advanced   = 44;
 bud_ext_hovercraft = 45;
 bud_ext_criogenic  = 47;
 bud_ext_criogenic2 = 50; -- budynek 104 (wieza cisnien)
-bud_lab_chemical   = 53; -- budynki 107 i 108
-bud_lab_hangar     = 49; -- budynek 103
-bud_lab_glass      = 52; -- budynek 106
+bud_lab_chemical   = 53; -- budynki 103 (USA), 107 (Arabowie) i 108 (Rosjanie)
 
 IT_FE_Track     = IT_FE_Track     or 166;
 IT_FE_Gun       = IT_FE_Gun       or 167;
@@ -236,11 +254,9 @@ IT_FE_Laser     = IT_FE_Laser     or 175;
 SOVIET_BUD_ICONS = {
     [500] = 126, -- rozbudowa zaawansowana (FE_Advanced)
     [501] = 173, -- rozbudowa poduszkowcow (FE_Hovercraft)
-    [502] = 211, -- rozbudowa kriogeniczna (FE_Criogenic)
-    [503] = 218, -- laboratorium chemiczne (LabChemical)
-    [504] = 215, -- rozbudowa kriogeniczna, budynek 104
-    [505] = 20, -- laboratorium hangarowe (LabHangar)
-    [506] = 21, -- laboratorium szklane (LabGlass)
+    [502] = 220, -- rozbudowa kriogeniczna (FE_Criogenic)
+    [503] = 217, -- laboratorium chemiczne (LabChemical)
+    [504] = 220, -- rozbudowa kriogeniczna, budynek 104
 };
 
 SOVIET_EXT_ICON_TYPE = {
@@ -264,6 +280,10 @@ function getIconTypeIndex(IT)
     if (IT == nil) or (IT <= -1) then
         return -1;
     elseif (IT >= 500) then
+        -- rodzaj 44 maja i Amerykanie, i Rosjanie, a przyciski budowy maja rozne ikony
+        if (IT == 500) and ((interface.current or {}).side == 'Amer') then
+            return 216;
+        end;
         return SOVIET_BUD_ICONS[IT] or -1;
     else
         return OW_GETICONTYPEINDEX(IT);
@@ -278,16 +298,12 @@ function GetExtensionIcon(KIND)
     return SOVIET_EXT_ICON_TYPE[KIND] or -1;
 end;
 
--- Ikony laboratorium chemicznego, hangarowego i szklanego w panelu informacji (oryginalna BudLab2IT zna tylko rodzaje 9-15).
+-- Ikona laboratorium chemicznego w panelu informacji (oryginalna BudLab2IT zna tylko rodzaje 9-15).
 SOVIET_OLD_BudLab2IT = BudLab2IT;
 
 function BudLab2IT(KIND)
     if (KIND == bud_lab_chemical) then
         return 503;
-    elseif (KIND == bud_lab_hangar) then
-        return 505;
-    elseif (KIND == bud_lab_glass) then
-        return 506;
     end;
 
     return SOVIET_OLD_BudLab2IT(KIND);

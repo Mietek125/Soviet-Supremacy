@@ -50,6 +50,8 @@ dir := GetDir(b) - 3;
 if dir < 0 then
    dir := 6 + dir;
 
+InitHc;
+PrepareSoldier(Rand(1, 2), skill);
 un := CreateHuman;
 SetDir(un, dir);
 PlaceHumanInUnit(un, b);
@@ -126,99 +128,71 @@ for _x = min_x to max_x do
         end;
 End;
 
+// Atak po trasie. units - lista jednostek, path - punkty [[x, y], ...] (postep trasy w tagu jednostki).
+// Po ostatnim punkcie atakuja najblizszego wroga na mapie.
 Export Function AgressiveMove(units, path);
-var i, enemy, nearEnemy, cr, side, tag, ignoreCratesWeapon;
 begin
-if not units then
-   exit;
-
-result := UnitFilter(units, [f_ok]);
-side := GetSide(units[1]);
-ignoreCratesWeapon := [ar_selfpropelled_bomb{, ar_bio_bomb}, ru_time_lapser, 96, 97]; // 96 = spowalniacz Lua, 97 = przyspieszacz Lua
-
-if not result then
-   exit;
-
-enemy := FilterAllUnits([f_enemy, side]);
-
-for i in result do
-    begin
-    tag := GetTag(i) + 1;
-    cr := GetCratesNearbyXY(GetX(i), GetY(i), 6);
-
-    if GetType(i) = unit_vehicle and cr and not GetWeapon(i) in ignoreCratesWeapon then
-       ComAttackPlace(i, cr[1][1], cr[1][2])
-    else if path > tag then
-       begin
-       nearEnemy := UnitFilter(enemy, [f_dist, i, 8]);
-
-       if nearEnemy then
-          begin
-          if GetWeapon(i) in [ru_time_lapser, 96, 97] then
-             ComMoveUnit(i, NearestUnitToUnit(nearEnemy, i))
-          else
-             ComAttackUnit(i, NearestUnitToUnit(nearEnemy, i));
-          end
-       else if GetDistUnitXY(i, path[tag][1], path[tag][2]) > 6 then
-          ComAgressiveMove(i, path[tag][1], path[tag][2])
-       else
-          SetTag(i, tag);
-       end
-    else
-       if enemy then
-          begin
-          if GetWeapon(i) in [ru_time_lapser, 96, 97] then
-             ComMoveUnit(i, NearestUnitToUnit(enemy, i))
-          else
-             ComAttackUnit(i, NearestUnitToUnit(enemy, i));
-          end;
-    end;
+result := AgressiveMoveExcept(units, path, []);
 End;
 
-// --- z SOS_Functions (AgressiveMoveExcept), poprawione: wyjatki dzialaja tez po przejsciu trasy ---
 // jak AgressiveMove, ale jednostki z listy except nie sa wybierane na cel (np. sklady)
+// Mozna wolac co sekunde: jednostka, ktora ma juz zadanie, dostaje nowy rozkaz najwyzej co ok. 3 s,
+// a rozkaz marszu do tego samego punktu nie jest powtarzany.
 Export Function AgressiveMoveExcept(units, path, except);
-var i, enemy, nearEnemy, cr, side, tag, ignoreCratesWeapon;
+var i, enemy, nearEnemy, cr, side, tag, ignoreCratesWeapon, lapser, d;
 begin
 if not units then
    exit;
 
 result := UnitFilter(units, [f_ok]);
-side := GetSide(units[1]);
-ignoreCratesWeapon := [ar_selfpropelled_bomb, ru_time_lapser, 96, 97]; // 96 = spowalniacz Lua, 97 = przyspieszacz Lua
 
 if not result then
    exit;
+
+side := GetSide(result[1]);
+lapser := [ru_time_lapser, 96, 97]; // 96 = spowalniacz Lua, 97 = przyspieszacz Lua
+ignoreCratesWeapon := [ar_selfpropelled_bomb, ru_time_lapser, 96, 97];
 
 enemy := FilterAllUnits([f_enemy, side]) diff except;
 
 for i in result do
     begin
-    tag := GetTag(i) + 1;
-    cr := GetCratesNearbyXY(GetX(i), GetY(i), 6);
+    // rozlozone w czasie: co sekunde inna trzecia czesc jednostek
+    if HasTask(i) and ((tick div 0$1) + i) mod 3 <> 0 then
+       continue;
 
-    if GetType(i) = unit_vehicle and cr and not GetWeapon(i) in ignoreCratesWeapon then
+    tag := GetTag(i) + 1;
+    cr := [];
+
+    // skrzynie niszcza tylko pojazdy
+    if GetType(i) = unit_vehicle then
+       if not (GetWeapon(i) in ignoreCratesWeapon) then
+          cr := GetCratesNearbyXY(GetX(i), GetY(i), 6);
+
+    if cr then
        ComAttackPlace(i, cr[1][1], cr[1][2])
-    else if path > tag then
+    else if Count(path) >= tag then
        begin
        nearEnemy := UnitFilter(enemy, [f_dist, i, 8]);
+       d := GetDistUnitXY(i, path[tag][1], path[tag][2]);
 
        if nearEnemy then
           begin
-          if GetWeapon(i) in [ru_time_lapser, 96, 97] then
+          if GetWeapon(i) in lapser then
              ComMoveUnit(i, NearestUnitToUnit(nearEnemy, i))
           else
              ComAttackUnit(i, NearestUnitToUnit(nearEnemy, i));
           end
-       else if GetDistUnitXY(i, path[tag][1], path[tag][2]) > 6 then
-          ComAgressiveMove(i, path[tag][1], path[tag][2])
-       else
-          SetTag(i, tag);
+       // punkt osiagniety albo jednostka utknela blisko niego
+       else if d <= 6 or (not HasTask(i) and d <= 12) then
+          SetTag(i, tag)
+       else if not HasTask(i) then
+          ComAgressiveMove(i, path[tag][1], path[tag][2]);
        end
     else
        if enemy then
           begin
-          if GetWeapon(i) in [ru_time_lapser, 96, 97] then
+          if GetWeapon(i) in lapser then
              ComMoveUnit(i, NearestUnitToUnit(enemy, i))
           else
              ComAttackUnit(i, NearestUnitToUnit(enemy, i));
@@ -362,6 +336,18 @@ for i in alive do
        ComAttackUnit(i, NearestUnitToUnit(targets, i));
 End;
 
+// Lista budowy [[typ, x, y, kierunek], ...] bez pozycji, na ktorej stoi budynek b
+// (do On BuildingComplete - usuwa to, co naprawde zbudowano, a nie zawsze pierwsza pozycje).
+Export Function BuildListWithout(list, b);
+var e;
+begin
+result := [];
+
+for e in list do
+    if e[2] <> GetX(b) or e[3] <> GetY(b) then
+       result := Join(result, e);
+End;
+
 // Ulepszanie budynkow (sklad -> magazyn, zbrojownia -> koszary, warsztat -> fabryka),
 // tylko gdy sklad ma surowce. Jedno ulepszenie na wywolanie. Wolac na koncu zadan AI,
 // gdy inzynierowie nie maja nic pilniejszego (naprawa, budowa, skrzynie).
@@ -394,29 +380,34 @@ End;
 // Rozbudowa laboratorium: uzbrojenie, potem optoelektronika (arabskie i amerykanskie laby).
 // Zwraca True, gdy wydano rozkaz rozbudowy (lab jest wtedy zajety - nie zlecac badan).
 Export Function UpgradeLabWeaponOpto(lab);
+var stage;
 begin
 result := False;
 
 if not IsOk(lab) or GetNation(lab) = 3 or BuildingStatus(lab) <> bs_idle then
    exit;
 
-// nieudana proba (np. brak skrzyn) - lab bada, kolejna proba za 2 minuty (czas w tagu labu)
-if GetTag(lab) and tick < GetTag(lab) + 2$0 then
+// etap: 1 = lab -> uzbrojenie, 2 = pol-lab -> optoelektronika (pelny lab = koniec rozbudowy)
+if GetBType(lab) = b_lab then
+   stage := 1
+else if GetBType(lab) = b_lab_half then
+   stage := 2
+else
    exit;
 
-if GetBType(lab) in [b_lab, b_lab_half] then
-   SetTag(lab, tick + 1);
+// tag labu = czas proby * 4 + etap. Gdy ten sam etap nie wyszedl (np. brak skrzyn) - lab bada,
+// kolejna proba za 2 minuty. Po udanym etapie (zmiana typu labu) od razu nastepny, bez czekania.
+if GetTag(lab) and GetTag(lab) mod 4 = stage and tick < GetTag(lab) div 4 + 2$0 then
+   exit;
 
-if GetBType(lab) = b_lab then
-   begin
-   ComUpgradeLab(lab, b_lab_weapon);
-   result := True;
-   end
-else if GetBType(lab) = b_lab_half then
-   begin
+SetTag(lab, tick * 4 + stage);
+
+if stage = 1 then
+   ComUpgradeLab(lab, b_lab_weapon)
+else
    ComUpgradeLab(lab, b_lab_opto);
-   result := True;
-   end;
+
+result := True;
 End;
 
 Export Function AddComRepairVehicleAndReturn(driver);
@@ -477,6 +468,10 @@ begin
                    b_workshop, b_factory: btype := 4;
                    b_breastwork, b_bunker: btype := 5;
                    end;
+
+                   // elektrownie, kopalnie, rozbudowy itp. - bez zalogi
+                   if not btype then
+                      continue;
 
                    t := [e, a, l, w, 1][btype];
                             for j = 1 to t do
@@ -659,6 +654,52 @@ hc_class := class_apeman_engineer;
 hc_gallery := '';
 hc_skills := [rand(0, 3), rand(0, 3), 0, 0];
 hc_attr := [10, 12];
+End;
+
+// --- Milicja (klasa 33, class_militia) ---
+// Ustawia hc_* dla milicjanta, potem CreateHuman i PlaceUnitXY jak zwykle.
+// Rosjanie dostaja twarz w kaszkiecie z Gallery/SSMilicja.xgl (1-8 mezczyzni,
+// 9-16 kobiety), wiec maja kaszkiet na portrecie i na mapie. Inne nacje: losowa twarz.
+// sex: sex_male, sex_female albo 0 (losowo); skill: umiejetnosc walki 0-10.
+//
+//    uc_side := 3; uc_nation := nation_russian;
+//    PrepareMilitia(0, 2);
+//    un := CreateHuman;
+//    PlaceUnitXY(un, 50, 50, false);
+//    hc_gallery := ''; // przed tworzeniem zwyklych ludzi
+Export ssMilFace;
+
+Export function PrepareMilitia(sex, skill);
+begin
+// w bloku Starting stale z Soviet_GlobalVars moga nie byc jeszcze ustawione,
+// a czlowiek z klasa 0 wylacza gre (Range check error)
+if not class_militia then
+   InitGlobalVariables;
+
+if sex = 0 then
+   sex := rand(sex_male, sex_female);
+
+hc_sex := sex;
+hc_name := '';
+hc_class := class_militia;
+hc_skills := [skill, rand(0, 2), rand(0, 2), 0];
+hc_attr := [rand(9, 11), rand(9, 11)];
+
+if uc_nation = nation_russian then
+   begin
+   hc_gallery := 'SSMilicja';
+   // kolejne twarze po kolei, zeby sie nie powtarzaly
+   ssMilFace := (ssMilFace + 1) mod 8;
+   hc_face_number := ssMilFace + 1;
+
+   if sex = sex_female then
+      hc_face_number := hc_face_number + 8;
+   end
+else
+   begin
+   hc_gallery := '';
+   hc_face_number := 0;
+   end;
 End;
 
 // --- Reset klasy postaci do klasy z Start.txt kampanii (campaigns/Ru/Start.txt) ---
@@ -1006,9 +1047,9 @@ End;
 //   Soviet_HideNewContent();   raz, na starcie misji (zaraz po Init): zadna strona nie zbuduje
 //                              i nie zbada ponizszych rzeczy. Gdy cos ma wejsc do fabuly,
 //                              usun wywolanie z misji albo odblokuj to potem przez SetRestrict / SetTech.
-// Rodzaje: 49 hangar, 50 rozbudowa kriogeniczna, 52 budynek ze szklanym dachem, 53 laboratorium chemiczne.
+// Rodzaje: 50 rozbudowa kriogeniczna, 53 laboratorium chemiczne. Amerykanskie biologiczne (13) blokuje sam znak 900, bo rodzaj 13 maja tez Arabowie.
 // Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej,
-// 156 kriogenika, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe.
+// 156 kriogenika, 157-159 rozwiniecia chemiczne, 163 miotacz cieklego syberytu, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe.
 // ===================================================================
 Export Function Soviet_HideNewContent();
 var i, side;
@@ -1019,13 +1060,16 @@ SetTech(900, 0, state_researched);
 
 for side := 1 to 8 do
     begin
-    for i in [49, 50, 52, 53] do
+    for i in [50, 53] do
         SetRestrict(i, side, false);
 
     for i := 107 to 154 do
         SetTech(i, side, state_disabled);
 
-    SetTech(156, side, state_disabled);
+    for i := 156 to 159 do
+        SetTech(i, side, state_disabled);
+
+    SetTech(163, side, state_disabled);
 
     for i := 160 to 162 do
         SetTech(i, side, state_disabled);

@@ -1,0 +1,36 @@
+    COMP kaszkiet
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 5
+      SIG BM
+      PICFILE 2 kaszkiet_s02
+      PICFILE 3 kaszkiet_s03
+      PICFILE 4 kaszkiet_s04
+      REF 2   -157 -22
+      REF 3   -181 -92
+      REF 4   -192 -112
+    END_OF_COMP
+    COMP czapka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 5
+      SIG BM
+      PICFILE 2 czapka_s02
+      PICFILE 3 czapka_s03
+      PICFILE 4 czapka_s04
+      REF 2   -157 -22
+      REF 3   -159 -77
+      REF 4   -177 -92
+    END_OF_COMP
+    COMP uszanka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 6
+      SIG BM
+      PICFILE 1 uszanka_s01
+      PICFILE 3 uszanka_s03
+      PICFILE 4 uszanka_s04
+      REF 1   2 -24
+      REF 3   -200 -102
+      REF 4   -196 -116
+    END_OF_COMP

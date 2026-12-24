@@ -1,5 +1,5 @@
 Export Function InitAction;
-var tmp, veh;
+var tmp, i;
 Begin;
 
       RevealFogArea(3, MapRevealed);
@@ -75,7 +75,13 @@ Begin;
       ComMoveXY(Maxim, 67, 19);
       ComEnterUnit(OtherTeam diff YakotichTeam, RuDepot);
 
-      ComEnterUnit([Mietek, Yakotich, Kostyliev], Tanks);
+      // kazdy do osobnego pojazdu (pojazdow jest 0-3, reszta idzie pieszo)
+      tmp := [Mietek, Yakotich, Kostyliev];
+
+      for i = 1 to Count(tmp) do
+          if i <= Count(Tanks) then
+             ComEnterUnit(tmp[i], Tanks[i]);
+
       AddComMoveXY([Mietek, Yakotich, Kostyliev], 67, 19);
 
       Wait(0$3);

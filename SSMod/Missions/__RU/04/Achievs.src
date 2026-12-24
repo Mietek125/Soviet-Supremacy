@@ -2,7 +2,7 @@
 // Acziwy misji 04 (tabela: lua/soviet_achiev.lua)
 //   SS_04_GAYDAR      posterunek Gajdara stoi, gdy dostajemy rozkaz odwrotu
 //   SS_04_RESOURCES   dodatkowe surowce dostarczone do Lenina
-//   SS_04_ZINOVIEV    Zinowjew odzyskany przed rozkazem odwrotu
+//   SS_04_ZINOVIEV    Zinowjew odzyskany przed odwrotem (do 42 minuty)
 //   SS_04_BLITZKRIEG  wszystkie 3 bazy w 15 minut od poczatku kontrataku
 //   SS_04_VEHICLES    50 pojazdow wroga zniszczonych przez gracza
 //   SS_04_NOLOSSES    zaden czlowiek gracza nie zginal
@@ -36,7 +36,8 @@ if not GaydarEscaped then
    GiveAchiev('SS_04_GAYDAR');
 End;
 
-Every 0$1 trigger BerezovEscaped and not EscapeStarted and GetSide(BerezovBase) = 3 do
+// liczy sie do wymuszonego odwrotu (42 minuta) albo do dojscia wszystkich do arei
+Every 0$1 trigger BerezovEscaped and not EscapeForced and not EscapeArrived and GetSide(BerezovBase) = 3 do
      GiveAchiev('SS_04_ZINOVIEV');
 
 Every 0$1 trigger ResourcesExtraDone do

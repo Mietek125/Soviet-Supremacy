@@ -67,14 +67,14 @@ begin
         begin
         if GetNation(b) = 2 then
            AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)])
-        else if GetSide(b) = 6 and LeninHGPhase then
-           AddComPlaceWeapon(b, ru_heavy_gun) // Bieriezow po przejeciu pd. Lenina: tylko ciezkie dziala (LeninAI.src)
+        else if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
+           AddComPlaceWeapon(b, ru_heavy_gun) // latwy poziom, Bieriezow po przejeciu pd. Lenina: tylko ciezkie dziala (LeninAI.src)
         else
            AddComPlaceWeapon(b, RuWeapons[Rand(1, RuWeapons)]);
         end;
 
      if GetSide(b) = 7 and not BerezovEscaped and Side7Buildings then
-        Side7Buildings := Delete(Side7Buildings, 1);
+        Side7Buildings := BuildListWithout(Side7Buildings, b);
 
 end;
                
@@ -125,6 +125,20 @@ begin
 
      if un = Gaydar or un = Yashin or un = Sevi or un = Popov or un = Morozov or un = Bukov or un = Pompa or un = Radenko or un = IvanBerezov then
      YouLost('OfficerDead');
+
+     if un = Yakotich then
+        YouLost('YakDead');
+
+     if un = Mietek then
+        YouLost('MietekDead');
+
+     // nazwani ludzie Jakoticza (wracaja w nastepnych misjach); zwykli zolnierze licza sie tylko do medalu
+     if un in [Kostyliev, Smirnovsky, Maxim, Tatiana, Dragunov] then
+        YouLost('TeamDead');
+
+     // glowne sklady (cel DefendDepots); bez skladow Zinowjewa, Kamieniewa i Kujbyszewa misji nie da sie wygrac
+     if un in [NorthLenin, SouthLenin, MorozovBase, YakotichBase, BukovBase, BerezovBase] then
+        YouLost('DepotDead');
 
      // LossesMedal: polegli ludzie gracza (bez malp)
      if GetSide(un) = 3 and GetType(un) = unit_human and GetClass(un) <> class_apeman_soldier then

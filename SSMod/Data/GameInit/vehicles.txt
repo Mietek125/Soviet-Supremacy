@@ -25,6 +25,7 @@ GAMEINIT
        HOVER 26 1 wh-a-hehoverentire
        TRACK 27 1 wh-r-minesweepl
        TRACK 28 1 wh-r-minesweepr
+       TRACK 29 1 wh-r-superheavy
     END_OF_WHEELS_AND_TRACKS
 
     CHASSIS
@@ -473,6 +474,33 @@ GAMEINIT
         PRODUCED_IN 16
         PRODUCED_IN_EX 19
         TECHNOLOGY 100
+      CHASSIS_TYPE  34 
+        NAME "E(Superheavy tracked)C(Superheavy tracked)"
+        NATION Russian
+        WEIGHT 3
+        SYMBOL r-superheavy
+        OIL 0
+        SIBERIUM 0
+        CANS 100
+        TIME 130
+        SOUND_NAME heavyTrack
+        SOUND_TYPE 1
+        SEL_XY 0 -30
+        DEFEND 130
+        PROTECTION 135
+        SPEED 5
+        MOVEMENT_TYPE Tracked
+        ANIM_ENGINE 1 1 1 10 10 10
+        ANIM_CONTROL 1 1 1 1 1 10 10 10 10 10
+        UNIT_SIZE 10
+        TRAMPLE Big 3 3  0 3
+        VEHICLE_TYPE Combined
+        WHEELS 2   29  29
+        PRODUCED_IN 16
+        PRODUCED_IN_EX 44
+        DENY_ENGINE 1
+        DENY_ENGINE_HINT 6888
+        TECHNOLOGY 84
     END_OF_CHASSIS
 
     ENGINES
@@ -523,7 +551,7 @@ GAMEINIT
         SOUND_NAME Solar
         SOUND_TYPE 1
         WEIGHT 2  3
-        PRODUCED_IN 2
+        PRODUCED_IN 44
         TECHNOLOGY 108
     END_OF_ENGINES
 
@@ -586,6 +614,7 @@ GAMEINIT
         FIRE_SYMBOL 3 "strelbaT"
         FIRE_SYMBOL 4 "strelbaZ"
         FIRE_SYMBOL 5 "strelbaM"
+        FIRE_SYMBOL 6 "strelbaH"
       WEAPON_TYPE  2 
         NAME "E(Machine gun)C(Machine gun)"
         NATION American
@@ -718,7 +747,7 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  5  16 
           FREQUENCY  2  110
-          DAMAGE 500 200 300
+          DAMAGE 100 40 60
           EFF 50 20 30
           ANIM  2  32  3 
           ACCURACY 2 3 2
@@ -1273,6 +1302,7 @@ GAMEINIT
         MODIFY_CHASSIS 1
         SIGHT 9
         WEIGHT  3  3 
+        DENY_CHASSIS 34
         ATTACK
           MINMAX_RANGE  1  1 
           FREQUENCY  60  20 
@@ -1711,7 +1741,7 @@ GAMEINIT
         END_OF_ATTACK
         PRODUCED_IN 23
         PRODUCED_IN_EX 21
-        TECHNOLOGY 70 
+        TECHNOLOGY 163 
 		CANDESTROYENV 1
         COMMBUTTONPAGE 86	
       WEAPON_TYPE  90 
@@ -1729,6 +1759,7 @@ GAMEINIT
         MODIFY_CHASSIS 1
         SIGHT 9
         WEIGHT 3  3
+        DENY_CHASSIS 34
         PRODUCED_IN 19
         CARGO_SIZE 20
         TECHNOLOGY 83
@@ -1824,6 +1855,7 @@ GAMEINIT
           ANIM 0  12  0
         END_OF_ATTACK
         PRODUCED_IN 19
+        COMMBUTTONPAGE 97
         TECHNOLOGY 100		
         WEAPON_TYPE  95 
         NAME "E('Devastator' gun)C('Devastator' gun)"
@@ -1933,7 +1965,7 @@ GAMEINIT
           FREQUENCY  1  175
           DAMAGE 500 1000 1500
           EFF 50 100 150
-          ANIM  1  32  3 
+          ANIM  1  32  6 
 		  ACCURACY 10 6 6
           LUA_ID 204
           LUA_WEAPONRANGETYPE 0

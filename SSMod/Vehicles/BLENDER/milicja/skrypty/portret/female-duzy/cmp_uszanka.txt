@@ -1,0 +1,12 @@
+    COMP uszanka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 7
+      SIG BM
+      PICFILE 1 uszanka_s01
+      PICFILE 3 uszanka_s03
+      PICFILE 4 uszanka_s04
+      REF 1   33 -71
+      REF 3   -116 -220
+      REF 4   -112 -234
+    END_OF_COMP

@@ -2451,7 +2451,7 @@ COMPONENTS
     COMP thorgal
       SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\thorgal
       CETNOST 10
-      DRUH 6
+      DRUH 1
       SIG BM
       PICFILE 1 thorgal_s01
       PICFILE 3 thorgal_s03
@@ -2761,7 +2761,7 @@ COMPONENTS
     COMP rambo
       SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\rambo
       CETNOST 5
-      DRUH 4
+      DRUH 1
       SIG BMC
       PICFILE 1 rambo_s01
       PICFILE 3 rambo_s03
@@ -2773,7 +2773,7 @@ COMPONENTS
     COMP satek
       SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\satek
       CETNOST 5
-      DRUH 5
+      DRUH 3
       SIG BM
       PICFILE 2 satek_s02
       PICFILE 3 satek_s03
@@ -2838,7 +2838,7 @@ COMPONENTS
     COMP noble1
       SOURCE V:\Thomas\xicht\xychti\vlasy\
       CETNOST 0
-      DRUH 7
+      DRUH 1
       SIG BM
       PICFILE 1 noble1_s01
       PICFILE 3 noble1_s03
@@ -2889,6 +2889,42 @@ COMPONENTS
       REF 2   -82 -33
       REF 3   -63 -37
       REF 4   -91 -53
+    END_OF_COMP
+    COMP kaszkiet
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 5
+      SIG BM
+      PICFILE 2 kaszkiet_s02
+      PICFILE 3 kaszkiet_s03
+      PICFILE 4 kaszkiet_s04
+      REF 2   -78 -11
+      REF 3   -91 -46
+      REF 4   -96 -56
+    END_OF_COMP
+    COMP czapka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 5
+      SIG BM
+      PICFILE 2 czapka_s02
+      PICFILE 3 czapka_s03
+      PICFILE 4 czapka_s04
+      REF 2   -78 -11
+      REF 3   -80 -39
+      REF 4   -89 -46
+    END_OF_COMP
+    COMP uszanka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 6
+      SIG BM
+      PICFILE 1 uszanka_s01
+      PICFILE 3 uszanka_s03
+      PICFILE 4 uszanka_s04
+      REF 1   3 -12
+      REF 3   -100 -51
+      REF 4   -98 -58
     END_OF_COMP
   END_OF_TYP
   TYP VOUSY

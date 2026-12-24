@@ -2096,6 +2096,17 @@ Weap_Artillery.getAmount    = Weap_Mortar.getAmount;
 Weap_Artillery.doAttack     = Weap_Mortar.doAttack;
 Weap_Artillery.doDrawAttack = Weap_Mortar.doDrawAttack;
 
+-- Blysk strzalu (strelbaH) silnik rysuje w fazach 1-12, wiec faza nie moze zerowac sie zaraz po strzale.
+-- Co drugi tick, zeby blysk ciezkiego dziala trwal 2 razy dluzej niz zwyklego.
+function Weap_Artillery:doIdle()
+	if UNIT.SHOOTING_PHASE > 0 and math.mod(OW_GET_TICK(),2) == 0 then
+		UNIT.SHOOTING_PHASE = UNIT.SHOOTING_PHASE + 1;
+		if UNIT.SHOOTING_PHASE > 12 then
+			UNIT.SHOOTING_PHASE = 0;
+		end;
+	end;
+end;
+
 function Weap_Artillery:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
 	local Proj = UNIT.NATION;
 

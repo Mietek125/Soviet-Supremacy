@@ -1,0 +1,78 @@
+    COMP Xlsn
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Xlsn_s01
+      PICFILE 2 Xlsn_s02
+      PICFILE 3 Xlsn_s03
+      REF 1   -58 -60
+      REF 2   -128 -54
+      REF 3   -42 -105
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Ulsn
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Ulsn_s01
+      PICFILE 2 Ulsn_s02
+      PICFILE 3 Ulsn_s03
+      REF 1   -58 -60
+      REF 2   -128 -54
+      REF 3   -42 -105
+      VL 1 100
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Xogn
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Xogn_s01
+      PICFILE 2 Xogn_s02
+      PICFILE 3 Xogn_s03
+      REF 1   -50 -48
+      REF 2   -123 -44
+      REF 3   -53 -130
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Uogn
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Uogn_s01
+      PICFILE 2 Uogn_s02
+      PICFILE 3 Uogn_s03
+      REF 1   -58 -60
+      REF 2   -128 -54
+      REF 3   -53 -130
+      VL 1 100
+      VL 2 0
+      VL 3 0
+    END_OF_COMP
+    COMP Rogn
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Rogn_s01
+      PICFILE 2 Rogn_s02
+      PICFILE 3 Rogn_s03
+      REF 1   -50 -48
+      REF 2   -123 -44
+      REF 3   -53 -130
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Xrak
+      SOURCE SSMod
+      CETNOST 100
+      PICFILE 1 Xrak_s01
+      PICFILE 2 Xrak_s02
+      PICFILE 3 Xrak_s03
+      REF 1   -50 -48
+      REF 2   -123 -44
+      REF 3   -108 -174
+      VL 1 100
+      VL 2 100
+      VL 3 100
+    END_OF_COMP

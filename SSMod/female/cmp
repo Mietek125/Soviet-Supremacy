@@ -1740,7 +1740,7 @@ COMPONENTS
     COMP vlasy17
       SOURCE \\Ryby\e\Obliceje\prac\zeny\vlasy\vlasy17
       CETNOST 100
-      DRUH 7
+      DRUH 2
       SIG B
       PICFILE 1 vlasy17_s01
       PICFILE 2 vlasy17_s02
@@ -1798,6 +1798,90 @@ COMPONENTS
       REF 1   31 -61
       REF 3   -57 -105
       REF 4   -62 -120
+    END_OF_COMP
+    COMP kaszkiet
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 kaszkiet_s01
+      PICFILE 3 kaszkiet_s03
+      PICFILE 4 kaszkiet_s04
+      REF 1   -50 -54
+      REF 3   -54 -105
+      REF 4   -56 -119
+    END_OF_COMP
+    COMP kaszkiet_kr
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 kaszkiet_kr_s01
+      PICFILE 3 kaszkiet_kr_s03
+      PICFILE 4 kaszkiet_kr_s04
+      REF 1   41 -51
+      REF 3   -49 -105
+      REF 4   -54 -115
+    END_OF_COMP
+    COMP kaszkiet_dl
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 kaszkiet_dl_s01
+      PICFILE 3 kaszkiet_dl_s03
+      PICFILE 4 kaszkiet_dl_s04
+      REF 1   -62 -52
+      REF 3   -55 -105
+      REF 4   -57 -115
+    END_OF_COMP
+    COMP czapka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 czapka_s01
+      PICFILE 3 czapka_s03
+      PICFILE 4 czapka_s04
+      REF 1   -50 -50
+      REF 3   -54 -98
+      REF 4   -56 -119
+    END_OF_COMP
+    COMP czapka_kr
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 czapka_kr_s01
+      PICFILE 3 czapka_kr_s03
+      PICFILE 4 czapka_kr_s04
+      REF 1   41 -46
+      REF 3   -46 -98
+      REF 4   -47 -113
+    END_OF_COMP
+    COMP czapka_dl
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 czapka_dl_s01
+      PICFILE 3 czapka_dl_s03
+      PICFILE 4 czapka_dl_s04
+      REF 1   -62 -48
+      REF 3   -55 -98
+      REF 4   -57 -109
+    END_OF_COMP
+    COMP uszanka
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 7
+      SIG BM
+      PICFILE 1 uszanka_s01
+      PICFILE 3 uszanka_s03
+      PICFILE 4 uszanka_s04
+      REF 1   16 -71
+      REF 3   -58 -110
+      REF 4   -56 -117
     END_OF_COMP
   END_OF_TYP
   TYP VOUSY

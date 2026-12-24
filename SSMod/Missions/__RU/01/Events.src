@@ -51,8 +51,8 @@ Begin
 
      DialogueOn;
      CenterOnXY(88, 102);
-     Say(Yakotich, 'DYak-06-05b');
-     Say(Mietek, 'DMietek-06-06b');
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
      DialogueOff;
 
 end;
@@ -62,8 +62,8 @@ Begin
 
      DialogueOn;
      CenterOnXY(135, 88);
-     Say(Yakotich, 'DYak-06-05b');
-     Say(Mietek, 'DMietek-06-06b');
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
      DialogueOff;
 
 end;
@@ -73,8 +73,8 @@ Begin
 
      DialogueOn;
      CenterOnXY(26, 38);
-     Say(Yakotich, 'DYak-06-05b');
-     Say(Mietek, 'DMietek-06-06b');
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
      DialogueOff;
 
 end;
@@ -84,13 +84,14 @@ Begin
 
      DialogueOn;
      CenterOnXY(60, 88);
-     Say(Yakotich, 'DYak-06-05b');
-     Say(Mietek, 'DMietek-06-06b');
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
      DialogueOff;
 
 end;
 
-Every 0$1 Trigger not IsOk(Stefan) do
+// dopiero po wystawieniu Stefana na mape (wczesniej wyzwalacz odpalal sie na starcie misji)
+Every 0$1 Trigger (StefanSpawn1 or StefanSpawn2 or StefanSpawn3 or StefanSpawn4) and IsDead(Stefan) do
 Begin
 
 Create_ColdMeat(Stefan,getX(Stefan), GetY(Stefan), 1);

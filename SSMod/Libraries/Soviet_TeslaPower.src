@@ -22,6 +22,7 @@ Export soviet_teslaLevel;      // moc wiez dla stron 1-8
 Export soviet_teslaSwaps;      // [[stary numer, nowy numer], ...]
 Export soviet_teslaRange;      // zasieg ladowania w heksach
 Export soviet_teslaHum;        // tick, w ktorym zagra nastepny dzwiek ladowania
+Export soviet_teslaPushers;    // [[mechanik, pojazd, rozkazy pojazdu, tick konca, wydany rozkaz], ...]
 Export soviet_teslaBeams;      // [[pojazd, wieza, chmura, tick konca], ...]  wiazki rysuje lua/particles/main.lua
 
 // pozycja jednostki na liscie wpisow, 0 = brak
@@ -57,6 +58,7 @@ begin
 soviet_teslaTowers := [];
 soviet_teslaBatteries := [];
 soviet_teslaSwaps := [];
+soviet_teslaPushers := [];
 soviet_teslaBeams := [];
 soviet_teslaHum := 0;
 soviet_teslaLevel := [5, 5, 5, 5, 5, 5, 5, 5];
@@ -272,15 +274,16 @@ End;
 // Kazdy ladowany pojazd zabiera wlasny punkt, a ostatnich 5 punktow wieza nie oddaje.
 
 // najblizsza wieza tej samej strony z wolnym punktem ponad 5 (pozycja na liscie, 0 = brak)
+// side = strona pojazdu, a gdy ktos go pcha, strona pchajacego (pusty pojazd moze byc niczyj)
 // busy[k] = ile pojazdow juz czeka w tym przebiegu na punkt z wiezy k
-Function TeslaFindTower(vehicle, busy);
+Function TeslaFindTower(vehicle, side, busy);
 var i, dist, best;
 begin
 result := 0;
 best := soviet_teslaRange + 1;
 
 for i := 1 to Count(soviet_teslaTowers) do
-    if GetSide(soviet_teslaTowers[i][1]) = GetSide(vehicle) and (soviet_teslaTowers[i][2] div 7350) - busy[i] > 5 then
+    if GetSide(soviet_teslaTowers[i][1]) = side and (soviet_teslaTowers[i][2] div 7350) - busy[i] > 5 then
        begin
        dist := GetDistUnits(vehicle, soviet_teslaTowers[i][1]);
 
@@ -289,6 +292,26 @@ for i := 1 to Count(soviet_teslaTowers) do
           best := dist;
           result := i;
           end;
+       end;
+End;
+
+// czlowiek, ktory pcha pojazd, 0 = nikt (38 = act_push_vehicle)
+Function TeslaPusher(vehicle);
+var i, tasks;
+begin
+result := 0;
+
+for i in FilterAllUnits([[f_type, unit_human], [f_class, class_mechanic]]) do
+    if GetUnitActivity(i) = 38 then
+       begin
+       tasks := GetTaskList(i);
+
+       if tasks then
+          if tasks[1][4] = vehicle then
+             begin
+             result := i;
+             exit;
+             end;
        end;
 End;
 
@@ -383,7 +406,7 @@ ToLua('ssTeslaLight_Sync({' & s & '});');
 End;
 
 Function TeslaUpdateVehicles(dt);
-var i, k, battery, x, y, moved, stopped, progress, percent, tmp, charging, busy;
+var i, k, battery, x, y, moved, stopped, progress, percent, tmp, charging, busy, side, pusher;
 begin
 tmp := [];
 charging := [];
@@ -429,18 +452,30 @@ for i in FilterAllUnits([[f_engine, engine_solar], [f_nation, nation_russian], [
     k := 0;
 
     if battery <= 665000 then
-       k := TeslaFindTower(i, busy);
+       begin
+       side := GetSide(i);
+
+       if stopped then
+          begin
+          pusher := TeslaPusher(i);
+
+          if pusher then
+             side := GetSide(pusher);
+          end;
+
+       k := TeslaFindTower(i, side, busy);
+       end;
 
     if k then
        begin
        charging := Join(charging, [i, soviet_teslaTowers[k][1]]);
 
-       // im wiecej energii ma wieza, tym szybciej (przy 20 energii porcja trwa 5 s)
-       progress := progress + dt * 10 * (soviet_teslaTowers[k][2] div 7350);
+       // im wiecej energii ma wieza, tym szybciej (przy 20 energii porcja trwa ok. 1.5 s, przy 6 ok. 2.6 s)
+       progress := progress + dt * 21 * (12 + (soviet_teslaTowers[k][2] div 7350));
 
        if progress >= 35000 then
           begin
-          progress := 0;
+          progress := progress - 35000;
           battery := battery + 35000;
           soviet_teslaTowers := Replace(soviet_teslaTowers, k, [soviet_teslaTowers[k][1], soviet_teslaTowers[k][2] - 7350]);
           end
@@ -485,4 +520,127 @@ TeslaUpdateVehicles(18);
 
 for side := 1 to 8 do
     TeslaUpdatePower(side);
+End;
+
+// ===== Pchanie rozladowanych pojazdow =====
+// Gra sama proponuje pchanie tylko przy silniku spalinowym, ale zadanie 't' (pchaj) dziala przy kazdym
+// pojezdzie bez paliwa. Wydajemy je wiec stad:
+// - mechanik kierujacy pojazdem, ktory rozladowal sie w drodze, wysiada i pcha go dalej w to samo miejsce,
+// - mechanik wyslany prawym przyciskiem do rozladowanego pojazdu pcha go, zamiast wsiadac.
+// Podczas pchania rozkazy ruchu wydaje sie pojazdowi. Gdy bateria przekroczy 10%, gra konczy pchanie,
+// a mechanik wsiada do pustego pojazdu.
+
+Function TeslaOrderPush(mech, vehicle);
+begin
+SetTaskList(mech, [['t', GetX(vehicle), GetY(vehicle), vehicle, 0, 0, 0]]);
+End;
+
+// rozladowane pojazdy stojace na mapie
+Function TeslaFlatVehicles;
+var i;
+begin
+result := [];
+
+for i in soviet_teslaBatteries do
+    if i[6] and IsOk(i[1]) then
+       result := Join(result, i[1]);
+End;
+
+// kierowca mechanik wysiada, jesli pojazd mial dokad jechac
+Function TeslaLeaveFlat(flat);
+var i, driver, tasks;
+begin
+for i in flat do
+    if GetControl(i) = control_manual then
+       begin
+       driver := IsDrivenBy(i);
+       tasks := GetTaskList(i);
+
+       if driver and tasks then
+          if GetClass(driver) = class_mechanic and TeslaIndex(soviet_teslaPushers, driver) = 0 then
+             if tasks[1][1] in ['M', 'a'] then
+                begin
+                soviet_teslaPushers := Join(soviet_teslaPushers, [driver, i, tasks, tick + 0$10, false]);
+                ComExitVehicle(driver);
+                end;
+       end;
+End;
+
+// po wyjsciu mechanik dostaje rozkaz pchania, a gdy zacznie pchac, pojazd odzyskuje swoje rozkazy
+Function TeslaContinuePush;
+var i, tmp, given;
+begin
+tmp := [];
+
+for i in soviet_teslaPushers do
+    if IsOk(i[1]) and IsOk(i[2]) and tick < i[4] then
+       begin
+       given := i[5];
+
+       if not given and not IsInUnit(i[1]) then
+          begin
+          TeslaOrderPush(i[1], i[2]);
+          given := true;
+          end;
+
+       if given and GetUnitActivity(i[1]) = 38 then
+          begin
+          if not GetTaskList(i[2]) then
+             SetTaskList(i[2], i[3]);
+          end
+       else
+          tmp := Join(tmp, [i[1], i[2], i[3], i[4], given]);
+       end;
+
+soviet_teslaPushers := tmp;
+End;
+
+// mechanik wyslany do rozladowanego pojazdu: 'E' = wsiadz, 'M' = idz na heks, na ktorym stoi pojazd
+Function TeslaClickPush(flat);
+var i, j, tasks, target;
+begin
+for i in FilterAllUnits([[f_type, unit_human], [f_class, class_mechanic], [f_placed]]) do
+    if not IsInUnit(i) then
+       begin
+       tasks := GetTaskList(i);
+       target := 0;
+
+       if tasks then
+          begin
+          if tasks[1][1] = 'E' then
+             begin
+             if tasks[1][4] in flat then
+                target := tasks[1][4];
+             end
+          else if tasks[1][1] = 'M' and Count(tasks) = 1 then
+             for j in flat do
+                 if GetControl(j) <> control_manual or IsDrivenBy(j) then
+                    if GetDistUnitXY(j, tasks[1][2], tasks[1][3]) <= 1 then
+                       target := j;
+          end;
+
+       if target then
+          if not TeslaPusher(target) then
+             TeslaOrderPush(i, target);
+       end;
+End;
+
+Every 7 do
+var flat;
+begin
+enable;
+
+if soviet_teslaLevel then
+   begin
+   flat := TeslaFlatVehicles;
+
+   if flat then
+      begin
+      TeslaLeaveFlat(flat);
+      TeslaClickPush(flat);
+      end;
+
+   if soviet_teslaPushers then
+      TeslaContinuePush;
+   end;
 End;

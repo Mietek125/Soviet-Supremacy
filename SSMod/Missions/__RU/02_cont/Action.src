@@ -1,7 +1,7 @@
 Export Function InitAction;
 Begin
 
-     CenterOnXY(158, 39);
+     CenterNowOnUnits(Yakotich);
      InGameOn;
 
      Say(Yakotich, 'DYak-02-01');
@@ -102,7 +102,13 @@ begin
      TatianaMad := True;
      repeat
      ComMoveUnit(Tatiana, Yakotich);
-     until See(3, Tatiana);
+     Wait(0$1);
+     until See(3, Tatiana) or IsDead(Tatiana);
+
+     // nie doszla - bez rozmowy i bez zmiany strony
+     if IsDead(Tatiana) then
+        exit;
+
      CenterOnUnits(Tatiana);
      DialogueOn;
      Say(Tatiana, 'DTat-07-04a');
@@ -111,7 +117,7 @@ begin
      Say(Tatiana, 'DTat-07-06');
      Say(Yakotich, 'DYak-07-07');
      Say(Tatiana, 'DTat-07-08');
-     Say(Tatiana, 'DYak-07-09');
+     Say(Yakotich, 'DYak-07-09');
      ChangeMissionObjectives('Ob4');
      CanDismantleGun := True;
      DialogueOff;
@@ -129,7 +135,7 @@ begin
      Say(Tatiana, 'DTat-07-06');
      Say(Yakotich, 'DYak-07-07');
      Say(Tatiana, 'DTat-07-08');
-     Say(Tatiana, 'DYak-07-09');
+     Say(Yakotich, 'DYak-07-09');
      ChangeMissionObjectives('Ob4');
      CanDismantleGun := True;
      DialogueOff;

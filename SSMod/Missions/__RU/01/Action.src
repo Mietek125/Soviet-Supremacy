@@ -168,6 +168,15 @@ Begin
 
 end;
 
+// zwiad dokonczony juz po wejsciu do bazy (bez acziwu - ten jest tylko za zwiad przed baza)
+Every 0$1 Trigger HillCheck and CaveCheck and RoadCheck and WasInBase and not Recon_Done do
+Begin
+
+     ChangeMissionObjectives('ReconOut');
+     Recon_Done := True;
+
+end;
+
 Every 0$1 Trigger WasInBase = True do
 Begin
 
@@ -305,6 +314,7 @@ Begin;
       SetSide(Stefan, 3);
       Stefan_Rescued := True;
       DialogueOff;
+      ChangeMissionObjectives('Ob4a');
       GiveAchiev('SS_01_STEFAN');
 
 end;
@@ -352,8 +362,8 @@ Begin
 
      InitAmerican;
  
-     AgressiveMove(Americans, [108, 50]);
-     AgressiveMove(Americans2, [60, 20]);
+     AgressiveMove(Americans, [[108, 50]]);
+     AgressiveMove(Americans2, [[60, 20]]);
      SayNoName(AmCommander,'DAmC-06-06');
 
      Wait(0$10);
@@ -379,8 +389,21 @@ Begin
 
 end;
 
+// Maksim zginal, zanim dobiegl do bazy - jego ludzie i tak przechodza na strone gracza
+Every 0$1 Trigger American_Attack and IsDead(Maxim) do
+var i;
+Begin
+
+     for i in [Rybakov, Karpov, Zlatogorsky] do
+         if IsOk(i) and GetSide(i) <> 3 then
+            SetSide(i, 3);
+
+end;
+
 Every 0$1 Trigger American_Attack = True And FilterAllUnits([[f_side, 4]]) = 0 do
 begin
+
+     ChangeMissionObjectives('ObEnd'); // odhaczenie celow: atak, baza, bez strat
 
      InGameOn;
      Say(Yakotich, 'DYak-07-01');
@@ -404,7 +427,7 @@ begin
      If FilterAllUnits([[f_side,3],[f_type, unit_vehicle]]) >= 1 then
      begin
           AddMedal('VehicleMedal',1);
-          SaveVariable((FilterAllUnits([[f_side, 3], [f_type, unit_vehicle]])), MissionPrefix & 'VehiclesCount');
+          SaveVariable(Count(FilterAllUnits([[f_side, 3], [f_type, unit_vehicle]])), MissionPrefix & 'VehiclesCount');
           end
      else
          AddMedal('VehicleMedal',-1);

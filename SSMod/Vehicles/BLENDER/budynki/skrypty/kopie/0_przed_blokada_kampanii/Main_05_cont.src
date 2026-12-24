@@ -1,0 +1,30 @@
+Starting
+begin
+
+InGameOn;
+
+Init;
+//InitRussian;
+//InitBackground;
+
+end;
+
+Export Yakotich, Mietek, Ailyn, Xavier;
+
+Export Debug;
+
+Export MissionPrefix, PrevMissionPrefix;
+
+Export Function Init;
+begin
+PrevMissionPrefix := '_04';
+MissionPrefix := '_05';
+debug := True;
+
+end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

@@ -594,6 +594,37 @@ GAMEINIT
         END_OF_ATTACK
 		COMMBUTTONPAGE 3		
 		CANCRAWL 1
+      CLASS 33 
+        NAME "E(Militia)C(Militia)"
+        CLASS_TYPE 1 
+        CLOTHES sol
+        SYMBOLS
+          u-m-mil
+          u-f-mil
+          a-m-mil
+          a-f-mil
+          r-m-mil
+          r-f-mil
+        FALL_DIRECTIONS
+           0 
+           5 
+           5 
+           1 
+           0 
+           2 
+        ANIM_COUNT 86 
+        SOUND_NAME militia
+        SOUND_CYCLE 0
+        ATTACKS 1 
+        ATTACK 1 
+          MINMAX_RANGE  1  8 
+          FREQUENCY  45  45 
+          DAMAGE 15 10 3
+          EFF 15 10 3
+          ANIM  1  1  2 
+        END_OF_ATTACK
+        COMMBUTTONPAGE 1
+        CANCRAWL 1
     END_OF_CLASSES
   END_OF_PEOPLE
 END_OF_GAMEINIT

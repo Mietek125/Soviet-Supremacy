@@ -41,6 +41,15 @@ end;
 
 //SOUTH PRODUCTION
 
+// ciezkie gasienice i podwojne dzialo dopiero, gdy poludniowa fabryka naprawde umie je zrobic
+// (te dwie flagi nigdzie nie byly ustawiane, wiec lepsza produkcja nigdy nie ruszala)
+Every 0$30 trigger IsOk(AmFactory2) and GetSide(AmFactory2) = 4 and not AmericansHeld do
+begin
+enable;
+southTrackBuilt := CanBeConstructed(AmFactory2, us_medium_tracked, engine_combustion, control_manual, us_light_gun) and
+                   CanBeConstructed(AmFactory2, us_heavy_tracked, engine_combustion, control_manual, us_light_gun);
+southWeaponsResearch := CanBeConstructed(AmFactory2, us_medium_tracked, engine_combustion, control_manual, us_double_gun);
+End;
 
 Every 0$1 trigger tick > [12$30, 10$00, 7$00][Difficulty] and FilterAllUnits([[f_side, 4],[f_type, unit_vehicle], [f_driving]]) = 0 and GetSide(AmDep2) = 4 and IsOk(AmDep2) and not AmericansHeld do
 begin
@@ -57,7 +66,7 @@ if Difficulty = 2 then
 
 if Difficulty = 3 then
    if southTrackBuilt and southWeaponsResearch then
-      BuildVehicle(4, AmFactory2, 3, 5, 1, 1, 4)
+      BuildVehicle(4, AmFactory2, 3, [5], 1, 1, 4)
    else
        BuildVehicle(4, AmFactory2, 3, [3, 4], 1, 1, 2);
 
@@ -94,75 +103,72 @@ end;
 
 //Attacks
 
+// Pojazdy z fabryk. Stan w tagu: 0 = tankowanie i dojazd na parking, 101 = naprawa, 102 = atak.
+// Bez czekania w petli - jeden zablokowany pojazd nie zatrzymuje juz reszty.
 Every 0$1 trigger usMobile do
-var i, mech, enemy;
+var i, alive, enemy;
 begin
 enable;
+
+alive := [];
+
+for i in usMobile do
+    if not IsDead(i) then
+       if GetSide(i) in [1, 4] then
+          alive := Join(alive, i);
+
+usMobile := alive;
 
 if not usMobile then
    exit;
 
+enemy := FilterUnitsInArea(AmNorthBaseArea, [f_enemy, 1]);
+
 for i in usMobile do
     begin
-    if not IsOk(i) or getTag(i) = 0 then
-    begin
-    if GetFuel(i) < 50 then
-       begin
-       ComMoveXY(i, 33, 23);
-       repeat
-       wait(0$1);
-       until GetDistUnitXY(i, 33, 23) < 4;
-       SetFuel(i, 100);
-       end
-    else if not IsInArea(i, usParking) then
-         begin
-         ComMoveToArea(i, usParking);
-         end
-    else
-        SetTag(i, 101);
-    end;
-    if GetTag(i) = 101 then
-    begin
-    if GetLives(i) < 650 then
-       begin
-       if not IsDrivenBy(i) then
-          continue;
+    // bez kierowcy (naprawia, uciekl albo zginal)
+    if not IsDrivenBy(i) then
+       continue;
 
-          mech := IsDrivenBy(i);
-          ComExitVehicle(mech);
-          AddComRepairVehicle(mech, i);
-
-          repeat
-          wait(0$1)
-          until GetLives(i) = 1000;
-          ComEnterUnit(mech, i);
+    if GetTag(i) = 0 then
+       begin
+       if GetFuel(i) < 50 then
+          begin
+          if GetDistUnitXY(i, 33, 23) < 4 then
+             SetFuel(i, 100)
+          else if not HasTask(i) then
+             ComMoveXY(i, 33, 23);
           end
-          else if IsDrivenBy(i) then
-           SetTag(i, 102);
-           end;
-
-           if GetTag(i) = 102 then
-           begin
-           enemy := FilterUnitsInArea(AmNorthBaseArea, [f_enemy,1]);
-
-           if GetLives(i) < 650 then
-              begin
-              ComStop(i);
-              SetTag(i, 0);
-              continue;
-              end;
-           if enemy then
-              begin
-              if not HasTask(i) then
-                 ComAttackUnit(i, NearestUnitToUnit(enemy, i));
-              end
-              else if usMobile then
-                   begin
-                   enemy := FilterAllUnits([f_enemy, 1]);
-                   if enemy then
-                   AgressiveMove(i, []);
-                   end;
-                 end;
-                end;
- End;
-
+       else if IsInArea(i, usParking) then
+          SetTag(i, 101)
+       else if not HasTask(i) then
+          ComMoveToArea(i, usParking);
+       end
+    else if GetTag(i) = 101 then
+       begin
+       // kierowca wysiada, naprawia i sam wraca
+       if GetLives(i) < 650 then
+          begin
+          if not HasTask(IsDrivenBy(i)) then
+             AddComRepairVehicleAndReturn(IsDrivenBy(i));
+          end
+       else
+          SetTag(i, 102);
+       end
+    else if GetTag(i) = 102 then
+       begin
+       if GetLives(i) < 650 then
+          begin
+          ComStop(i);
+          SetTag(i, 0);
+          end
+       else if enemy then
+          begin
+          if not HasTask(i) then
+             ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+          end
+       else
+          AgressiveMove([i], []);
+       end;
+    end;
+End;

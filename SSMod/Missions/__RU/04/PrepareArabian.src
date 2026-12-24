@@ -60,12 +60,33 @@ begin
           PlaceUnitArea(eng, BergkampAttack, False);
      end;
 
+     // miejsca wiezyczek i bunkrow Bieriezowa (stojace + planowane z Side7Buildings) - po ataku
+     // Rolf odbudowuje je rosyjskim dzwigiem (BergkampAI.src, BergkampTurretSpots)
+     BergkampTurretSpots := [];
+
+     for i in FilterUnitsInArea(BerezovBaseArea, [[f_side, 7], [f_type, unit_building], [f_or, [f_btype, b_turret], [f_btype, b_bunker]]]) do
+         BergkampTurretSpots := Join(BergkampTurretSpots, [GetBType(i), GetX(i), GetY(i), GetDir(i)]);
+
+     for i in Side7Buildings do
+         if i[1] = b_turret then
+            BergkampTurretSpots := Join(BergkampTurretSpots, i);
+
      BergkampTeam := FilterAllUnits([f_side, 8]);
      SetImmortal(8, True); // od razu, zanim ruszy cutscenka (Functions.src)
      BergkampClasses := UnitClasses(UnitFilter(BergkampTeam, [f_type, unit_human])); // do respawnu (BergkampAI.src)
 
-     DoNotAttack(8, FilterAllUnits([[f_side, 7], [f_not, [f_type, unit_building]]]));
-     ComAttackUnit(BergkampTeam, gatlingbunk);
-     AddComAgressiveMove(BergkampTeam, 90, 47);
+     // Rolf strzela tylko do budynkow (wiezyczek): kazda zywa jednostka na mapie (ludzie, pojazdy, komora)
+     // dostaje DoNotAttack; 30 s po cutscence NormalAttack (BergkampAI.src, BergkampSpared)
+     BergkampSpared := [];
+
+     for i in FilterAllUnits([[f_not, [f_side, 8]], [f_not, [f_type, unit_building]]]) do
+         if not IsDead(i) then
+            begin
+            DoNotAttack(8, i);
+            BergkampSpared := Join(BergkampSpared, i);
+            end;
+
+     // bez czekania: od razu do srodka bazy, po drodze niszcza wiezyczki
+     ComAgressiveMove(BergkampTeam, GetX(BerezovBase), GetY(BerezovBase));
 
 end;

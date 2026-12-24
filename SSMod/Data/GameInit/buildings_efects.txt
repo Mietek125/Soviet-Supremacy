@@ -228,5 +228,11 @@ P RU_SiberExt_5d_2.gma
 K krio_para1.gma
 K krio_para2.gma
 K krio_para3.gma
+K iskra_ru1.gma
+K iskra_ru2.gma
+K iskra_ru3.gma
+K iskra_ru4.gma
+K iskra_ru5.gma
+K iskra_ru6.gma
 END_OF_BUILDINGS_EFECTS
 END_OF_GAMEINIT

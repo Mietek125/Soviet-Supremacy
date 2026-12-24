@@ -64,7 +64,8 @@ begin
      Lipshchin := PrepareUnit('Lipshchin', false, '');
      Gleb := PrepareUnit('Gleb', false, '');
 
-     RemoveUnit(FilterUnitsInArea(BurlakDeleteArea, [f_type, unit_building]));
+     for i in FilterUnitsInArea(BurlakDeleteArea, [f_type, unit_building]) do
+         RemoveUnit(i);
 
     for i = 1 to 6 do
     begin
@@ -107,7 +108,7 @@ begin
 end;
 
 Every 0$1 Trigger MissionStarted and not GetSide(Voroshilov) = 3 do
-var engs;
+var engs, i;
 begin
      enable;
      engs := FilterAllUnits([[f_side, 6], [f_class, class_engineer]]);
@@ -120,8 +121,15 @@ begin
         exit;
         end;
 
-     if not IsIdle(engs) then
-        ComBuild(engs, Side6Buildings[1][1], Side6Buildings[1][2], Side6Buildings[1][3], Side6Buildings[1][4]);
+     // rozkaz tylko dla tych, ktorzy nic nie robia
+     for i in engs do
+         if not HasTask(i) then
+            begin
+            if IsInUnit(i) then
+               ComExitBuilding(i)
+            else
+               ComBuild(i, Side6Buildings[1][1], Side6Buildings[1][2], Side6Buildings[1][3], Side6Buildings[1][4]);
+            end;
 
 end;
 

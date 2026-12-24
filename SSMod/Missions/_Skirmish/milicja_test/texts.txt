@@ -1,0 +1,22 @@
+$ Hero_1
+- We have landed. Clear the area of enemy soldiers.
+
+# M1
+Add Main enemies
+- Kill all enemy soldiers.
+Add Main hero
+- Commander must survive.
+#
+
+# M1a
+out enemies
+#
+
+? QWin
+All enemy soldiers are dead. Mission complete.
+- OK
+?
+
+| Hero_dead
+Commander is dead.
+

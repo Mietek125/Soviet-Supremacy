@@ -741,7 +741,7 @@ end;
 -- Tutaj wybieramy obrazek wedlug nacji i rodzajow obu modulow (Interface/SGUI/labs/<nacja>_<modul 1>_<modul 2>.png,
 -- robi je Tools/model-budynkow/obrazki_budynkow.py). Zwraca nil, gdy ma zostac obrazek z exe.
 SS_LAB_PICTURES = {
-    [1] = {[9] = true, [10] = true, [11] = true, [12] = true, [15] = true, [49] = true, [52] = true},
+    [1] = {[9] = true, [10] = true, [11] = true, [12] = true, [15] = true, [13] = true, [53] = true},
     [2] = {[9] = true, [10] = true, [11] = true, [13] = true, [15] = true, [53] = true},
     [3] = {[9] = true, [10] = true, [11] = true, [12] = true, [14] = true, [53] = true}
 };

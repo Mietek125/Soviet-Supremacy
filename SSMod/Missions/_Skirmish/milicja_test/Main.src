@@ -1,0 +1,46 @@
+// Test milicji (klasa 33) i kaszkietow. Rosjanie (strona 3), Amerykanie (1), Arabowie (2)
+// stoja w rzedach: po 4 mezczyzn i 4 kobiety. Po 40 s Amerykanie i Rosjanie zaczynaja walke.
+Export milRu, milAm, milAr;
+
+Function MakeRow(side, nation, y);
+var i, un, sx;
+begin
+result := [];
+
+for i := 1 to 8 do
+    begin
+    uc_side := side;
+    uc_nation := nation;
+
+    if i <= 4 then
+       sx := sex_male
+    else
+       sx := sex_female;
+
+    PrepareMilitia(sx, 3);
+    un := CreateHuman;
+    PlaceUnitXY(un, 18 + i * 2, y, false);
+    SetDir(un, 3);
+    result := result ^ un;
+    end;
+
+hc_gallery := '';
+End;
+
+Starting
+begin
+SetAttitude(3, 1, att_neutral, true);
+SetAttitude(3, 2, att_neutral, true);
+SetAttitude(1, 2, att_neutral, true);
+your_side := 3;
+milRu := MakeRow(3, nation_russian, 32);
+milAm := MakeRow(1, nation_american, 22);
+milAr := MakeRow(2, nation_arabian, 27);
+CenterNowOnUnits(milRu);
+End;
+
+Every 0$40 do
+begin
+SetAttitude(3, 1, att_enemy, true);
+ComAgressiveMove(milAm, 26, 31);
+End;

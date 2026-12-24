@@ -1,0 +1,3415 @@
+COMPONENTS
+  TYP POZADI
+    PATH poz
+    BITS 16
+    BODY 1 KRKY
+    BARVY 4 0 0 0
+    COMP normalni
+      CETNOST 100
+      PICFILE 1 pozadi_s01
+      REF 1   0 0
+      VL 1 0
+      VL 2 100
+      VL 3 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi1
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi1_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi2
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi2_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi3
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi3_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi4
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi4_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi5
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi5_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi6
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi6_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi7
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi7_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi8
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi8_s01
+      REF 1   0 0
+      VL 1 0
+      VL 2 0
+      VL 3 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi9
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi9_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pozadi10
+      SOURCE C:\xychti\prac\
+      CETNOST 0
+      PICFILE 1 pozadi10_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP "pokus2 copy"
+      SOURCE V:\Thomas\Obliceje\pokusy\
+      CETNOST 0
+      PICFILE 1 "pokus2 copy_s01"
+      REF 1   0 0
+      VL 1 0
+      VL 2 0
+      VL 3 100
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pokus2-3
+      SOURCE V:\Thomas\Obliceje\pokusy\
+      CETNOST 100
+      PICFILE 1 pokus2-3_s01
+      REF 1   0 0
+      VL 1 0
+      VL 2 0
+      VL 3 100
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP us-pozadi
+      SOURCE V:\Thomas\
+      CETNOST 100
+      PICFILE 1 us-pozadi_s01
+      REF 1   0 0
+      VL 1 100
+      VL 2 0
+      VL 3 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pokus2-3br
+      SOURCE V:\Thomas\pozadi\
+      CETNOST 0
+      PICFILE 1 pokus2-3br_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP us-pozadibr
+      SOURCE V:\Thomas\pozadi\
+      CETNOST 0
+      PICFILE 1 us-pozadibr_s01
+      REF 1   0 0
+      BODY 1
+         177  362     0   0   0   0     0   0   0   0
+    END_OF_COMP
+  END_OF_TYP
+  TYP KRKY
+    PATH krk
+    BODY 2 OBLICEJE SATY
+    BARVY 2 0 0 0
+    COMP rek
+      SOURCE c:\xichty\krk
+      CETNOST 100
+      PICFILE 1 rek_s01
+      REF 1   -215 -176
+      BODY 2
+          16  -67     0   0   0   0     0   0   0   0
+          -8    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\krky\samaris
+      CETNOST 100
+      PICFILE 1 samaris_s01
+      REF 1   -243 -206
+      BODY 2
+          19  -63     0   0   0   0     0   0   0   0
+          -5    6     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 1krk
+      SOURCE C:\Obliceje\prac\hotovo\krky\
+      CETNOST 100
+      PICFILE 1 1krk_s01
+      REF 1   -255 -181
+      BODY 2
+          15  -58     0   0   0   0     0   0   0   0
+         -15   -1     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP grg1
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 grg1_s01
+      REF 1   -207 -170
+      BODY 2
+          20  -70     0   0   0   0     0   0   0   0
+          -4   -5     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP faldy
+      SOURCE C:\xychti\krky\
+      CETNOST 100
+      PICFILE 1 faldy_s01
+      REF 1   -239 -181
+      BODY 2
+          17  -70     0   0   0   0     0   0   0   0
+          -4   -9     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\krky\
+      CETNOST 100
+      PICFILE 1 new_s01
+      REF 1   -252 -176
+      BODY 2
+          21  -61     0   0   0   0     0   0   0   0
+          -3   12     0   0   0   0     0   0   0   0
+    END_OF_COMP
+  END_OF_TYP
+  TYP OBLICEJE
+    PATH obl
+    SMASKOU
+    STIN 3
+    BODY 8 TVARE OCI NOSY PUSY USI OBOCI VLASY VOUSY
+    BARVY 2 0 0 0
+    COMP rek
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\obliceje\rek
+      CETNOST 100
+      PICFILE 1 rek_s01
+      PICFILE 2 rek_s02
+      PICFILE 3 rek_s03
+      REF 1   -153 -246
+      REF 2   -153 -246
+      REF 3   -76 -22
+      BODY 8
+          -2    0     0   0   0   0     0   0   0   0
+           8 -140    -7   3  -3   6     0   0   0   0
+          11 -129     0   0   0   0     0   0   0   0
+          10  -41     0   0   0   0     0   0   0   0
+        -104 -122     0   0   0   0     0   0   0   0
+           8 -141     0   0   0   0     0   0   0   0
+           9 -179     0   0   0   0     0   0   0   0
+          11  -77     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP thorgal
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\obliceje\thorgal
+      CETNOST 75
+      PICFILE 1 thorgal_s01
+      PICFILE 2 thorgal_s02
+      PICFILE 3 thorgal_s03
+      REF 1   -148 -247
+      REF 2   -148 -247
+      REF 3   -83 -31
+      BODY 8
+          -6   -3     0   0   0   0     0   0   0   0
+           5 -141     0   0   0   0     0   0   0   0
+           7 -130     0   0   0   0     0   0   0   0
+           5  -43     0   0   0   0     0   0   0   0
+        -105 -126     0   0   0   0     0   0   0   0
+           6 -142     0   0   0   0     0   0   0   0
+          11 -179     0   0   0   0     0   0   0   0
+           6  -74     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\obliceje\samaris
+      CETNOST 80
+      PICFILE 1 samaris_s01
+      PICFILE 2 samaris_s02
+      PICFILE 3 samaris_s03
+      REF 1   -152 -252
+      REF 2   -152 -252
+      REF 3   -87 -44
+      BODY 8
+          -1   -6     0   0   0   0     0   0   0   0
+           4 -148     0   0   0   0     0   0   0   0
+          10 -135     0   0   0   0     0   0   0   0
+           9  -49     0   0   0   0     0   0   0   0
+        -111 -132     0   0   0   0     0   0   0   0
+           7 -147     0   0   0   0     0   0   0   0
+          14 -184     0   0   0   0     0   0   0   0
+           9  -83     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP lebza2
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\obliceje\lebza2
+      CETNOST 65
+      PICFILE 1 lebza2_s01
+      PICFILE 2 lebza2_s02
+      PICFILE 3 lebza2_s03
+      REF 1   -146 -243
+      REF 2   -146 -243
+      REF 3   -104 -45
+      BODY 8
+           0    2     0   0   0   0     0   0   0   0
+           6 -145     0   0   0   0     0   0   0   0
+          12 -136     0   0   0   0     0   0   0   0
+          11  -47     0   0   0   0     0   0   0   0
+        -110 -131     0   0   0   0     0   0   0   0
+          10 -143     0   0   0   0     0   0   0   0
+          12 -181     0   0   0   0     0   0   0   0
+          12  -83     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP lebza3
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\obliceje\lebza3
+      CETNOST 0
+      PICFILE 1 lebza3_s01
+      PICFILE 2 lebza3_s02
+      PICFILE 3 lebza3_s03
+      REF 1   -151 -243
+      REF 2   -151 -243
+      REF 3   -114 -59
+      BODY 8
+          -6   -6     0   0   0   0     3   0   0   0
+           0 -141     0   0   0   0     0   0   0   0
+           7 -135     0   0   0   0     0   0   0   0
+           7  -49     0   0   0   0     0   0   0   0
+        -114 -122     0   0   0   0     0   0   0   0
+           5 -143     0   0   0   0     0   0   0   0
+           8 -178     0   0   0   0     0   0   0   0
+           6  -84     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 1hlava
+      SOURCE C:\xychti\prac\
+      CETNOST 80
+      PICFILE 1 1hlava_s01
+      PICFILE 2 1hlava_s02
+      PICFILE 3 1hlava_s03
+      REF 1   -148 -245
+      REF 2   -148 -245
+      REF 3   -104 -45
+      BODY 8
+          -7    2     0   0   0   0     0   0   0   0
+           2 -142    -7   3  -3   6     0   0   0   0
+           5 -133     0   0   0   0     0   0   0   0
+           3  -45     0   0   0   0     0   0   0   0
+        -106 -126     0   0   0   0     0   0   0   0
+           3 -141     0   0   0   0     0   0   0   0
+          11 -184     0   0   0   0     0   0   0   0
+           6  -78     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\lebzy\
+      CETNOST 75
+      PICFILE 1 pacino_s01
+      PICFILE 2 pacino_s02
+      PICFILE 3 pacino_s03
+      REF 1   -143 -249
+      REF 2   -143 -249
+      REF 3   -89 -38
+      BODY 8
+          -7   -2     0   0   0   0     4   0   0   0
+           6 -136    -7   3  -3   6     0   0   0   0
+           9 -128     0   0   0   0     0   0   0   0
+           8  -41     0   0   0   0     0   0   0   0
+        -112 -129     0   0   0   0     0   0   0   0
+          10 -137     0   0   0   0     0   0   0   0
+          14 -182     0   0   0   0     0   0   0   0
+          12  -74     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 2hlava
+      SOURCE C:\xychti\lebzy\
+      CETNOST 80
+      PICFILE 1 2hlava_s01
+      PICFILE 2 2hlava_s02
+      PICFILE 3 2hlava_s03
+      REF 1   -139 -235
+      REF 2   -139 -235
+      REF 3   -97 -59
+      BODY 8
+           0   10     0   0   0   0     0   0   0   0
+          12 -128    -7   3  -3   6     0   0   0   0
+          15 -121     0   0   0   0     0   0   0   0
+          15  -33     0   0   0   0     0   0   0   0
+        -108 -117     0   0   0   0     0   0   0   0
+          18 -129     0   0   0   0     0   0   0   0
+          18 -171     0   0   0   0     0   0   0   0
+          16  -66     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP aqua
+      SOURCE C:\xychti\lebzy\
+      CETNOST 75
+      PICFILE 1 aqua_s01
+      PICFILE 2 aqua_s02
+      PICFILE 3 aqua_s03
+      REF 1   -138 -246
+      REF 2   -138 -246
+      REF 3   -92 -58
+      BODY 8
+           2    9     0   0   0   0     0   0   0   0
+          11 -134    -7   3  -3   6     0   0   0   0
+          14 -124     0   0   0   0     0   0   0   0
+          13  -36     0   0   0   0     0   0   0   0
+        -107 -125     0   0   0   0     0   0   0   0
+          13 -135     0   0   0   0     0   0   0   0
+          15 -184     0   0   0   0     0   0   0   0
+          11  -70     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 1hlavac
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1hlavac_s01
+      PICFILE 2 1hlavac_s02
+      PICFILE 3 1hlavac_s03
+      REF 1   -148 -245
+      REF 2   -148 -245
+      REF 3   -104 -41
+      BODY 8
+          -7    2     0   0   0   0     0   0   0   0
+           2 -142    -7   3  -3   6     0   0   0   0
+           5 -133     0   0   0   0     0   0   0   0
+           1  -45     0   0   0   0     0   0   0   0
+        -106 -126     0   0   0   0     0   0   0   0
+           3 -141     0   0   0   0     0   0   0   0
+          11 -184     0   0   0   0     0   0   0   0
+           6  -78     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP aquac
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 aquac_s01
+      PICFILE 2 aquac_s02
+      PICFILE 3 aquac_s03
+      REF 1   -138 -246
+      REF 2   -138 -246
+      REF 3   -92 -58
+      BODY 8
+           2    9     0   0   0   0     0   0   0   0
+          11 -134    -7   3  -3   6     0   0   0   0
+          14 -124     0   0   0   0     0   0   0   0
+          13  -36     0   0   0   0     0   0   0   0
+        -107 -125     0   0   0   0     0   0   0   0
+          13 -135     0   0   0   0     0   0   0   0
+          15 -184     0   0   0   0     0   0   0   0
+          11  -70     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 2hlavac
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 2hlavac_s01
+      PICFILE 2 2hlavac_s02
+      PICFILE 3 2hlavac_s03
+      REF 1   -139 -235
+      REF 2   -139 -235
+      REF 3   -97 -59
+      BODY 8
+           0   10     0   0   0   0     0   0   0   0
+          12 -128    -7   3  -3   6     0   0   0   0
+          15 -121     0   0   0   0     0   0   0   0
+          15  -33     0   0   0   0     0   0   0   0
+        -108 -117     0   0   0   0     0   0   0   0
+          18 -129     0   0   0   0     0   0   0   0
+          18 -171     0   0   0   0     0   0   0   0
+          16  -66     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP lebza2c
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 lebza2c_s01
+      PICFILE 2 lebza2c_s02
+      PICFILE 3 lebza2c_s03
+      REF 1   -146 -243
+      REF 2   -146 -243
+      REF 3   -104 -45
+      BODY 8
+           0    2     0   0   0   0     0   0   0   0
+           6 -145     0   0   0   0     0   0   0   0
+          12 -136     0   0   0   0     0   0   0   0
+          11  -47     0   0   0   0     0   0   0   0
+        -110 -131     0   0   0   0     0   0   0   0
+          10 -143     0   0   0   0     0   0   0   0
+          12 -181     0   0   0   0     0   0   0   0
+          12  -83     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP rekc
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekc_s01
+      PICFILE 2 rekc_s02
+      PICFILE 3 rekc_s03
+      REF 1   -153 -246
+      REF 2   -153 -246
+      REF 3   -76 -19
+      BODY 8
+          -2    0     0   0   0   0     0   0   0   0
+           8 -140    -7   3  -3   6     0   0   0   0
+          11 -129     0   0   0   0     0   0   0   0
+          10  -41     0   0   0   0     0   0   0   0
+        -104 -122     0   0   0   0     0   0   0   0
+           8 -141     0   0   0   0     0   0   0   0
+           9 -179     0   0   0   0     0   0   0   0
+          11  -77     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP thorgalc
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalc_s01
+      PICFILE 2 thorgalc_s02
+      PICFILE 3 thorgalc_s03
+      REF 1   -148 -247
+      REF 2   -148 -247
+      REF 3   -83 -30
+      BODY 8
+          -6   -3     0   0   0   0     0   0   0   0
+           5 -141     0   0   0   0     0   0   0   0
+           7 -130     0   0   0   0     0   0   0   0
+           5  -43     0   0   0   0     0   0   0   0
+        -105 -126     0   0   0   0     0   0   0   0
+           6 -142     0   0   0   0     0   0   0   0
+          11 -179     0   0   0   0     0   0   0   0
+           6  -74     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP samarisc
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisc_s01
+      PICFILE 2 samarisc_s02
+      PICFILE 3 samarisc_s03
+      REF 1   -152 -252
+      REF 2   -152 -252
+      REF 3   -87 -41
+      BODY 8
+          -1   -6     0   0   0   0     0   0   0   0
+           4 -148     0   0   0   0     0   0   0   0
+          10 -135     0   0   0   0     0   0   0   0
+           9  -49     0   0   0   0     0   0   0   0
+        -111 -132     0   0   0   0     0   0   0   0
+           7 -147     0   0   0   0     0   0   0   0
+          14 -184     0   0   0   0     0   0   0   0
+           9  -83     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP lebza3c
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 lebza3c_s01
+      PICFILE 2 lebza3c_s02
+      PICFILE 3 lebza3c_s03
+      REF 1   -151 -243
+      REF 2   -151 -243
+      REF 3   -114 -59
+      BODY 8
+          -6   -6     0   0   0   0     3   0   0   0
+           0 -141     0   0   0   0     0   0   0   0
+           7 -135     0   0   0   0     0   0   0   0
+           7  -49     0   0   0   0     0   0   0   0
+        -114 -122     0   0   0   0     0   0   0   0
+           5 -143     0   0   0   0     0   0   0   0
+           8 -178     0   0   0   0     0   0   0   0
+           6  -84     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pacinoc
+      SOURCE C:\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinoc_s01
+      PICFILE 2 pacinoc_s02
+      PICFILE 3 pacinoc_s03
+      REF 1   -143 -249
+      REF 2   -143 -249
+      REF 3   -89 -35
+      BODY 8
+          -7   -2     0   0   0   0     4   0   0   0
+           6 -136    -7   3  -3   6     0   0   0   0
+           9 -128     0   0   0   0     0   0   0   0
+           8  -41     0   0   0   0     0   0   0   0
+        -112 -129     0   0   0   0     0   0   0   0
+          10 -137     0   0   0   0     0   0   0   0
+          14 -182     0   0   0   0     0   0   0   0
+          12  -74     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\lebzy\
+      CETNOST 100
+      PICFILE 1 new_s01
+      PICFILE 2 new_s02
+      PICFILE 3 new_s03
+      REF 1   -140 -245
+      REF 2   -140 -245
+      REF 3   -94 -49
+      BODY 8
+           2    1     0   0   0   0     0   0   0   0
+           8 -135    -7   3  -3   6     0   0   0   0
+          10 -125     0   0   0   0     0   0   0   0
+          10  -38     0   0   0   0     0   0   0   0
+        -101 -117     0   0   0   0     0   0   0   0
+          10 -136     0   0   0   0     0   0   0   0
+          18 -176     0   0   0   0     0   0   0   0
+          11  -68     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP newc
+      SOURCE V:\Thomas\xicht\xychti\lebzy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newc_s01
+      PICFILE 2 newc_s02
+      PICFILE 3 newc_s03
+      REF 1   -140 -245
+      REF 2   -140 -245
+      REF 3   -94 -49
+      BODY 8
+           2    1     0   0   0   0     0   0   0   0
+           8 -135    -7   3  -3   6     0   0   0   0
+          10 -125     0   0   0   0     0   0   0   0
+          10  -38     0   0   0   0     0   0   0   0
+        -101 -117     0   0   0   0     0   0   0   0
+          10 -136     0   0   0   0     0   0   0   0
+          18 -176     0   0   0   0     0   0   0   0
+          11  -68     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\hlavy\
+      CETNOST 0
+      PICFILE 1 general_s01
+      PICFILE 2 general_s02
+      PICFILE 3 general_s03
+      REF 1   -142 -229
+      REF 2   -142 -229
+      REF 3   -108 -6
+      BODY 8
+           2   22     0   0   0   0     0   0   0   0
+          -7 -116     0   0   0   0     0   0   0   0
+          -3 -109     0   0   0   0     0   0   0   0
+          -1  -23     0   0   0   0     0   0   0   0
+        -120 -108     0   0   0   0     0   0   0   0
+          -5 -116     0   0   0   0     0   0   0   0
+          12 -162     0   0   0   0     0   0   0   0
+          -4  -58     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP generalc
+      SOURCE C:\Xichted\Xichted\data_big\Male\hlavy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generalc_s01
+      PICFILE 2 generalc_s02
+      PICFILE 3 generalc_s03
+      REF 1   -142 -229
+      REF 2   -142 -229
+      REF 3   -108 0
+      BODY 8
+           2   22     0   0   0   0     0   0   0   0
+          -7 -116     0   0   0   0     0   0   0   0
+          -3 -109     0   0   0   0     0   0   0   0
+          -1  -23     0   0   0   0     0   0   0   0
+        -120 -108     0   0   0   0     0   0   0   0
+          -5 -116     0   0   0   0     0   0   0   0
+          12 -162     0   0   0   0     0   0   0   0
+          -4  -58     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\komponenty\hlavy\
+      CETNOST 5
+      PICFILE 1 gosudarov_s01
+      PICFILE 2 gosudarov_s02
+      PICFILE 3 gosudarov_s03
+      REF 1   -136 -249
+      REF 2   -136 -249
+      REF 3   -104 -38
+      BODY 8
+          -9   -2     0   0   0   0     0   0   0   0
+          -5 -133     0   0   0   0     0   0   0   0
+          -5 -123     0   0   0   0     0   0   0   0
+          -2  -37     0   0   0   0     0   0   0   0
+        -112 -121     0   0   0   0     0   0   0   0
+          -4 -135     0   0   0   0     0   0   0   0
+           8 -181     0   0   0   0     0   0   0   0
+          -1  -71     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP gosudarovc
+      SOURCE C:\Xichted\Xichted\komponenty\hlavy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarovc_s01
+      PICFILE 2 gosudarovc_s02
+      PICFILE 3 gosudarovc_s03
+      REF 1   -136 -249
+      REF 2   -136 -249
+      REF 3   -104 -36
+      BODY 8
+          -9   -2     0   0   0   0     0   0   0   0
+          -5 -133     0   0   0   0     0   0   0   0
+          -5 -123     0   0   0   0     0   0   0   0
+          -2  -37     0   0   0   0     0   0   0   0
+        -112 -121     0   0   0   0     0   0   0   0
+          -4 -135     0   0   0   0     0   0   0   0
+           8 -181     0   0   0   0     0   0   0   0
+           1  -71     0   0   0   0     0   0   0   0
+    END_OF_COMP
+  END_OF_TYP
+  TYP TVARE
+    PATH lic
+    USUAL 2
+    SROZESUNEM
+    STIN 1
+    BARVY 2 0 0 0
+    COMP rek
+      SOURCE c:\xichty\tvare
+      CETNOST 100
+      PICFILE 1 rek_s01
+      PICFILE 2 rek_s02
+      REF 1   -42 -131
+      REF 2   -112 -193
+    END_OF_COMP
+    COMP thorgal
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\thorgal
+      CETNOST 80
+      PICFILE 1 thorgal_s01
+      PICFILE 2 thorgal_s02
+      REF 1   -13 -131
+      REF 2   -119 -197
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\samaris
+      CETNOST 100
+      PICFILE 1 samaris_s01
+      PICFILE 2 samaris_s02
+      REF 1   12 -140
+      REF 2   -124 -222
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\kingdoma
+      CETNOST 100
+      PICFILE 1 kingdoma_s01
+      PICFILE 2 kingdoma_s02
+      REF 1   -41 -105
+      REF 2   -116 -215
+    END_OF_COMP
+    COMP kingdomb
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\kingdomb
+      CETNOST 100
+      PICFILE 1 kingdomb_s01
+      PICFILE 2 kingdomb_s02
+      REF 1   -75 -105
+      REF 2   -114 -142
+    END_OF_COMP
+    COMP lice1
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\lice1
+      CETNOST 100
+      PICFILE 1 lice1_s01
+      PICFILE 2 lice1_s02
+      REF 1   17 -142
+      REF 2   -103 -155
+    END_OF_COMP
+    COMP lice3
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\tvare\lice3
+      CETNOST 100
+      PICFILE 1 lice3_s01
+      PICFILE 2 lice3_s02
+      REF 1   3 -137
+      REF 2   -110 -145
+    END_OF_COMP
+    COMP zgrane
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 zgrane_s01
+      PICFILE 2 zgrane_s02
+      REF 1   11 -143
+      REF 2   -117 -145
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\tlvare\
+      CETNOST 100
+      PICFILE 1 pacino_s01
+      PICFILE 2 pacino_s02
+      REF 1   28 -125
+      REF 2   -120 -160
+    END_OF_COMP
+    COMP aqua
+      SOURCE C:\xychti\tlvare\
+      CETNOST 100
+      PICFILE 1 aqua_s01
+      PICFILE 2 aqua_s02
+      REF 1   8 -147
+      REF 2   -109 -160
+    END_OF_COMP
+    COMP lice1c
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 lice1c_s01
+      PICFILE 2 lice1c_s02
+      REF 1   17 -142
+      REF 2   -103 -155
+    END_OF_COMP
+    COMP kingdomac
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdomac_s01
+      PICFILE 2 kingdomac_s02
+      REF 1   -41 -105
+      REF 2   -116 -215
+    END_OF_COMP
+    COMP kingdombc
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdombc_s01
+      PICFILE 2 kingdombc_s02
+      REF 1   -75 -105
+      REF 2   -114 -142
+    END_OF_COMP
+    COMP aquac
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 aquac_s01
+      PICFILE 2 aquac_s02
+      REF 1   8 -147
+      REF 2   -109 -160
+    END_OF_COMP
+    COMP rekc
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekc_s01
+      PICFILE 2 rekc_s02
+      REF 1   -42 -131
+      REF 2   -112 -193
+    END_OF_COMP
+    COMP thorgalc
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalc_s01
+      PICFILE 2 thorgalc_s02
+      REF 1   -13 -131
+      REF 2   -119 -197
+    END_OF_COMP
+    COMP samarisc
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisc_s01
+      PICFILE 2 samarisc_s02
+      REF 1   12 -140
+      REF 2   -124 -222
+    END_OF_COMP
+    COMP lice3c
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 lice3c_s01
+      PICFILE 2 lice3c_s02
+      REF 1   3 -137
+      REF 2   -110 -145
+    END_OF_COMP
+    COMP zgranec
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 zgranec_s01
+      PICFILE 2 zgranec_s02
+      REF 1   11 -143
+      REF 2   -117 -145
+    END_OF_COMP
+    COMP pacinoc
+      SOURCE C:\xychti\tlvare\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinoc_s01
+      PICFILE 2 pacinoc_s02
+      REF 1   28 -125
+      REF 2   -120 -160
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\lic\
+      CETNOST 0
+      PICFILE 1 general_s01
+      PICFILE 2 general_s02
+      REF 1   2 -112
+      REF 2   -134 -124
+    END_OF_COMP
+    COMP generala
+      SOURCE C:\Xichted\Xichted\data_big\Male\lic\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generala_s01
+      PICFILE 2 generala_s02
+      REF 1   2 -112
+      REF 2   -134 -124
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\lic\
+      CETNOST 100
+      PICFILE 2 gosudarov_s02
+      REF 2   -113 -115
+    END_OF_COMP
+    COMP gosudarova
+      SOURCE C:\Xichted\Xichted\data_big\male\lic\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 gosudarova_s02
+      REF 2   -113 -115
+    END_OF_COMP
+    COMP lice1bum
+      SOURCE C:\Xichted\Xichted\data_big\male\lic\
+      CETNOST 0
+      PICFILE 1 lice1bum_s01
+      PICFILE 2 lice1bum_s02
+      REF 1   17 -142
+      REF 2   -103 -155
+    END_OF_COMP
+    COMP lice1bumc
+      SOURCE C:\Xichted\Xichted\data_big\male\lic\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 lice1bumc_s01
+      PICFILE 2 lice1bumc_s02
+      REF 1   17 -142
+      REF 2   -103 -155
+    END_OF_COMP
+  END_OF_TYP
+  TYP OCI
+    PATH oci
+    USUAL 2
+    SCOLMASKOU
+    SROZESUNEM
+    BARVY 2 4 11 0
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\001
+      CETNOST 50
+      PICFILE 1 001_s01
+      PICFILE 2 001_s02
+      REF 1   -3 -11
+      REF 2   -83 -20
+    END_OF_COMP
+    COMP 002
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\002
+      CETNOST 25
+      PICFILE 1 002_s01
+      PICFILE 2 002_s02
+      REF 1   -3 -24
+      REF 2   -85 -18
+    END_OF_COMP
+    COMP 003
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\003
+      CETNOST 90
+      PICFILE 1 003_s01
+      PICFILE 2 003_s02
+      REF 1   0 -11
+      REF 2   -74 -13
+    END_OF_COMP
+    COMP 004
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\004
+      CETNOST 90
+      PICFILE 1 004_s01
+      PICFILE 2 004_s02
+      REF 1   -8 -11
+      REF 2   -82 -11
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\kingdom
+      CETNOST 75
+      PICFILE 1 kingdom_s01
+      PICFILE 2 kingdom_s02
+      REF 1   3 -7
+      REF 2   -90 -5
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\samaris
+      CETNOST 100
+      PICFILE 1 samaris_s01
+      PICFILE 2 samaris_s02
+      REF 1   -1 -12
+      REF 2   -76 -14
+    END_OF_COMP
+    COMP rekb
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\rekb
+      CETNOST 90
+      PICFILE 1 rekb_s01
+      PICFILE 2 rekb_s02
+      REF 1   4 -8
+      REF 2   -67 -14
+    END_OF_COMP
+    COMP reka
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oci\reka
+      CETNOST 100
+      PICFILE 1 reka_s01
+      PICFILE 2 reka_s02
+      REF 1   1 -8
+      REF 2   -84 -9
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\oci\
+      CETNOST 75
+      PICFILE 1 pacino_s01
+      PICFILE 2 pacino_s02
+      REF 1   -11 -19
+      REF 2   -85 -15
+    END_OF_COMP
+    COMP thorgal
+      SOURCE C:\xychti\oci\
+      CETNOST 100
+      PICFILE 1 thorgal_s01
+      PICFILE 2 thorgal_s02
+      REF 1   3 -5
+      REF 2   -71 -6
+    END_OF_COMP
+    COMP 1oko
+      SOURCE C:\xychti\oci\
+      CETNOST 65
+      PICFILE 1 1oko_s01
+      PICFILE 2 1oko_s02
+      REF 1   -10 -5
+      REF 2   -88 -10
+    END_OF_COMP
+    COMP 001a
+      SOURCE C:\xychty\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 001a_s01
+      PICFILE 2 001a_s02
+      REF 1   -3 -11
+      REF 2   -83 -20
+    END_OF_COMP
+    COMP 002a
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 002a_s01
+      PICFILE 2 002a_s02
+      REF 1   -3 -24
+      REF 2   -85 -18
+    END_OF_COMP
+    COMP 003b
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 003b_s01
+      PICFILE 2 003b_s02
+      REF 1   0 -11
+      REF 2   -74 -13
+    END_OF_COMP
+    COMP 003a
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 003a_s01
+      PICFILE 2 003a_s02
+      REF 1   0 -11
+      REF 2   -74 -13
+    END_OF_COMP
+    COMP 004b
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 004b_s01
+      PICFILE 2 004b_s02
+      REF 1   -8 -11
+      REF 2   -82 -11
+    END_OF_COMP
+    COMP 004a
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 004a_s01
+      PICFILE 2 004a_s02
+      REF 1   -8 -11
+      REF 2   -82 -11
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdoma_s01
+      PICFILE 2 kingdoma_s02
+      REF 1   3 -7
+      REF 2   -90 -5
+    END_OF_COMP
+    COMP samarisb
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisb_s01
+      PICFILE 2 samarisb_s02
+      REF 1   -1 -12
+      REF 2   -76 -14
+    END_OF_COMP
+    COMP samarisa
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisa_s01
+      PICFILE 2 samarisa_s02
+      REF 1   -1 -12
+      REF 2   -76 -14
+    END_OF_COMP
+    COMP rekab
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekab_s01
+      PICFILE 2 rekab_s02
+      REF 1   1 -8
+      REF 2   -84 -9
+    END_OF_COMP
+    COMP rekaa
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekaa_s01
+      PICFILE 2 rekaa_s02
+      REF 1   1 -8
+      REF 2   -84 -9
+    END_OF_COMP
+    COMP rekbb
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekbb_s01
+      PICFILE 2 rekbb_s02
+      REF 1   4 -8
+      REF 2   -67 -14
+    END_OF_COMP
+    COMP rekba
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekba_s01
+      PICFILE 2 rekba_s02
+      REF 1   4 -8
+      REF 2   -67 -14
+    END_OF_COMP
+    COMP pacinoa
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinoa_s01
+      PICFILE 2 pacinoa_s02
+      REF 1   -11 -19
+      REF 2   -85 -15
+    END_OF_COMP
+    COMP thorgalb
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalb_s01
+      PICFILE 2 thorgalb_s02
+      REF 1   3 -5
+      REF 2   -71 -6
+    END_OF_COMP
+    COMP thorgala
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgala_s01
+      PICFILE 2 thorgala_s02
+      REF 1   3 -5
+      REF 2   -71 -6
+    END_OF_COMP
+    COMP 1okob
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1okob_s01
+      PICFILE 2 1okob_s02
+      REF 1   -10 -5
+      REF 2   -88 -10
+    END_OF_COMP
+    COMP 1okoa
+      SOURCE C:\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1okoa_s01
+      PICFILE 2 1okoa_s02
+      REF 1   -10 -5
+      REF 2   -88 -10
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\oci\
+      CETNOST 100
+      PICFILE 1 new_s01
+      PICFILE 2 new_s02
+      REF 1   -24 -12
+      REF 2   -70 -17
+    END_OF_COMP
+    COMP newb
+      SOURCE V:\Thomas\xicht\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newb_s01
+      PICFILE 2 newb_s02
+      REF 1   -24 -12
+      REF 2   -70 -17
+    END_OF_COMP
+    COMP newa
+      SOURCE V:\Thomas\xicht\xychti\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newa_s01
+      PICFILE 2 newa_s02
+      REF 1   -24 -12
+      REF 2   -70 -17
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\oci\
+      CETNOST 7
+      PICFILE 1 general_s01
+      PICFILE 2 general_s02
+      REF 1   3 2
+      REF 2   -76 -2
+    END_OF_COMP
+    COMP generala
+      SOURCE C:\Xichted\Xichted\data_big\Male\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generala_s01
+      PICFILE 2 generala_s02
+      REF 1   3 2
+      REF 2   -76 -2
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 100
+      PICFILE 1 gosudarov_s01
+      PICFILE 2 gosudarov_s02
+      REF 1   4 -4
+      REF 2   -75 -8
+    END_OF_COMP
+    COMP gosudarova
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarova_s01
+      PICFILE 2 gosudarova_s02
+      REF 1   4 -4
+      REF 2   -75 -8
+    END_OF_COMP
+    COMP gosudarovb
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarovb_s01
+      PICFILE 2 gosudarovb_s02
+      REF 1   4 -4
+      REF 2   -75 -8
+    END_OF_COMP
+    COMP thorgalbum
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 0
+      PICFILE 1 thorgalbum_s01
+      PICFILE 2 thorgalbum_s02
+      REF 1   3 -5
+      REF 2   -73 -10
+    END_OF_COMP
+    COMP thorgalbuma
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalbuma_s01
+      PICFILE 2 thorgalbuma_s02
+      REF 1   3 -5
+      REF 2   -73 -10
+    END_OF_COMP
+    COMP thorgalbumb
+      SOURCE C:\Xichted\Xichted\data_big\male\oci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalbumb_s01
+      PICFILE 2 thorgalbumb_s02
+      REF 1   3 -5
+      REF 2   -73 -10
+    END_OF_COMP
+  END_OF_TYP
+  TYP NOSY
+    PATH nos
+    INVMSK
+    STIN 2
+    BODY 1 BRYLE
+    BARVY 2 0 0 0
+    COMP rek
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\rek
+      CETNOST 100
+      PICFILE 1 rek_s01
+      PICFILE 2 rek_s02
+      REF 1   -28 -25
+      REF 2   -18 54
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\kingdom
+      CETNOST 100
+      PICFILE 1 kingdom_s01
+      PICFILE 2 kingdom_s02
+      REF 1   -26 -27
+      REF 2   -11 57
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\001
+      CETNOST 70
+      PICFILE 1 001_s01
+      PICFILE 2 001_s02
+      REF 1   -40 -32
+      REF 2   -18 52
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 002
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\002
+      CETNOST 100
+      PICFILE 1 002_s01
+      PICFILE 2 002_s02
+      REF 1   -25 -41
+      REF 2   -14 56
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 003
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\003
+      CETNOST 20
+      PICFILE 1 003_s01
+      PICFILE 2 003_s02
+      REF 1   -23 -19
+      REF 2   -19 52
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\nosy\samaris
+      CETNOST 40
+      PICFILE 1 samaris_s01
+      PICFILE 2 samaris_s02
+      REF 1   -25 -22
+      REF 2   -14 54
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP frn1
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 frn1_s01
+      PICFILE 2 frn1_s02
+      REF 1   -22 -23
+      REF 2   -13 54
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP frn2
+      SOURCE C:\xychti\prac\
+      CETNOST 50
+      PICFILE 1 frn2_s01
+      PICFILE 2 frn2_s02
+      REF 1   -22 -21
+      REF 2   -13 56
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP frn3
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 frn3_s01
+      PICFILE 2 frn3_s02
+      REF 1   -19 -22
+      REF 2   -13 54
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 1nos
+      SOURCE C:\Obliceje\prac\hotovo\nosy\
+      CETNOST 90
+      PICFILE 1 1nos_s01
+      PICFILE 2 1nos_s02
+      REF 1   -22 -23
+      REF 2   -21 55
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP frn
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 frn_s01
+      PICFILE 2 frn_s02
+      REF 1   -28 -29
+      REF 2   -18 55
+      BODY 1
+           0   -2     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\nosy\
+      CETNOST 30
+      PICFILE 1 pacino_s01
+      PICFILE 2 pacino_s02
+      REF 1   -58 -22
+      REF 2   -28 51
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP 2nos
+      SOURCE C:\xychti\nosy\
+      CETNOST 5
+      PICFILE 1 2nos_s01
+      PICFILE 2 2nos_s02
+      REF 1   -28 -19
+      REF 2   -27 53
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\nosy\
+      CETNOST 5
+      PICFILE 1 new_s01
+      PICFILE 2 new_s02
+      REF 1   -37 -24
+      REF 2   -28 45
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\nos\
+      CETNOST 5
+      PICFILE 1 general_s01
+      REF 1   -28 -8
+      BODY 1
+          -1    1     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\nos\
+      CETNOST 1
+      PICFILE 1 gosudarov_s01
+      PICFILE 2 gosudarov_s02
+      REF 1   -22 -22
+      REF 2   -21 55
+      BODY 1
+           3   -1     0   0   0   0     0   0   0   0
+    END_OF_COMP
+    COMP rekbum
+      SOURCE C:\Xichted\Xichted\data_big\male\nos\
+      CETNOST 0
+      PICFILE 1 rekbum_s01
+      PICFILE 2 rekbum_s02
+      REF 1   -28 -25
+      REF 2   -18 54
+      BODY 1
+           0    0     0   0   0   0     0   0   0   0
+    END_OF_COMP
+  END_OF_TYP
+  TYP PUSY
+    PATH pus
+    SCOLMASKOU
+    BARVY 2 2 11 0
+    COMP rek
+      SOURCE c:\xichty\pusa
+      CETNOST 30
+      PICFILE 1 rek_s01
+      REF 1   -43 -29
+    END_OF_COMP
+    COMP thorgal
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\thorgal
+      CETNOST 100
+      PICFILE 1 thorgal_s01
+      REF 1   -47 -21
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\kingdom
+      CETNOST 50
+      PICFILE 1 kingdom_s01
+      REF 1   -53 -24
+    END_OF_COMP
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\001
+      CETNOST 85
+      PICFILE 1 001_s01
+      REF 1   -60 -35
+    END_OF_COMP
+    COMP 002
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\002
+      CETNOST 80
+      PICFILE 1 002_s01
+      REF 1   -61 -26
+    END_OF_COMP
+    COMP 003
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\003
+      CETNOST 80
+      PICFILE 1 003_s01
+      REF 1   -58 -30
+    END_OF_COMP
+    COMP 004
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\004
+      CETNOST 15
+      PICFILE 1 004_s01
+      REF 1   -57 -35
+    END_OF_COMP
+    COMP 005
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\005
+      CETNOST 100
+      PICFILE 1 005_s01
+      REF 1   -52 -20
+    END_OF_COMP
+    COMP batman
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\batman
+      CETNOST 35
+      PICFILE 1 batman_s01
+      REF 1   -68 -47
+    END_OF_COMP
+    COMP dredd
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\dredd
+      CETNOST 5
+      PICFILE 1 dredd_s01
+      REF 1   -60 -40
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\samaris
+      CETNOST 60
+      PICFILE 1 samaris_s01
+      REF 1   -45 -19
+    END_OF_COMP
+    COMP pusa8
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\pusa8
+      CETNOST 100
+      PICFILE 1 pusa8_s01
+      REF 1   -59 -31
+    END_OF_COMP
+    COMP pusa9
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\pusa9
+      CETNOST 100
+      PICFILE 1 pusa9_s01
+      REF 1   -65 -37
+    END_OF_COMP
+    COMP pusa10
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\pusa10
+      CETNOST 100
+      PICFILE 1 pusa10_s01
+      REF 1   -59 -37
+    END_OF_COMP
+    COMP pusa11
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\pusa11
+      CETNOST 20
+      PICFILE 1 pusa11_s01
+      REF 1   -61 -37
+    END_OF_COMP
+    COMP anim2
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\pusy\anim2
+      CETNOST 100
+      PICFILE 1 anim2_s01
+      REF 1   -55 -27
+    END_OF_COMP
+    COMP 1usta
+      SOURCE C:\Obliceje\prac\hotovo\pusy\
+      CETNOST 100
+      PICFILE 1 1usta_s01
+      REF 1   -56 -35
+    END_OF_COMP
+    COMP tlama
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 tlama_s01
+      REF 1   -55 -27
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\pusy\
+      CETNOST 5
+      PICFILE 1 pacino_s01
+      REF 1   -43 -35
+    END_OF_COMP
+    COMP anim
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim_s01
+      REF 1   -56 -26
+    END_OF_COMP
+    COMP anim1
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim1_s01
+      REF 1   -54 -25
+    END_OF_COMP
+    COMP anim3
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim3_s01
+      REF 1   -55 -31
+    END_OF_COMP
+    COMP 001a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 001a_s01
+      REF 1   -60 -35
+    END_OF_COMP
+    COMP 001b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 001b_s01
+      REF 1   -60 -35
+    END_OF_COMP
+    COMP 001c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 001c_s01
+      REF 1   -60 -36
+    END_OF_COMP
+    COMP 002a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 002a_s01
+      REF 1   -61 -26
+    END_OF_COMP
+    COMP 002b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 002b_s01
+      REF 1   -61 -26
+    END_OF_COMP
+    COMP 002c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 002c_s01
+      REF 1   -61 -26
+    END_OF_COMP
+    COMP 003a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 003a_s01
+      REF 1   -58 -32
+    END_OF_COMP
+    COMP 003b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 003b_s01
+      REF 1   -58 -30
+    END_OF_COMP
+    COMP 003c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 003c_s01
+      REF 1   -58 -30
+    END_OF_COMP
+    COMP 004a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 004a_s01
+      REF 1   -57 -35
+    END_OF_COMP
+    COMP 004b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 004b_s01
+      REF 1   -57 -35
+    END_OF_COMP
+    COMP 004c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 004c_s01
+      REF 1   -57 -37
+    END_OF_COMP
+    COMP 005a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 005a_s01
+      REF 1   -52 -20
+    END_OF_COMP
+    COMP 005b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 005b_s01
+      REF 1   -52 -20
+    END_OF_COMP
+    COMP 005c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 005c_s01
+      REF 1   -52 -20
+    END_OF_COMP
+    COMP reka
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 reka_s01
+      REF 1   -43 -29
+    END_OF_COMP
+    COMP rekb
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekb_s01
+      REF 1   -40 -29
+    END_OF_COMP
+    COMP rekc
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 rekc_s01
+      REF 1   -43 -29
+    END_OF_COMP
+    COMP torgala
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 torgala_s01
+      REF 1   -47 -23
+    END_OF_COMP
+    COMP thorgalb
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalb_s01
+      REF 1   -47 -22
+    END_OF_COMP
+    COMP thorgalc
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalc_s01
+      REF 1   -45 -20
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdoma_s01
+      REF 1   -53 -24
+    END_OF_COMP
+    COMP kingdomb
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdomb_s01
+      REF 1   -53 -24
+    END_OF_COMP
+    COMP kingdomc
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdomc_s01
+      REF 1   -54 -23
+    END_OF_COMP
+    COMP batmana
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 batmana_s01
+      REF 1   -70 -47
+    END_OF_COMP
+    COMP batmanb
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 batmanb_s01
+      REF 1   -70 -47
+    END_OF_COMP
+    COMP batmanc
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 batmanc_s01
+      REF 1   -68 -45
+    END_OF_COMP
+    COMP dredda
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 dredda_s01
+      REF 1   -60 -40
+    END_OF_COMP
+    COMP dreddb
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 dreddb_s01
+      REF 1   -60 -40
+    END_OF_COMP
+    COMP dreddc
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 dreddc_s01
+      REF 1   -57 -41
+    END_OF_COMP
+    COMP samaris1
+      SOURCE C:\xychti\pusy\
+      CETNOST 60
+      PICFILE 1 samaris1_s01
+      REF 1   -45 -18
+    END_OF_COMP
+    COMP samaris1a
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samaris1a_s01
+      REF 1   -45 -20
+    END_OF_COMP
+    COMP samaris1b
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samaris1b_s01
+      REF 1   -45 -18
+    END_OF_COMP
+    COMP samaris1c
+      SOURCE C:\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samaris1c_s01
+      REF 1   -45 -16
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\pusy\
+      CETNOST 100
+      PICFILE 1 new_s01
+      REF 1   -45 -40
+    END_OF_COMP
+    COMP samarisa
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisa_s01
+      REF 1   -45 -18
+    END_OF_COMP
+    COMP samarisb
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisb_s01
+      REF 1   -45 -18
+    END_OF_COMP
+    COMP samarisc
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisc_s01
+      REF 1   -45 -18
+    END_OF_COMP
+    COMP pusa8a
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa8a_s01
+      REF 1   -61 -30
+    END_OF_COMP
+    COMP pusa8b
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa8b_s01
+      REF 1   -56 -29
+    END_OF_COMP
+    COMP pusa8c
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa8c_s01
+      REF 1   -59 -30
+    END_OF_COMP
+    COMP pusa9a
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa9a_s01
+      REF 1   -65 -41
+    END_OF_COMP
+    COMP pusa9b
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa9b_s01
+      REF 1   -62 -35
+    END_OF_COMP
+    COMP pusa9c
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa9c_s01
+      REF 1   -65 -38
+    END_OF_COMP
+    COMP pusa10a
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa10a_s01
+      REF 1   -59 -38
+    END_OF_COMP
+    COMP pusa10b
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa10b_s01
+      REF 1   -57 -37
+    END_OF_COMP
+    COMP pusa10c
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa10c_s01
+      REF 1   -59 -36
+    END_OF_COMP
+    COMP pusa11a
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa11a_s01
+      REF 1   -62 -36
+    END_OF_COMP
+    COMP pusa11b
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa11b_s01
+      REF 1   -58 -37
+    END_OF_COMP
+    COMP pusa11c
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pusa11c_s01
+      REF 1   -61 -36
+    END_OF_COMP
+    COMP anim2b
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim2b_s01
+      REF 1   -53 -25
+    END_OF_COMP
+    COMP anim2a
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim2a_s01
+      REF 1   -55 -25
+    END_OF_COMP
+    COMP anim2c
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 anim2c_s01
+      REF 1   -55 -21
+    END_OF_COMP
+    COMP 1ustaa
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1ustaa_s01
+      REF 1   -59 -33
+    END_OF_COMP
+    COMP 1ustab
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1ustab_s01
+      REF 1   -56 -33
+    END_OF_COMP
+    COMP 1ustac
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1ustac_s01
+      REF 1   -56 -31
+    END_OF_COMP
+    COMP pacinoa
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinoa_s01
+      REF 1   -42 -34
+    END_OF_COMP
+    COMP pacinob
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinob_s01
+      REF 1   -38 -35
+    END_OF_COMP
+    COMP pacinoc
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacinoc_s01
+      REF 1   -43 -34
+    END_OF_COMP
+    COMP newa
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newa_s01
+      REF 1   -45 -40
+    END_OF_COMP
+    COMP newb
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newb_s01
+      REF 1   -41 -38
+    END_OF_COMP
+    COMP newc
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 newc_s01
+      REF 1   -41 -40
+    END_OF_COMP
+    COMP john
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 100
+      PICFILE 1 john_s01
+      REF 1   -43 -37
+    END_OF_COMP
+    COMP johna
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 johna_s01
+      REF 1   -43 -35
+    END_OF_COMP
+    COMP johnb
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 johnb_s01
+      REF 1   -35 -35
+    END_OF_COMP
+    COMP johnc
+      SOURCE V:\Thomas\xicht\xychti\pusy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 johnc_s01
+      REF 1   -43 -33
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\pus\
+      CETNOST 0
+      PICFILE 1 general_s01
+      REF 1   -63 -32
+    END_OF_COMP
+    COMP generala
+      SOURCE C:\Xichted\Xichted\data_big\Male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generala_s01
+      REF 1   -63 -34
+    END_OF_COMP
+    COMP generalb
+      SOURCE C:\Xichted\Xichted\data_big\Male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generalb_s01
+      REF 1   -63 -32
+    END_OF_COMP
+    COMP generalc
+      SOURCE C:\Xichted\Xichted\data_big\Male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generalc_s01
+      REF 1   -63 -33
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 5
+      PICFILE 1 gosudarov_s01
+      REF 1   -54 -44
+    END_OF_COMP
+    COMP gosudarova
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarova_s01
+      REF 1   -54 -44
+    END_OF_COMP
+    COMP gosudarovb
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarovb_s01
+      REF 1   -33 -30
+    END_OF_COMP
+    COMP gosudarovc
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarovc_s01
+      REF 1   -58 -44
+    END_OF_COMP
+    COMP thorgalbum
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      PICFILE 1 thorgalbum_s01
+      REF 1   -47 -24
+    END_OF_COMP
+    COMP torgalbuma
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 torgalbuma_s01
+      REF 1   -47 -24
+    END_OF_COMP
+    COMP torgalbumb
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 torgalbumb_s01
+      REF 1   -47 -23
+    END_OF_COMP
+    COMP thorgalbumc
+      SOURCE C:\Xichted\Xichted\data_big\male\pus\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 thorgalbumc_s01
+      REF 1   -45 -21
+    END_OF_COMP
+  END_OF_TYP
+  TYP USI
+    PATH uch
+    BARVY 2 0 0 0
+    COMP rek
+      SOURCE c:\xichty\ucho
+      CETNOST 100
+      PICFILE 1 rek_s01
+      REF 1   -33 -18
+    END_OF_COMP
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\usi\001
+      CETNOST 100
+      PICFILE 1 001_s01
+      REF 1   -36 -17
+    END_OF_COMP
+    COMP 002
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\usi\002
+      CETNOST 1
+      PICFILE 1 002_s01
+      REF 1   -44 -21
+    END_OF_COMP
+    COMP 1ucho
+      SOURCE C:\Obliceje\prac\hotovo\usi\
+      CETNOST 100
+      PICFILE 1 1ucho_s01
+      REF 1   -36 -17
+    END_OF_COMP
+    COMP uch1
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 uch1_s01
+      REF 1   -27 -15
+    END_OF_COMP
+    COMP ucho1
+      SOURCE C:\xychti\usi\
+      CETNOST 100
+      PICFILE 1 ucho1_s01
+      REF 1   -21 -10
+    END_OF_COMP
+    COMP uch
+      SOURCE C:\xychti\usi\
+      CETNOST 100
+      PICFILE 1 uch_s01
+      REF 1   -24 -23
+    END_OF_COMP
+  END_OF_TYP
+  TYP OBOCI
+    PATH obo
+    SCOLMASKOU
+    BARVY 2 3 0 0
+    COMP rek
+      SOURCE c:\xichty\oboci
+      CETNOST 100
+      PICFILE 1 rek_s01
+      REF 1   -73 -38
+    END_OF_COMP
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oboci\001
+      CETNOST 30
+      PICFILE 1 001_s01
+      REF 1   -75 -68
+    END_OF_COMP
+    COMP 002
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oboci\002
+      CETNOST 60
+      PICFILE 1 002_s01
+      REF 1   -90 -71
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oboci\kingdom
+      CETNOST 80
+      PICFILE 1 kingdom_s01
+      REF 1   -86 -83
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\oboci\samaris
+      CETNOST 100
+      PICFILE 1 samaris_s01
+      REF 1   -80 -47
+    END_OF_COMP
+    COMP 1oboci
+      SOURCE C:\Obliceje\prac\hotovo\oboci\
+      CETNOST 55
+      PICFILE 1 1oboci_s01
+      REF 1   -110 -98
+    END_OF_COMP
+    COMP oboci
+      SOURCE C:\xychti\prac\
+      CETNOST 100
+      PICFILE 1 oboci_s01
+      REF 1   -86 -52
+    END_OF_COMP
+    COMP reka
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 reka_s01
+      REF 1   -77 -74
+    END_OF_COMP
+    COMP 001a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 001a_s01
+      REF 1   -75 -68
+    END_OF_COMP
+    COMP 002a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 002a_s01
+      REF 1   -90 -71
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdoma_s01
+      REF 1   -86 -83
+    END_OF_COMP
+    COMP kingdom2
+      SOURCE C:\xychti\oboci\
+      CETNOST 100
+      PICFILE 1 kingdom2_s01
+      REF 1   -89 -81
+    END_OF_COMP
+    COMP kingdom2a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 kingdom2a_s01
+      REF 1   -89 -81
+    END_OF_COMP
+    COMP samarisa
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samarisa_s01
+      REF 1   -80 -47
+    END_OF_COMP
+    COMP samaris2
+      SOURCE C:\xychti\oboci\
+      CETNOST 80
+      PICFILE 1 samaris2_s01
+      REF 1   -81 -42
+    END_OF_COMP
+    COMP samari2a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samari2a_s01
+      REF 1   -81 -42
+    END_OF_COMP
+    COMP samaris3
+      SOURCE C:\xychti\oboci\
+      CETNOST 80
+      PICFILE 1 samaris3_s01
+      REF 1   -81 -42
+    END_OF_COMP
+    COMP samaris3a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 samaris3a_s01
+      REF 1   -81 -42
+    END_OF_COMP
+    COMP 1obocia
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1obocia_s01
+      REF 1   -110 -98
+    END_OF_COMP
+    COMP 1oboci2
+      SOURCE C:\xychti\oboci\
+      CETNOST 50
+      PICFILE 1 1oboci2_s01
+      REF 1   -110 -94
+    END_OF_COMP
+    COMP 1oboci2a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 1oboci2a_s01
+      REF 1   -110 -94
+    END_OF_COMP
+    COMP obocia
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 obocia_s01
+      REF 1   -86 -52
+    END_OF_COMP
+    COMP oboci2
+      SOURCE C:\xychti\oboci\
+      CETNOST 100
+      PICFILE 1 oboci2_s01
+      REF 1   -86 -52
+    END_OF_COMP
+    COMP oboci2a
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 oboci2a_s01
+      REF 1   -86 -52
+    END_OF_COMP
+    COMP pacinoa
+      SOURCE C:\xychti\oboci\
+      CETNOST 100
+      PICFILE 1 pacinoa_s01
+      REF 1   -94 -80
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\oboci\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 pacino_s01
+      REF 1   -94 -80
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\oboci\
+      CETNOST 100
+      PICFILE 1 new_s01
+      REF 1   -101 -100
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\obo\
+      CETNOST 70
+      PICFILE 1 general_s01
+      REF 1   -76 -14
+    END_OF_COMP
+    COMP generala
+      SOURCE C:\Xichted\Xichted\data_big\Male\obo\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 generala_s01
+      REF 1   -76 -14
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\obo\
+      CETNOST 100
+      PICFILE 1 gosudarov_s01
+      REF 1   -68 -24
+    END_OF_COMP
+    COMP gosudarova
+      SOURCE C:\Xichted\Xichted\data_big\male\obo\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 gosudarova_s01
+      REF 1   -66 -24
+    END_OF_COMP
+    COMP obocibum
+      SOURCE C:\Xichted\Xichted\data_big\male\obo\
+      CETNOST 0
+      PICFILE 1 obocibum_s01
+      REF 1   -86 -52
+    END_OF_COMP
+    COMP obociabum
+      SOURCE C:\Xichted\Xichted\data_big\male\obo\
+      CETNOST 0
+      ANIMACE
+      PICFILE 1 obociabum_s01
+      REF 1   -86 -52
+    END_OF_COMP
+  END_OF_TYP
+  TYP VLASY
+    PATH vla
+    USUAL 3
+    SMASKOU
+    INVMSK
+    SCOLMASKOU
+    BARVY 3 8 9 10
+    COMP zadne
+      CETNOST 10
+      DRUH 1
+    END_OF_COMP
+    COMP rek
+      SOURCE c:\xichty\vlasy
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 rek_s01
+      PICFILE 2 rek_s02
+      PICFILE 4 rek_s04
+      REF 1   -145 -35
+      REF 2   -162 -82
+      REF 4   -208 -134
+    END_OF_COMP
+    COMP thorgal
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\thorgal
+      CETNOST 10
+      DRUH 6
+      SIG BM
+      PICFILE 1 thorgal_s01
+      PICFILE 3 thorgal_s03
+      PICFILE 4 thorgal_s04
+      REF 1   -174 -10
+      REF 3   -178 -89
+      REF 4   -230 -161
+      VL 1 0
+      VL 2 11
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\kingdoma
+      CETNOST 5
+      DRUH 1
+      SIG M
+      PICFILE 1 kingdoma_s01
+      PICFILE 2 kingdoma_s02
+      REF 1   -146 66
+      REF 2   -164 -10
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\kingdom
+      CETNOST 60
+      DRUH 1
+      SIG BM
+      PICFILE 1 kingdom_s01
+      PICFILE 2 kingdom_s02
+      PICFILE 3 kingdom_s03
+      REF 1   -149 64
+      REF 2   -170 -12
+      REF 3   -172 -75
+    END_OF_COMP
+    COMP samarisa
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\samarisa
+      CETNOST 5
+      DRUH 1
+      SIG M
+      PICFILE 1 samarisa_s01
+      PICFILE 2 samarisa_s02
+      PICFILE 3 samarisa_s03
+      REF 1   -152 50
+      REF 2   -179 9
+      REF 3   -144 19
+    END_OF_COMP
+    COMP samaris
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\samaris
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 samaris_s01
+      PICFILE 2 samaris_s02
+      PICFILE 3 samaris_s03
+      PICFILE 4 samaris_s04
+      REF 1   -148 -36
+      REF 2   -179 -21
+      REF 3   -170 -92
+      REF 4   -234 -144
+    END_OF_COMP
+    COMP vlas10
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas10
+      CETNOST 80
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas10_s01
+      PICFILE 2 vlas10_s02
+      PICFILE 3 vlas10_s03
+      PICFILE 4 vlas10_s04
+      REF 1   -134 -41
+      REF 2   -163 -43
+      REF 3   -157 -74
+      REF 4   -218 -128
+    END_OF_COMP
+    COMP vlas11
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas11
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas11_s01
+      PICFILE 2 vlas11_s02
+      PICFILE 3 vlas11_s03
+      PICFILE 4 vlas11_s04
+      REF 1   -140 67
+      REF 2   -165 -51
+      REF 3   -137 -84
+      REF 4   -198 -112
+    END_OF_COMP
+    COMP vlas12
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas12
+      CETNOST 80
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas12_s01
+      PICFILE 2 vlas12_s02
+      PICFILE 3 vlas12_s03
+      PICFILE 4 vlas12_s04
+      REF 1   -138 56
+      REF 2   -160 -25
+      REF 3   -158 -75
+      REF 4   -186 -101
+    END_OF_COMP
+    COMP vlas13
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas13
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas13_s01
+      PICFILE 2 vlas13_s02
+      PICFILE 3 vlas13_s03
+      PICFILE 4 vlas13_s04
+      REF 1   -152 -26
+      REF 2   -166 -9
+      REF 3   -162 -74
+      REF 4   -205 -116
+    END_OF_COMP
+    COMP vlas14
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas14
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas14_s01
+      PICFILE 2 vlas14_s02
+      PICFILE 3 vlas14_s03
+      PICFILE 4 vlas14_s04
+      REF 1   -139 10
+      REF 2   -166 -28
+      REF 3   -150 -88
+      REF 4   -194 -112
+    END_OF_COMP
+    COMP vlas15
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas15
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas15_s01
+      PICFILE 2 vlas15_s02
+      PICFILE 3 vlas15_s03
+      PICFILE 4 vlas15_s04
+      REF 1   -152 -23
+      REF 2   -162 -11
+      REF 3   -161 -73
+      REF 4   -193 -106
+    END_OF_COMP
+    COMP vlas16
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas16
+      CETNOST 70
+      DRUH 1
+      SIG BM
+      PICFILE 2 vlas16_s02
+      PICFILE 3 vlas16_s03
+      PICFILE 4 vlas16_s04
+      REF 2   -171 -117
+      REF 3   -176 -90
+      REF 4   -209 -127
+    END_OF_COMP
+    COMP vlas17
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas17
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas17_s01
+      PICFILE 2 vlas17_s02
+      PICFILE 3 vlas17_s03
+      PICFILE 4 vlas17_s04
+      REF 1   -146 -26
+      REF 2   -162 -11
+      REF 3   -158 -84
+      REF 4   -202 -121
+    END_OF_COMP
+    COMP vlas5
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas5
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas5_s01
+      PICFILE 2 vlas5_s02
+      PICFILE 3 vlas5_s03
+      PICFILE 4 vlas5_s04
+      REF 1   -134 -42
+      REF 2   -164 -39
+      REF 3   -155 -74
+      REF 4   -191 -103
+    END_OF_COMP
+    COMP vlas6
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas6
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas6_s01
+      PICFILE 2 vlas6_s02
+      PICFILE 3 vlas6_s03
+      REF 1   -147 -35
+      REF 2   -175 -23
+      REF 3   -157 -72
+    END_OF_COMP
+    COMP vlas7
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas7
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas7_s01
+      PICFILE 2 vlas7_s02
+      PICFILE 3 vlas7_s03
+      PICFILE 4 vlas7_s04
+      REF 1   -140 -34
+      REF 2   -164 -58
+      REF 3   -126 -75
+      REF 4   -192 -114
+    END_OF_COMP
+    COMP vlas8
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas8
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas8_s01
+      PICFILE 2 vlas8_s02
+      PICFILE 3 vlas8_s03
+      PICFILE 4 vlas8_s04
+      REF 1   -153 -41
+      REF 2   -160 -22
+      REF 3   -159 -73
+      REF 4   -188 -104
+    END_OF_COMP
+    COMP vlas9
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas9
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas9_s01
+      PICFILE 2 vlas9_s02
+      PICFILE 3 vlas9_s03
+      PICFILE 4 vlas9_s04
+      REF 1   -144 -10
+      REF 2   -169 -47
+      REF 3   -163 -80
+      REF 4   -201 -108
+    END_OF_COMP
+    COMP vlas3
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas3
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 2 vlas3_s02
+      OREZAT 2
+      REF 2   -167 -76
+    END_OF_COMP
+    COMP vlas4
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas4
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 2 vlas4_s02
+      OREZAT 2
+      REF 2   -173 -72
+    END_OF_COMP
+    COMP vlas18
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\vlas18
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 2 vlas18_s02
+      OREZAT 2
+      REF 2   -170 -71
+    END_OF_COMP
+    COMP baret1
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\baret1
+      CETNOST 75
+      DRUH 2
+      SIG BM
+      PICFILE 2 baret1_s02
+      PICFILE 3 baret1_s03
+      PICFILE 4 baret1_s04
+      REF 2   -155 17
+      REF 3   -185 -85
+      REF 4   -205 -106
+      VL 3 2
+    END_OF_COMP
+    COMP baret2
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\baret2
+      CETNOST 75
+      DRUH 2
+      SIG BM
+      PICFILE 1 baret2_s01
+      PICFILE 2 baret2_s02
+      PICFILE 3 baret2_s03
+      PICFILE 4 baret2_s04
+      REF 1   -13 -5
+      REF 2   -157 -22
+      REF 3   -165 -94
+      REF 4   -189 -115
+      VL 3 2
+    END_OF_COMP
+    COMP kulich
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\kulich
+      CETNOST 40
+      DRUH 3
+      SIG BM
+      PICFILE 1 kulich_s01
+      PICFILE 2 kulich_s02
+      PICFILE 3 kulich_s03
+      PICFILE 4 kulich_s04
+      REF 1   5 0
+      REF 2   -171 -42
+      REF 3   -144 -75
+      REF 4   -196 -97
+      VL 1 4
+    END_OF_COMP
+    COMP rambo
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\rambo
+      CETNOST 5
+      DRUH 4
+      SIG BMC
+      PICFILE 1 rambo_s01
+      PICFILE 3 rambo_s03
+      PICFILE 4 rambo_s04
+      REF 1   -23 10
+      REF 3   -228 -74
+      REF 4   -230 -104
+    END_OF_COMP
+    COMP satek
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vlasy\satek
+      CETNOST 5
+      DRUH 5
+      SIG BM
+      PICFILE 2 satek_s02
+      PICFILE 3 satek_s03
+      PICFILE 4 satek_s04
+      REF 2   -213 -50
+      REF 3   -125 -68
+      REF 4   -214 -98
+      VL 1 4
+      VL 2 70
+      VL 3 10
+    END_OF_COMP
+    COMP pacino
+      SOURCE C:\xychti\vlasy\
+      CETNOST 60
+      DRUH 1
+      SIG BM
+      PICFILE 1 pacino_s01
+      PICFILE 2 pacino_s02
+      PICFILE 3 pacino_s03
+      PICFILE 4 pacino_s04
+      REF 1   12 -53
+      REF 2   -165 -25
+      REF 3   -159 -99
+      REF 4   -187 -121
+    END_OF_COMP
+    COMP 1vlasy
+      SOURCE C:\xychti\vlasy\
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 1vlasy_s01
+      PICFILE 2 1vlasy_s02
+      PICFILE 3 1vlasy_s03
+      PICFILE 4 1vlasy_s04
+      REF 1   -162 -56
+      REF 2   -162 -13
+      REF 3   -163 -82
+      REF 4   -191 -117
+    END_OF_COMP
+    COMP new
+      SOURCE C:\xychti\vlasy\
+      CETNOST 100
+      DRUH 1
+      SIG BM
+      PICFILE 1 new_s01
+      PICFILE 3 new_s03
+      PICFILE 4 new_s04
+      REF 1   -154 -33
+      REF 3   -168 -84
+      REF 4   -190 -107
+    END_OF_COMP
+    COMP ples
+      SOURCE V:\Thomas\xicht\xychti\vlasy\
+      CETNOST 3
+      DRUH 1
+      SIG M
+      PICFILE 1 ples_s01
+      PICFILE 2 ples_s02
+      REF 1   -141 64
+      REF 2   -164 -14
+    END_OF_COMP
+    COMP noble1
+      SOURCE V:\Thomas\xicht\xychti\vlasy\
+      CETNOST 0
+      DRUH 7
+      SIG BM
+      PICFILE 1 noble1_s01
+      PICFILE 3 noble1_s03
+      PICFILE 4 noble1_s04
+      REF 1   -84 14
+      REF 3   -236 -80
+      REF 4   -241 -83
+    END_OF_COMP
+    COMP general
+      SOURCE C:\Xichted\Xichted\data_big\Male\vla\
+      CETNOST 5
+      DRUH 9
+      SIG BM
+      PICFILE 1 general_s01
+      PICFILE 2 general_s02
+      PICFILE 3 general_s03
+      PICFILE 4 general_s04
+      REF 1   -136 42
+      REF 2   -160 25
+      REF 3   -204 -108
+      REF 4   -192 -8
+      VL 1 0
+      VL 2 0
+      VL 3 15
+    END_OF_COMP
+    COMP gosudarov
+      SOURCE C:\Xichted\Xichted\data_big\male\vla\
+      CETNOST 80
+      DRUH 1
+      SIG BM
+      PICFILE 1 gosudarov_s01
+      PICFILE 3 gosudarov_s03
+      PICFILE 4 gosudarov_s04
+      REF 1   -158 -46
+      REF 3   -161 -89
+      REF 4   -182 -112
+    END_OF_COMP
+    COMP vlas7bum
+      SOURCE C:\Xichted\Xichted\data_big\male\vla\
+      CETNOST 0
+      DRUH 1
+      SIG BM
+      PICFILE 1 vlas7bum_s01
+      PICFILE 2 vlas7bum_s02
+      PICFILE 3 vlas7bum_s03
+      PICFILE 4 vlas7bum_s04
+      REF 1   -140 -34
+      REF 2   -164 -67
+      REF 3   -126 -75
+      REF 4   -183 -107
+    END_OF_COMP
+  END_OF_TYP
+  TYP VOUSY
+    PATH vou
+    USUAL 2
+    BARVY 3 0 0 0
+    COMP zadne
+      CETNOST 400
+    END_OF_COMP
+    COMP 001
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\001
+      CETNOST 4
+      SIG Y
+      PICFILE 2 001_s02
+      REF 2   -47 -14
+      VL 1 10
+      VL 3 81
+    END_OF_COMP
+    COMP lebowski
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\kingdom2
+      CETNOST 3
+      SIG YO
+      PICFILE 2 lebowski_s02
+      REF 2   -73 0
+      VL 1 2
+      VL 2 70
+      VL 3 10
+    END_OF_COMP
+    COMP kingdom5
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\kingdom5
+      CETNOST 9
+      SIG Y
+      PICFILE 2 kingdom5_s02
+      REF 2   -54 1
+      VL 1 25
+      VL 3 75
+    END_OF_COMP
+    COMP kingdom6
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\kingdom6
+      CETNOST 0
+      SIG YO
+      PICFILE 1 kingdom6_s01
+      PICFILE 2 kingdom6_s02
+      REF 1   -17 37
+      REF 2   -58 -3
+    END_OF_COMP
+    COMP kingdom
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\kingdom
+      CETNOST 9
+      SIG YO
+      PICFILE 2 kingdom_s02
+      REF 2   -118 -48
+      VL 1 6
+      VL 2 30
+      VL 3 91
+    END_OF_COMP
+    COMP rek
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\vousy\rek
+      CETNOST 6
+      SIG Y
+      PICFILE 2 rek_s02
+      REF 2   -58 -5
+      VL 1 9
+      VL 2 71
+      VL 3 41
+    END_OF_COMP
+    COMP harrison
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 10
+      SIG YO
+      PICFILE 2 harrison_s02
+      REF 2   -117 -75
+      VL 1 30
+    END_OF_COMP
+    COMP harrison2
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 2
+      SIG YO
+      PICFILE 2 harrison2_s02
+      OREZAT 2
+      REF 2   -115 -75
+    END_OF_COMP
+    COMP harissona
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harissona_s02
+      REF 2   -117 -75
+    END_OF_COMP
+    COMP harissonb
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harissonb_s02
+      REF 2   -117 -75
+    END_OF_COMP
+    COMP harissonc
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harissonc_s02
+      REF 2   -117 -75
+    END_OF_COMP
+    COMP kingdoma
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 kingdoma_s02
+      REF 2   -118 -48
+    END_OF_COMP
+    COMP kingdomb
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 kingdomb_s02
+      REF 2   -118 -48
+    END_OF_COMP
+    COMP kingdomc
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 kingdomc_s02
+      REF 2   -118 -48
+    END_OF_COMP
+    COMP 001b
+      SOURCE V:\Thomas\Obliceje\prac\hotovo\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 001b_s02
+      REF 2   -45 -14
+    END_OF_COMP
+    COMP thorgal
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 35
+      SIG YO
+      PICFILE 2 thorgal_s02
+      OREZAT 2
+      REF 2   -126 -44
+      VL 1 30
+      VL 2 71
+    END_OF_COMP
+    COMP thorgala
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 thorgala_s02
+      OREZAT 2
+      REF 2   -126 -44
+    END_OF_COMP
+    COMP thorgalb
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 thorgalb_s02
+      OREZAT 2
+      REF 2   -126 -44
+    END_OF_COMP
+    COMP thorgalc
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 thorgalc_s02
+      OREZAT 2
+      REF 2   -126 -44
+    END_OF_COMP
+    COMP rekb
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 rekb_s02
+      REF 2   -56 -5
+    END_OF_COMP
+    COMP rekc
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 rekc_s02
+      REF 2   -58 -5
+    END_OF_COMP
+    COMP lebowskia
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 lebowskia_s02
+      REF 2   -73 0
+    END_OF_COMP
+    COMP lebowskib
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 lebowskib_s02
+      REF 2   -73 0
+    END_OF_COMP
+    COMP lebowskic
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 lebowskic_s02
+      REF 2   -73 0
+    END_OF_COMP
+    COMP kingdom5b
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 kingdom5b_s02
+      REF 2   -54 1
+    END_OF_COMP
+    COMP kingdom5c
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 kingdom5c_s02
+      REF 2   -54 1
+    END_OF_COMP
+    COMP 1
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 9
+      SIG Y
+      PICFILE 2 1_s02
+      REF 2   -61 3
+    END_OF_COMP
+    COMP 1b
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 1b_s02
+      REF 2   -57 3
+    END_OF_COMP
+    COMP 1c
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 1c_s02
+      REF 2   -61 3
+    END_OF_COMP
+    COMP padouch
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 5
+      SIG YO
+      PICFILE 2 padouch_s02
+      OREZAT 2
+      REF 2   -59 2
+      VL 1 10
+      VL 2 80
+      VL 3 4
+    END_OF_COMP
+    COMP padoucha
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 padoucha_s02
+      OREZAT 2
+      REF 2   -59 2
+    END_OF_COMP
+    COMP padouchb
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 padouchb_s02
+      OREZAT 2
+      REF 2   -57 2
+    END_OF_COMP
+    COMP padouchc
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 padouchc_s02
+      OREZAT 2
+      REF 2   -59 2
+    END_OF_COMP
+    COMP harisson2a
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harisson2a_s02
+      OREZAT 2
+      REF 2   -115 -75
+    END_OF_COMP
+    COMP harisson2b
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harisson2b_s02
+      OREZAT 2
+      REF 2   -115 -75
+    END_OF_COMP
+    COMP harisson2c
+      SOURCE V:\Thomas\xicht\xychti\vousy\
+      CETNOST 0
+      ANIMACE
+      PICFILE 2 harisson2c_s02
+      OREZAT 2
+      REF 2   -115 -75
+    END_OF_COMP
+  END_OF_TYP
+  TYP SATY
+    PATH sat
+    USUAL 3
+    SCOLMASKOU
+    BARVY 5 6 7 10
+    COMP Adel2
+      SOURCE \\Ryby\e\Obliceje\prac\hotovo\saty\del04
+      CETNOST 100
+      PICFILE 2 Adel2_s02
+      OREZAT 2
+      REF 2   -152 -31
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP USdel1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 2 USdel1_s02
+      OREZAT 2
+      REF 2   -259 -64
+      VL 1 100
+      VL 2 0
+      VL 3 0
+    END_OF_COMP
+    COMP Adoc1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Adoc1_s01
+      PICFILE 2 Adoc1_s02
+      REF 1   -86 -99
+      REF 2   -248 -98
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP USmech1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 1 USmech1_s01
+      PICFILE 2 USmech1_s02
+      REF 1   -116 -120
+      REF 2   -257 -109
+      VL 1 100
+      VL 2 0
+      VL 3 0
+    END_OF_COMP
+    COMP USdoc1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 1 USdoc1_s01
+      PICFILE 2 USdoc1_s02
+      REF 1   -97 -95
+      REF 2   -258 -89
+      VL 1 100
+      VL 2 0
+      VL 3 0
+    END_OF_COMP
+    COMP USsol1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 1 USsol1_s01
+      PICFILE 2 USsol1_s02
+      REF 1   -96 -95
+      REF 2   -238 -105
+      VL 1 100
+      VL 2 0
+      VL 3 0
+    END_OF_COMP
+    COMP USsnip1
+      SOURCE C:\xychti\saty\
+      CETNOST 100
+      PICFILE 1 USsnip1_s01
+      PICFILE 2 USsnip1_s02
+      REF 1   -98 -60
+      REF 2   -193 -115
+    END_OF_COMP
+    COMP Anoble1
+      SOURCE C:\xicht\xychti\saty\
+      CETNOST 1
+      PICFILE 1 Anoble1_s01
+      PICFILE 2 Anoble1_s02
+      REF 1   -107 -107
+      REF 2   -250 -106
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Asol
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 2 Asol_s02
+      REF 2   -235 -47
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Asol2
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 0
+      PICFILE 2 Asol2_s02
+      REF 2   -240 -56
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Amort
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Amort_s01
+      PICFILE 2 Amort_s02
+      REF 1   -242 -241
+      REF 2   -242 -94
+    END_OF_COMP
+    COMP Amech
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Amech_s01
+      PICFILE 2 Amech_s02
+      REF 1   -104 -137
+      REF 2   -256 -124
+      VL 1 0
+      VL 2 100
+      VL 3 0
+    END_OF_COMP
+    COMP Rumech
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Rumech_s01
+      PICFILE 2 Rumech_s02
+      REF 1   -132 -134
+      REF 2   -275 -112
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Rudoc
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Rudoc_s01
+      PICFILE 2 Rudoc_s02
+      REF 1   -99 -99
+      REF 2   -241 -86
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Rusol
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Rusol_s01
+      PICFILE 2 Rusol_s02
+      REF 1   -101 -97
+      REF 2   -247 -88
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Rudel
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 2 Rudel_s02
+      OREZAT 2
+      REF 2   -270 -56
+      VL 1 0
+      VL 2 0
+      VL 3 100
+    END_OF_COMP
+    COMP Rubaz
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 100
+      PICFILE 1 Rubaz_s01
+      PICFILE 2 Rubaz_s02
+      PICFILE 3 Rubaz_s03
+      REF 1   -302 -313
+      REF 2   -298 -132
+      REF 3   -84 -211
+    END_OF_COMP
+  END_OF_TYP
+  TYP BRYLE
+    PATH bry
+    USUAL 2
+    BARVY 9 0 0 0
+    COMP zadne
+      CETNOST 400
+    END_OF_COMP
+    COMP bl1
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 10
+      PICFILE 1 bl1_s01
+      PICFILE 2 bl1_s02
+      REF 1   5 -11
+      REF 2   -124 -14
+      VL 1 80
+      VL 2 52
+      VL 3 0
+    END_OF_COMP
+    COMP bl2
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 10
+      PICFILE 1 bl2_s01
+      PICFILE 2 bl2_s02
+      REF 1   6 -3
+      REF 2   -146 -7
+      VL 1 61
+      VL 2 80
+      VL 3 3
+    END_OF_COMP
+    COMP op2
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 1
+      PICFILE 1 op2_s01
+      PICFILE 2 op2_s02
+      REF 1   8 -4
+      REF 2   -141 -7
+    END_OF_COMP
+    COMP op3
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 5
+      PICFILE 1 op3_s01
+      PICFILE 2 op3_s02
+      REF 1   6 -1
+      REF 2   -142 -26
+      VL 1 80
+      VL 2 31
+      VL 3 4
+    END_OF_COMP
+    COMP op1
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 6
+      PICFILE 1 op1_s01
+      PICFILE 2 op1_s02
+      REF 1   3 -7
+      REF 2   -141 -7
+      VL 1 29
+      VL 2 33
+      VL 3 71
+    END_OF_COMP
+    COMP bl3
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 10
+      PICFILE 1 bl3_s01
+      PICFILE 2 bl3_s02
+      REF 1   1 -11
+      REF 2   -143 -11
+      VL 2 80
+      VL 3 20
+    END_OF_COMP
+    COMP lennon
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 1
+      PICFILE 1 lennon_s01
+      PICFILE 2 lennon_s02
+      REF 1   7 -4
+      REF 2   -140 -35
+    END_OF_COMP
+    COMP lennonbl
+      SOURCE V:\Thomas\xicht\xychti\bryle\
+      CETNOST 6
+      PICFILE 1 lennonbl_s01
+      PICFILE 2 lennonbl_s02
+      REF 1   8 -6
+      REF 2   -139 -37
+      VL 1 20
+      VL 2 70
+      VL 3 5
+    END_OF_COMP
+  END_OF_TYP
+  TYP POPREDI
+    PATH pop
+    BITS 16
+    BARVY 0 0 0 0
+    COMP "NONE! check color depth"
+      CETNOST 100
+    END_OF_COMP
+  END_OF_TYP
+END_OF_COMPONENTS

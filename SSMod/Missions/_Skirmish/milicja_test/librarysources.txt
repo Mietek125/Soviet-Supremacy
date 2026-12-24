@@ -1,0 +1,7 @@
+SOURCE_CODES
+  ENABLED Soviet_ClassLogic
+  ENABLED Soviet_Functions
+  ENABLED Soviet_GlobalVars
+  ENABLED Soviet_WeaponsLogic
+  ENABLED Soviet_Interface
+END_OF_SOURCE_CODES

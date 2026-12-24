@@ -152,6 +152,8 @@ begin
 
      for i in BerezovTeam do
      begin
+          tmp := []; // inna klasa nie dziedziczy budynku po poprzednim czlowieku
+
           case GetClass(i) of
           class_soldier: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_breastwork]]) ^ FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_bunker]]) ^ FilterUnitsInArea(BerezovBaseArea, [[f_side, 7], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
           class_scientistic: tmp := FilterAllUnits([[f_side, 7], [f_not, [f_full]], [f_btype, b_lab_full]]);
@@ -228,6 +230,8 @@ begin
 
      for i in SouthLeninTeam do
      begin
+          tmp := []; // inna klasa nie dziedziczy budynku po poprzednim czlowieku
+
           case GetClass(i) of
           class_soldier: tmp := FilterUnitsInArea(SouthLeninArea, [[f_side, 6], [f_not, [f_full]], [f_btype, b_bunker]]) ^ FilterUnitsInArea(SouthLeninArea, [[f_side, 6], [f_not, [f_full]], [f_btype, b_barracks]]);
           class_scientistic: tmp := FilterUnitsInArea(SouthLeninArea,[[f_side, 6], [f_not, [f_full]], [f_btype, b_lab_half]]);
@@ -255,6 +259,9 @@ begin
      Platonov := NewCharacter('Platonov');
      Popov := NewCharacter('Popov');
 
+     // stroj oficera (klasa 31, model r-?-ofi); bez przycisku radia - nie sa w ssOfficerRadioUnits
+     SetClass([Morozov, Platonov, Popov], 31);
+
      PlaceUnitXY(Morozov,64,98,False);
      PlaceUnitXY(Platonov,64,97,False);
      PlaceUnitXY(Popov,65,100,False);
@@ -267,20 +274,39 @@ begin
 
 end;
 
-Export Function InitYashin;
-var veh1, veh2;
+// Jaszin i Sewi powstaja juz przy rozmowie radiowej z Morozowem (50 minuta), na mapie stawiani w 53 minucie.
+// Strona 3 (gracz ich prowadzi do Lenina - cel ObYas); wczesniej uc_side zostawal z innej strony (biali).
+Export Function CreateYashin;
 Begin
+     if Yashin then
+        exit;
+
+     uc_side := 3;
+     uc_nation := nation_russian;
 
      Yashin := NewCharacter('Yashin');
      Sevi := NewCharacter('Vsevolod');
 
+     SetClass(Yashin, 31); // stroj oficera, bez przycisku radia
+end;
+
+Export Function InitYashin;
+var veh1, veh2;
+Begin
+
+     CreateYashin;
+
+     uc_side := 3;
+     uc_nation := nation_russian;
 
      PrepareVehicle(ru_medium_wheeled, engine_siberite, control_manual, ru_rocket_launcher, 100);
      veh1 := CreateVehicle;
      PrepareVehicle(ru_medium_wheeled, engine_siberite, control_manual, ru_gun, 100);
      veh2 := CreateVehicle;
 
-     PlaceUnitArea([veh1,veh2], YashinSpawn, False);
+     // PlaceUnitArea przyjmuje jedna jednostke (lista nic nie stawiala - stad brak Jaszina i Sewiego)
+     PlaceUnitArea(veh1, YashinSpawn, False);
+     PlaceUnitArea(veh2, YashinSpawn, False);
      PlaceHumanInUnit(Yashin, veh1);
      PlaceHumanInUnit(Sevi, veh2);
 

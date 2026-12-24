@@ -46,7 +46,7 @@ begin
 
      // wieze kontrolne stoja w bazie Omara; przy upadku bazy Schulza uciekaja za mape
      SchulzSafeXY := [333, 230];
-     SchulzFleeXY := [362, 232];
+     SchulzFleeXY := [352, 234]; // na mapie, przy wschodniej krawedzi (362,232 lezalo poza mapa)
 
      SchulzRespawnTime := GameTime + 1$0;
 End;
@@ -260,7 +260,8 @@ enemy := FilterAllUnits([[f_enemy, 1], [f_ok], [f_not, [f_side, 0]], [f_distxy, 
 undone := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_type, unit_building], [f_constructed]]);
 damaged := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
 labs := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
-fac := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
+// tylko arabski warsztat/fabryka (w rosyjskiej nie da sie zrobic arabskich wiez i pojazdow)
+fac := FilterUnitsInArea(YakotichBaseArea, [[f_side, 1], [f_nation, 2], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
 
 if fac then
    fac := fac[1];
@@ -268,7 +269,8 @@ if fac then
 // ---------- sprzatanie: skrzynie lezace w bazie; potem sklad dostaje rowno 5000/9999/0 ----------
 cr := GetListOfCratesInArea(YakotichBaseArea);
 
-if SchulzCleanup and not cr then
+// najwyzej 3 minuty - skrzynia, do ktorej nie da sie dojsc, nie wstrzymuje budowy bazy
+if SchulzCleanup and (not cr or GameTime > SchulzStartTime + 3$0) then
    begin
    SchulzCleanup := False;
    base := GetBase(depot);
@@ -308,8 +310,15 @@ k := 1;
 
 for i in eng do
     begin
-    if HasTask(i) and not (damaged and not enemy and GetDistUnits(i, NearestUnitToUnit(damaged, i)) > 6) then
-       continue;
+    // (bez GetDistUnits na pustej liscie - warunki "and" nie sa skracane)
+    if HasTask(i) then
+       begin
+       if not damaged or enemy then
+          continue;
+
+       if GetDistUnits(i, NearestUnitToUnit(damaged, i)) <= 6 then
+          continue;
+       end;
 
     if enemy then
        begin
@@ -385,15 +394,11 @@ for i in sci do
        continue;
        end;
 
-    if IsInUnit(i) then
+    // do labu z najmniejsza obsada (takze ze skladu, gdy lab powstal) - Functions.src
+    if SciAssign(i, labs) then
        continue;
 
-    empty := UnitFilter(labs, [f_not, [f_full]]);
-
-    if empty then
-       ComEnterUnit(i, empty[1])
-    else
-       SchulzShelter(i, depot);
+    SchulzShelter(i, depot);
     end;
 
 // ---------- mechanicy: wolni wsiadaja do pustych wiez, do 3 w warsztacie/fabryce ----------

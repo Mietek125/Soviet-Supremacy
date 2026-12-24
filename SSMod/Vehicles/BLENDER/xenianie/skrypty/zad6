@@ -1,0 +1,70 @@
+BLOK=0 CO=6 OD=0 DO=288 bash uruchom.sh bronie.py -- rendery/klatki qmg
+BLOK=0 CO=6 OD=0 DO=288 bash uruchom.sh bronie.py -- rendery/klatki dlg
+BLOK=0 CO=6 OD=0 DO=288 bash uruchom.sh bronie.py -- rendery/klatki dgun
+BLOK=0 CO=6 OD=0 DO=216 bash uruchom.sh bronie.py -- rendery/klatki dgg
+BLOK=0 CO=6 OD=0 DO=216 bash uruchom.sh bronie.py -- rendery/klatki tgun
+BLOK=0 CO=6 OD=0 DO=216 bash uruchom.sh bronie.py -- rendery/klatki dflame
+BLOK=0 CO=6 OD=0 DO=216 bash uruchom.sh bronie.py -- rendery/klatki art
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw pod
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw comb
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw solar
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw man
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw comp
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh pod
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh comb
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh solar
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh siber
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh man
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki mh comp
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki morph pod
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki morph comb
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki morph solar
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki morph man
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki morph comp
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht pod
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht comb
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht solar
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht siber
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht man
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki ht comp
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki heavyt pod
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki heavyt comb
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki heavyt siber
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki heavyt man
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki heavyt comp
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-fan
+BLOK=1 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-fan
+BLOK=2 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-fan
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-prop
+BLOK=1 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-prop
+BLOK=2 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-prop
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-halftrack
+BLOK=1 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-halftrack
+BLOK=2 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-halftrack
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-heavytrack
+BLOK=1 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-heavytrack
+BLOK=2 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-heavytrack
+BLOK=0 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=1 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=2 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=3 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=4 CO=6 OD=0 DO=72 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-small
+BLOK=1 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-small
+BLOK=2 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-small
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-big
+BLOK=1 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-big
+BLOK=2 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-big
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-med
+BLOK=1 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-med
+BLOK=2 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-med
+BLOK=5 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=6 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=7 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=8 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=9 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=10 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-morph
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh pojazdy.py -- rendery/klatki lw x-rem
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh bronie.py -- rendery/klatki dlas
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh bronie.py -- rendery/klatki rocket
+BLOK=0 CO=6 OD=0 DO=36 bash uruchom.sh bronie.py -- rendery/klatki radmort

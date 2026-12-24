@@ -19,7 +19,7 @@ begin
         SibPowerComplete := True;
 
      if GetSide(b) = 6 then
-        Side6Buildings := Delete(Side6Buildings, 1);
+        Side6Buildings := BuildListWithout(Side6Buildings, b);
 
      if GetSide(b) = 6 and GetBType(b) = b_lab then
         ComEnterUnit([Tatiana,Smirnovsky], b);
@@ -103,7 +103,8 @@ begin
      if un = Mietek then
      YouLost('MietekDead');
 
-     if un in FilterAllUnits([[f_side, 3], [f_not, [f_nation, 0]], [f_type, unit_human]]) diff [Yakotich, Mietek, YakotichTeam, DimitriTeam] then
+     // smierc zwyklych zolnierzy (druzyna i ludzie Dimitrija) nie konczy misji
+     if un in FilterAllUnits([[f_side, 3], [f_not, [f_nation, 0]], [f_type, unit_human]]) diff ([Yakotich, Mietek, Cholgovsky, Plotkov, Kula] ^ YakotichTeam) then
      Begin
      YouLost('TeamDead');
      end;

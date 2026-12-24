@@ -2,6 +2,7 @@ Starting
 begin
 
      ResetFog;
+     InitGlobalVariables; // od razu, zeby stale z Soviet_GlobalVars byly gotowe juz w tym bloku
      Init;
      Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 

@@ -1,0 +1,24 @@
+"""Czapka z daszkiem jako czesc portretu (warstwa VLASY, zestawy male, female i ape), w kolorze "hat" z palety XichtEd. Funkcje i zapis z kaszkiet_portret.py.
+python -B czapka_portret.py [zapisz]"""
+from kaszkiet_portret import *
+GORA = krzywa([(-80, 16), (-85, 2), (-84, -14), (-75, -31), (-57, -44), (-34, -50), (-10, -48.5), (9, -40), (21, -25), (26, -8), (26.5, -3), (14, -5), (-4, -4), (-22, -1), (-40, 5), (-58, 13), (-70, 17)], 14, True)
+DASZ = krzywa([(-38, 4), (-37, 10), (-28, 13), (-10, 14.5), (12, 14.5), (33, 12), (49, 7.5), (54, 3), (50, -1.5), (40, -5), (26, -7), (0, -7), (-20, -4)], 14, True)
+DOL = [(-38, 4), (-37, 10), (-28, 13), (-10, 14.5), (12, 14.5), (33, 12), (49, 7.5), (54, 3)]
+def rysuj():
+    V_ = np.zeros(X.shape); M = np.zeros(X.shape, bool); r = np.random.default_rng(3); gz = (-27., -49.)
+    m = wnetrze(DASZ); u = np.clip((Y+5)/18, 0, 1); k = kreski(np.ones(X.shape), .05*np.ones(X.shape), 13, 8); v = 15+15*np.exp(-((X-20)/24)**2)*np.exp(-((u-.42)/.34)**2)+4*np.exp(-((X+18)/14)**2)*u+1.8*k
+    for g in (3.4, 6.2, 9.0): d, _ = odl(krzywa(DOL)+[-g*.35, -g]); v = np.where((d < .5), v*.80, v)      # przeszycia daszka
+    d, _ = odl(krzywa(DOL)); v = np.where(d < 1.1, 26+1.4*k, v); v = np.where((d > 1.1) & (d < 1.9), v*.6, v); V_[m] = v[m]; M |= m
+    m = wnetrze(GORA); k = kreski(X-gz[0], (Y-gz[1])*1.25+6, 12, 5); L = wypukle(m, 1.25); v = 6+33*L**1.9
+    for P, sz, moc in (([(-27, -49), (-52, -38), (-70, -18), (-78, 4), (-78, 17)], 5, .8), ([(-27, -49), (-40, -36), (-49, -16), (-52, 10)], 5, .9), ([(-27, -49), (-8, -40), (4, -24), (9, -5)], 5, .9), ([(-27, -49), (2, -44), (19, -28), (26, -6)], 4, .5)):      # szwy szesciu klinow, z przeszyciem po bokach
+        Q = krzywa(P); d, t = odl(Q); i = np.minimum((t*(len(Q)-1)).astype(int), len(Q)-2); tx = Q[i+1, 0]-Q[i, 0]; ty = Q[i+1, 1]-Q[i, 1]; b = np.sign(tx*(Y-Q[i, 1])-ty*(X-Q[i, 0])); w = np.clip(t*3, 0, 1)*moc
+        v += w*(-4.0*np.exp(-(d/sz*1.6)**2)*(b > 0)+3.0*np.exp(-((d-2.4)/1.8)**2)*(b < 0)); v = np.where(d < .55, v*(1-.45*np.minimum(w, 1)), v); v = np.where((abs(d-1.9) < .35), v*(1-.13*w), v)
+    d, _ = odl(krzywa([(-83, 11), (-70, 12), (-58, 8), (-40, 0), (-22, -6), (-4, -9), (14, -10), (28, -8)])); v = np.where(d < .45, v*.72, v)      # szew nad dolna krawedzia
+    for x, y in ((-62, -23), (-22, -30), (11, -29)):      # oczka wentylacyjne
+        q = np.hypot(X-x, Y-y); v = np.where(q < 2.1, 27, v); v = np.where(q < 1.1, 4, v)
+    d, _ = odl(GORA, True); v += 1.8*k*(.5+v/40); v = np.where((d < 2.0) & (Y > -10), v*(.5+.25*d), v); v = np.where(d < .9, v*.7, v); V_[m] = v[m]; M |= m
+    dd = np.hypot((X-gz[0])/4.2, (Y-gz[1]-.2)/2.); g = dd < 1; V_[g] = (16+14*np.clip(.6-(X-gz[0])/7-(Y-gz[1])/3, 0, 1))[g]; V_[(dd >= 1) & (dd < 1.35) & (Y > gz[1])] *= .55; M |= g      # guzik
+    cs = wnetrze(DASZ) & ~wnetrze(GORA); d, _ = odl(GORA, True); V_[cs] *= np.clip(.45+.14*d, 0, 1)[cs]; V_ += r.normal(size=X.shape)*.7; return V_, M
+def maska(): return wnetrze(np.vstack([krzywa([(-96, 20), (-80, 14), (-70, 14), (-58, 9.5), (-46, 5.5), (-38, 4), (-32, 8), (-10, 11), (14, 11), (34, 8), (58, 2)]), [(58, -58), (-96, -58)]]))
+CZ = [dict(naz='czapka', sx='male', wl='baret2', dx=0, dy=0, druh=4)]+[dict(naz=n, sx='female', wl=w, dx=42, dy=-59, druh=5, okr=n != 'czapka') for n, w in (('czapka', 'vlasy7'), ('czapka_kr', 'vlasy16'), ('czapka_dl', 'vlasy6'))]+[dict(naz='czapka', sx='ape', wl='vlas3', dx=0, dy=-26, druh=7, okr=False)]
+if __name__ == '__main__': main(CZ, *rysuj(), maska())

@@ -116,6 +116,11 @@ LeninHGPhase := False;
 LeninDefenceEnded := False;
 BotsHold := False; // przegrupowanie w Leninie (ucieczka Jakoticza) - boty nie atakuja
 CounterStrikeStarted := False;
+DontGoPause := 0$0;        // Functions.src, cel DontGoFar
+HoldForce := False;        // Functions.src, HoldUnits
+BerezovClearing := False;  // Action.src, wyprowadzanie gracza z bazy Zinowjewa przed atakiem
+BerezovCleared := False;
+PopovTalkWait := False;    // Action.src, rozmowa z Platonowem
 
 
 Side7Buildings := [[b_ext_rocket, 87, 40, 4],

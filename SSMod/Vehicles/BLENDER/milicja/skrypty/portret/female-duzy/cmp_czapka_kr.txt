@@ -1,0 +1,12 @@
+    COMP czapka_kr
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 5
+      SIG BM
+      PICFILE 1 czapka_kr_s01
+      PICFILE 3 czapka_kr_s03
+      PICFILE 4 czapka_kr_s04
+      REF 1   83 -93
+      REF 3   -92 -195
+      REF 4   -93 -226
+    END_OF_COMP

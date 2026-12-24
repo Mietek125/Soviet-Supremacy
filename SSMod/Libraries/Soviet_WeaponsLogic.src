@@ -12,6 +12,7 @@
 //  - licznik czasu misji (Lua: lua/ss_timer.lua)
 //  - waypoint fabryki (Lua: lua/ss_waypoint.lua, przycisk GoToParking = 256)
 //  - miner (ar_miner): stawianie min (250), detonacja (251), pole minowe (252)
+//  - tral przeciwminowy (ru_minesweeper): rozminowanie kwadratu 10x10 (260)
 //  - luneta snajpera (253)
 //  - karczowanie drzew buldozerem (255) i wypalanie drzew miotaczem (258)
 //  - atak w ziemie bazookera z bronia Lua (259)
@@ -50,8 +51,7 @@
 // 110  = CommPanelCommand p1: wlacz przyspieszacz czasu (przycisk AccelOn)
 // 111  = CommPanelCommand p1: rozbudowa dobudowki rakietowej (przycisk UpgradeRocketExt)
 // 112  = CommPanelCommand p1: laboratorium chemiczne (przycisk LabChemical)
-// 113  = CommPanelCommand p1: laboratorium szklane, USA (przycisk LabGlass)
-// 114  = CommPanelCommand p1: laboratorium hangarowe, USA (przycisk LabHangar)
+// 113  = CommPanelCommand p1: laboratorium biologiczne, USA (przycisk LabBioUs)
 // 115  = CommPanelCommand p1: drugi poziom elektrowni syberytowej, USA (przycisk UpgradeSibPower)
 // 106  = CommPanelCommand p1: bazooker - zwykla rakieta na stale (przycisk ChangeBazookaType1)
 // 107  = CommPanelCommand p1: bazooker - rakieta przestrzenna na stale (ChangeBazookaType2)
@@ -62,6 +62,7 @@ Export soviet_factoryWaypoints;
 Export soviet_initMiner, soviet_minersList, soviet_minerMinesList, soviet_minesLimitPerVehicle;
 Export soviet_mineMarkers, soviet_mineMarkersSyncCounter;
 Export soviet_rocketExtList;
+Export soviet_sweepers;
 
 // ===================================================================
 // Pomocnicze (lokalne, zeby nie wymagac SOS_Functions.src)
@@ -400,6 +401,8 @@ if cmd = 253 and GetClass(unit) = class_sniper then
    Soviet_ComBinocular(unit, x, y);
 if cmd = 255 and GetWeapon(unit) in [us_bulldozer, ru_bulldozer] and ValidHex(x, y) then
    Soviet_CutTreeXYR(unit, x, y, 12);
+if cmd = 260 and GetWeapon(unit) = ru_minesweeper then
+   Soviet_SweepMines(unit, x, y);
 if cmd = 256 then
    Soviet_SetFactoryWaypoint(unit, x, y);
 if cmd = 258 then
@@ -688,6 +691,10 @@ ComMoveXY(unit, x, y);
 repeat
  wait(0$1);
 
+ // stawiacz zniszczony po drodze
+ if not IsOk(unit) then
+    exit;
+
  if not SW_UnitGoingToXY(unit, x, y) and HasTask(unit) then
     exit;
 
@@ -701,6 +708,11 @@ if your_side = side then
 
 repeat
  wait(1);
+
+ // zniszczony albo dostal nowy rozkaz, zanim postawil mine
+ if not IsOk(unit) or HasTask(unit) then
+    exit;
+
 until PlaceMine(x, y, side, 0);
 
 if MineAtPos(x, y) then
@@ -768,6 +780,162 @@ while Count(tmp) < minesFreeAmount and tries < 100 do
 for i in tmp do
     if not Soviet_MinerPlaceMine(unit, i[1], i[2]) then
        exit;
+End;
+
+// ===================================================================
+// Tral przeciwminowy (ru_minesweeper): rozminowanie kwadratu 10x10 heksow (260)
+// ===================================================================
+// Tral jedzie wezykiem, kolumna po kolumnie, przez caly kwadrat o srodku w x, y.
+// Po drodze usuwa kazda mine z kwadratu w odleglosci do 2 heksow od siebie (takze wlasne),
+// zanim na nia wjedzie. Nowy rozkaz albo Stop przerywa rozminowanie.
+// soviet_sweepers = [[pojazd, x, y], ...]
+
+// heks kwadratu: kolumna c i wiersz r (0..9); wiersze sa poziome na ekranie
+Function SW_SweepHex(x, y, c, r);
+begin
+result := [x - 5 + c, y - 8 + r + (c + 1) div 2];
+End;
+
+Function SW_InSweepSquare(x, y, _x, _y);
+var c, r;
+begin
+result := false;
+c := _x - x + 5;
+
+if c < 0 or c > 9 then
+   exit;
+
+r := _y - y + 8 - (c + 1) div 2;
+result := r >= 0 and r <= 9;
+End;
+
+// usuwa mine i jej wpis u minera, wybuch jest tylko efektem (0 obrazen)
+Function SW_SweepMineXY(x, y);
+var i, j;
+begin
+RemoveMineXY(x, y);
+
+if MineAtPos(x, y) then
+   exit;
+
+MineExplosion(x, y, 0);
+
+for i := Count(soviet_minerMinesList) downto 1 do
+    for j := Count(soviet_minerMinesList[i]) downto 1 do
+        if soviet_minerMinesList[i][j][1] = x and soviet_minerMinesList[i][j][2] = y then
+           soviet_minerMinesList := Replace(soviet_minerMinesList, i, Delete(soviet_minerMinesList[i], j));
+End;
+
+Export Function Soviet_SweepMines(unit, x, y);
+var i, c, r, hex, hexes, tasks, colBack, rowBack;
+begin
+if not IsOk(unit) or not ValidHex(x, y) then
+   exit;
+
+// zaczyna od rogu blizszego pojazdowi
+colBack := GetX(unit) > x;
+rowBack := GetY(unit) - y > (GetX(unit) - x) div 2;
+tasks := [];
+
+for c := 0 to 9 do
+    begin
+    hexes := [];
+
+    for r := 0 to 9 do
+        begin
+        if colBack then
+           hex := SW_SweepHex(x, y, 9 - c, r)
+        else
+           hex := SW_SweepHex(x, y, c, r);
+
+        if not ValidHex(hex[1], hex[2]) then
+           continue;
+
+        // drzewa, skaly i budynki pomija, pojazdy i ludzie zdaza odjechac
+        i := HexInfo(hex[1], hex[2]);
+
+        if i < 0 then
+           continue;
+
+        if i > 0 then
+           if GetType(i) = unit_building then
+              continue;
+
+        if rowBack then
+           hexes := Insert(hexes, 1, hex)
+        else
+           hexes := Join(hexes, hex);
+        end;
+
+    if not Count(hexes) then
+       continue;
+
+    tasks := Join(tasks, ['M', hexes[1][1], hexes[1][2], 0, 0, 0, 0]);
+    i := Count(hexes);
+
+    if i > 1 then
+       tasks := Join(tasks, ['M', hexes[i][1], hexes[i][2], 0, 0, 0, 0]);
+
+    rowBack := not rowBack;
+    end;
+
+if not Count(tasks) then
+   exit;
+
+for i := Count(soviet_sweepers) downto 1 do
+    if soviet_sweepers[i][1] = unit then
+       soviet_sweepers := Delete(soviet_sweepers, i);
+
+SetTaskList(unit, tasks);
+soviet_sweepers := Join(soviet_sweepers, [unit, x, y]);
+End;
+
+Every 3 trigger soviet_sweepers do
+var i, unit, x, y, task, dx, dy, _x, _y;
+begin
+enable;
+
+for i := Count(soviet_sweepers) downto 1 do
+    begin
+    unit := soviet_sweepers[i][1];
+    x := soviet_sweepers[i][2];
+    y := soviet_sweepers[i][3];
+
+    if not IsLive(unit) or not IsPlaced(unit) then
+       begin
+       soviet_sweepers := Delete(soviet_sweepers, i);
+       continue;
+       end;
+
+    for dx := -2 to 2 do
+        for dy := -2 to 2 do
+            begin
+            if dx - dy > 2 or dy - dx > 2 then
+               continue;
+
+            _x := GetX(unit) + dx;
+            _y := GetY(unit) + dy;
+
+            if ValidHex(_x, _y) and SW_InSweepSquare(x, y, _x, _y) then
+               if MineAtPos(_x, _y) then
+                  SW_SweepMineXY(_x, _y);
+            end;
+
+    // koniec trasy, Stop albo inny rozkaz
+    task := GetTaskList(unit);
+
+    if not task then
+       begin
+       soviet_sweepers := Delete(soviet_sweepers, i);
+       continue;
+       end;
+
+    if task[1][1] <> 'M' then
+       soviet_sweepers := Delete(soviet_sweepers, i)
+    else
+       if not SW_InSweepSquare(x, y, task[1][2], task[1][3]) then
+          soviet_sweepers := Delete(soviet_sweepers, i);
+    end;
 End;
 
 // ===================================================================
@@ -1058,7 +1226,7 @@ for i in list do
        ComUpgrade(i);
 End;
 
-// Przyciski LabChemical (Arabowie i Rosjanie, rodzaj 53), LabGlass (USA, rodzaj 52) i LabHangar (USA, rodzaj 49) na stronie
+// Przyciski LabChemical (wszystkie nacje, rodzaj 53) i LabBioUs (USA, rodzaj 13) na stronie
 // zamiany laboratorium: zamienia pierwsza polowke w modul podanego rodzaju. nations = nacje, ktore moga go miec.
 Export Function Soviet_UpgradeLabCustom(units, kind, nations);
 var i, lab, list;
@@ -1127,13 +1295,10 @@ if p1 = 111 then
    Soviet_UpgradeRocketExt(units);
 
 if p1 = 112 then
-   Soviet_UpgradeLabCustom(units, b_LabChemical, [nation_arabian, nation_russian]);
+   Soviet_UpgradeLabCustom(units, b_LabChemical, [nation_american, nation_arabian, nation_russian]);
 
 if p1 = 113 then
-   Soviet_UpgradeLabCustom(units, b_LabGlass, [nation_american]);
-
-if p1 = 114 then
-   Soviet_UpgradeLabCustom(units, b_LabHangar, [nation_american]);
+   Soviet_UpgradeLabCustom(units, b_lab_biological, [nation_american]);
 
 if p1 = 115 then
    Soviet_UpgradeSibPower(units);

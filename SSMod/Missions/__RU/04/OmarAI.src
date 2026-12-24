@@ -32,7 +32,8 @@ begin
      OmarWaveSize := [4, 5, 6][Difficulty];
      OmarWaveDelay := [4$0, 3$30, 3$0][Difficulty];
      OmarLastWave := 0;
-     OmarFleeXY := [362, 232];
+     // punkt na mapie, przy wschodniej krawedzi (stary 362,232 lezal poza mapa - ucieczka nie konczyla sie nigdy)
+     OmarFleeXY := [352, 234];
 
      // atak na Kujbyszewa: piechota przez lasek na wschodzie i zza fabryki, pojazdy od polnocy (omijajac koszary)
      OmarInfantryPath := [[348, 212], [357, 225], [357, 237], [346, 236]];
@@ -67,9 +68,12 @@ begin
 
      // [strefa celu, trasa z Kujbyszewa] - trasy przyblizone
      OmarTargets := [
-        [SouthCheckpointArea, [[300, 225], [250, 215], [200, 205], [168, 199]]],
-        [YakotichBaseArea, [[300, 230], [250, 236], [205, 240], [170, 240]]],
-        [SouthLeninArea, [[300, 225], [230, 210], [170, 195], [130, 175], [100, 165]]]
+        // pierwsze punkty omijaja wzgorze z klifem na zachod od bazy (ok. 297-314, 224-238) od polnocy;
+        // 160,199 i 158,183: pod wzgorzem posterunku - na samo wzgorze (168,199) kola nie wjada;
+        // stare punkty 300,225 i 300,230 lezaly na krawedzi klifu i pojazdy stawaly tam w kupie
+        [SouthCheckpointArea, [[318, 222], [280, 220], [250, 215], [200, 205], [160, 199]]],
+        [YakotichBaseArea, [[318, 222], [280, 220], [250, 236], [205, 240], [170, 240]]],
+        [SouthLeninArea, [[318, 222], [280, 220], [230, 210], [158, 183], [130, 174], [100, 165]]]
      ];
 End;
 
@@ -409,12 +413,13 @@ if q and not undone and not damaged then   // najpierw naprawa, dopiero potem bu
    begin
    if OmarBuildTime and GameTime > OmarBuildTime + 0$40 then
       begin
-      // budowa nie ruszyla - nastepne miejsce
-      q := Replace(q, 2, Delete(q[2], 1));
-      OmarBuildQueue := Replace(OmarBuildQueue, 1, q);
+      // budowa nie ruszyla (ktos stoi na placu, wrog, brak miejsca) - budynek na koniec kolejki,
+      // z nastepnym miejscem z jego listy; sprobujemy jeszcze raz pozniej
+      q := Replace(q, 2, Join(Delete(q[2], 1), q[2][1]));
+      OmarBuildQueue := Join(Delete(OmarBuildQueue, 1), q);
       OmarBuildTime := 0;
       end
-   else if not OmarBuildTime and q[2] then
+   else if not OmarBuildTime and q[2] and CanBeBuiltOnlyResources(depot, q[1]) then
       begin
       OmarBuildTime := GameTime;
 
@@ -436,8 +441,15 @@ if undone then
 for i in eng do
     begin
     // zajety (np. buduje), ale cos w bazie jest uszkodzone i on jest daleko - rzuca budowe i naprawia
-    if HasTask(i) and not (damaged and not enemy and GetDistUnits(i, NearestUnitToUnit(damaged, i)) > 6) then
-       continue;
+    // (bez GetDistUnits na pustej liscie - warunki "and" nie sa skracane)
+    if HasTask(i) then
+       begin
+       if not damaged or enemy then
+          continue;
+
+       if GetDistUnits(i, NearestUnitToUnit(damaged, i)) <= 6 then
+          continue;
+       end;
 
     if enemy then
        begin
@@ -488,21 +500,11 @@ for i in sci do
        continue;
        end;
 
-    if IsInUnit(i) then
+    // do labu z najmniejsza obsada (takze ze skladu, gdy lab sie zwolnil/powstal) - Functions.src
+    if SciAssign(i, labs) then
        continue;
 
-    n := n + 1;
-    empty := UnitFilter(labs, [f_not, [f_full]]);
-
-    if empty then
-       begin
-       if Count(empty) > 1 and n > Count(sci) / 2 then
-          ComEnterUnit(i, empty[2])
-       else
-          ComEnterUnit(i, empty[1]);
-       end
-    else
-       ComEnterUnit(i, depot);
+    ComEnterUnit(i, depot);
     end;
 
 // ---------- mechanicy: do 3 w warsztacie, reszta czeka w skladzie na wieze ----------
@@ -518,10 +520,19 @@ if fac then
        if inside >= 3 then
           break;
 
-       if HasTask(i) or IsInUnit(i) then
+       // czekajacy w skladzie/zbrojowni tez ida do warsztatu (wczesniej tam zostawali i fabryka stala)
+       if HasTask(i) then
           continue;
 
-       ComEnterUnit(i, fac);
+       if IsInUnit(i) then
+          begin
+          if IsInUnit(i) = fac or GetType(IsInUnit(i)) = unit_vehicle then
+             continue;
+
+          ComExitBuilding(i);
+          end;
+
+       AddComEnterUnit(i, fac);
        inside := inside + 1;
        end;
 
@@ -540,12 +551,20 @@ if fac then
       begin
       inside := Count(UnitsInside(BukovFactory));
 
-      for i in UnitFilter(mech, [[f_not, [f_inside]], [f_not, [f_hastask]]]) do
+      for i in UnitFilter(mech, [f_not, [f_hastask]]) do
           begin
           if inside >= 3 or Count(towers) < OmarMaxTowers or Count(UnitsInside(fac)) < 3 then
              break;
 
-          ComEnterUnit(i, BukovFactory);
+          if IsInUnit(i) then
+             begin
+             if IsInUnit(i) in [fac, BukovFactory] or GetType(IsInUnit(i)) = unit_vehicle then
+                continue;
+
+             ComExitBuilding(i);
+             end;
+
+          AddComEnterUnit(i, BukovFactory);
           inside := inside + 1;
           end;
 
@@ -679,21 +698,27 @@ if not OmarAttackers then
 
 towers := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_weapon, ar_control_tower]]);
 
+// mniej niz 3 wieze: stoja tylko zdalne pojazdy; reczne (np. ciezkie dziala z fabryki Kujbyszewa) atakuja dalej
 if Count(towers) < OmarMaxTowers then
    begin
+   veh := UnitFilter(OmarAttackers, [f_control, control_remote]);
+
    if not OmarTowersLow then
       begin
       OmarTowersLow := True;
-      ComStop(OmarAttackers);
+      ComStop(veh);
 
-      for i in OmarAttackers do
+      for i in veh do
           SetTag(i, 0);
       end;
 
-   exit;
-   end;
+   OmarAttackers := OmarAttackers diff veh;
 
-OmarTowersLow := False;
+   if not OmarAttackers then
+      exit;
+   end
+else
+   OmarTowersLow := False;
 
 idx := OmarCurrentTarget;
 target := OmarTargets[idx];
@@ -707,7 +732,7 @@ if idx <> OmarLastTarget then
        SetTag(i, 0);
    end;
 
-enemy := FilterUnitsInArea(BukovBaseArea, [f_enemy, 5]);
+enemy := FilterUnitsInArea(BukovBaseArea, [[f_enemy, 5], [f_ok], [f_not, [f_side, 0]]]);
 
 // przegrupowanie w Leninie - bez atakow (obrona wlasnej bazy dalej dziala)
 if BotsHold and not enemy then
@@ -850,3 +875,19 @@ begin
      if OmarAttackers and IsOk(BukovBase) then
         HoldUnits(OmarAttackers, [GetX(BukovBase), GetY(BukovBase) - 4]);
 End;
+
+// zolnierze z bunkrow na poludniu (SouthB1-3) dolaczaja do polnocnego Lenina 3 minuty po przyjsciu Omara (LeninGather w Functions.src)
+Every 0$1 trigger PompaEscaped and OmarAttackForce do
+var i, units;
+begin
+     Wait(3$0);
+
+     units := [];
+
+     for i in [SouthB1, SouthB2, SouthB3] do
+         if IsOk(i) then
+            units := units ^ UnitFilter(UnitsInside(i), [[f_side, 6], [f_type, unit_human]]);
+
+     LeninGather(units);
+End;
+

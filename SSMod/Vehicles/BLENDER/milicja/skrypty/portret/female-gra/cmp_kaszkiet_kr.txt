@@ -1,0 +1,12 @@
+    COMP kaszkiet_kr
+      SOURCE SSMod
+      CETNOST 0
+      DRUH 9
+      SIG BM
+      PICFILE 1 kaszkiet_kr_s01
+      PICFILE 3 kaszkiet_kr_s03
+      PICFILE 4 kaszkiet_kr_s04
+      REF 1   41 -51
+      REF 3   -49 -105
+      REF 4   -54 -115
+    END_OF_COMP

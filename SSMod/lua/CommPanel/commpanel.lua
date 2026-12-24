@@ -300,31 +300,61 @@ function isSibPowerButtonHidden(STATE)
         or not isInArray(U.ACTIVITY, {act_none, act_make_power, act_suspend, act_stand_by});
 end;
 
--- Nowe moduly laboratorium: hangarowe 49 i szklane 52 (USA), chemiczne 53 (Arabowie, Rosjanie). Silnik nie zna ich przyciskow badan, wiec po rozbudowie
--- polowki zostalby stary przycisk rozbudowy (198, 199). Chowamy go do czasu dodania technologii.
-BUTTON_LABHANGAR   = 321;
-BUTTON_LABGLASS    = 322;
-BUTTON_LABCHEMICAL = 323;
+-- Nowe moduly laboratorium: biologiczne USA (rodzaj 13, budynek 106) i chemiczne (rodzaj 53: USA 103, Arabowie 107, Rosjanie 108).
+-- Exe nie zna rodzaju 53, wiec w miejscu przycisku rozbudowy (198, 199) sami wstawiamy wejscie do badan chemicznych.
+-- Biologiczne USA ma rodzaj 13 jak arabskie, wiec wejscie do badan (188, 189) daje samo exe.
+BUTTON_CHEMRESEARCH  = 321; -- otwiera strone IG_ChemResearch (grupa technologii 8)
+BUTTON_LABBIOUS      = 322;
+BUTTON_LABCHEMICAL   = 323; -- wspolny dla wszystkich nacji
 BUTTON_FE_ADVANCEDRU = 324; -- rosyjska rozbudowa zaawansowana (budynek 109), w kampanii schowana
-NEW_LAB_KINDS      = { [49] = BUTTON_LABHANGAR, [52] = BUTTON_LABGLASS, [53] = BUTTON_LABCHEMICAL };
+BUTTON_LR_CHEM1      = 332;
+BUTTON_LR_CHEM2      = 333;
+BUTTON_LR_CHEM3      = 334;
+TECH_CHEM1           = 157;
+TECH_CHEM2           = 158;
+KIND_LAB_CHEMICAL    = 53;
+NEW_LAB_BUTTONS      = { [BUTTON_LABBIOUS] = 13, [BUTTON_LABCHEMICAL] = KIND_LAB_CHEMICAL };
 
--- Czy przycisk ma zniknac: nowe moduly w kampanii, przycisk modulu juz postawionego i przycisk badan modulu bez badan.
+-- Laboratorium bada albo stoi wstrzymane: exe zamienia wtedy 198 i 199 na wstrzymanie, wznowienie i anulowanie.
+function isLabBusy(U)
+    return (U.ACTIVITY == act_research) or (U.ACTIVITY == act_stand_by);
+end;
+
+-- Zamiana przyciskow laboratorium chemicznego: wejscie do badan i kolejny stopien rozwiniecia (1 -> 2 -> 3).
+function getChemButton(STATE, BUTTONID)
+    local U = STATE.CURUNIT;
+    if (U == nil) then
+        return BUTTONID;
+    end;
+    if (BUTTONID == BUTTON_UPGRADELAB1) or (BUTTONID == BUTTON_UPGRADELAB2) then
+        local KIND = U.KIND1;
+        if (BUTTONID == BUTTON_UPGRADELAB2) then
+            KIND = U.KIND2;
+        end;
+        -- rodzaj 6: laboratorium bez modulow, rodzaj 7: jeden modul, druga polowke mozna dopiero rozbudowac
+        if (KIND == KIND_LAB_CHEMICAL) and not isLabBusy(U)
+           and (((BUTTONID == BUTTON_UPGRADELAB1) and (U.KIND ~= 6)) or ((BUTTONID == BUTTON_UPGRADELAB2) and (U.KIND == 8))) then
+            return BUTTON_CHEMRESEARCH;
+        end;
+    elseif (BUTTONID == BUTTON_LR_CHEM1) then
+        local SIDE = getStateSide(STATE);
+        if isTechResearched(TECH_CHEM2, SIDE) then
+            return BUTTON_LR_CHEM3;
+        elseif isTechResearched(TECH_CHEM1, SIDE) then
+            return BUTTON_LR_CHEM2;
+        end;
+    end;
+    return BUTTONID;
+end;
+
+-- Czy przycisk ma zniknac: nowe moduly w kampanii i przycisk modulu juz postawionego.
 function isNewLabButton(STATE, BUTTONID)
-    local NEWLAB = (BUTTONID == BUTTON_LABHANGAR) or (BUTTONID == BUTTON_LABGLASS) or (BUTTONID == BUTTON_LABCHEMICAL);
-    if NEWLAB and isNewContentHidden() then
+    local NEWKIND = NEW_LAB_BUTTONS[BUTTONID];
+    if ((NEWKIND ~= nil) or (BUTTONID == BUTTON_CHEMRESEARCH)) and isNewContentHidden() then
         return true;
     end;
     local U = STATE.CURUNIT;
-    if (U == nil) then
-        return false;
-    end;
-    if NEWLAB then
-        return (U.KIND ~= 6) and (U.KIND1 ~= nil) and (NEW_LAB_KINDS[U.KIND1] == BUTTONID);
-    end;
-    if (BUTTONID == 198) then
-        return (U.KIND ~= 6) and (U.KIND1 ~= nil) and (NEW_LAB_KINDS[U.KIND1] ~= nil);
-    end;
-    return (BUTTONID == 199) and (U.KIND2 ~= nil) and (NEW_LAB_KINDS[U.KIND2] ~= nil);
+    return (U ~= nil) and (NEWKIND ~= nil) and (U.KIND ~= 6) and (U.KIND1 == NEWKIND);
 end;
 
 -- Usuwa przycisk ze strony tak, jak gra oznacza puste pole. Potrzebne przy przyciskach, ktorym exe
@@ -353,6 +383,7 @@ TECHGROUP_BUTTONS = {
     [272] = { [1] = {40,92,71},             [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
     [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
     [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
+    [321] = { [1] = {156,157,158,159},      [2] = {157,158,159,163},      [3] = {157,158,159} },             -- ChemResearch
 };
 
 -- Czy strona zbadala juz wszystko, co moze zbadac na danej podstronie.
@@ -427,6 +458,12 @@ function getButtons(BUTTONS,STATE,PAGEID)
                 -- Przyspieszacz czasu Lua (bron 97): tak samo, AccelOff -> AccelOn przy ataku 2.
                 if (BUT.ID == BUTTON_ACCEL_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
                     BUTTONS[b][h] = GET_BUTTON(BUTTON_ACCEL_ON);
+                    BUT           = BUTTONS[b][h];
+                end;
+
+                BUT_ID = getChemButton(STATE, BUT.ID);
+                if BUT_ID ~= BUT.ID then
+                    BUTTONS[b][h] = GET_BUTTON(BUT_ID);
                     BUT           = BUTTONS[b][h];
                 end;
 

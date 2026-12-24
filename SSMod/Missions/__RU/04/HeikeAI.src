@@ -206,6 +206,8 @@ End;
 // --------------------------------------------------------------------
 // AI bazy: produkcja, laczenie pojazdow, badania, naprawy
 // --------------------------------------------------------------------
+Export HeikeCrates, HeikeCratesTime;
+
 Every 0$3 trigger HeikeAIActive and StartEnded do
 var fac, labs, b, i, j, veh, eng, damaged, w, ch, towers, mech, cr;
 begin
@@ -282,7 +284,15 @@ for b in towers do
 
 // inzynierowie naprawiaja uszkodzone budynki i zbieraja skrzynie wokol bazy
 damaged := FilterAllUnits([[f_side, 2], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
-cr := GetCratesNearbyXY(GetX(HeikeBase), GetY(HeikeBase), 16);
+
+// szukanie skrzyn w promieniu 16 jest kosztowne - co 0$9, a nie przy kazdym wywolaniu
+if not HeikeCratesTime or GameTime > HeikeCratesTime + 0$9 then
+   begin
+   HeikeCratesTime := GameTime;
+   HeikeCrates := GetCratesNearbyXY(GetX(HeikeBase), GetY(HeikeBase), 16);
+   end;
+
+cr := HeikeCrates;
 eng := FilterAllUnits([[f_side, 2], [f_type, unit_human], [f_class, class_engineer]]) diff Heike;
 
 for i in eng do
@@ -310,6 +320,8 @@ for i in eng do
     else if not IsInUnit(i) then
        ComEnterUnit(i, HeikeBase);
     end;
+
+HeikeCrates := cr;
 
 // na koncu zadan: ulepszanie budynkow
 if not damaged and not cr then
@@ -613,17 +625,36 @@ begin
          end;
 End;
 
-// znikanie po dojsciu na polnocny skraj mapy (strefa BergkampEscapeArea)
-Every 0$1 trigger HeikeRetreat do
-var i, leave;
+// znikanie po dojsciu na polnocny skraj mapy (strefa BergkampEscapeArea).
+// Przeciw lagom: co 0$3 zamiast co sekunde; kto jest poza widokiem gracza dluzej niz 0$30 od poczatku
+// odwrotu - znika od razu (bez szukania drogi przez cala mape); zdalne pojazdy bez wiezy znikaja.
+Export HeikeRetreatStart;
+
+Every 0$3 trigger HeikeRetreat do
+var i, leave, last;
 begin
      enable;
 
+     if not HeikeRetreatStart then
+        HeikeRetreatStart := GameTime;
+
+     last := HeikeRetreatPath[Count(HeikeRetreatPath)];
+
      for i in FilterAllUnits([[f_side, 2], [f_not, [f_type, unit_building]]]) do
-         if IsInArea(i, BergkampEscapeArea) or GetDistUnitXY(i, HeikeRetreatPath[Count(HeikeRetreatPath)][1], HeikeRetreatPath[Count(HeikeRetreatPath)][2]) < 4 then
+         begin
+         // czlowiek w pojezdzie/budynku - decyduje pojazd (albo wyjdzie z budynku)
+         if GetType(i) = unit_human and IsInUnit(i) then
+            continue;
+
+         if IsInArea(i, BergkampEscapeArea) or GetDistUnitXY(i, last[1], last[2]) < 4 then
             RemoveUnit(i)
-         else if not HasTask(i) and not IsInUnit(i) then
-            ComMoveXY(i, HeikeRetreatPath[Count(HeikeRetreatPath)][1], HeikeRetreatPath[Count(HeikeRetreatPath)][2]);
+         else if GameTime > HeikeRetreatStart + 0$30 and not See(3, i) then
+            RemoveUnit(i)
+         else if GetType(i) = unit_vehicle and GetControl(i) = control_remote and not IsControledBy(i) then
+            RemoveUnit(i)
+         else if not HasTask(i) then
+            ComMoveXY(i, last[1], last[2]);
+         end;
 
      // ludzie juz poza mapa - zdalne pojazdy bez sterowania tez znikaja
      if not FilterAllUnits([[f_side, 2], [f_type, unit_human]]) then
@@ -662,6 +693,14 @@ End;
 // Jesli posterunek Gajdara przetrwal do tego momentu, Gajdar wycofuje sie razem z nami.
 Export RetreatOrdered;
 
+// rozkaz odwrotu (EscapeStarted, 40 minuta, po rozmowie z Platonowem): Gajdar wycofuje sie 2 s pozniej,
+// zeby acziw SS_04_GAYDAR (Achievs.src) zdazyl sprawdzic, ze posterunek jeszcze stal
+Every 0$1 trigger EscapeStarted and not RetreatOrdered do
+begin
+     Wait(0$2);
+     RetreatOrdered := True;
+End;
+
 Every 0$1 trigger StartEnded and not GaydarEscaped and ((GaydarLostTurrets >= 2 and GaydarGunTankDead) or RetreatOrdered or YakotichEscaped) do
 begin                       
      GaydarEscaped := True;
@@ -694,4 +733,49 @@ Export Function HeikeHoldNow;
 begin
      if HeikeAttackers or HeikeLeftovers then
         HoldUnits(HeikeAttackers union HeikeLeftovers, HeikePathCheckpoint[1]);
+End;
+
+
+// --------------------------------------------------------------------
+// Po naszym odwrocie (YakotichEscaped): Heike robi tylko miotacze i granatniki (bez dzial),
+// fale wieksze o 2 pojazdy (limit pojazdow tez +2, zeby fala mogla sie zebrac)
+// --------------------------------------------------------------------
+Every 0$1 trigger YakotichEscaped and HeikeWaveSize do
+begin
+     HeikeWeapons := [ar_flame_thrower, ar_mortar];
+     HeikeWaveSize := HeikeWaveSize + 2;
+     HeikeMaxVehicles := HeikeMaxVehicles + 2;
+End;
+
+
+// --------------------------------------------------------------------
+// Inzynierowie posterunku Gajdara: tylko naprawiaja budynki posterunku, bez wybiegania przed wieze;
+// gdy nic nie jest uszkodzone - czekaja w skladzie
+// --------------------------------------------------------------------
+Every 0$2 trigger StartEnded and not GaydarEscaped do
+var eng, damaged, i, b;
+begin
+     enable;
+
+     eng := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_human], [f_class, class_engineer]]);
+     eng := eng ^ UnitFilter(UnitsInside(GaydarDepot), [f_class, class_engineer]);
+     damaged := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_building], [f_ok], [f_not, [f_lives, 1000]]]);
+
+     for i in eng do
+         begin
+         if damaged then
+            begin
+            b := NearestUnitToUnit(damaged, i);
+
+            if IsInUnit(i) then
+               begin
+               ComExitBuilding(i);
+               AddComRepairBuilding(i, b);
+               end
+            else if not HasTask(i) or GetDistUnits(i, b) > 4 then
+               ComRepairBuilding(i, b);
+            end
+         else if not IsInUnit(i) and IsOk(GaydarDepot) then
+            ComEnterUnit(i, GaydarDepot);
+         end;
 End;

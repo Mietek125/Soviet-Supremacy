@@ -1,0 +1,15 @@
+DUZY=1 bash uruchom.sh pojazdy.py -- rendery/duze lw calosc
+DUZY=1 bash uruchom.sh pojazdy.py -- rendery/duze mh calosc
+DUZY=1 bash uruchom.sh pojazdy.py -- rendery/duze morph calosc
+DUZY=1 bash uruchom.sh pojazdy.py -- rendery/duze ht calosc
+DUZY=1 bash uruchom.sh pojazdy.py -- rendery/duze heavyt calosc
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze qmg
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze dlg
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze dgun
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze dgg
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze tgun
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze dlas
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze dflame
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze rocket
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze radmort
+DUZY=1 bash uruchom.sh bronie.py -- rendery/duze art

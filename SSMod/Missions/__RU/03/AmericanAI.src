@@ -289,7 +289,7 @@ for e in list do
 End;
 
 // liczy, ile sekund inzynierowie probuja postawic budynek na danym miejscu;
-// po 15 s bez rozpoczecia budowy miejsce trafia na liste pominietych (amSkip)
+// (skrypt bazy dziala co 0$2, dlatego + 2) po 15 s bez rozpoczecia budowy miejsce trafia na liste pominietych (amSkip)
 Function AmAI_CountTry(side, e);
 var i, found;
 begin
@@ -307,7 +307,7 @@ if not found then
 
 if amTry[found][2] = e[2] and amTry[found][3] = e[3] then
    begin
-   amTry := Replace(amTry, found, [side, e[2], e[3], amTry[found][4] + 1]);
+   amTry := Replace(amTry, found, [side, e[2], e[3], amTry[found][4] + 2]);
 
    if amTry[found][4] > 15 then
       begin
@@ -349,7 +349,7 @@ for b in AmAI_InZones(side, zones, [[f_ok], [f_type, unit_building], [f_not, [f_
     end;
 End;
 
-// budynek strony, ktorego poziom inzynierowie maja teraz podnosic (0 = zaden); wolac raz na sekunde.
+// budynek strony, ktorego poziom inzynierowie maja teraz podnosic (0 = zaden); wolac co 0$2.
 // Poziom rosnie tylko od naprawiania budynku z pelnym zyciem przez inzyniera, ktory ma umiejetnosc
 // wyzsza niz poziom budynku (maks. 10). ComUpgrade zmienia tylko rodzaj budynku, nie poziom.
 // amUpgTarget = [[strona, budynek, poziom, sekundy bez postepu], ...]; jeden budynek az do konca
@@ -372,7 +372,7 @@ if maxLvl > 10 then
 
 result := amUpgTarget[k][2];
 lvl := amUpgTarget[k][3];
-secs := amUpgTarget[k][4] + 1;
+secs := amUpgTarget[k][4] + 2;
 
 if result then
    if not IsOk(result) or GetSide(result) <> side or GetBLevel(result) >= maxLvl then
@@ -442,9 +442,10 @@ for t in AmAI_TowersWithoutWeapon(side, zones) do
        continue;
        end;
 
-    SetTag(t, GetTag(t) + 1);
+    // skrypt bazy dziala co 0$2, tag = sekundy
+    SetTag(t, GetTag(t) + 2);
 
-    if GetTag(t) mod 15 <> 1 then
+    if GetTag(t) mod 14 <> 2 then
        continue;
 
     // bron robi tylko fabryka; dopoki w bazie stoi warsztat do ulepszenia, nie blokujemy go produkcja
@@ -523,7 +524,7 @@ End;
 // Wspolny skrypt bazy (strona 1 i strona 4)
 // ===================================================================
 Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
-var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, weapon, p, fac, fullest, best, b, lvlB, going;
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, p, fullest, best, b, lvlB, going, blds;
 begin
 if not IsOk(depot) or GetSide(depot) <> side then
    exit;
@@ -535,13 +536,15 @@ if not forces then
 
 going := AmAI_CheckTowerGo(side);
 enemy := AmAI_EnemyInZones(side, zones);
-damaged := AmAI_InZones(side, zones, [[f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
-undone := AmAI_InZones(side, zones, [[f_type, unit_building], [f_constructed]]);
-towers := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_turret], [f_btype, b_breastwork]]]);
+// budynki bazy pobierane z mapy raz, reszta list to filtry
+blds := AmAI_InZones(side, zones, [f_type, unit_building]);
+damaged := UnitFilter(blds, [[f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
+undone := UnitFilter(blds, [f_constructed]);
+towers := UnitFilter(blds, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_turret], [f_btype, b_breastwork]]]);
 emptyTowers := UnitFilter(towers, [f_empty]) diff amNoEnter;
-barracks := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
-labs := AmAI_InZones(side, zones, [[f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
-facs := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
+barracks := UnitFilter(blds, [[f_ok], [f_not, [f_constructed]], [f_not, [f_full]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+labs := UnitFilter(blds, [[f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
+facs := UnitFilter(blds, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]);
 ct := FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_control_tower]]);
 hurt := UnitFilter(forces, [[f_not, [f_inside]], [f_not, [f_lives, 1000]]]);
 engNo := 0;
@@ -569,7 +572,7 @@ if canBuild then
 fullest := 0;
 best := 0;
 
-for b in AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
+for b in UnitFilter(blds, [[f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]) do
     if Count(UnitsInside(b)) > best then
        begin
        best := Count(UnitsInside(b));
@@ -873,8 +876,8 @@ for b in [b1, b2, b3] do
     end;
 End;
 
-// strona 4 - Owsiejenko
-Every 0$1 trigger PlayerGotControl do
+// strona 4 - Owsiejenko (co 0$2; liczniki sekund w funkcjach wyzej rosna o 2)
+Every 0$2 trigger PlayerGotControl do
 begin
 enable;
 
@@ -915,7 +918,7 @@ End;
 
 
 // strona 1 - Delta (od startu: obrona, naprawa, leczenie, skrzynie; budowa po 15 min)
-Every 0$1 trigger MissionStarted do
+Every 0$2 trigger MissionStarted do
 begin
 enable;
 
