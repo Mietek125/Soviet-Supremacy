@@ -1,2 +1,2 @@
-# Soviet Supremation
+# Soviet Supremacy
 Modification for Original War
