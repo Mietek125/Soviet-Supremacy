@@ -323,7 +323,7 @@ The full list is in the [closed issues](https://github.com/Mietek125/Soviet-Supr
 - adding the [officer management system](https://github.com/Mietek125/Soviet-Supremacy/issues/5) to the second part of the campaign
 - [remote control of turrets](https://github.com/Mietek125/Soviet-Supremacy/issues/9) for the Arabs
 - a [Russian hovercraft](https://github.com/Mietek125/Soviet-Supremacy/issues/15) and a [heavy Arab chassis](https://github.com/Mietek125/Soviet-Supremacy/issues/35)
-- a [proximity mine](https://github.com/Mietek125/Soviet-Supremacy/issues/17) and the [Terrorist class](https://github.com/Mietek125/Soviet-Supremacy/issues/10)
+- a [proximity mine](https://github.com/Mietek125/Soviet-Supremacy/issues/17)
 - [further balancing](https://github.com/Mietek125/Soviet-Supremacy/issues/6)
 
 ## For mission makers and modders
