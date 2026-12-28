@@ -566,6 +566,7 @@ GAMEINIT
       CLASS 32 
         NAME "E(Spy)C(Spy)"
         CLASS_TYPE 1 
+        CLOTHES aszpieg
 		SIGHT_BONUS 1 2
         SYMBOLS
           a-m-sol

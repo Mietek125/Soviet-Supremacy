@@ -2074,6 +2074,17 @@ COMPONENTS
       VL 2 0
       VL 3 100
     END_OF_COMP
+    COMP Aszpieg
+      SOURCE V:\Thomas\xicht\xychti\saty\
+      CETNOST 10
+      PICFILE 1 Asol_s01
+      PICFILE 2 Asol_s02
+      REF 1   -48 -31
+      REF 2   -126 -31
+      VL 1 100
+      VL 2 100
+      VL 3 100
+    END_OF_COMP
   END_OF_TYP
   TYP BRYLE
     PATH bry
