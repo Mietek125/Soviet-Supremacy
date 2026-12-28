@@ -61,7 +61,7 @@ def krzywe(fr, ref):       # krzywa: jasnosc renderu -> jasnosc oryginalu
 def main(T, OUT, name):
     os.makedirs(OUT, exist_ok=True); K = [np.load(T+'/k%d.npz' % d) for d in range(6)]; K = [{k: z[k] for k in z.files} for z in K]
     for z in K: s = z['cien']; z['cien'] = s | np.roll(s, 1, 1) | np.roll(s, -1, 1) | np.roll(s, 1, 2) | np.roll(s, -1, 2)      # cien w oryginale wystaje o piksel wokol stop
-    for nm, rg, first, ref in ((name, range(86), 49, SOL), (name+'-fal', range(86, 98), 169, SOL+'-fal')):
+    for nm, rg, first, ref in (((name, range(86), 49, SOL), (name+'-fal', range(86, 98), 169, SOL+'-fal')) if len(K[0]['rgb']) == 98 else ((name+'-fal', range(12), 169, SOL+'-fal'),)):      # 12 klatek = sam upadek (OF_KL=86..97)
         fr = [(finish(K[d]['rgb'][i], K[d]['kl'][i]), K[d]['kl'][i], K[d]['gl'][i], K[d]['cien'][i], K[d]['glowa'][i], K[d]['wylot'][i]) for d in range(6) for i in rg]
         kp = HE+'/pozy/krzywa_%s%s.json' % (NP, '-fal' if first > 97 else ''); import json
         if name.endswith('sol'): KRZ = krzywe(fr, ref); json.dump(KRZ, open(kp, 'w'))

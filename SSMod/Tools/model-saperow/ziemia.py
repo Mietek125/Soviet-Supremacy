@@ -11,7 +11,7 @@ def nm(op, a, b=None, c=None):
     return n.outputs[0]
 def val(n, v): q = N.new('ShaderNodeValue'); q.name = n; q.outputs[0].default_value = v; return q.outputs[0]
 gi, go, sp, ps, sx, cx = [N.new(t) for t in ('NodeGroupInput', 'NodeGroupOutput', 'GeometryNodeSetPosition', 'GeometryNodeInputPosition', 'ShaderNodeSeparateXYZ', 'ShaderNodeCombineXYZ')]
-LK(ps.outputs[0], sx.inputs[0]); X, Y, Z = sx.outputs; h = .02; low = nm('MULTIPLY', nm('EXPONENT', nm('DIVIDE', nm('SUBTRACT', Z, h), h)), h); lt = nm('LESS_THAN', Z, h)
+LK(ps.outputs[0], sx.inputs[0]); X, Y, Z = sx.outputs; h = .02; low = nm('MULTIPLY', nm('EXPONENT', nm('MINIMUM', nm('DIVIDE', nm('SUBTRACT', Z, h), h), 0.)), h); lt = nm('LESS_THAN', Z, h)
 z2 = nm('ADD', nm('MULTIPLY', lt, low), nm('MULTIPLY', nm('SUBTRACT', 1., lt), Z)); VS, VX, VY = val('S', 0.), val('AX', 0.), val('AY', 0.); zs = nm('MULTIPLY', z2, VS)
 LK(nm('MULTIPLY_ADD', zs, VX, X), cx.inputs[0]); LK(nm('MULTIPLY_ADD', zs, VY, Y), cx.inputs[1]); LK(nm('SUBTRACT', z2, zs), cx.inputs[2])
 LK(gi.outputs[0], sp.inputs['Geometry']); LK(cx.outputs[0], sp.inputs['Position']); LK(sp.outputs[0], go.inputs[0])

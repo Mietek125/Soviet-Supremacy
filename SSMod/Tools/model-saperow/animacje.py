@@ -163,7 +163,13 @@ def fall(n):
     if n == 1: M = MU(0); trzyma(M, M-KOLBA)
     elif n < 6: bron(*SPADA[n])
     else: bron((.40, -.70, .045), (1, -.12, 0), (0, 1, .12))
-for n in range(12): fall(n); popraw(86+n); key(n+1)
+if NAC == 'u' or NAC+PLEC in ('am', 'rf'):      # upadki ulozone recznie; reszta z dopasowania (POZY)
+    for _f in ('upadek_usa.py', 'upadek_oryg.py' if NAC == 'u' else 'upadek_inne.py'): exec(compile(open(os.path.join(HERE, _f), encoding='utf8').read(), _f, 'exec'))
+    UPADEK_RECZNY = True
+for n in range(12):
+    fall(n)
+    if not globals().get('UPADEK_RECZNY'): popraw(86+n)
+    key(n+1)
 # ============ sam chod do ogladania w petli ============
 act('Chod_16')
 for f in range(17): idzie(8+f, f); popraw(8+f % 16); key(f+1)
