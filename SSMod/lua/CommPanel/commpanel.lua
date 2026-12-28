@@ -383,7 +383,7 @@ TECHGROUP_BUTTONS = {
     [272] = { [1] = {40,92,71},             [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
     [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
     [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
-    [321] = { [1] = {156,157,158,159},      [2] = {157,158,159,163},      [3] = {157,158,159} },             -- ChemResearch
+    [321] = { [1] = {156,157,158,159},      [2] = {157,158,159,163},      [3] = {157,158,159,165} },         -- ChemResearch
 };
 
 -- Czy strona zbadala juz wszystko, co moze zbadac na danej podstronie.
