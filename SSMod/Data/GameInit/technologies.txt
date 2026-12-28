@@ -1132,7 +1132,7 @@ GAMEINIT
       TECHNOLOGY  165 
       NAME "Plasma lance"
       NATIONS 0 0 1
-      REQUIRES 1 108
+      REQUIRES 3 22 55 160
       LAB  11 
       TIME 250
       HINT 25059
