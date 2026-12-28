@@ -1255,39 +1255,3 @@ if soviet_achievsMission then
    ToLua('ssAchiev.mission(' & soviet_achievsMission & ');');
 End;
 
-// ===================================================================
-// Nowe budynki i badania z grudnia 2026 (na razie tylko na mapach testowych)
-//   Soviet_HideNewContent();   raz, na starcie misji (zaraz po Init): zadna strona nie zbuduje
-//                              i nie zbada ponizszych rzeczy. Gdy cos ma wejsc do fabuly,
-//                              usun wywolanie z misji albo odblokuj to potem przez SetRestrict / SetTech.
-// Rodzaje: 50 rozbudowa kriogeniczna, 53 laboratorium chemiczne. Amerykanskie biologiczne (13) blokuje sam znak 900, bo rodzaj 13 maja tez Arabowie.
-// Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej,
-// 156 kriogenika, 157-159 rozwiniecia chemiczne, 163 miotacz cieklego syberytu, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe, 164 superciezkie podwozie, 165 lanca plazmowa.
-// ===================================================================
-Export Function Soviet_HideNewContent();
-var i, side;
-begin
-// znak dla panelu rozkazow (commpanel.lua, isNewContentHidden): chowa przyciski LabChemical i UpgradeRocketExt.
-// ToLua tam nie siega. Technologia 900 nie istnieje, a strona 0 jest neutralna, wiec w grze nic to nie zmienia.
-SetTech(900, 0, state_researched);
-
-for side := 1 to 8 do
-    begin
-    for i in [50, 53] do
-        SetRestrict(i, side, false);
-
-    for i := 107 to 154 do
-        SetTech(i, side, state_disabled);
-
-    for i := 156 to 159 do
-        SetTech(i, side, state_disabled);
-
-    SetTech(163, side, state_disabled);
-    SetTech(164, side, state_disabled);
-    SetTech(165, side, state_disabled);
-
-    for i := 160 to 162 do
-        SetTech(i, side, state_disabled);
-    end;
-End;
-

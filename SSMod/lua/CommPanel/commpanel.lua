@@ -255,17 +255,22 @@ TAG_ROCKETEXT_LEVEL2 = 511;
 -- Numer budynku drugiego poziomu (buildings.txt). Zaznaczona dobudowke panel rozpoznaje po nim sam, bez skryptu misji.
 BUILDING_ROCKETEXT_LEVEL2 = 105;
 
--- Misje kampanii chowaja nowe rzeczy przez Soviet_HideNewContent (Soviet_Functions.src). ToLua nie siega do tego
--- pliku (osobne Lua panelu), wiec znakiem jest technologia 900 zbadana przez neutralna strone 0.
-TECH_NEW_CONTENT_HIDDEN = 900;
+-- Drugi poziom dobudowki rakietowej i elektrowni syberytowej USA nie ma wlasnej technologii do badania, wiec oba przyciski
+-- sa ukryte, chyba ze strona ma dostepna albo zbadana Kriogenike (156), jak reszta nowych rzeczy USA.
+TECH_US_NEW_LEVELS = 156;
 
-function isNewContentHidden()
-    local T = GET_TECH(TECH_NEW_CONTENT_HIDDEN, 0);
-    return (T ~= nil) and T.researched;
+function isAnyTechAvailable(TECHS, SIDE)
+    for _, ID in ipairs(TECHS) do
+        local T = GET_TECH(ID, SIDE);
+        if (T ~= nil) and (T.enabled or T.researched) then
+            return true;
+        end;
+    end;
+    return false;
 end;
 
 function canUpgradeRocketExt(STATE)
-    if isNewContentHidden() then
+    if not isAnyTechAvailable({TECH_US_NEW_LEVELS}, getStateSide(STATE)) then
         return false;
     end;
     local U = STATE.CURUNIT;
@@ -296,7 +301,7 @@ BUILDING_SIBPOWER_LEVEL2 = 102; -- numer budynku drugiego poziomu (buildings.txt
 
 function isSibPowerButtonHidden(STATE)
     local U = STATE.CURUNIT;
-    return isNewContentHidden() or (U == nil) or (U.NATION ~= nation_am) or (U.BUILDINGID == BUILDING_SIBPOWER_LEVEL2)
+    return (U == nil) or not isAnyTechAvailable({TECH_US_NEW_LEVELS}, getStateSide(STATE)) or (U.NATION ~= nation_am) or (U.BUILDINGID == BUILDING_SIBPOWER_LEVEL2)
         or not isInArray(U.ACTIVITY, {act_none, act_make_power, act_suspend, act_stand_by});
 end;
 
@@ -306,7 +311,7 @@ end;
 BUTTON_CHEMRESEARCH  = 321; -- otwiera strone IG_ChemResearch (grupa technologii 8)
 BUTTON_LABBIOUS      = 322;
 BUTTON_LABCHEMICAL   = 323; -- wspolny dla wszystkich nacji
-BUTTON_FE_ADVANCEDRU = 324; -- rosyjska rozbudowa zaawansowana (budynek 109), w kampanii schowana
+BUTTON_FE_ADVANCEDRU = 324; -- rosyjska rozbudowa zaawansowana (budynek 109), wymaga technologii 160
 BUTTON_LR_CHEM1      = 332;
 BUTTON_LR_CHEM2      = 333;
 BUTTON_LR_CHEM3      = 334;
@@ -347,10 +352,20 @@ function getChemButton(STATE, BUTTONID)
     return BUTTONID;
 end;
 
--- Czy przycisk ma zniknac: nowe moduly w kampanii i przycisk modulu juz postawionego.
+-- Przycisk modulu jest ukryty, chyba ze strona ma dostepna albo zbadana ktoras z tych technologii (tabela technologii
+-- mapy albo SetTech). Exe nie sprawdza restrykcji budynkow przy przyciskach z komenda 248, a Lua ich nie widzi.
+LAB_BUTTON_TECHS = { [BUTTON_LABCHEMICAL] = {TECH_CHEM1}, [BUTTON_LABBIOUS] = {5, 8, 66, 67, 68} };
+
+function isLabRestricted(STATE, BUTTONID)
+    local TECHS = LAB_BUTTON_TECHS[BUTTONID];
+    local SIDE  = getStateSide(STATE);
+    return (TECHS ~= nil) and (SIDE ~= nil) and not isAnyTechAvailable(TECHS, SIDE);
+end;
+
+-- Czy przycisk ma zniknac: modul bez dostepnej technologii i przycisk modulu juz postawionego.
 function isNewLabButton(STATE, BUTTONID)
     local NEWKIND = NEW_LAB_BUTTONS[BUTTONID];
-    if ((NEWKIND ~= nil) or (BUTTONID == BUTTON_CHEMRESEARCH)) and isNewContentHidden() then
+    if isLabRestricted(STATE, BUTTONID) then
         return true;
     end;
     local U = STATE.CURUNIT;
@@ -486,7 +501,7 @@ function getButtons(BUTTONS,STATE,PAGEID)
                         -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
                         -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
                         hideButton(BUT);
-                    elseif ((BUT.ID == BUTTON_UPGRADE_SIBPOWER) and isSibPowerButtonHidden(STATE)) or isNewLabButton(STATE, BUT.ID) or ((BUT.ID == BUTTON_FE_ADVANCEDRU) and isNewContentHidden()) then
+                    elseif ((BUT.ID == BUTTON_UPGRADE_SIBPOWER) and isSibPowerButtonHidden(STATE)) or isNewLabButton(STATE, BUT.ID) then
                         removeButton(BUT);
                     elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
                         -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.

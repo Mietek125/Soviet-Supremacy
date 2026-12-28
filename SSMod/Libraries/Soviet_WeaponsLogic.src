@@ -1231,9 +1231,6 @@ End;
 Export Function Soviet_UpgradeLabCustom(units, kind, nations);
 var i, lab, list;
 begin
-if GetTech(900, 0) = state_researched then // wylaczone w misjach kampanii (Soviet_HideNewContent)
-   exit;
-
 list := [];
 
 for i in units do
@@ -1259,9 +1256,6 @@ End;
 Export Function Soviet_UpgradeSibPower(units);
 var i;
 begin
-if GetTech(900, 0) = state_researched then // wylaczone w misjach kampanii (Soviet_HideNewContent)
-   exit;
-
 for i in units do
     if GetType(i) = unit_building then
        if GetBType(i) = b_siberite_power and GetNation(i) = nation_american and BuildingStatus(i) <> bs_build then

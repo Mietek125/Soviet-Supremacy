@@ -4604,7 +4604,7 @@ ATTITUDES
 END_OF_ATTITUDES
 
 TECHS
-  PARAMS 163 9
+  PARAMS 165 9
   F T T T T T T T T T T T T T T T T T T T T T T T T T T T T F
   F T T T T T T T T T T T T T T T T T T T T T T T T T T T T F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
@@ -4711,6 +4711,8 @@ TECHS
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
@@ -4758,16 +4760,16 @@ TECHS
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
+  F T F F F F F F F F F F F F F F F F F F F F F F F F F F F F
 END_OF_TECHS
 
 RESTRICTS
