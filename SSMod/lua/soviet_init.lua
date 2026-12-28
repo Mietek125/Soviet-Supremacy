@@ -26,3 +26,4 @@ include('soviet_achiev');
 include('soviet_sigma');
 include('soviet_tesla');
 include('soviet_rocketext');
+include('soviet_facticons');
