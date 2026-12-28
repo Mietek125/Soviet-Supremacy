@@ -278,9 +278,12 @@ end;
 	zajmuje niczyjego miejsca.
 
 	Wygladzanie: tekstura mowiacego ma w grze filtr GL_NEAREST, wiec powiekszona ma widoczne
-	piksele (twarze milczacych sa filtrowane liniowo). Przerysowujemy ja co klatke do bufora
-	z filtrem liniowym (ssSay.smoothFace) i pokazujemy bufor nad zwyklym portretem. Bufor jest
-	przezroczysty: gdyby karta go nie narysowala, widac zwykly portret.
+	piksele, a filtr liniowy (twarze milczacych) rozmazuje. Dlatego kazda twarz powiekszamy sami,
+	shaderem shaders/soviet_face (dwuszescienny, z wyostrzeniem SHARP), do bufora o dokladnym
+	rozmiarze portretu na ekranie (ssSay.sharpFace) i pokazujemy bufor nad zwyklym portretem.
+	Teksture mowiacego najpierw kopiujemy 1:1 do bufora 80x100 (ssSay.smoothFace); gdy shader nie
+	dziala, widac te kopie z filtrem liniowym, a gdy i bufor zawiedzie, zwykly portret.
+	Przy SCALE = 1 niczego nie przerabiamy: piksel w piksel jak w grze i w RHM.
 
 	Zmiana mowiacego: gra maluje nowa twarz w teksturze ok. dwoch klatek wczesniej, niz mowi Lua,
 	kto to (FROMOW_XICHT_UPDATE idzie przez kolejke). Dlatego juz przy FROMOW_XICHT_SAY, ktore
@@ -302,6 +305,7 @@ SS_SAY_LAYOUT = {
 	GAP = 40,            -- odstep portretow od tekstu
 	MIN_BAR = 170,       -- na nizszym pasie (male rozdzielczosci) nic nie przestawiamy
 	SCALE = 1.5,         -- 1 = 80x100, rozmiar z gry (najostrzejszy); 1.5 = 120x150
+	SHARP = 0.5,         -- wyostrzanie powiekszonych portretow: 0 = brak, 1 = bardzo mocne
 	MIRROR = { false, true },    -- ktory portret odbic: lewy, prawy
 	BRIGHT = 255,        -- jasnosc mowiacego
 	DIM = 105,           -- jasnosc milczacego
@@ -448,6 +452,7 @@ function ssSay.build()
 
 	ssSay.faces = {};
 	ssSay.smooth = {};
+	ssSay.sharp = {};
 
 	for side = 1, 2 do
 		ssSay.faces[side] = getElementEX(game, anchorLT, XYWH(0, 0, 80, 100), false, {
@@ -536,6 +541,85 @@ function ssSay.smoothFace(side, data)
 	return true;
 end;
 
+-- program shadera; false = nie da sie go uzyc
+function ssSay.sharpShader()
+	if ssSay.shader == nil then
+		ssSay.shader = false;    -- gdyby cos ponizej padlo, wiecej nie probujemy
+
+		local glsl = loadGLSL('soviet_face');
+		local qs, sharp = glsl:getLocation('QS'), glsl:getLocation('SHARP');
+
+		if qs ~= nil and qs >= 0 and sharp ~= nil and sharp >= 0 then
+			ssSay.shader = { glsl = glsl, qs = qs, sharp = sharp };
+		end;
+	end;
+
+	return ssSay.shader;
+end;
+
+-- twarz z tekstury 80x100 powiekszona do rozmiaru portretu na ekranie; false = nie da sie
+function ssSay.sharpFace(side, tex)
+	if ssSay.noSharp or fboclass == nil or loadGLSL == nil then
+		return false;
+	end;
+
+	local shader = ssSay.sharpShader();
+
+	if not shader then
+		return false;
+	end;
+
+	local w, h = getWidth(ssSay.faces[side]), getHeight(ssSay.faces[side]);
+	local fbo = ssSay.sharp[side];
+
+	if fbo == nil then
+		fbo = fboclass.make(w, h, true, true, 0, false, 0);
+		ssSay.sharp[side] = fbo;
+	else
+		fbo:resize(w, h);
+	end;
+
+	if fbo.ID == nil or fbo.ID == 0 or fbo.ID == '' then
+		ssSay.noSharp = true;
+		return false;
+	end;
+
+	fbo:setClearColour(0, 0, 0, 0, false);
+	fbo:doBegin();
+		OGL_BEGIN();
+			OGL_GLDISABLE(GL_BLEND);
+			OGL_QUAD_BEGIN2D(w, h);
+				OGL_ACTIVE_TEXTURE(GL_TEXTURE0);
+				OGL_TEXTURE_BINDID(tex);
+				shader.glsl:use();
+				shader.glsl:setUniform4F(shader.qs, 0, 0, w, h);
+				shader.glsl:setUniform1F(shader.sharp, SS_SAY_LAYOUT.SHARP);
+				OGL_DRAW_ARRAYS(GL_TRIANGLES, 0, 6);
+			OGL_QUAD_END2D();
+		OGL_END();
+	fbo:doEnd();
+
+	ssSay.setFace(side, fbo:getTextureID(), w, h, w, h, ssSay.smooth[side]);
+	return true;
+end;
+
+-- jak pcall, ale blad wylacza dana metode na stale
+function ssSay.try(flag, func, side, arg)
+	local ok, done = pcall(func, side, arg);
+
+	if not ok then
+		ssSay[flag] = true;
+		return false;
+	end;
+
+	return done;
+end;
+
+-- czy portret ma na ekranie rozmiar oryginalu
+function ssSay.isNative(side)
+	return getWidth(ssSay.faces[side]) == 80 and getHeight(ssSay.faces[side]) == 100;
+end;
+
 function ssSay.drawFace(side)
 	local L, slot, face, data = SS_SAY_LAYOUT, ssSay.slots[side], ssSay.faces[side], ssSay.data;
 	local speaks = (data ~= nil) and (ssSay.last == side);
@@ -546,12 +630,12 @@ function ssSay.drawFace(side)
 			ssSay.setFace(side, data.TEXID, data.TEX_AW, data.TEX_AH, data.TEX_W, data.TEX_H);
 			shown = true;
 
-			local ok, done = pcall(ssSay.smoothFace, side, data);
+			if not ssSay.isNative(side) then
+				smooth = ssSay.try('noSmooth', ssSay.smoothFace, side, data);
 
-			if ok then
-				smooth = done;
-			else
-				ssSay.noSmooth = true;
+				if smooth then
+					ssSay.try('noSharp', ssSay.sharpFace, side, ssSay.fbo:getTextureID());
+				end;
 			end;
 		else
 			-- co klatke od nowa: gra kasuje te teksture razem z jednostka
@@ -560,6 +644,10 @@ function ssSay.drawFace(side)
 			if tex ~= nil then
 				ssSay.setFace(side, tex, 80, 100, 80, 100);
 				shown = true;
+
+				if not ssSay.isNative(side) then
+					smooth = ssSay.try('noSharp', ssSay.sharpFace, side, tex);
+				end;
 			end;
 		end;
 	end;
@@ -692,7 +780,7 @@ function ssSay.place()
 	sgui_autosizecheck(say.ID);
 
 	local textW, textH = getWidth(say), getHeight(say);
-	local y = bar + L.TOP;
+	local y = math.floor(bar + L.TOP);     -- pelny piksel, inaczej portret sie rozmywa
 
 	-- stala gorna krawedz: polozenie nie zalezy od dlugosci tekstu, wiec nic nie skacze
 	local textY = y;

@@ -1,0 +1,68 @@
+#version 130
+
+// Powiekszanie portretow w dialogach (lua/soviet_dialogs.lua, ssSay.sharpFace).
+// Interpolacja dwuszescienna z lekkim wyostrzeniem; filtr tekstury nie ma znaczenia.
+
+uniform sampler2D tex0;
+uniform float SHARP; // sila wyostrzania, 0 = brak
+
+in vec2 TC1;
+out vec4 outColor;
+
+vec3 texel(ivec2 p, ivec2 last)
+{
+	return texelFetch(tex0, clamp(p, ivec2(0), last), 0).rgb;
+}
+
+vec3 sharpTexel(ivec2 p, ivec2 last)
+{
+	vec3 c = texel(p, last);
+	vec3 n = texel(p + ivec2(1,0), last) + texel(p - ivec2(1,0), last)
+	       + texel(p + ivec2(0,1), last) + texel(p - ivec2(0,1), last);
+
+	return clamp(c + SHARP * (c - n * 0.25), 0.0, 1.0);
+}
+
+// wagi Catmulla-Roma
+vec4 weights(float t)
+{
+	float t2 = t * t;
+	float t3 = t2 * t;
+
+	return vec4(-0.5*t3 + t2 - 0.5*t, 1.5*t3 - 2.5*t2 + 1.0, -1.5*t3 + 2.0*t2 + 0.5*t, 0.5*t3 - 0.5*t2);
+}
+
+void main()
+{
+	ivec2 size = textureSize(tex0, 0);
+	ivec2 last = size - ivec2(1);
+	vec2  pos  = TC1 * vec2(size) - 0.5;
+	ivec2 base = ivec2(floor(pos));
+	vec2  f    = fract(pos);
+	vec4  wx   = weights(f.x);
+	vec4  wy   = weights(f.y);
+	vec3  sum  = vec3(0.0);
+	vec3  low  = vec3(1.0);
+	vec3  high = vec3(0.0);
+
+	for (int y = 0; y < 4; y++)
+	{
+		for (int x = 0; x < 4; x++)
+		{
+			vec3 c = sharpTexel(base + ivec2(x - 1, y - 1), last);
+
+			sum += c * wx[x] * wy[y];
+
+			// cztery najblizsze piksele wyznaczaja granice, bez jasnych obwodek
+			if (x > 0 && x < 3 && y > 0 && y < 3)
+			{
+				low  = min(low, c);
+				high = max(high, c);
+			}
+		}
+	}
+
+	float a = texelFetch(tex0, clamp(ivec2(TC1 * vec2(size)), ivec2(0), last), 0).a;
+
+	outColor = vec4(clamp(sum, low, high), a);
+}
