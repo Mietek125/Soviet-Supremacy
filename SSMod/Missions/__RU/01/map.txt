@@ -92,7 +92,7 @@ HEXES
   LINE 37 19 118
     t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5sH v7sP vA vA vA vA vA vA v7sR v5sJ v4sBf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v2sJ r4sJ r4 r4 r4 r4 r4sG rBv2sG rBv2sG v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 v4 v4 r6v4 r6v4se r6v4se r6v4se r6v4se r6v4se r6v4se r6v4se r6v4se r6v9sm r6v9sm t2r6v9sm t4r6v9sr
   LINE 38 19 118
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4S v4s9 v5sH v7sP vA vA vA vA vA vA vA v7sR v5sJf8 v4sBf8 v4sBf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v2sJ r4sJ r4 r4 r4 r4 r4sG r4sG rBv2sG rBv2sG v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4se r6v4se t2r6v4se t4r6v4se
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5sH v7sP vA vA vA vA vA vA vA v7sR v5sJf8 v4sBf8 v4sBf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v2sJ r4sJ r4 r4 r4 r4 r4sG r4sG rBv2sG rBv2sG v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4se r6v4se t2r6v4se t4r6v4se
   LINE 39 20 119
     t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5sP v8sH vA vA vA vA vA vA vA v7sRf8 v5sJf8 v5sJf8 v4sBf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v2sJ r4sJ r4sJ r4 r4 r4 r4 r4sG r4sG rBv2sG rBv2sG v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 40 20 119
@@ -174,7 +174,7 @@ HEXES
   LINE 78 39 138
     t4vB t2vB vB vB vB vB vB vB vB vB vB v9sJ v7sJ v4sR v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f8 v4f8 v4 v4 v4 v4 v4 v4 r6v4sP r6v7sn r6vDsn r6vJ vJ vJ vJ vJ vJ vJh1 vGsS r6vDsR r6v9sZ r6v7sZ v7sZ v7sY r6v7so r6v7so r6v7so r6v7sp r6v6sp r6v4sR v4 v4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4s8 r6v4sW r6v8se r6vDsm r6vDsm vJ vJ vJ vJ vJ t2vJ t4vJ
   LINE 79 40 139
-    t4vB t2vB vB vB vB vB vB vB vB vB vB v9sJ v7sJ v4sR v4sR v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4sP r6v7sn r6vDsn vJ vJ vJ vJ vJ vJ vJ vJh1 r6vGsR r6vDsp r6vBsh r6vBsR vBsJ vBsI r6vDsg r6vDso r6vDsp r6vCsp r6v7sh r6v4sR r6v4 v4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 r6v4sW r6v7sm r6v8se r6vDsm r6vDsm r6vDsm vJ vJ vJ t2vJ t4r6vDsr
+    t4vB t2vB vB vB vB vB vB vB vB vB vB v9sJ v7sJ v4sR v4sR v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4S v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4sP r6v7sn r6vDsn vJ vJ vJ vJ vJ vJ vJ vJh1 r6vGsR r6vDsp r6vBsh r6vBsR vBsJ vBsI r6vDsg r6vDso r6vDsp r6vCsp r6v7sh r6v4sR r6v4 v4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 r6v4sW r6v7sm r6v8se r6vDsm r6vDsm r6vDsm vJ vJ vJ t2vJ t4r6vDsr
   LINE 80 40 139
     t4vB t2vB vB vB vB vB vB vB vB vB vB vB v9sJ v7sJ v7sJ v4sR v4sB v4sB v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4sP r6v7sn r6vDsn vJ vJ vJ vJ vJ vJ vJ vJ r6vJ r6vJ r6vGsR r6vEsJ vDsR vDsQ r6vDsg r6vIso r6vJsg r6vIsp r6vCsp r6v7sh r6v4sS r6v4 v4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4sO r6v7s9 r6v8se r6v8se r6v8se r6vDsm r6vDsm r6vDsm t2r6vDsm t4r6vDsr
   LINE 81 41 140
@@ -535,10 +535,6 @@ ENVIROMENT
     sei2
   ON_HEX 76 36
     sci9
-  ON_HEX 19 37
-    sci6
-  ON_HEX 20 37
-    sci6
   ON_HEX 38 37
     sMi3
   ON_HEX 39 37
@@ -547,8 +543,6 @@ ENVIROMENT
     sci1
   ON_HEX 49 37
     sdi8
-  ON_HEX 20 38
-    sdi7
   ON_HEX 47 38
     sLi4
   ON_HEX 50 38
@@ -559,8 +553,6 @@ ENVIROMENT
     sLi4
   ON_HEX 63 39
     sci4
-  ON_HEX 20 40
-    sci9
   ON_HEX 36 40
     sMi6
   ON_HEX 41 40
@@ -579,16 +571,12 @@ ENVIROMENT
     sdi1
   ON_HEX 84 41
     sdi6
-  ON_HEX 25 42
-    sci2
   ON_HEX 38 42
     sdi4
   ON_HEX 39 42
     sMi4
   ON_HEX 82 42
     sciA
-  ON_HEX 32 43
-    sLi5
   ON_HEX 86 43
     sci8
   ON_HEX 32 44
@@ -601,8 +589,6 @@ ENVIROMENT
     sci2
   ON_HEX 88 45
     sei1
-  ON_HEX 24 46
-    sLi5
   ON_HEX 53 46
     sMi5
   ON_HEX 83 46
@@ -613,8 +599,6 @@ ENVIROMENT
     sei7
   ON_HEX 92 46
     sdi5
-  ON_HEX 24 47
-    sdi4
   ON_HEX 48 47
     sMi2
   ON_HEX 51 47
@@ -651,16 +635,12 @@ ENVIROMENT
     sMi2
   ON_HEX 116 53
     sdi2
-  ON_HEX 37 54
-    sLi5
   ON_HEX 49 54
     sdiA
   ON_HEX 120 54
     sdi9
   ON_HEX 121 54
     sei5
-  ON_HEX 29 55
-    sdi8
   ON_HEX 51 55
     sdi1
   ON_HEX 121 55
@@ -675,12 +655,6 @@ ENVIROMENT
     sdi1
   ON_HEX 40 57
     sLi3
-  ON_HEX 31 58
-    sLi3
-  ON_HEX 33 58
-    sci8
-  ON_HEX 32 59
-    sdiA
   ON_HEX 40 59
     sdi5
   ON_HEX 38 60
@@ -695,8 +669,6 @@ ENVIROMENT
     sdi8
   ON_HEX 94 64
     sMi7
-  ON_HEX 40 65
-    sciA
   ON_HEX 48 65
     sciA
   ON_HEX 131 65
@@ -707,20 +679,14 @@ ENVIROMENT
     sdi2
   ON_HEX 98 66
     sci4
-  ON_HEX 37 67
-    sci9
   ON_HEX 47 67
     sci2
   ON_HEX 94 67
     sci8
   ON_HEX 133 67
     sMi2
-  ON_HEX 36 68
-    sLi1
   ON_HEX 97 68
     sMi2
-  ON_HEX 37 69
-    sci3
   ON_HEX 96 69
     sMi7
   ON_HEX 99 69
@@ -1053,7 +1019,7 @@ ATTITUDES
 END_OF_ATTITUDES
 
 TECHS
-  PARAMS 100 9
+  PARAMS 164 9
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
@@ -1145,6 +1111,70 @@ TECHS
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
@@ -1281,26 +1311,26 @@ END_OF_BASES
 RANDOMS
   MICROLOGIC 2 0 1
   RANDOM_SEED 1 -1255328828
-  RANDOM_SEED 2 1508349545
-  RANDOM_SEED 3 1394606213
+  RANDOM_SEED 2 -781016799
+  RANDOM_SEED 3 1174415365
   RANDOM_SEED 4 1037992412
   RANDOM_SEED 5 1664236366
   RANDOM_SEED 6 688383115
-  RANDOM_SEED 7 377873684
+  RANDOM_SEED 7 -1076725428
   RANDOM_SEED 8 1921572769
   RANDOM_SEED 9 1628448812
-  RANDOM_SEED 10 485036384
+  RANDOM_SEED 10 -1049514682
   RANDOM_SEED 11 580925031
   RANDOM_SEED 12 1013886984
   RANDOM_SEED 13 87151146
   RANDOM_SEED 14 867124951
-  RANDOM_SEED 15 1706127394
+  RANDOM_SEED 15 195050794
   RANDOM_SEED 16 1547262221
   RANDOM_SEED 17 461256520
   RANDOM_SEED 18 541112429
   RANDOM_SEED 19 801640483
   RANDOM_SEED 20 945479860
-  RANDOM_SEED 21 179021755
+  RANDOM_SEED 21 -2135394495
   RANDOM_SEED 22 1496770466
   WIND_TIME -1 -1 0
   WIND_STRENGTH 36.7606167791381 52.0 53.3803083895691
@@ -1369,7 +1399,7 @@ NEW_UNITS
         COLOR_CODE 1
         FACE 0
         SPEAKER A
-        VOICE 15
+        VOICE 13
         RANDOM_SEED 1058308592
     END_OF_DEFINITION
     GAME_STATE
@@ -1453,7 +1483,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 15
+        VOICE 13
         RANDOM_SEED -1083417658
     END_OF_DEFINITION
     GAME_STATE
@@ -1495,7 +1525,7 @@ NEW_UNITS
         COLOR_CODE 2BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -1579057654
     END_OF_DEFINITION
     GAME_STATE
@@ -1579,7 +1609,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 1979228880
     END_OF_DEFINITION
     GAME_STATE
@@ -1779,7 +1809,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED -574667006
     END_OF_DEFINITION
     GAME_STATE
@@ -1859,7 +1889,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED -1742473778
     END_OF_DEFINITION
     GAME_STATE
@@ -1899,7 +1929,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED 1652345612
     END_OF_DEFINITION
     GAME_STATE
@@ -1939,7 +1969,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 344157402
     END_OF_DEFINITION
     GAME_STATE
@@ -1979,7 +2009,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED 1002742456
     END_OF_DEFINITION
     GAME_STATE
@@ -2019,7 +2049,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED -2143381466
     END_OF_DEFINITION
     GAME_STATE
@@ -2059,7 +2089,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 87151146
     END_OF_DEFINITION
     GAME_STATE
@@ -2082,86 +2112,6 @@ NEW_UNITS
         ANIM_LEGS T
         ACTIVE_ATTACK 1
     END_OF_GAME_STATE
-  UNIT 135 HUMAN
-    DEFINITION
-      POS 55 20 1
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 24119 8623 23208 13361
-        COLORS 9149870 2041658
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 1
-        RANDOM_SEED -730162808
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 55 20 1 6 F
-      UNITMODE T 55 20
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 1260 360 0
-      FROM_TO_POS 55 20 1 55 20 1
-      FROM_TO_XY 1260 360 1260 360
-      LAST_ACTION 0
-      HUMAN
-        LIMITS 45000 45000 45000 45000
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 136 HUMAN
-    DEFINITION
-      POS 62 29 2
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 479 26718 317 1875
-        COLORS 6715532 5076634
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 3
-        RANDOM_SEED 1762047094
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 62 29 2 6 F
-      UNITMODE T 62 29
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 1330 522 0
-      FROM_TO_POS 62 29 2 62 29 2
-      FROM_TO_XY 1330 522 1330 522
-      LAST_ACTION 0
-      HUMAN
-        LIMITS 45000 45000 45000 45000
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
   UNIT 137 HUMAN
     DEFINITION
       POS 23 31 5
@@ -2178,6 +2128,7 @@ NEW_UNITS
         COLORS 6583945 2044990
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 87151146
@@ -2218,6 +2169,7 @@ NEW_UNITS
         COLORS 6583945 2176066
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1788250395
@@ -2258,6 +2210,7 @@ NEW_UNITS
         COLORS 9149870 4087677
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1058308592
@@ -2298,6 +2251,7 @@ NEW_UNITS
         COLORS 5992571 3096677
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1339547463
@@ -2338,6 +2292,7 @@ NEW_UNITS
         COLORS 6320772 2635088
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1083417658
@@ -2378,6 +2333,7 @@ NEW_UNITS
         COLORS 6320772 2635088
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1451668313
@@ -2418,6 +2374,7 @@ NEW_UNITS
         COLORS 7243162 4220809
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -258530004
@@ -2458,6 +2415,7 @@ NEW_UNITS
         COLORS 6583945 2771031
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1740400539
@@ -2498,6 +2456,7 @@ NEW_UNITS
         COLORS 5992571 4087677
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1656883106
@@ -2538,6 +2497,7 @@ NEW_UNITS
         COLORS 5992571 4154499
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1873149069
@@ -2578,6 +2538,7 @@ NEW_UNITS
         COLORS 6979731 5076634
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 795340968
@@ -2618,6 +2579,7 @@ NEW_UNITS
         COLORS 5992571 2635088
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -873668271
@@ -2658,6 +2620,7 @@ NEW_UNITS
         COLORS 6715532 2041658
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1176564158
@@ -2698,6 +2661,7 @@ NEW_UNITS
         COLORS 6979731 2176066
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1082308991
@@ -2738,6 +2702,7 @@ NEW_UNITS
         COLORS 9149870 3098721
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -1147494300
@@ -2778,6 +2743,7 @@ NEW_UNITS
         COLORS 5992571 4154499
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -874633347
@@ -2818,6 +2784,7 @@ NEW_UNITS
         COLORS 5992571 2635088
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED 1976661530
@@ -2858,6 +2825,7 @@ NEW_UNITS
         COLORS 6320772 3096677
         COLOR_CODE 8BM
         FACE 0
+        AGGRESSIVITY 50
         SPEAKER A
         VOICE 255
         RANDOM_SEED -481772853
@@ -2899,7 +2867,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED -656199584
     END_OF_DEFINITION
     GAME_STATE
@@ -2938,7 +2906,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED -83994994
     END_OF_DEFINITION
     GAME_STATE
@@ -3055,7 +3023,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED 772977016
     END_OF_DEFINITION
     GAME_STATE
@@ -3133,7 +3101,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 311209828
     END_OF_DEFINITION
     GAME_STATE
@@ -3172,7 +3140,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 2030833778
     END_OF_DEFINITION
     GAME_STATE
@@ -3367,7 +3335,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -207983212
     END_OF_DEFINITION
     GAME_STATE
@@ -3445,7 +3413,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED -1771803968
     END_OF_DEFINITION
     GAME_STATE
@@ -3523,7 +3491,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 1432089132
     END_OF_DEFINITION
     GAME_STATE
@@ -3562,7 +3530,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 1213346554
     END_OF_DEFINITION
     GAME_STATE
@@ -3640,7 +3608,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 957035590
     END_OF_DEFINITION
     GAME_STATE
@@ -3679,7 +3647,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 405082052
     END_OF_DEFINITION
     GAME_STATE
@@ -3757,7 +3725,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED 173276656
     END_OF_DEFINITION
     GAME_STATE
@@ -3796,7 +3764,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 1700832158
     END_OF_DEFINITION
     GAME_STATE
@@ -3835,7 +3803,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -2004670884
     END_OF_DEFINITION
     GAME_STATE
@@ -3852,123 +3820,6 @@ NEW_UNITS
       DRAW 854 1260 0
       FROM_TO_POS 66 71 4 66 71 4
       FROM_TO_XY 854 1260 854 1260
-      LAST_ACTION 0
-      HUMAN
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 183 HUMAN
-    DEFINITION
-      POS 119 47 3
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 4789 2338 1821 1917
-        COLORS 6979731 2044990
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 5
-        RANDOM_SEED -637807352
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 119 47 3 6 F
-      UNITMODE T 119 47
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2674 846 0
-      FROM_TO_POS 119 47 3 119 47 3
-      FROM_TO_XY 2674 846 2674 846
-      LAST_ACTION 0
-      HUMAN
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 184 HUMAN
-    DEFINITION
-      POS 107 46 3
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 7995 2628 2441 3178
-        COLORS 5992571 2176066
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 1
-        RANDOM_SEED 668775414
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 107 46 3 6 F
-      UNITMODE T 107 46
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2352 828 0
-      FROM_TO_POS 107 46 3 107 46 3
-      FROM_TO_XY 2352 828 2352 828
-      LAST_ACTION 0
-      HUMAN
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 185 HUMAN
-    DEFINITION
-      POS 95 43 1
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 7660 7536 6846 1239
-        COLORS 6583945 2041658
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 1
-        RANDOM_SEED 1535612404
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 95 43 1 6 F
-      UNITMODE T 95 43
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2058 774 0
-      FROM_TO_POS 95 43 1 95 43 1
-      FROM_TO_XY 2058 774 2058 774
       LAST_ACTION 0
       HUMAN
         ANIM_LEGS T
@@ -3991,7 +3842,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -15307134
     END_OF_DEFINITION
     GAME_STATE
@@ -4030,7 +3881,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 383530272
     END_OF_DEFINITION
     GAME_STATE
@@ -4069,7 +3920,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 592430414
     END_OF_DEFINITION
     GAME_STATE
@@ -4086,45 +3937,6 @@ NEW_UNITS
       DRAW 1456 504 0
       FROM_TO_POS 66 28 1 66 28 1
       FROM_TO_XY 1456 504 1456 504
-      LAST_ACTION 0
-      HUMAN
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 189 HUMAN
-    DEFINITION
-      POS 60 28 3
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 20
-        BSKILLS 0 0 0 0
-        EXPERIENCES 5403 45 5900 5764
-        COLORS 6583945 2703190
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 5
-        RANDOM_SEED 810008204
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 60 28 3 6 F
-      UNITMODE T 60 28
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 1288 504 0
-      FROM_TO_POS 60 28 3 60 28 3
-      FROM_TO_XY 1288 504 1288 504
       LAST_ACTION 0
       HUMAN
         ANIM_LEGS T
@@ -4186,7 +3998,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -1231258056
     END_OF_DEFINITION
     GAME_STATE
@@ -4225,7 +4037,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 942552998
     END_OF_DEFINITION
     GAME_STATE
@@ -4264,7 +4076,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -1587740636
     END_OF_DEFINITION
     GAME_STATE
@@ -4303,7 +4115,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -1497142478
     END_OF_DEFINITION
     GAME_STATE
@@ -4359,45 +4171,6 @@ NEW_UNITS
       DRAW 2576 892 0
       FROM_TO_POS 117 50 3 117 50 3
       FROM_TO_XY 2576 892 2576 892
-      LAST_ACTION 0
-      HUMAN
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
-  UNIT 196 HUMAN
-    DEFINITION
-      POS 113 42 4
-      SIDE 0
-      NATION 0
-      HP 1000
-      HUMAN
-        NAME ""
-        SEX 1
-        ATTR 10 10
-        CLASS 19
-        BSKILLS 0 0 0 0
-        EXPERIENCES 259 531 817 6090
-        COLORS 6320772 2635088
-        COLOR_CODE 8BM
-        FACE 0
-        SPEAKER A
-        VOICE 5
-        RANDOM_SEED 1913678590
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 113 42 4 6 F
-      UNITMODE T 113 42
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2576 748 0
-      FROM_TO_POS 113 42 4 113 42 4
-      FROM_TO_XY 2576 748 2576 748
       LAST_ACTION 0
       HUMAN
         ANIM_LEGS T
@@ -4552,9 +4325,89 @@ NEW_UNITS
         ANIM_LEGS T
         ACTIVE_ATTACK 1
     END_OF_GAME_STATE
+  UNIT 204 HUMAN
+    DEFINITION
+      POS 116 98 0
+      SIDE 0
+      NATION 0
+      HP 1000
+      HUMAN
+        NAME ""
+        SEX 1
+        ATTR 10 10
+        CLASS 14
+        BSKILLS 0 0 0 0
+        EXPERIENCES 4290 8490 5340 480
+        COLORS 5992571 5076634
+        COLOR_CODE 8BM
+        FACE 0
+        SPEAKER A
+        VOICE 5
+        RANDOM_SEED 87151146
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 116 98 0 6 F
+      UNITMODE T 116 98
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 0 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 1876 1726 0
+      FROM_TO_POS 116 98 0 116 98 0
+      FROM_TO_XY 1876 1726 1876 1726
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 37500 37500 37500 37500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
+  UNIT 205 HUMAN
+    DEFINITION
+      POS 103 99 0
+      SIDE 0
+      NATION 0
+      HP 1000
+      HUMAN
+        NAME ""
+        SEX 1
+        ATTR 10 10
+        CLASS 14
+        BSKILLS 0 0 0 0
+        EXPERIENCES 4290 8490 5340 480
+        COLORS 9149870 2041658
+        COLOR_CODE 8BM
+        FACE 0
+        SPEAKER A
+        VOICE 5
+        RANDOM_SEED -730162808
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 103 99 0 6 F
+      UNITMODE T 103 99
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 0 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 1498 1744 0
+      FROM_TO_POS 103 99 0 103 99 0
+      FROM_TO_XY 1498 1744 1498 1744
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 37500 37500 37500 37500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 85 16 1
+      POS 104 18 4
       SIDE 0
       NATION 153
       HP 200
@@ -4562,91 +4415,7 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 0 -1
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 19 32 0
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -2 -5
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 23 37 0
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 3 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -5 -6
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 23 33 3
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -8 -6
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 45 45 5
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -6 -8
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 93 80 5
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 0 -2
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 123 65 4
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -7 -8
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 44 24 1
-      SIDE 0
-      NATION 153
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -2 -10
+    CRATERS 2 -9 -2
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
@@ -4662,7 +4431,7 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 104 18 4
+      POS 44 24 1
       SIDE 0
       NATION 153
       HP 200
@@ -4670,7 +4439,91 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 -9 -2
+    CRATERS 2 -2 -10
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 123 65 4
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -7 -8
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 93 80 5
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 0 -2
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 45 45 5
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -6 -8
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 23 33 3
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -8 -6
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 23 37 0
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 3 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -5 -6
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 19 32 0
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -2 -5
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 85 16 1
+      SIDE 0
+      NATION 153
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 0 -1
     END_OF_GAME_STATE
 END_OF_NEW_UNITS
 
@@ -4696,7 +4549,7 @@ LASER_EFECTS
 END_OF_LASER_EFECTS
 
 USER_INTERFACE
-  VIEW -56 852 2180 1204 1
+  VIEW 662 -96 2180 1204 1
   MASHA_FLAG 2 F F
 END_OF_USER_INTERFACE
 
@@ -4727,7 +4580,7 @@ SIDE 9 10
 END_OF_DEBRIEFING
 
 AREAS
-  ACTIVE 17
+  ACTIVE 5
   LAST 90
   AREA 1
     NAME CratesArea
@@ -4870,7 +4723,7 @@ AREAS
     COLOR 0ED9FF
     VISIBLE
     SHORTCUT 5
-    LINES 73 83 1 1
+    LINES 78 84 1 1
     +
   AREA 6
     NAME SoldSpawn3
@@ -5544,40 +5397,6 @@ SEXTRA
   255
   1
     134
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
-    135
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
-    136
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -6325,57 +6144,6 @@ SEXTRA
 
   255
   1
-    183
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
-    184
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
-    185
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
     186
     2
       20
@@ -6411,23 +6179,6 @@ SEXTRA
   255
   1
     188
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
-    189
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -6546,23 +6297,6 @@ SEXTRA
 
   255
   1
-    196
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      0
-    7
-      F
-
-  255
-  1
     199
     2
       20
@@ -6647,8 +6381,44 @@ SEXTRA
       F
 
   255
+  1
+    204
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      0
+    7
+      F
+
+  255
+  1
+    205
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      0
+    7
+      F
+
+  255
   30
   0 254
+  50
+  253
   32
   1 8 F 0 END_OF_SEXTRA
 

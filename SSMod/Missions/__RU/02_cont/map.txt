@@ -13,11 +13,11 @@ END_OF_MAIN_DEFINITIONS
 
 HEXES
   LINE 0 0 139
-    t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4r7v4 t4r7v4sA t4r6v4sg t4r6v5sZ t4r6v8 t4r6v8sI t4r6v8sY t4r6vAsJ t4r6v5si t4r7v4sC t4r7v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4r5sah3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5sXh3 t4r6v4sn t4r6vA t4r6vA t4r6vA t4r6vA t4r6vA t4r6vAsn t4r6vGsQ t4r6vGsR t4r6vGsO t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vGsR t4r6vG t4r6vG t4vAsq t4r6vA t4r7vA t4r6vAsQ t4r6vAsR t4r6vA t4r6vA t4r6v4sq t4r6v3sC t4r4sSh1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4sXh1 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4
+    t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4r7v4 t4r7v4sA t4r6v4sg t4r6v5sZ t4r6v8 t4r6v8sI t4r6v8sY t4r6vAsJ t4r6v5si t4r7v4sC t4r7v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4r5sah3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5h3 t4r5sXh3 t4r6v4sn t4r6vA t4r6vA t4r6vA t4r6vA t4r6vA t4r6vAsn t4r6vGsQ t4r6vGsR t4r6vGsO t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r7vJ t4r6vJ t4r6vJ t4r6vJ t4r6vJ t4r6vGsR t4r6vG t4r6vG t4r6vAsq t4r6vA t4r6vA t4r6vAsQ t4r6vAsR t4r6vA t4r6vA t4r6v4sq t4r6v3sC t4r4sSh1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4h1 t4r4sXh1 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4 t4v4
   LINE 1 1 140
-    t4v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2r7v4 t2r7v4 t2r7v4sA t2r6v5sY t2r6v9 t2r6v8sP t2r6v8sY t2r6vAsY t2r6vCsJ t2r6v6sq t2r7v4sK t2r7v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2r5sah3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5sXh3 t2r6v4sn t2r6vA t2r6vAsQ t2r6vAsR t2r6vA t2r6vAsn t2r6vGsP t2r6vJ t2r6vHsG t2r6vHsG t2r6vHsG t2r6vGsT t2r6vGsO t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vJ t2r6vGsR t2r6vGsJ t2r6vG t2r6vAsq t2r7vA t2r6vAsQ t2r6vD t2r6vAsS t2r6vA t2r6v4sq t2r6v4 t2r4sah1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4sXh1 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t4v4
+    t4v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2r7v4 t2r7v4 t2r7v4sA t2r6v5sY t2r6v9 t2r6v8sP t2r6v8sY t2r6vAsY t2r6vCsJ t2r6v6sq t2r7v4sK t2r7v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2r5sah3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5h3 t2r5sXh3 t2r6v4sn t2r6vA t2r6vAsQ t2r6vAsR t2r6vA t2r6vAsn t2r6vGsP t2r6vJ t2r6vHsG t2r6vHsG t2r6vHsG t2r6vGsT t2r6vGsO t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vHsG t2r6vJ t2r6vGsR t2r6vGsJ t2r6vG t2r6vAsq t2r6vA t2r6vAsQ t2r6vD t2r6vAsS t2r6vA t2r6v4sq t2r6v4 t2r4sah1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4h1 t2r4sXh1 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t2v4 t4v4
   LINE 2 1 140
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r7v4 r7v4sA r7v4sI r6v5so r6v9sJ r6v9sH r6vBs9 r6vCsH r6vE r6v8sq r7v4sa r7v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r5sah2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h3 r5sXh3 r6v4sn r6vA r6vAsP r6vD r6vAsR r6vA r6vAsn r6vGsO r6vGsO r6vH r6vHsG r6vGsO r6vG r6vGs9 r6vH r6vH r6vHs8 r6vHs8 r6vHs8 r6vHs8 r6vHsG r6vJ r6vIsC r6vGsK r6vAsq r7vA r6vAsQ r6vD r6vAsS r6vA r6v4sq r6v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r7v4 r7v4sA r7v4sI r6v5so r6v9sJ r6v9sH r6vBs9 r6vCsH r6vE r6v8sq r7v4sa r7v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r5sah2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h3 r5sXh3 r6v4sn r6vA r6vAsP r6vD r6vAsR r6vA r6vAsn r6vGsO r6vGsO r6vH r6vHsG r6vGsO r6vG r6vGs9 r6vH r6vH r6vHs8 r6vHs8 r6vHs8 r6vHs8 r6vHsG r6vJ r6vIsC r6vGsK r6vAsq r6vA r6vAsQ r6vD r6vAsS r6vA r6v4sq r6v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 3 2 141
     t4v4 t2v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r7v4 r7v4sI r6v5sQ r6v6so r6vBsB r6vAsB r6vAs9 r6vBs9 r6vBsO r6v8sr r7v4sa r7v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r5sah2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h2 r5h3 r5sXh3 r6v4sn r6vA r6vAsP r6vD r6vAsR r6vA r6vAsm r6vG r6vGs8 r6vGsO r6vJ r6vGsT r6vGs8 r6vH r6vH r6vHs9 r6vI r6vI r6vI r6vHs8 r6vHsG r6vGsT r6vGsL r6vAsq r6vA r6vAsP r6vD r6vAsS r6vA r6v5si r6v4sC r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 4 2 141
@@ -41,115 +41,115 @@ HEXES
   LINE 13 7 146
     t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r7v4s8 r7v4sD v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 r7v4 r7v4 r7v4 r7v4 v4 v4 v4 v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4s8 v4s8 v4s8 v4sD v4 v4s9 v5 r6v4s8 r6v4s8 r6v4s8 r6v4sW r6v4sW r6v4sW r6v4sW r6v5sO r6v4sb r6v4sb r6v4sb r6v4s9 r6v4sH r6v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 14 7 146
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 r7v4 r7v4sA r7v4sQ r7v4sR r7v4sJ r7v4sJ r7v4 v4 v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v5 v5 v5 r6v4sC r6v4 r6v4 r6v4 r6v4s8 r6v4sD r6v4 r6v4 r6v4s9 v5s9 v6 v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 r7v4 r7v4sA r7v4sQ r7v4sR r7v4sJ r7v4sJ r7v4 v4 v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v5 v5 v5 r6v4sC r6v4 r6v4 r6v4 r6v4s8 r6v4sD r6v4 r6v4 r6v4s9 v5s9 v6 v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 15 8 147
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4sA r6v4sI r6v5sI r6v7 r6v6sB r6v6 r6v4sK r7v4 v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v4s8 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4sG v4sL v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4sA r6v4sI r6v5sI r6v7 r6v6sB r6v6 r6v4sK r7v4 v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v4s8 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4sG v4sL v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 16 8 147
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4s9 r6v5sA r6v6sA r6v7sI r6v7sJ r6v6sB r6v5sC r7v4sC r7v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4s9 r6v5sA r6v6sA r6v7sI r6v7sJ r6v6sB r6v5sC r7v4sC r7v4 v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 17 9 148
-    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sI r6v7sQ r6v9sB r6v7sJ r6v5sK r6v5 r7v4sC v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sI r6v7sQ r6v9sB r6v7sJ r6v5sK r6v5 r7v4sC v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 18 9 148
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4 r6v4sH r6v6sH r6v8sI r6vAsA r6v9sJ r6v6sS r6v5sC r7v4sC r7v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4 r6v4sH r6v6sH r6v8sI r6vAsA r6v9sJ r6v6sS r6v5sC r7v4sC r7v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 19 10 149
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sn r6vAsI r6vBsA r6v7si r6v5sK r6v5 r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sn r6vAsI r6vBsA r6v7si r6v5sK r6v5 r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 20 10 149
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sn r6vC r6vC r6vC r6v6sq r6v5sC r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 r7v4s9 r6v5s9 r6v6sn r6vC r6vC r6vC r6v6sq r6v5sC r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 21 11 150
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4s9 r6v5sH r6v7se r6v9sO r6v8sb r6v6sr r7v5sC r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 r7v4s9 r6v5sH r6v7se r6v9sO r6v8sb r6v6sr r7v5sC r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 22 11 150
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4 v4 r7v4 r7v4s8 r6v5sG r6v6sO r6v7sL r6v6sL r7v5sD r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4 v4 r7v4 r7v4s8 r6v5sG r6v6sO r6v7sL r6v6sL r7v5sD r7v4sC v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 23 12 151
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4f2 v4 v4 v4 r7v4 r7v4s8 r6v4sG r6v6s8 r6v6sD r7v4sL v4sD v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4f2 v4 v4 v4 r7v4 r7v4s8 r6v4sG r6v6s8 r6v6sD r7v4sL v4sD v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 24 12 151
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4f2 v4 v4 v4 r7v4 r6v4sG r6v5s8 r7v4sL v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4f2 v4 v4 v4 r7v4 r6v4sG r6v5s8 r7v4sL v4 v4 v4 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 25 13 152
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 r7v4f2 r7v4s8f2 r7v4sDf2 v4f2 v4f2 v4f2 v4f2 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 r7v4f2 r7v4s8f2 r7v4sDf2 v4f2 v4f2 v4f2 v4f2 v4 r4v4 r4sah1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 26 13 152
     t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 r7v4f2 r7v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4sah1f2 r4h1f2 r4h1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI v4sI v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 27 14 153
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI r7v6 r7v6 v4sJ v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI r7v6 r7v6 v4sJ v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 28 14 153
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4sah1f2 r4h1 r4h1 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4sah1f2 r4h1 r4h1 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 29 15 154
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sQ v4sQ r7v6 r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sQ v4sQ r7v6 r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 30 15 154
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sP r7v7 r7v6sC r7v6 r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sP r7v7 r7v6sC r7v6 r7v6 r7v6 r7v6 r7v6 v4sJ v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 31 16 155
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5sH r7v6sD r7v6 r7v6 r7v6 r7v6 r7v6 r7v6 v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5sH r7v6sD r7v6 r7v6 r7v6 r7v6 r7v6 r7v6 v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 32 16 155
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5s9 r7v6 r7v6 r7v6 r7v6 r7v6 r7v6sA r7v6sB v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5s9 r7v6 r7v6 r7v6 r7v6 r7v6 r7v6sA r7v6sB v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 33 17 156
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s9 r7v6 r7v6 r7v6 r7v6 r7v6s9 r7v7 v4sS v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s9 r7v6 r7v6 r7v6 r7v6 r7v6s9 r7v7 v4sS v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 34 17 156
-    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4f2 v4 v4 v4 v4f2 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5s9 r7v6 r7v6 r7v6 v5sD v5s8 v5sG v4sT v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4f2 v4 v4 v4 v4f2 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5s9 r7v6 r7v6 r7v6 v5sD v5s8 v5sG v4sT v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 35 18 157
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s8 v5s8 v5s8 v5sD v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s8 v5s8 v5s8 v5sD v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 36 18 157
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v5 v5 v5 v5 v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f#40 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v5 v5 v5 v5 v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 37 19 158
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v5 v5 v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v5 v5 v5 v5 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 38 19 158
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v4s8 v4s8 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f#40 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4s8 v4s8 v4s8 v4s8 v4sD v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 39 20 159
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 40 20 159
-    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 41 21 160
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4 v4 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 42 21 160
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sXh1f2 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 43 22 161
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1fA r4h1fA r4h1fA r4h1fA r4h1f2 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4sah1f2 r4h1fA r4h1fA r4h1fA r4h1fA r4h1f2 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 44 22 161
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4v4f2 r4sah1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1fA r4sXh1f8 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4f2 v4f2 v4f2 v4f2 r4v4f2 r4v4f2 r4sah1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1fA r4sXh1f8 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 45 23 162
-    t4v4 t2v4 v4 v4 v4 v4 r7v4 r7v4 r7v4 r7v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 r4v4f2 r4sbh1fA r4sbh1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1f8 r4sXh1f8 r4v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4 v4 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 r7v4 r7v4 r7v4 r7v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4f2 v4f2 r4v4f2 r4sbh1fA r4sbh1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1f8 r4sXh1f8 r4v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 46 23 162
-    t4v4 t2v4 v4 v4 v4 r7v4 r7v4 r7v4sA r7v4sB r7v4sB r7v4sB r7v4 v4 v4f2 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 r4v4 r4sbh1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4fI v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 r7v4 r7v4 r7v4sA r7v4sB r7v4sB r7v4sB r7v4 v4 v4f2 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 r4v4 r4sbh1fA r4h1fA r4h1fA r4h1fA r4h1fA r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4fI v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 47 24 163
-    t4v4 t2v4 v4 v4 r7v4 r6v4sI r6v4sg r6v5sZ r6v5sB r6v5 r7v4sB r7v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 r4v4f8 r5sbh3f8 r5h3fA r5h3f8 r4h1f8 r4h1f8 r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f#42 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 r7v4 r6v4sI r6v4sg r6v5sZ r6v5sB r6v5 r7v4sB r7v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 r4v4f8 r5sbh5f8 r5h5fA r5h5f8 r4h1f8 r4h1f8 r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 48 24 163
-    t4v4 t2v4 v4 v4 r7v4 r6v4sH r6v6sP r6v9 r6v6sR r6v5sR r6v5 r7v4sB r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v2sL v2sLf8 v2sLf8 r5sbh3f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI v4sJ r6v4 r6v4 r6v4 r6v4sI r6v4sJ r6v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 r7v4 r6v4sH r6v6sP r6v9 r6v6sR r6v5sR r6v5 r7v4sB r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 rAv4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v2sL v2sLf8 v2sLf8 r5sbh5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r4h1f8 r4h1f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sI v4sJ r6v4 r6v4 r6v4 r6v4sI r6v4sJ r6v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 49 25 164
-    t4v4 t2v4 v4 r7v4 r7v4s9 r6v5s9 r6v6sP r6v8s9 r6v8sB r6v5sZ r6v5sB r7v4sB r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv2sL v2f8 r5sLh5f8 r5sLh4f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4 r6v4sI r6v4sI r6v6 r6v4sJ r6v4sJ r6v4sI r6v4sI r6v6 r6v4sJf2S r6v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r7v4s9 r6v5s9 r6v6sP r6v8s9 r6v8sB r6v5sZ r6v5sB r7v4sB r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv2sL r5v2h1f8 r5sLh7f8 r5sLh6f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4 r6v4sI r6v4sI r6v6 r6v4sJ r6v4sJ r6v4sI r6v4sI r6v6 r6v4sJ r6v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 50 25 164
-    t4v4 t2v4 v4 v4 r7v4s9 r6v5 r6v5sP r6v8sP r6v8sP r6v9 r6v6sS r7v5sC r7v4sC v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv2sL rAv2f8 r5sLh5f8 r5h5f8 r5h4f8 r5h4f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sQ r6v4sR r6v4sI r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6sA r6v6sBf2 r6v4sKf2 r6v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 r7v4s9 r6v5 r6v5sP r6v8sP r6v8sP r6v9 r6v6sS r7v5sC r7v4sC v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv2sL r5v2h1f8 r5sLh7f8 r5h7f8 r5h6f8 r5h6f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sQ r6v4sR r6v4sI r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6sA r6v6sB r6v4sK r6v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 51 26 165
-    t4v4 t2v4 v4 r7v4 r6v4s9 r6v5sP r6v8sP r6vB r6v9sK r6v7sK r6v5sK r7v4sC r7v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv2sL rAv2sL rAv2f8 r5sLh5f8 r5h5f8 r5h5f8 r5h5f8 r5h4f8 r5h4f8 r5h3f8 r5sIh3f8 r4sXh1f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sQ r6v7 r6v6sB r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7 r6v5sKf2 r6v4sCf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r6v4s9 r6v5sP r6v8sP r6vB r6v9sK r6v7sK r6v5sK r7v4sC r7v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv4 rAv2sL rAv2sL r5v2h1f8 r5sLh7f8 r5h7f8 r5h7f8 r5h7f8 r5h6f8 r5h6f8 r5h5f8 r5sIh5f8 r4sXh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sQ r6v7 r6v6sB r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7 r6v5sK r6v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 52 26 165
-    t4v4 t2v4 v4 r7v4 r7v4s9 r6v5sP r6v8sH r6vAs8 r6v9sG r6v9 r6v6sS r6v5sC r7v4sC r7v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv2sL rAv2 r5v2h2f8 r5sLh5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h4f8 r5h4f8 r5sIh3f8 r5v2h1f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7f2 r6v5sKf2 r6v4sCf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r7v4s9 r6v5sP r6v8sH r6vAs8 r6v9sG r6v9 r6v6sS r6v5sC r7v4sC r7v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4f2 rAv4 rAv2sL rAv2 r5v2h4f8 r5sLh7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h6f8 r5h6f8 r5sIh5f8 r4v2f8 r4v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7 r6v5sK r6v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 53 27 166
-    t4v4 t2v4 v4 r7v4s9 r6v5s9 r6v6sP r6v9s9 r6vAs9 r6v9sJ r6v9 r6v5sa r6v5 r7v4sC v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv2sL rAv2 r5sLh5f8 r5sLh5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sIh5f8 r5v2h1f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7 r6v6sCf2 r6v4sKf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f#40 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4s9 r6v5s9 r6v6sP r6v9s9 r6vAs9 r6v9sJ r6v9 r6v5sa r6v5 r7v4sC v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 rAv4f2 rAv4 rAv2sL r5v2h1 r5sLh7f8 r5sLh7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sIh7f8 v2f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s9 r6v7 r6v6sC r6v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 54 27 166
-    t4v4 t2v4 v4 r7v4 r6v4sH r6v6s9 r6v7sH r6v9sH r6vB r6v8sR r6v7sK r6v5sK r7v4sC r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 rAv2sLf2 rAv2sL r5v2h2 r5sLh5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sIh5f8 r5v2h1f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s8 r6v6sDf2 r6v4sKf2 r6v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r6v4sH r6v6s9 r6v7sH r6v9sH r6vB r6v8sR r6v7sK r6v5sK r7v4sC r7v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 rAv2sLf2 r5v2sLh1 r5v2h4 r5sLh7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sIh7f8 v2f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sP r6v7 r6v7 r6v6sC r6v6 r6v6 r6v6 r6v6 r6v6 r6v6 r6v6s8 r6v6sD r6v4sK r6v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 55 28 167
-    t4v4 t2v4 v4 r7v4s9 r6v5s9 r6v6s9 r6v7sX r6vB r6v8sT r6v8 r6v5sS r6v5 r7v4sC v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 v2f2 rAv2 r5sLh5 r5sLh5 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sHh5f8 r5v2h1f8 r5v2sHh1f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sO r6v7 r6v7 r6v6sC r6v6 r7v6 r7v6 r7v6 r6v6 r6v6 r6v6 r6v6f2 r6v4sKf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4s9 r6v5s9 r6v6s9 r6v7sX r6vB r6v8sT r6v8 r6v5sS r6v5 r7v4sC v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 v2f2 r5v2h1 r5sLh7 r5sLh7 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sHh7f8 r5v2h2f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sO r6v7 r6v7 r6v6sC r6v6 r7v6 r7v6 r7v6 r6v6 r6v6 r6v6 r6v6 r6v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 56 28 167
-    t4v4 t2v4 v4 r7v4 r7v4sH r6v6 r6v6sH r6v8sO r6v7sb r6v7sD r6v6sL r7v5sC r7v4sC v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 v2sLf2 v2f2 r5sLh5f2 r5sLh5 r5h5 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sHh6f8 r5v2h1f8 r5v2sHh1f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sO r6v4sO r6v7 r6v6sC v4sL v4sG r7v6 r7v6 r7v6 r7v6 r6v5sD v4sKf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r7v4sH r6v6 r6v6sH r6v8sO r6v7sb r6v7sD r6v6sL r7v5sC r7v4sC v4 v4 v4 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 v2sLf2 r5v2h1f2 r5sLh7f2 r5sLh7 r5h7 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sHh8f8 r5v2h2f8 v2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sO r6v4sO r6v7 r6v6sC v4sL v4sG r7v6 r7v6 r7v6 r7v6 r6v5sD v4sK v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 57 29 168
-    t4v4 t2v4 v4 r7v4 r6v4sG r6v5sO r6v8 r6v7sD r6v7 r6v5sL r7v5sD r7v4sC v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 r4sbh1f2 r4sWh1f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 v2f2 v2f2 r5sLh5f2 r5h5 r5h5 r5h5 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h6f8 r5h6f8 r5sHh5f8 r5v2h1f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 r6v4 r6v4sO r6v4sT r6v4sL v4 v4sG v4sG r7v6 r7v6 v5sD v5 v4sCf2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 r7v4 r6v4sG r6v5sO r6v8 r6v7sD r6v7 r6v5sL r7v5sD r7v4sC v4 v4 v4 v4 v4 v4f2 v4f2 v4f2 r4sbh1f2 r4sWh1f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v2sLf2 r5v2h1f2 r5v2h1f2 r5sLh7f2 r5h7 r5h7 r5h7 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h8f8 r5h8f8 r5sHh7f8 r5v2h2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 r6v4 r6v4sO r6v4sT r6v4sL v4 v4sG v4sG r7v6 r7v6 v5sD v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 58 29 168
-    t4v4 t2v4 v4 v4 r7v4 r7v4s8 r7v4sW r6v5sO r6v6sD r6v5sL r7v5 r7v4sD v4 v4 v4 v4 v4 v4 v4f2 r4sbh1f2 r4sbh1f2 r4h1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 v4f2 v4f2 v2sLf2 v2f2 r5sLh5f2 r5sLh5 r5h5 r5h5 r5h5 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h6f8 r5h6f8 r5h6f8 r5sHh5f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 r6v4 v4 v4 v4 v4 v4sG v4sG v4sG v5 v4sC v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 r7v4 r7v4s8 r7v4sW r6v5sO r6v6sD r6v5sL r7v5 r7v4sD v4 v4 v4 v4 v4 v4 v4f2 r4sbh1f2 r4sbh1f2 r4h1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 r4sWh1f2 v4f2 v4f2 r5v2sLh1f2 r5v2h1f2 r5sLh7f2 r5sLh7 r5h7 r5h7 r5h7 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h8f8 r5h8f8 r5h8f8 r5sHh7f8 r5v2h2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 r6v4 v4 v4 v4 v4 v4sG v4sG v4sG v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 59 30 169
-    t4v4 t2v4 v4 v4 r7v4 r7v4 r7v4s8 r6v4sG r7v4sL r7v4sD v4sD v4 v4 v4 v4 v4 v4 r4sbh1f2 r4sbh1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sWh1f2 r4sWh1f2 r4sbh1f2 r5sLh3f2 r5sLh3f2 r5h5 r5h5 r5h5 r5h5 r5h5 r5h5f8 r5h5f8 r5h5f8 r5h6f8 r5h6f8 r5h6f8 r5h5f8 r5sHh5f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sA v4sC v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 r7v4 r7v4 r7v4s8 r6v4sG r7v4sL r7v4sD v4sD v4 v4 v4 v4 v4 v4 r4sbh1f2 r4sbh1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4sWh1f2 r4sWh1f2 r5sbh2f2 r5sLh5f2 r5sLh5f2 r5h7 r5h7 r5h7 r5h7 r5h7 r5h7f8 r5h7f8 r5h7f8 r5h8f8 r5h8f8 r5h8f8 r5h7f8 r5sHh7f8 r5v2h2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4sA v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 60 30 169
-    t4v4 t2v4 v4 v4 v4 v4 v4 r7v4 r7v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r5h3f2 r5h3f2 r5h3 r5h3 r5h5 r5h5 r5h5 r5h5 r5h5 r5h5f8 r5h6f8 r5h6f8 r5h6f8 r5h6f8 r5h5f8 r5sHh5f8 rAv2f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4f8 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4sA v4sA v5 v4sC v4 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 r7v4 r7v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r5h5f2 r5h5f2 r5h5 r5h5 r5h7 r5h7 r5h7 r5h7 r5h7 r5h7f8 r5h8f8 r5h8f8 r5h8f8 r5h8f8 r5h7f8 r5sHh7f8 r5v2h2f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4f8 rAv4 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4sA v4sA v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 61 31 170
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r5h3 r5h3 r5h3 r5h3 r5h5 r5h5 r5h5 r5h5 r5h5f8 r5h5f8 r5h6f8 r5h6f8 r5h6f8 r5h5f8 r5h5f8 r5sHh5f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s9 rAv5 rAv5 rAv4sC rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r4h1f2 r5h5 r5h5 r5h5 r5h5 r5h7 r5h7 r5h7 r5h7 r5h7f8 r5h7f8 r5h8f8 r5h8f8 r5h8f8 r5h7f8 r5h7f8 r5sHh7f8 r5v2h2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s9 rAv5 rAv5 rAv4sC rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 62 31 170
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1f2 r4h1 r4h1 r4h1 r4h1 r5h3 r5h3 r5h3 r5h3 r5h5 r5h5 r5h5 r5h5 r5h5f8 r5h5f8 r5h6f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sHh5f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s8 rAv5 rAv4sC rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1f2 r4h1 r4h1 r4h1 r4h1 r5h5 r5h5 r5h5 r5h5 r5h7 r5h7 r5h7 r5h7 r5h7f8 r5h7f8 r5h8f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sHh7f8 rAv2f8 rAv2sHf8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4f8 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s8 rAv5 rAv4sC rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 63 32 171
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r5h3 r5h3 r5h3 r5h3 r5h5 r5h5 r5h5 r5h5 r5sAh5f8 r5sBh6f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5sHh4f8 rAv2f8 rAv2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s8 rAv4sD rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 rAv4f2 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r5h2 r5h5 r5h5 r5h5 r5h5 r5h7 r5h7 r5h7 r5h7 r5sAh7f8 r5sBh8f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5sHh6f8 rAv2f8 rAv2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4s8 rAv4sD rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 64 32 171
-    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r5h3 r5h3 r5h3 r5h3 r5h5 r5h5 r5h5 r5h5 r5sAh5f8 rAv1f8 r5sBh5f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r5h4f8 r5sHh4f8 v2f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v4 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r5h5 r5h5 r5h5 r5h5 r5h7 r5h7 r5h7 r5h7 r5sAh7f8 r5v1h1f8 r5sBh7f8 r5h7f8 r5h7f8 r5h7f8 r5h7f8 r5h6f8 r5sHh6f8 r5v2h3f8 v2sHf8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4S v4S v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 65 33 172
-    t4r5v1sOh2 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 r4sQh1 r4sQh1 r4sQh1 r4sQh1 r4sQh1 r5sRh3 r5h3 r5h3 r5h3 r5h5 r5sAh5 r5sAh5 r5sAh5 rAv1f8 rAv1f8 r5sBh5f8 r5h5f8 r5h5f8 r5h5f8 r5h4f8 r5h3f8 r5sHh3f8 v2sHf8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4r5v1sOh2 t2v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 r4sQh1 r4sQh1 r4sQh1 r4sQh1 r5sQh2 r5sRh5 r5h5 r5h5 r5h5 r5h7 r5sAh7 r5sAh7 r5sAh7 rAv1f8 rAv1f8 r5sBh7f8 r5h7f8 r5h7f8 r5h7f8 r5h6f8 r5h5f8 r5sHh5f8 r5v2sHh3f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4S v4S v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 66 33 172
-    t4r5v1h2 t2r5v1sOh2 r5v1sOh2 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 r4sQh1 v3 v3 v3 v3 v3 v3 r4sRh1 r4sRh1 r5sRh3 r5sRh3 r5sAh5 rAv1 rAv1 rAv1 rAv1f8 rAv1f8 r5sBh5f8 r5h5f8 r5h5f8 r5h3f8 r5h3f8 r5h3f8 r5sGh3f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4r5v1h2 t2r5v1sOh2 r5v1sOh2 v4 v4 v4 v4 v4 v4 v4 v4 v4 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 r4sQh1 v3 v3 v3 v3 v3 v3 r5sRh2 r5sRh2 r5sRh5 r5sRh5 r5sAh7 rAv1 rAv1 rAv1 rAv1f8 rAv1f8 r5sBh7f8 r5h7f8 r5h7f8 r5h5f8 r5h5f8 r5h5f8 r5sGh5f8 r4sWh1f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 67 34 173
-    t4r5v1h2 t2r5v1h2 r4v1sOh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v1sJ rAv1 rAv1 rAv1sI rAv1sI rAv1sJf8 rAv1f8 r5sBh5f8 r5sBh5f8 r5h3f8 r5h3f8 r5h3f8 r5h3f8 r4h1f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4r5v1h2 t2r5v1h2 r4v1sOh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4sbh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v1sJ rAv1 rAv1 rAv1sI rAv1sI rAv1sJf8 rAv1f8 r5sBh7f8 r5sBh7f8 r5h5f8 r5h5f8 r5h5f8 r5h5f8 r4h1f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 68 34 173
-    t4r5v1h2 t2r5v1h2 r5v1h2 r4sDh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv1sJ rAv1sI rAv1sI rAv3 rAv3 rAv1sJf8 rAv1f8 v1f8 r4sBh1f8 r5h3f8 r5h3f8 r5h3f8 r4h1f8 r4h1f8 r4sWh1f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4r5v1h2 t2r5v1h2 r5v1h2 r4sDh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv1sJ rAv1sI rAv1sI rAv3 rAv3 rAv1sJf8 rAv1f8 v1f8 r4sBh1f8 r5h5f8 r5h5f8 r5h5f8 r4h1f8 r4h1f8 r4sWh1f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4f2 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 69 35 174
     t4r5v1h2 t2r5v1h2 r4sCh1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4h1 r4sQh1 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v1sJf8 v1sJf8 v1sJf8 r4sRh1f8 r4sRh1f8 r4h1f8 r4h1f8 r4h1f8 r4h1f8 r4h1f8 r4sWh1f8 r4v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4f8 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4sA r6v4sA r6v4sA r6v4sA r6v4sA r6v4sA r6v4sA r6v4sB v4sB v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 70 35 174
@@ -175,7 +175,7 @@ HEXES
   LINE 80 40 179
     t4v3 t2v3 v3 v3 v3s9 v4 v3sB v3sB v3sB v3sB v3s8 v4 v4 v4 v4 v3sCfI v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3s9 v4 v4 v3sC v3 v3 v3 v3 v3 v3 r4sSh1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4s9 r6v5sn r6vBsn r6vHsn r6vNsn r6vTsn r6vZs9 r6va r6vZsC r6vZ r6vTsq r6vNsq r6vHsq r6vBsq r6v5sq v4sC v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 81 41 180
-    t4v3 t2v3 v3 v3 v3s9 v4 v4 v4 v4 v3s8 v3s8 v3s8 v3s8 v3s8 v3sD v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v4 v4 v3sB v3 v3 v3 v3 v3 r4sSh1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4s9 r6v5sn r6vBsn r6vHsn r6vNsn r6vTsn r6vZs9 r6va r6vZsC r6vTsq r6vNsq r6vHsq r6vBsq r6v5sq r6v4sC v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
+    t4v3 t2v3 v3 v3 v3s9 v4 v4 v4 v4 v3s8 v3s8 v3s8 v3s8 v3s8 v3sD v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v4 v4 v3sB v3 v3 v3 v3 v3 r4sSh1 r4h1 r4h1 r4h1 r4h1 r4sXh1 r4v4 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4 r6v4s9 r6v5sn r6vBsn r6vHsn r6vNsn r6vTsn r6vZs9 r6va r6vZsC r6vTsq r6vNsq r6vHsq r6vBsq r6v5sq r6v4sC v4 v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 82 41 180
     t4v3 t2v3 v3 v3 v3 v3s8 v4 v4 v3sD v3sD v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3sA v3sB v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v4 v4 v3sB v3sB v3sB v3 v3 v3 r4sSh1 r4h1 r4h1 r4h1 r4h1 r4sWh1 r4sWh1 r4v4 r4v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 r6v4s9 r6v5sn r6vBsn r6vHsn r6vNsn r6vTsn r6vZ r6vZs9 r6vZsC r6vZ r6vTsq r6vNsq r6vHsq r6vBsq r6v5sq v4sC v4 v4 v4 v4 v4 rAv4 rAv4 rAv4 rAv4 rAv4 rAv4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 v4 t2v4 t4v4
   LINE 83 42 181
@@ -840,79 +840,117 @@ ATTITUDES
 END_OF_ATTITUDES
 
 TECHS
-  PARAMS 100 9
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
+  PARAMS 164 9
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F F T F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F F T F T F F T F F T F F T F F T F F T F F
+  F F F F T F T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F F T F T F F T F F F T F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T T T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F F T F T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F F T F T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F F T F T F F T F F F T F T F F T F F T F F T F F T F F
+  F F F F T F T F F T F F F T F T F F T F F T F F T F F T F F
+  F F F F T F T F F T F F F T F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T T F
+  F F F F T T T F F F T F F T F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
@@ -920,34 +958,57 @@ TECHS
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
-  F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
 END_OF_TECHS
 
 RESTRICTS
   PARAMS 0 90 9
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
@@ -955,25 +1016,6 @@ RESTRICTS
   T T T T T T T T T T
   T T T F T T T T T T
   T T T T T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
   T T T T T T T T T T
   T T T F T T T T T T
   T T T T T T T T T T
@@ -982,60 +1024,82 @@ RESTRICTS
   T T T F T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
   T T T T T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
+  T T T F T T T T T T
+  T T T T T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T T T T T T T T
+  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
+  T T T F T T T T T T
+  T T T T T T T T T T
+  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
+  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
+  T T T F T T T T T T
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
 END_OF_RESTRICTS
 
 MISSION_OBJECTIVES 0
@@ -1065,8 +1129,8 @@ BASES
     CANS 500
     OIL 250
   POOL 3
-    CANS 50
-    OIL 37
+    CANS 75
+    OIL 123
 
   BASE 1
     POOL_NUM 1
@@ -1074,12 +1138,12 @@ BASES
     UNIT 1
   BASE 2
     POOL_NUM 2
-    SIDE 1
+    SIDE 4
     UNIT 47
   BASE 3
     POOL_NUM 3
     SIDE 9
-    UNIT 229
+    UNIT 235
 END_OF_BASES
 
 
@@ -1087,26 +1151,26 @@ END_OF_BASES
 RANDOMS
   MICROLOGIC 2 0 1
   RANDOM_SEED 1 2144617242
-  RANDOM_SEED 2 1011442660
-  RANDOM_SEED 3 -1286409810
+  RANDOM_SEED 2 -1741392061
+  RANDOM_SEED 3 1368789720
   RANDOM_SEED 4 1784077557
   RANDOM_SEED 5 1968253133
   RANDOM_SEED 6 1578386952
-  RANDOM_SEED 7 1584361669
+  RANDOM_SEED 7 -612430125
   RANDOM_SEED 8 1954382051
   RANDOM_SEED 9 604574836
-  RANDOM_SEED 10 -1082269364
+  RANDOM_SEED 10 -725487962
   RANDOM_SEED 11 1045859
   RANDOM_SEED 12 32708849
   RANDOM_SEED 13 975979706
   RANDOM_SEED 14 1881244068
-  RANDOM_SEED 15 2124932736
+  RANDOM_SEED 15 -196455110
   RANDOM_SEED 16 2107945759
   RANDOM_SEED 17 2039742367
   RANDOM_SEED 18 817283106
   RANDOM_SEED 19 1203489966
   RANDOM_SEED 20 498171245
-  RANDOM_SEED 21 1133531985
+  RANDOM_SEED 21 878483198
   RANDOM_SEED 22 978891200
   WIND_TIME -1 -1 0
   WIND_STRENGTH 36.7606167791381 52.0 53.3803083895691
@@ -1304,7 +1368,7 @@ NEW_UNITS
   UNIT 8 BUILDING
     DEFINITION
       POS 51 97 3
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1710,7 +1774,7 @@ NEW_UNITS
     DEFINITION
       IDENT AmDep2
       POS 68 95 0
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1763,7 +1827,7 @@ NEW_UNITS
     DEFINITION
       IDENT AmB6
       POS 64 71 4
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1791,7 +1855,7 @@ NEW_UNITS
   UNIT 64 BUILDING
     DEFINITION
       POS 55 97 4
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1817,7 +1881,7 @@ NEW_UNITS
   UNIT 65 BUILDING
     DEFINITION
       POS 55 92 2
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1843,7 +1907,7 @@ NEW_UNITS
   UNIT 66 BUILDING
     DEFINITION
       POS 51 88 1
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1870,7 +1934,7 @@ NEW_UNITS
     DEFINITION
       IDENT AmFactory2
       POS 55 80 3
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1897,7 +1961,7 @@ NEW_UNITS
   UNIT 68 BUILDING
     DEFINITION
       POS 52 77 2
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1922,8 +1986,9 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT 70 BUILDING
     DEFINITION
+      IDENT AmLab2
       POS 74 95 0
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -1950,7 +2015,7 @@ NEW_UNITS
   UNIT 71 BUILDING
     DEFINITION
       POS 81 94 5
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -2077,7 +2142,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -430955008
     END_OF_DEFINITION
     GAME_STATE
@@ -2103,7 +2168,7 @@ NEW_UNITS
   UNIT 91 BUILDING
     DEFINITION
       POS 61 77 2
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -2130,7 +2195,7 @@ NEW_UNITS
   UNIT 92 BUILDING
     DEFINITION
       POS 79 85 4
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -2157,7 +2222,7 @@ NEW_UNITS
   UNIT 126 BUILDING
     DEFINITION
       POS 63 92 0
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -2180,281 +2245,11 @@ NEW_UNITS
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 130 VEHICLE
-    DEFINITION
-      POS 41 43 3
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 3 COMBINATION 1 1 5
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 41 43 3 6 F
-      UNITMODE T 41 43
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 18 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 546 766 18
-      FROM_TO_POS 41 43 3 41 43 3
-      FROM_TO_XY 546 766 546 766
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 18
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 131 VEHICLE
-    DEFINITION
-      POS 44 45 3
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 3 COMBINATION 1 1 5
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 44 45 3 6 F
-      UNITMODE T 44 45
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 18 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 602 802 18
-      FROM_TO_POS 44 45 3 44 45 3
-      FROM_TO_XY 602 802 602 802
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 18
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 132 VEHICLE
-    DEFINITION
-      POS 47 48 3
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 3 COMBINATION 1 1 12
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 47 48 3 6 F
-      UNITMODE T 47 48
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 18 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 644 856 18
-      FROM_TO_POS 47 48 3 47 48 3
-      FROM_TO_XY 644 856 644 856
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 18
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 134 VEHICLE
-    DEFINITION
-      POS 44 48 0
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 3 COMBINATION 1 1 4
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 44 48 0 6 F
-      UNITMODE T 44 48
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 560 856 0
-      FROM_TO_POS 44 48 0 44 48 0
-      FROM_TO_XY 560 856 560 856
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 135 VEHICLE
-    DEFINITION
-      POS 41 46 0
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 3 COMBINATION 1 1 4
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 41 46 0 6 F
-      UNITMODE T 41 46
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 504 820 0
-      FROM_TO_POS 41 46 0 41 46 0
-      FROM_TO_XY 504 820 504 820
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 156 VEHICLE
-    DEFINITION
-      POS 47 24 3
-      SIDE 1
-      NATION 1
-      HP 1000
-      VEHICLE
-        CHASSIS 4 COMBINATION 1 1 4
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 47 24 3 6 F
-      UNITMODE T 47 24
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 980 424 18
-      FROM_TO_POS 47 24 3 47 24 3
-      FROM_TO_XY 980 424 980 424
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 157 VEHICLE
-    DEFINITION
-      POS 50 26 3
-      SIDE 1
-      NATION 1
-      HP 1000
-      VEHICLE
-        CHASSIS 4 COMBINATION 1 1 5
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 50 26 3 6 F
-      UNITMODE T 50 26
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 18 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 1036 460 18
-      FROM_TO_POS 50 26 3 50 26 3
-      FROM_TO_XY 1036 460 1036 460
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 18
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 158 VEHICLE
-    DEFINITION
-      POS 53 28 3
-      SIDE 1
-      NATION 1
-      HP 1000
-      VEHICLE
-        CHASSIS 4 COMBINATION 1 1 4
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 53 28 3 6 F
-      UNITMODE T 53 28
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 1092 496 18
-      FROM_TO_POS 53 28 3 53 28 3
-      FROM_TO_XY 1092 496 1092 496
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 162 VEHICLE
-    DEFINITION
-      POS 27 17 2
-      SIDE 1
-      NATION 1
-      HP 1000
-      VEHICLE
-        CHASSIS 1 COMBINATION 1 1 13
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 27 17 2 6 F
-      UNITMODE T 27 17
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 12 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 518 298 12
-      FROM_TO_POS 27 17 2 27 17 2
-      FROM_TO_XY 518 298 518 298
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 12
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
   UNIT 164 BUILDING
     DEFINITION
       IDENT AmA2
       POS 75 77 3
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -2481,7 +2276,7 @@ NEW_UNITS
     DEFINITION
       IDENT AmB5
       POS 79 77 3
-      SIDE 1
+      SIDE 4
       NATION 1
       HP 1000
       BUILDING
@@ -3179,7 +2974,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 2108452976
     END_OF_DEFINITION
     GAME_STATE
@@ -3322,6 +3117,46 @@ NEW_UNITS
         ANIM_LEGS T
         ACTIVE_ATTACK 1
     END_OF_GAME_STATE
+  UNIT 192 HUMAN
+    DEFINITION
+      POS 106 34 0
+      SIDE 0
+      NATION 0
+      HP 1000
+      HUMAN
+        NAME ""
+        SEX 1
+        ATTR 10 10
+        CLASS 13
+        BSKILLS 0 0 0 0
+        EXPERIENCES 6833 2368 23930 13344
+        COLORS 7243162 2044990
+        COLOR_CODE 8BM
+        FACE 0
+        SPEAKER A
+        VOICE 1
+        RANDOM_SEED -462088958
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 106 34 0 6 F
+      UNITMODE T 106 34
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 0 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 2492 604 0
+      FROM_TO_POS 106 34 0 106 34 0
+      FROM_TO_XY 2492 604 2492 604
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 52500 52500 52500 52500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
   UNIT 193 HUMAN
     DEFINITION
       POS 130 22 3
@@ -3419,7 +3254,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -268535078
     END_OF_DEFINITION
     GAME_STATE
@@ -3459,7 +3294,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -117849928
     END_OF_DEFINITION
     GAME_STATE
@@ -3539,7 +3374,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 87063204
     END_OF_DEFINITION
     GAME_STATE
@@ -3556,6 +3391,86 @@ NEW_UNITS
       DRAW 2114 802 0
       FROM_TO_POS 98 45 5 98 45 5
       FROM_TO_XY 2114 802 2114 802
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 52500 52500 52500 52500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
+  UNIT 200 HUMAN
+    DEFINITION
+      POS 109 24 4
+      SIDE 0
+      NATION 0
+      HP 1000
+      HUMAN
+        NAME ""
+        SEX 1
+        ATTR 10 10
+        CLASS 18
+        BSKILLS 0 0 0 0
+        EXPERIENCES 14677 12594 15101 13446
+        COLORS 7243162 5076634
+        COLOR_CODE 8BM
+        FACE 0
+        SPEAKER A
+        VOICE 1
+        RANDOM_SEED -1563627086
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 109 24 4 6 F
+      UNITMODE T 109 24
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 0 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 2716 424 0
+      FROM_TO_POS 109 24 4 109 24 4
+      FROM_TO_XY 2716 424 2716 424
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 52500 52500 52500 52500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
+  UNIT 202 HUMAN
+    DEFINITION
+      POS 112 23 5
+      SIDE 0
+      NATION 0
+      HP 1000
+      HUMAN
+        NAME ""
+        SEX 1
+        ATTR 10 10
+        CLASS 21
+        BSKILLS 0 0 0 0
+        EXPERIENCES 8102 7326 407 14177
+        COLORS 6979731 2703190
+        COLOR_CODE 8BM
+        FACE 0
+        SPEAKER A
+        VOICE 1
+        RANDOM_SEED -164435586
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 112 23 5 6 F
+      UNITMODE T 112 23
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 0 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 2814 406 0
+      FROM_TO_POS 112 23 5 112 23 5
+      FROM_TO_XY 2814 406 2814 406
       LAST_ACTION 0
       HUMAN
         LIMITS 52500 52500 52500 52500
@@ -3579,7 +3494,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -1938283204
     END_OF_DEFINITION
     GAME_STATE
@@ -3619,7 +3534,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 1339742602
     END_OF_DEFINITION
     GAME_STATE
@@ -3659,7 +3574,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED 645623272
     END_OF_DEFINITION
     GAME_STATE
@@ -3739,7 +3654,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 1217243348
     END_OF_DEFINITION
     GAME_STATE
@@ -3819,7 +3734,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -571563520
     END_OF_DEFINITION
     GAME_STATE
@@ -3882,20 +3797,32 @@ NEW_UNITS
         ANIM_LEGS T
         ACTIVE_ATTACK 1
     END_OF_GAME_STATE
-  UNIT 227 VEHICLE
+  UNIT 215 HUMAN
     DEFINITION
-      IDENT hg
-      POS 4 3 2
-      SIDE 1
-      NATION 1
-      HP 962
-      VEHICLE
-        CHASSIS 1 COMBINATION 1 1 6
+      IDENT Jarcin
+      POS 135 93 3
+      SIDE 0
+      NATION 2
+      HP 1000
+      HUMAN
+        NAME Jarcin
+        SEX 1
+        ATTR 12 25
+        CLASS 1
+        IMPORTANCE 100
+        GALERY RusGal 11 BSKILLS 0 0 0 0
+        EXPERIENCES 2400000 855273 441999 888303
+        COLORS 7900847 986895
+        COLOR_CODE 1BM
+        FACE 11
+        SPEAKER A
+        VOICE 5
+        RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 F 1 1
-      MOVE 4 3 2 6 F
-      UNITMODE T 4 3
+      MOVE 135 93 3 6 F
+      UNITMODE T 135 93
       STATE 4 24
       WEAPON_LOADING 0 0
       ATTACK 0 0 F 0
@@ -3903,30 +3830,60 @@ NEW_UNITS
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 70 46 12
-      FROM_TO_POS 4 3 2 4 3 2
-      FROM_TO_XY 70 46 70 46
+      DRAW 2478 1604 0
+      FROM_TO_POS 135 93 3 135 93 3
+      FROM_TO_XY 2478 1604 2478 1604
+      LAST_ACTION 0
+      HUMAN
+        LIMITS 52500 52500 52500 52500
+        ANIM_LEGS T
+        ACTIVE_ATTACK 1
+    END_OF_GAME_STATE
+  UNIT 233 VEHICLE
+    DEFINITION
+      IDENT crane1
+      POS 27 17 2
+      SIDE 1
+      NATION 1
+      HP 1000
+      VEHICLE
+        CHASSIS 2 COMBINATION 1 1 13
+    END_OF_DEFINITION
+    GAME_STATE
+      ACTION 0 F 1 1
+      MOVE 27 17 2 6 F
+      UNITMODE T 27 17
+      STATE 4 24
+      WEAPON_LOADING 0 0
+      ATTACK 0 12 F 0
+      PLAN 0 T
+      ANIM_STATES 0 0 0 0
+      MASHA_FLAG 0 DYING 0
+      SELECTION 0 0 0 0
+      DRAW 518 298 12
+      FROM_TO_POS 27 17 2 27 17 2
+      FROM_TO_XY 518 298 518 298
       LAST_ACTION 0
       VEHICLE
         NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
+        WEAPON_DEST_DIR 12
         ANIM 0 T
         LEAN 0 0 0
     END_OF_GAME_STATE
-  UNIT 229 BUILDING
+  UNIT 235 BUILDING
     DEFINITION
       IDENT RuDepot
-      POS 127 38 3
+      POS 125 33 3
       SIDE 9
       NATION 3
       HP 500
       BUILDING
-        TYPE 64 LEVEL 1 BASE 3
+        TYPE 64 LEVEL 5 BASE 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 127 38 3 6 F
-      UNITMODE F 127 38
+      MOVE 125 33 3 6 F
+      UNITMODE F 125 33
       STATE 4 24
       WEAPON_LOADING 0 0
       ATTACK 0 0 F 0
@@ -3934,42 +3891,42 @@ NEW_UNITS
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 3024 676 0
-      FROM_TO_POS 127 38 0 127 38 0
+      DRAW 3038 586 0
+      FROM_TO_POS 125 33 0 125 33 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 230 BUILDING
+  UNIT 237 BUILDING
     DEFINITION
-      IDENT RuB1
-      POS 136 53 0
+      IDENT RuA1
+      POS 112 38 2
       SIDE 9
       NATION 3
       HP 500
       BUILDING
-        TYPE 89 LEVEL 1 BASE 3
+        TYPE 66 LEVEL 1 BASE 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 136 53 0 6 F
-      UNITMODE F 136 53
+      MOVE 112 38 2 6 F
+      UNITMODE F 112 38
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 18 F 0
+      ATTACK 0 30 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 3066 946 0
-      FROM_TO_POS 136 53 0 136 53 0
+      DRAW 2604 676 0
+      FROM_TO_POS 112 38 0 112 38 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 231 BUILDING
+  UNIT 238 BUILDING
     DEFINITION
-      IDENT RuB2
+      IDENT RuB1
       POS 124 47 0
       SIDE 9
       NATION 3
@@ -3994,36 +3951,36 @@ NEW_UNITS
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 232 BUILDING
+  UNIT 239 BUILDING
     DEFINITION
-      IDENT RuA1
-      POS 114 36 2
+      IDENT RuB2
+      POS 134 52 0
       SIDE 9
       NATION 3
       HP 500
       BUILDING
-        TYPE 66 LEVEL 1 BASE 3
+        TYPE 89 LEVEL 1 BASE 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 114 36 2 6 F
-      UNITMODE F 114 36
+      MOVE 134 52 0 6 F
+      UNITMODE F 134 52
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 30 F 0
+      ATTACK 0 18 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 2688 640 0
-      FROM_TO_POS 114 36 0 114 36 0
+      DRAW 3024 928 0
+      FROM_TO_POS 134 52 0 134 52 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 233 BUILDING
+  UNIT 240 BUILDING
     DEFINITION
-      POS 135 46 2
+      POS 135 46 0
       SIDE 9
       NATION 3
       HP 1
@@ -4032,11 +3989,11 @@ NEW_UNITS
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 111 1
-      MOVE 135 46 2 6 F
+      MOVE 135 46 0 6 F
       UNITMODE F 135 46
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 30 F 0
+      ATTACK 0 18 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
@@ -4047,9 +4004,9 @@ NEW_UNITS
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 234 BUILDING
+  UNIT 241 BUILDING
     DEFINITION
-      POS 115 26 2
+      POS 115 25 0
       SIDE 9
       NATION 3
       HP 1
@@ -4058,176 +4015,86 @@ NEW_UNITS
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 115 26 2 6 F
-      UNITMODE F 115 26
+      MOVE 115 25 0 6 F
+      UNITMODE F 115 25
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 30 F 0
+      ATTACK 0 18 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 2856 460 0
-      FROM_TO_POS 115 26 0 115 26 0
+      DRAW 2870 442 0
+      FROM_TO_POS 115 25 0 115 25 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 235 BUILDING
+  UNIT 242 BUILDING
     DEFINITION
-      POS 124 31 2
+      POS 124 39 0
       SIDE 9
       NATION 3
-      HP 1
+      HP 29
       BUILDING
         TYPE 89 LEVEL 1 BASE 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 124 31 2 6 F
-      UNITMODE F 124 31
+      MOVE 124 39 0 6 F
+      UNITMODE F 124 39
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 30 F 0
+      ATTACK 0 18 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 3038 550 0
-      FROM_TO_POS 124 31 0 124 31 0
+      DRAW 2926 694 0
+      FROM_TO_POS 124 39 0 124 39 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 236 BUILDING
+  UNIT 243 BUILDING
     DEFINITION
-      POS 122 40 2
+      POS 132 37 0
       SIDE 9
       NATION 3
-      HP 1
+      HP 51
       BUILDING
-        TYPE 89 LEVEL 1 BASE 3
+        TYPE 85 LEVEL 1 BASE 3
     END_OF_DEFINITION
     GAME_STATE
-      ACTION 0 T 1 1
-      MOVE 122 40 2 6 F
-      UNITMODE F 122 40
+      ACTION 0 T 125 1
+      MOVE 132 37 0 6 F
+      UNITMODE F 132 37
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 30 F 0
+      ATTACK 0 18 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 2856 712 0
-      FROM_TO_POS 122 40 0 122 40 0
+      DRAW 3178 658 0
+      FROM_TO_POS 132 37 0 132 37 0
       FROM_TO_XY 0 0 0 0
       LAST_ACTION 0
       BUILDING
     END_OF_GAME_STATE
-  UNIT 237 VEHICLE
+  UNIT 251 VEHICLE
     DEFINITION
-      POS 130 46 2
-      SIDE 9
-      NATION 3
-      HP 1
-      VEHICLE
-        CHASSIS 21 COMBINATION 1 1 43
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 130 46 2 6 F
-      UNITMODE T 130 46
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2996 820 12
-      FROM_TO_POS 130 46 2 130 46 2
-      FROM_TO_XY 2996 820 2996 820
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 238 VEHICLE
-    DEFINITION
-      POS 133 39 2
-      SIDE 9
-      NATION 3
-      HP 1
-      VEHICLE
-        CHASSIS 21 COMBINATION 1 1 43
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 133 39 2 6 F
-      UNITMODE T 133 39
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 3178 694 12
-      FROM_TO_POS 133 39 2 133 39 2
-      FROM_TO_XY 3178 694 3178 694
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 239 VEHICLE
-    DEFINITION
-      POS 116 43 2
-      SIDE 9
-      NATION 3
-      HP 1
-      VEHICLE
-        CHASSIS 21 COMBINATION 1 1 43
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 116 43 2 6 F
-      UNITMODE T 116 43
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2646 766 12
-      FROM_TO_POS 116 43 2 116 43 2
-      FROM_TO_XY 2646 766 2646 766
-      LAST_ACTION 0
-      VEHICLE
-        NEW_FUEL 80000 F
-        WEAPON_DEST_DIR 0
-        ANIM 0 T
-        LEAN 0 0 0
-    END_OF_GAME_STATE
-  UNIT 241 VEHICLE
-    DEFINITION
-      POS 139 62 0
-      SIDE 9
+      POS 142 61 0
+      SIDE 4
       NATION 1
-      HP 1
+      HP 251
       VEHICLE
         CHASSIS 1 COMBINATION 1 1 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 F 1 1
-      MOVE 139 62 0 6 F
-      UNITMODE T 139 62
+      MOVE 142 61 0 6 F
+      UNITMODE T 142 61
       STATE 4 24
       WEAPON_LOADING 0 0
       ATTACK 0 0 F 0
@@ -4235,9 +4102,9 @@ NEW_UNITS
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 3024 1108 0
-      FROM_TO_POS 139 62 0 139 62 0
-      FROM_TO_XY 3024 1108 3024 1108
+      DRAW 3122 1090 0
+      FROM_TO_POS 142 61 0 142 61 0
+      FROM_TO_XY 3122 1090 3122 1090
       LAST_ACTION 0
       VEHICLE
         NEW_FUEL 80000 F
@@ -4245,19 +4112,19 @@ NEW_UNITS
         ANIM 0 T
         LEAN 0 0 0
     END_OF_GAME_STATE
-  UNIT 242 VEHICLE
+  UNIT 252 VEHICLE
     DEFINITION
-      POS 124 56 0
-      SIDE 9
+      POS 120 54 0
+      SIDE 4
       NATION 1
-      HP 1
+      HP 31
       VEHICLE
         CHASSIS 1 COMBINATION 1 1 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 F 1 1
-      MOVE 124 56 0 6 F
-      UNITMODE T 124 56
+      MOVE 120 54 0 6 F
+      UNITMODE T 120 54
       STATE 4 24
       WEAPON_LOADING 0 0
       ATTACK 0 0 F 0
@@ -4265,9 +4132,9 @@ NEW_UNITS
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
       SELECTION 0 0 0 0
-      DRAW 2688 1000 0
-      FROM_TO_POS 124 56 0 124 56 0
-      FROM_TO_XY 2688 1000 2688 1000
+      DRAW 2604 964 0
+      FROM_TO_POS 120 54 0 120 54 0
+      FROM_TO_XY 2604 964 2604 964
       LAST_ACTION 0
       VEHICLE
         NEW_FUEL 80000 F
@@ -4275,99 +4142,9 @@ NEW_UNITS
         ANIM 0 T
         LEAN 0 0 0
     END_OF_GAME_STATE
-  UNIT 243 HUMAN
-    DEFINITION
-      IDENT Jarcin
-      POS 135 93 1
-      SIDE 0
-      NATION 1
-      HP 1000
-      HUMAN
-        NAME Jarcin
-        SEX 1
-        ATTR 12 25
-        CLASS 1
-        IMPORTANCE 100
-        GALERY RusGal 11 BSKILLS 8 5 4 5
-        EXPERIENCES 18900 22804 10766 7494
-        COLORS 7900847 986895
-        COLOR_CODE 1BM
-        FACE 11
-        SPEAKER A
-        VOICE 3
-        RANDOM_SEED 0
-    END_OF_DEFINITION
-    GAME_STATE
-      ACTION 0 F 1 1
-      MOVE 135 93 1 6 F
-      UNITMODE T 135 93
-      STATE 4 24
-      WEAPON_LOADING 0 0
-      ATTACK 0 0 F 0
-      PLAN 0 T
-      ANIM_STATES 0 0 0 0
-      MASHA_FLAG 0 DYING 0
-      SELECTION 0 0 0 0
-      DRAW 2478 1604 0
-      FROM_TO_POS 135 93 1 135 93 1
-      FROM_TO_XY 2478 1604 2478 1604
-      LAST_ACTION 0
-      HUMAN
-        LIMITS 52500 52500 52500 52500
-        ANIM_LEGS T
-        ACTIVE_ATTACK 1
-    END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 87 46 3
-      SIDE 0
-      NATION 32
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -2 0
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 90 50 4
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 3 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -9 -4
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 84 47 1
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -6 -8
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 90 47 1
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -6 -1
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 97 44 3
+      POS 143 52 5
       SIDE 0
       NATION 8
       HP 200
@@ -4375,79 +4152,7 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 -2 -10
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 81 40 0
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -3 -9
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 94 52 5
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -2 -6
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 92 44 2
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 5 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -6 -3
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 130 32 0
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -8 -5
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 134 54 0
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 2 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -6 -7
-    END_OF_GAME_STATE
-  UNIT -1 CRATE
-    DEFINITION
-      POS 147 57 1
-      SIDE 0
-      NATION 8
-      HP 200
-      CRATE
-        SIZE 4 -1 CRATE_TYPE 1
-    END_OF_DEFINITION
-    GAME_STATE
-    CRATERS 2 -4 -4
+    CRATERS 2 -2 -1
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
@@ -4463,7 +4168,55 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT -1 CRATE
     DEFINITION
-      POS 143 52 5
+      POS 147 57 1
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -4 -4
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 134 54 0
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 2 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -6 -7
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 128 40 0
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 3 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -5 0
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 130 32 0
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -8 -5
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 92 44 2
       SIDE 0
       NATION 8
       HP 200
@@ -4471,7 +4224,91 @@ NEW_UNITS
         SIZE 5 -1 CRATE_TYPE 1
     END_OF_DEFINITION
     GAME_STATE
-    CRATERS 2 -2 -1
+    CRATERS 2 -6 -3
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 94 52 5
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -2 -6
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 81 40 0
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -3 -9
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 97 44 3
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -2 -10
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 90 47 1
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -6 -1
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 84 47 1
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 4 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -6 -8
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 90 50 4
+      SIDE 0
+      NATION 8
+      HP 200
+      CRATE
+        SIZE 3 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -9 -4
+    END_OF_GAME_STATE
+  UNIT -1 CRATE
+    DEFINITION
+      POS 87 46 3
+      SIDE 0
+      NATION 32
+      HP 200
+      CRATE
+        SIZE 5 -1 CRATE_TYPE 1
+    END_OF_DEFINITION
+    GAME_STATE
+    CRATERS 2 -2 0
     END_OF_GAME_STATE
 END_OF_NEW_UNITS
 
@@ -4528,496 +4365,782 @@ SIDE 9 10
 END_OF_DEBRIEFING
 
 AREAS
-  ACTIVE 12
-  LAST 36
+  ACTIVE 21
+  LAST 34
   AREA 1
-    NAME DontGoArea
-    COLOR 7948FF
-    VISIBLE
+    NAME AmSoldSpawn
+    COLOR 7931FF
     SHORTCUT 1
-    LINES 52 0 28 69
-    +++++++++++-----------------
-    -+++++++++++----------------
-    -+++++++++++----------------
-    --+++++++++++---------------
-    ----+++++++++---------------
-    --------++++++--------------
-    -----------+++--------------
-    -------------++-------------
-    --------------+-------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    ----------------------------
-    -------------+++------------
-    ------------++++++----------
-    -----------+++++++++--------
-    -----------+++++++++--------
-    -----------+++++++++--------
-    ----------++++++++++--------
-    ----------++++++++++--------
-    ---------++++++++++++-------
-    ---------++++++++++++-------
-    --------+++++++++++++-------
-    -------+++++++++++++++------
-    ------++++++++++++++++------
-    ------+++++++++++++++++-----
-    ------+++++++++++++++++-----
-    -------+++++++++++++++++----
-    --------+++++++++++++++++---
-    ---------+++++++++++++++++--
-    ---------++++++++++++++++++-
-    ----------++++++++--++++++++
-    ------------++++-----+++++++
-    ----------------------++++++
-    -------------------------+++
+    LINES 39 78 10 9
+    ++++++----
+    -++++++---
+    -++++++---
+    --++++++--
+    --++++++--
+    ---++++++-
+    ---++++++-
+    ----++++++
+    ----++++++
   AREA 2
-    NAME AmSoldMeat
-    COLOR 0EFFDF
+    NAME SpawnCrewArea
+    COLOR FFD994
     VISIBLE
     SHORTCUT 2
-    LINES 124 52 13 6
-    +--+---------
-    ------+------
-    -------------
-    -------------
-    ---------+---
-    ------------+
+    LINES 151 32 6 11
+    +-----
+    -+----
+    -+----
+    --+---
+    --+---
+    ---+--
+    ---+--
+    ----+-
+    ----+-
+    -----+
+    -----+
   AREA 3
-    NAME AmMechMeat
-    COLOR C6FF5A
+    NAME AmNorthArea
+    COLOR FF0D94
+    SHORTCUT 3
+    LINES 31 18 17 13
+    -++--------------
+    ++++++-----------
+    +++++++++--------
+    +++++++++++------
+    -++++++++++++----
+    --++++++++++++---
+    ---++++++++++++--
+    ----+++++++++++--
+    -----+++++++++++-
+    -------++++++++++
+    ---------++++++++
+    -----------++++++
+    --------------++-
+  AREA 4
+    NAME CratesArea
+    COLOR FFD994
+    SHORTCUT 4
+    LINES 80 6 103 94
+    ---------------------------------------------+++++++---------------------------------------------------
+    --------------------------------------------++++++++++-------------------------------------------------
+    -------------------------------------------+++++++++++++-----------------------------------------------
+    -------------------------------------------++++++++++++++----------------------------------------------
+    --------------------------------------------++++++++++++++---------------------------------------------
+    --------------------------------------------+++++++++++++++--------------------------------------------
+    ---------------------------------------------+++++++++++++++-------------------------------------------
+    ---------------------------------------------++++++++++++++++------------------------------------------
+    ----------------------------------------------+++++++++++++++------------------------------------------
+    -----------------------------------------------++++++++++++++------------------------------------------
+    -----------------------------------------------+++++++++++++++-----------------------------------------
+    ------------------------------------------------++++++++++++++-----------------------------------------
+    -------------------------------------------------++++++++++++++----------------------------------------
+    --------------------------------------------------+++++++++++++----------------------------------------
+    --------------------------------------------------+++++++++++++----------------------------------------
+    ---------------------------------------------------+++++++++++++---------------------------------------
+    -----------------------------------------------------+++++++++++---------------------------------------
+    ------------------------------------------------------++++++++++---------------------------------------
+    -------------------------------------------------------+++++++++---------------------------------------
+    ------------------------------------------------++-------++++++----------------------------------------
+    ----------------------------------------------++++++---------------------------------------------------
+    --------------------------------------------+++++++++--------------------------------------------------
+    -------------------------------------------+++++++++++-------------------------------------------------
+    -----------------------------+-------------++++++++++++------------------------------------------------
+    -----------------------------+------------+++++++++++++------------------------------------------------
+    -----------------------------+++----------++++++++++++++-----------------------------------------------
+    ----+------------------------++++---------++++++++++++++-----------------------------------------------
+    -+++++-----------------------+++++---------+++++++++++++-----------------------------------------------
+    +++++++----------------------++++++--------+++++++++++++-----------------------------------------------
+    ++++++++---------------------++++++--------+++++++++++++-----------------------------------------------
+    +++++++++--------------------+++++++--------+++++++++++++----------------------------------------------
+    -+++++++++-------------------+++++++--------++++++++++++-----------------------------------------------
+    -+++++++++--------------------+++++++--------++++++++++------------------------------------------------
+    -++++++++++-------------------+++++++--------++++++++--------------------------------------------------
+    -++++++++++-------------------+++++++----------++++----------------------------------------------------
+    --++++++++++-------------------++++++------------------------------------------------------------------
+    --++++++++++-------------------++++++------------------------------------------------------------------
+    ---++++++++++-------------------+++++------------------------------------------------------------------
+    ----+++++++++--------------------++++------------------------------------------------------------------
+    -----++++++++--------------------++++------------------------------------------------------------------
+    ------+++++++---------------------+++------------------------------------------------------------------
+    ----------++++-----------------------------------------------------------------------------------------
+    -------------------------------------------------------------------++----------------------------------
+    ------------------------------------------------------------------++++---------------------------------
+    -----------------------------------------------------------------+++++---------------------------------
+    ----------------------------------------------------------------++++++++-------------------------------
+    ---------------------------------------------------------------++++++++++------------------------------
+    ---------------------------------------------------------------+++++++++++-----------------------------
+    --------------------------------------------------------------++++++++++++-----------------------------
+    --------------------------------------------------------------+++++++++++++----------------------------
+    --------------------------------------------------------------+++++++++++++----------------------------
+    --------------------------------------------------------------++++++++++++++---------------------------
+    ---------------------------------------------------------------+++++++++++++---------------------------
+    ---------------------------------------------------------------++++++++++++++--------------------------
+    ----------------------------------------------------------------+++++++++++++--------------------------
+    ----------------------------------------------------------------++++++++++++++-------------------------
+    ------------------------------------------------------------------++++++++++++-------------------------
+    ---------------------------------------------------------------------+++++++++-------------------------
+    -------------------------------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------
+    -------------------------------------------------------------------------------------------------------
+    ----------------------+++++++--------------------------------------------------------------------------
+    ----------------------+++++++++------------------------------------------------------------------------
+    -----------------------+++++++++-----------------------------------------------------------------------
+    -----------------------++++++++++----------------------------------------------------------------------
+    -----------------------++++++++++++--------------------------------------------------------------------
+    -----------------------+++++++++++++----------------------------------------------++++++---------------
+    ------------------------+++++++++++++--------------------------------------------+++++++++-------------
+    ------------------------++++++++++++++-------------------------------------------+++++++++++-----------
+    -------------------------+++++++++++++------------------------------------------+++++++++++++----------
+    -------------------------++++++++++++++-----------------------------------------++++++++++++++---------
+    --------------------------++++++++++++++----------------------------------------+++++++++++++++--------
+    ---------------------------++++++++++++++----------------------------------------+++++++++++++++-------
+    ---------------------------++++++++++++++----------------------------------------++++++++++++++++------
+    ----------------------------++++++++++++++---------------------------------------++++++++++++++++------
+    -----------------------------+++++++++++++---------------------------------------+++++++++++++++++-----
+    ------------------------------++++++++++++----------------------------------------+++++++++++++++++----
+    -------------------------------++++++++++++---------------------------------------+++++++++++++++++----
+    --------------------------------+++++++++++----------------------------------------+++++++++++++++++---
+    ---------------------------------++++++++++----------------------------------------+++++++++++++++++---
+    -----------------------------------+++++++++----------------------------------------+++++++++++++++++--
+    -------------------------------------+++++++-----------------------------------------++++++++++++++++--
+    ----------------------------------------+++-------------------------------------------+++++++++++++++--
+    --------------------------------------------------------------------------------------++++++++++++++++-
+    ---------------------------------------------------------------------------------------+++++++++++++++-
+    ----------------------------------------------------------------------------------------++++++++++++++-
+    -----------------------------------------------------------------------------------------++++++++++++++
+    ------------------------------------------------------------------------------------------+++++++++++++
+    -------------------------------------------------------------------------------------------++++++++++++
+    ---------------------------------------------------------------------------------------------++++++++++
+    -----------------------------------------------------------------------------------------------++++++++
+  AREA 5
+    NAME NorthPassage
+    COLOR B2FFA2
+    SHORTCUT 1
+    LINES 52 0 14 8
+    ++++++++++----
+    -++++++++++---
+    -++++++++++---
+    --++++++++++--
+    ----++++++++--
+    --------+++++-
+    -----------++-
+    -------------+
+  AREA 6
+    NAME WestPassage
+    COLOR FF1B2D
+    SHORTCUT 2
+    LINES 33 65 7 10
+    +------
+    +++----
+    -++----
+    -+++---
+    --++---
+    --++---
+    ---++--
+    ---++--
+    ----++-
+    ----+++
+  AREA 7
+    NAME AmNorthBaseArea
+    COLOR FFFFA2
+    SHORTCUT 1
+    LINES 0 0 65 67
+    +++++++++++++++++++++++++++++++++++------------------------------
+    -++++++++++++++++++++++++++++++++++++----------------------------
+    -+++++++++++++++++++++++++++++++++++++---------------------------
+    --++++++++++++++++++++++++++++++++++++++-------------------------
+    --+++++++++++++++++++++++++++++++++++++++------------------------
+    ---++++++++++++++++++++++++++++++++++++++++----------------------
+    ---+++++++++++++++++++++++++++++++++++++++++---------------------
+    ----+++++++++++++++++++++++++++++++++++++++++--------------------
+    ----+++++++++++++++++++++++++++++++++++++++++++------------------
+    -----+++++++++++++++++++++++++++++++++++++++++++-----------------
+    -----++++++++++++++++++++++++++++++++++++++++++++----------------
+    ------++++++++++++++++++++++++++++++++++++++++++++---------------
+    ------+++++++++++++++++++++++++++++++++++++++++++++--------------
+    -------+++++++++++++++++++++++++++++++++++++++++++++-------------
+    -------++++++++++++++++++++++++++++++++++++++++++++++------------
+    --------++++++++++++++++++++++++++++++++++++++++++++++-----------
+    --------+++++++++++++++++++++++++++++++++++++++++++++++----------
+    ---------+++++++++++++++++++++++++++++++++++++++++++++++---------
+    ---------+++++++++++++++++++++++++++++++++++++++++++++++---------
+    ----------+++++++++++++++++++++++++++++++++++++++++++++++--------
+    ----------++++++++++++++++++++++++++++++++++++++++++++++++-------
+    -----------++++++++++++++++++++++++++++++++++++++++++++++++------
+    -----------++++++++++++++++++++++++++++++++++++++++++++++++------
+    ------------++++++++++++++++++++++++++++++++++++++++++++++++-----
+    ------------++++++++++++++++++++++++++++++++++++++++++++++++-----
+    -------------++++++++++++++++++++++++++++++++++++++++++++++++----
+    -------------++++++++++++++++++++++++++++++++++++++++++++++++----
+    --------------++++++++++++++++++++++++++++++++++++++++++++++++---
+    --------------++++++++++++++++++++++++++++++++++++++++++++++++---
+    ---------------++++++++++++++++++++++++++++++++++++++++++++++++--
+    ---------------++++++++++++++++++++++++++++++++++++++++++++++++--
+    ----------------+++++++++++++++++++++++++++++++++++++++++++++++--
+    ----------------++++++++++++++++++++++++++++++++++++++++++++++++-
+    -----------------+++++++++++++++++++++++++++++++++++++++++++++++-
+    -----------------+++++++++++++++++++++++++++++++++++++++++++++++-
+    ------------------++++++++++++++++++++++++++++++++++++++++++++++-
+    ------------------++++++++++++++++++++++++++++++++++++++++++++++-
+    -------------------+++++++++++++++++++++++++++++++++++++++++++++-
+    -------------------+++++++++++++++++++++++++++++++++++++++++++++-
+    --------------------++++++++++++++++++++++++++++++++++++++++++++-
+    --------------------+++++++++++++++++++++++++++++++++++++++++++++
+    ---------------------++++++++++++++++++++++++++++++++++++++++++++
+    ---------------------++++++++++++++++++++++++++++++++++++++++++++
+    ----------------------+++++++++++++++++++++++++++++++++++++++++++
+    ----------------------+++++++++++++++++++++++++++++++++++++++++++
+    -----------------------++++++++++++++++++++++++++++++++++++++++++
+    -----------------------+++++++++++++++++++++++++++++++++++++++++-
+    ------------------------+++++++++++++++++++++++++++++++++++++++--
+    ------------------------+++++++++++++++++++++++++++++++++++++++--
+    -------------------------+++++++++++++++++++++++++++++++++++++---
+    -------------------------+++++++++++++++++++++++++++++++++++++---
+    --------------------------++++++++++++++++++++++++++++++++++++---
+    --------------------------+++++++++++++++++++++++++++++++++++----
+    ---------------------------++++++++++++++++++++++++++++++++++----
+    ---------------------------+++++++++++++++++++++++++++++++++-----
+    ----------------------------+++++++++++++++++++++++++++++++------
+    ----------------------------+++++++++++++++++++++++++++++--------
+    -----------------------------++++++++++++++++++-------++---------
+    -----------------------------+++++++++++++++++-------------------
+    ------------------------------++++++++++++++++-------------------
+    ------------------------------++++++++++++++++-------------------
+    -------------------------------+++++++++++++++-------------------
+    -------------------------------+++++++++++++++-------------------
+    --------------------------------++++++++++++++-------------------
+    --------------------------------++++++++++++++-------------------
+    ---------------------------------+++++++++++++-------------------
+    ------------------------------------++++++++++-------------------
+  AREA 8
+    NAME AmSouthArea
+    COLOR FF2693
+    SHORTCUT 9
+    LINES 68 81 5 7
+    -+++-
+    +++++
+    +++++
+    +++++
+    +++++
+    +++++
+    --+--
+  AREA 9
+    NAME AmSouthBaseArea
+    COLOR 09FFB2
+    SHORTCUT 0
+    LINES 38 65 63 35
+    --------------------------------+------------------------------
+    ------------------------------++++++---------------------------
+    -------------------++++++----++++++++--------------------------
+    -----------------++++++++++++++++++++++------------------------
+    -----------------++++++++++++++++++++++++----------------------
+    -----------------+++++++++++++++++++++++++---------------------
+    -----------------++++++++++++++++++++++++++--------------------
+    ----------------+++++++++++++++++++++++++++--------------------
+    ---------------+++++++++++++++++++++++++++++-------------------
+    --------------++++++++++++++++++++++++++++++-------------------
+    ------------+++++++++++++++++++++++++++++++++------------------
+    +++++++++++++++++++++++++++++++++++++++++++++------------------
+    -+++++++++++++++++++++++++++++++++++++++++++++-----------------
+    -+++++++++++++++++++++++++++++++++++++++++++++-----------------
+    --+++++++++++++++++++++++++++++++++++++++++++++----------------
+    --++++++++++++++++++++++++++++++++++++++++++++++---------------
+    ---+++++++++++++++++++++++++++++++++++++++++++++---------------
+    ---++++++++++++++++++++++++++++++++++++++++++++++--------------
+    ----+++++++++++++++++++++++++++++++++++++++++++++--------------
+    ----++++++++++++++++++++++++++++++++++++++++++++++-------------
+    -----+++++++++++++++++++++++++++++++++++++++++++++-------------
+    -----+++++++++++++++++++++++++++++++++++++++++++++++-----------
+    ------+++++++++++++++++++++++++++++++++++++++++++++++----------
+    ------+++++++++++++++++++++++++++++++++++++++++++++++++--------
+    -------+++++++++++++++++++++++++++++++++++++++++++++++++-------
+    -------+++++++++++++++++++++++++++++++++++++++++++++++++++-----
+    --------+++++++++++++++++++++++++++++++++++++++++++++++++++----
+    --------++++++++++++++++++++++++++++++++++++++++++++++++++++---
+    ---------+++++++++++++++++++++++++++++++++++++++++++++++++++---
+    ---------++++++++++++++++++++++++++++++++++++++++++++++++++++--
+    ----------+++++++++++++++++++++++++++++++++++++++++++++++++++--
+    ----------++++++++++++++++++++++++++++++++++++++++++++++++++++-
+    -----------++++++++++++++++++++++++++++++++++++++++++++++++++++
+    -----------++++++++++++++++++++++++++++++++++++++++++++++++++++
+    ------------+++++++++++++++++++++++++++++++++++++++++++++++++++
+  AREA 10
+    NAME AmVehicleArea
+    COLOR FF40A2
+    LINES 13 21 10 10
+    --++------
+    --++++----
+    --+++++---
+    ---+++++--
+    +++++++++-
+    +++++++++-
+    -++++++++-
+    -+++++++++
+    --++++++++
+    ---+++++++
+  AREA 11
+    NAME OmikronArea
+    COLOR 06FFA2
+    LINES 151 96 15 4
+    ++++++++++++++-
+    -+++++++++++++-
+    -++++++++++++++
+    --+++++++++++++
+  AREA 12
+    NAME AmReaction
+    COLOR 8021FF
+    SHORTCUT 1
+    LINES 60 49 18 19
+    ----++------------
+    ----++++----------
+    ----++++++--------
+    ----+++++++-------
+    ---+++++++++------
+    ---+++++++++------
+    --++++++++++------
+    -+++++++++++------
+    -++++++++++++-----
+    +++++++++++++-----
+    -+++++++++++++----
+    --++++++++++++----
+    ---++++++++++++---
+    ----++++++++++++--
+    -----++++++++++++-
+    -----+++++-+++++++
+    ------++++--+++++-
+    -------+-----+++--
+    --------------++--
+  AREA 13
+    NAME DontGoArea
+    COLOR 0DFFA2
+    LINES 51 0 30 69
+    +++++++++++-------------------
+    -+++++++++++------------------
+    --++++++++++------------------
+    ---++++++++++-----------------
+    ----+++++++++-----------------
+    ---------+++++----------------
+    ------------++----------------
+    --------------+---------------
+    --------------++--------------
+    ---------------+--------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    ------------------------------
+    --------------++++------------
+    -------------+++++++----------
+    -------------++++++++---------
+    -------------+++++++++--------
+    -------------+++++++++--------
+    -------------+++++++++--------
+    ------------++++++++++--------
+    -----------+++++++++++--------
+    -----------++++++++++++-------
+    ----------+++++++++++++-------
+    ---------++++++++++++++-------
+    --------++++++++++++++++------
+    -------+++++++++++++++++------
+    -------++++++++++++++++++-----
+    -------++++++++++++++++++-----
+    --------++++++++++++++++++----
+    ---------++++++++++++++++++---
+    ----------+++++++++-++++++++--
+    -----------++++++++--++++++++-
+    -------------++++-----++++++++
+    -----------------------+++++++
+    ------------------------+++++-
+  AREA 14
+    NAME VehArea
+    COLOR 8C31FF
+    VISIBLE
+    SHORTCUT 1
+    LINES 148 33 5 9
+    +----
+    -----
+    -----
+    -----
+    --+--
+    -----
+    -----
+    -----
+    ----+
+  AREA 15
+    NAME CraneParkArea
+    COLOR 0EFF33
+    SHORTCUT 1
+    LINES 27 17 1 1
+    +
+  AREA 16
+    NAME AmNorthHealArea
+    COLOR FF86F1
+    SHORTCUT 1
+    LINES 29 20 8 7
+    --+++---
+    ++++++--
+    -++++++-
+    -++++++-
+    --+++++-
+    ---+++++
+    ----+++-
+  AREA 17
+    NAME MaximTalk
+    COLOR FF9F51
+    SHORTCUT 1
+    LINES 108 27 31 29
+    -----------++++++--------------
+    ----------++++++++-------------
+    -------++++++++++++------------
+    ------+++++++++++++------------
+    -----+++++++++++++++-----------
+    ----+++++++++++++++++----------
+    ---++++++++++++++++++----------
+    --++++++++++++++++++++---------
+    -+++++++++++++++++++++---------
+    +++++++++++++++++++++++--------
+    -++++++++++++++++++++++--------
+    -+++++++++++++++++++++++-------
+    --++++++++++++++++++++++-------
+    ---+++++++++++++++++++++-------
+    ---++++++++++++++++++++++------
+    ----+++++++++++++++++++++++----
+    -----+++++++++++++++++++++++---
+    -------++++++++++++++++++++++--
+    --------++++++++++++++++++++++-
+    ----------++++++++++++++++++++-
+    ------------+++++++++++++++++++
+    -------------++++++++++++++++++
+    ---------------+++++++++++++++-
+    -----------------+++++++++++---
+    --------------------++++++++---
+    ----------------------++++++---
+    ------------------------+++++--
+    --------------------------+++--
+    ----------------------------+--
+  AREA 18
+    NAME TatianaSpawn
+    COLOR FF0651
     VISIBLE
     SHORTCUT 3
-    LINES 121 52 16 9
-    +---------------
-    ----------------
-    ----------------
-    ----------------
-    ----------------
-    ----------------
-    ----------------
-    ----------------
-    ---------------+
-  AREA 4
-    NAME SpawnCrewArea
-    COLOR A648FF
+    LINES 180 93 1 1
+    +
+  AREA 19
+    NAME AmSoldMeat
+    COLOR FFB951
     VISIBLE
     SHORTCUT 5
-    LINES 154 35 5 9
-    +----
-    +----
-    -+---
-    -+---
-    -++--
-    --+--
-    ---+-
-    ---+-
-    ----+
-  AREA 5
-    NAME SpawnVehArea
-    COLOR 0EFFDF
+    LINES 122 51 14 7
+    +--+----------
+    ------+-------
+    --------------
+    ---------+----
+    --------------
+    --------------
+    -------------+
+  AREA 20
+    NAME AmMechMeat
+    COLOR FF5ED9
     VISIBLE
-    SHORTCUT 7
-    LINES 151 35 5 9
-    +----
-    -----
-    -----
-    -----
-    --+--
-    -----
-    -----
-    -----
-    ----+
-  AREA 6
-    NAME RevealNorthArea
-    COLOR FFDF5A
-    VISIBLE
-    SHORTCUT 1
-    LINES 31 2 34 56
-    +++-------------------------------
-    +++++-----------------------------
-    ++++++----------------------------
-    ++++++++--------------------------
-    +++++++++-------------------------
-    ++++++++++------------------------
-    -++++++++++-----------------------
-    --++++++++++----------------------
-    ---++++++++++---------------------
-    ----+++++++++---------------------
-    -----++++++++---------------------
-    ------++++++++--------------------
-    -------+++++++--------------------
-    --------++++++--------------------
-    ----------++++--------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    --------------------------+++-----
-    --------------------------++++----
-    --------------------------++++----
-    --------------------------++++----
-    ---------------------------++++---
-    ----------------------------++++--
-    -----------------------------++---
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------------
-    ----------------------------++++--
-    ---------------------------++++++-
-    -------------------------+++++++++
-    ------------------------++++++++++
-    -----------------------+++++++++++
-    ----------------------++++++++++++
-    ---------------------+++++++++++++
-    --------------------++++++++++++++
-    --------------------++++++++++++++
-    --------------------++++++++++++++
-    --------------------++++++++++++++
-    --------------------+++++++++++++-
-    --------------------++++++++++++--
-    ---------------------+++++++++++--
-    ---------------------+++++++++++--
-    ---------------------++++++++++---
-    ----------------------++++++++----
-    ----------------------++++++++----
-    -----------------------++++++-----
-    -----------------------+++++------
-    ------------------------+++-------
-  AREA 7
-    NAME RevealSouthArea
-    COLOR 0EFF6C
-    VISIBLE
-    SHORTCUT 2
-    LINES 61 68 22 13
-    +++-------------------
-    ++++++----------------
-    +++++++++-------------
-    ++++++++++++----------
-    -+++++++++++++++------
-    --++++++++++++++++----
-    ---++++++++++++++++---
-    ----++++++++++++++++--
-    ------+++++++++++++++-
-    -------++++++++++++++-
-    ---------+++++++++++++
-    -----------+++++++++++
-    --------------++++++++
-  AREA 8
-    NAME TatianaSpawn
-    COLOR FF605A
-    VISIBLE
-    SHORTCUT 3
-    LINES 174 86 1 1
-    +
-  AREA 9
-    NAME CratesArea
-    COLOR ACFF5A
-    SHORTCUT 4
-    LINES 72 2 81 97
-    ----------------------------------------++++++++++-------------------------------
-    ----------------------------------------+++++++++++++++++++++++++++--------------
-    ----------------------------------------+++++++++++++++++++++++++++--------------
-    -----------------------------------------++++++++++++++++++++++++++--------------
-    -----------------------------------------+++++++++++++++++++++++++++-------------
-    -----------------------------------------+++++++++++++++++++++++++++-------------
-    -----------------------------------------++++++++++++++++++++++++++++------------
-    -----------------------------------------++++++++++++++++++++++++++++------------
-    ------------------------------------------++++++++++++++++++++++++++++-----------
-    ------------------------------------------++++++++++++++++++++++++++++-----------
-    ++++--------------------------------------+++++++++++++++++++++++++++++----------
-    -++++++-----------------------------------++++++++++++++++++++++++++++++---------
-    -++++++++++++--++----++++++++--------------+++++++++++++++++++++++++++++---------
-    -++++++++++++++++++++++++++++--------------++++++++++++++++++++++++++++++--------
-    -+++++++++++++++++++++++++++++-------------++++++++++++++++++++++++++++++--------
-    -+++++++++++++++++++++++++++++--------------++++++++++++++++++++++++++++++-------
-    -+++++++++++++++++++++++++++++--------------+++++++++++++++++++++++++++++++------
-    -+++++++++++++++++++++++++++++----------------+++++++++++++++++++++++++++++------
-    -++++++++++++++++++++++++++++++----------------+++++++++++++++++++++++++++++-----
-    -++++++++++++++++++++++++++++++------------------+++++++++++++++++++++++++++-----
-    -++++++++++++++++++++++++++++++---------------------+++++++++++++++++++++++++----
-    -++++++++++++++++++++++++++++++-------------------------+++++++++++++++++++++----
-    -++++++++++++++++++++++++++++++----------------------------+++++++++++++++++++---
-    -++++++++++++++++++++++++++++++--------------------------------+++++++++++++++---
-    --+++++++++++++++++++++++++++++------------------------------------++++++++++++--
-    --+++++++++++++++++++++++++++++---------------------------------------++++++++++-
-    --+++++++++++++++++++++++++++++------------------------------------------+++++++-
-    --++++++++++++++++++++++++++++++---------------------------------------------+++-
-    --++++++++++++++++++++++++++++++-----------------------------------------------++
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ---+++++++++++++++++++++++++++++-------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----+++++++++++++++++++++++++++--------------------------------------------------
-    ----++++++++++++++++++++++++++---------------------------------------------------
-    -----+++++++++++++++++++++++++---------------------------------------------------
-    -----+++++++++++++++++++++++++---------------------------------------------------
-    -----+++++++++++++++++++++++++---------------------------------------------------
-    -----++++++++++++++++++++++++----------------------------------------------------
-    ------++++++++++++++++++++++-----------------------------------------------------
-    ---------++++++++++++++++++------------------------------------------------------
-    ------------+++++++++++++++------------------------------------------------------
-    ----------------+++++++++++------------------------------------------------------
-    -------------------+++++++++-----------------------------------------------------
-    ----------------------++++++-----------------------------------------------------
-    ------------------------++++-----------------------------------------------------
-    --------------------------++-----------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    ---------------------------------------------------------------------------------
-    -----------------+++++++++-------------------------------------------------------
-    ----------------+++++++++++++----------------------------------------------------
-    ----------------+++++++++++++++++------------------------------------------------
-    ----------------++++++++++++++++++++++++++---------------------------------------
-    -----------------++++++++++++++++++++++++++--------------------------------------
-    ------------------+++++++++++++++++++++++++--------------------------------------
-    -------------------+++++++++++++++++++++++++-------------------------------------
-    --------------------++++++++++++++++++++++++-------------------------------------
-    ---------------------++++++++++++++++++++++++------------------------------------
-    ----------------------++++++++++++++++++++++++-----------------------------------
-    -----------------------+++++++++++++++++++++++-----------------------------------
-    -----------------------++++++++++++++++++++++++----------------------------------
-    ------------------------+++++++++++++++++++++++----------------------------------
-    -------------------------+++++++++++++++++++++++---------------------------------
-    --------------------------++++++++++++++++++++++---------------------------------
-    ---------------------------++++++++++++++++++++++--------------------------------
-    ----------------------------+++++++++++++++++++++--------------------------------
-    -----------------------------+++++++++++++++++++++-------------------------------
-    ------------------------------++++++++++++++++++++-------------------------------
-    -------------------------------+++++++++++++++++++-------------------------------
-    --------------------------------+++++++++++++++++++------------------------------
-    ---------------------------------++++++++++++++++++------------------------------
-    ---------------------------------+++++++++++++++++++-----------------------------
-    ----------------------------------++++++++++++++++++-----------------------------
-    -----------------------------------++++++++++++++++++----------------------------
-    -----------------------------------++++++++++++++++++----------------------------
-    ------------------------------------++++++++++++++++++---------------------------
-    -------------------------------------+++++++++++++++++---------------------------
-    -------------------------------------++++++++++++++++++--------------------------
-    --------------------------------------+++++++++++++++++--------------------------
-    ---------------------------------------+++++++++++++++++-------------------------
-    ---------------------------------------+++++++++++++++++-------------------------
-    ----------------------------------------+++++++++++++++++------------------------
-    -----------------------------------------++++++++++++++++------------------------
-    ------------------------------------------++++++++++++++++-----------------------
-  AREA 10
-    NAME BaseArea
-    COLOR F9FF5A
-    SHORTCUT 1
-    LINES 112 34 27 27
-    +++------------------------
-    ++++---------+-------------
-    +++++--------+++-----------
-    -++++--------+++++---------
-    --+++--------+++++---------
-    -------------+++++---------
-    ---------------+++---------
-    -----------------+---------
-    ---------------------------
-    ---------------------------
-    --------------+------------
-    ---------------------------
-    -----------++--------------
-    -----------+++-------------
-    ------------++-------------
-    --------------------------+
-    ---------------------------
-    ---------------------------
-    ---------+--+--+-------++--
-    ------------------+----+++-
-    ------------------------++-
-    ---------------------------
-    ---------------------+-----
-    ------------------------+--
-    ---------------------------
-    ---------------------------
-    ------------------------+--
-  AREA 11
-    NAME MaximTalk
-    COLOR 0E73FF
-    SHORTCUT 1
-    LINES 120 32 19 24
-    ----+--------------
-    ---+++++-----------
-    --++++++++---------
-    -++++++++++--------
-    +++++++++++++------
-    ++++++++++++++-----
-    ++++++++++++++-----
-    +++++++++++++++----
-    -+++++++++++++++---
-    -+++++++++++++++---
-    -++++++++++++++++--
-    -++++++++++++++++--
-    -+++++++++++++++++-
-    --++++++++++++++++-
-    --++++++++++++++++-
-    ---+++++++++++++++-
-    ----+++++++++++++++
-    -----++++++++++++++
-    ------+++++++++++++
-    --------+++++++++++
-    ----------+++++++++
-    ------------+++++++
-    --------------+++++
-    ------------------+
-  AREA 12
+    SHORTCUT 6
+    LINES 125 56 14 1
+    +------------+
+  AREA 21
     NAME RevealRiverArea
-    COLOR 0EFF60
+    COLOR 1A5DFF
     SHORTCUT 1
-    LINES 34 0 76 100
-    ------------------++++++++++------------------------------------------------
-    -------------------++++++++++-----------------------------------------------
-    -------------------++++++++++-----------------------------------------------
-    --------------------++++++++++----------------------------------------------
-    ---------------------+++++++++----------------------------------------------
-    ----------------------+++++++++---------------------------------------------
-    ----------------------+++++++++---------------------------------------------
-    -----------------------+++++++++--------------------------------------------
-    ------------------------++++++++--------------------------------------------
-    ------------------------++++++++--------------------------------------------
-    ------------------------+++++++++-------------------------------------------
-    -------------------------++++++++-------------------------------------------
-    -------------------------++++++++-------------------------------------------
-    -------------------------++++++++-------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    -------------------------+++++++++------------------------------------------
-    --------------------------+++++++++-----------------------------------------
-    ---------------------------++++++++-----------------------------------------
-    ---------------------------+++++++++----------------------------------------
-    ----------------------------++++++++----------------------------------------
-    ----------------------------+++++++++---------------------------------------
-    -----------------------------++++++++---------------------------------------
-    ------------------------------++++++++--------------------------------------
-    ------------------------------++++++++--------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    -------------------------------++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------+++++++++-------------------------------------
-    ------------------------------++++++++--------------------------------------
-    -----------------------------+++++++++--------------------------------------
-    -----------------------------+++++++++--------------------------------------
-    ----------------------------++++++++++--------------------------------------
-    ----------------------------++++++++++--------------------------------------
-    ---------------------------+++++++++++--------------------------------------
-    ---------------++----------++++++++++++-------------------------------------
-    --------------++++++++----+++++++++++++-------------------------------------
-    -------------+++++++++++++++++++++++++++------------------------------------
-    -------------+++++++++++++++++++++++++++------------------------------------
-    ------------+++++++++++++++++++++++++++++-----------------------------------
-    ------------++++++++++++++++++++++++++++++----------------------------------
-    ------------+++++++++++++++++++++++++++++++---------------------------------
-    ------------++++++++++++++++++++++++-+++++++--------------------------------
-    ------------++++++++++++++++++++++++--+++++++-------------------------------
-    -----------++++++++++++-----++++++-----++++++++-----------------------------
-    ++++++++++++++++++++++----------+-------++++++++----------------------------
-    ++++++++++++++++++++++--------------------++++++++--------------------------
-    -++++++++++++++++++++----------------------++++++++-------------------------
-    -++++++++++++++++++++------------------------+++++++------------------------
-    --+++++++++++++++++++-------------------------+++++++-----------------------
-    --+++++++++++++++++++--------------------------++++++-----------------------
-    ---+++++++++++++++++---------------------------+++++++----------------------
-    ---++++++++++++++++-----------------------------++++++----------------------
-    ----+++++++--------------------------------------++++++---------------------
-    -------------------------------------------------++++++---------------------
-    --------------------------------------------------++++++--------------------
-    --------------------------------------------------++++++--------------------
-    --------------------------------------------------+++++++-------------------
-    ---------------------------------------------------++++++-------------------
-    ---------------------------------------------------+++++++------------------
-    ----------------------------------------------------++++++++----------------
-    -----------------------------------------------------++++++++++-------------
-    ------------------------------------------------------+++++++++++-----------
-    -------------------------------------------------------+++++++++++----------
-    --------------------------------------------------------+++++++++++---------
-    ----------------------------------------------------------++++++++++--------
-    -----------------------------------------------------------+++++++++--------
-    -------------------------------------------------------------++++++++-------
-    --------------------------------------------------------------++++++++------
-    ---------------------------------------------------------------++++++++-----
-    ---------------------------------------------------------------++++++++-----
-    ----------------------------------------------------------------++++++++----
-    ----------------------------------------------------------------+++++++++---
-    -----------------------------------------------------------------++++++++---
-    -----------------------------------------------------------------+++++++++--
-    ------------------------------------------------------------------+++++++++-
-    ------------------------------------------------------------------+++++++++-
-    -------------------------------------------------------------------+++++++++
+    LINES 33 0 131 100
+    -------------------++++++++++------------------------------------------------------------------------------------------------------
+    --------------------++++++++++-----------------------------------------------------------------------------------------------------
+    --------------------++++++++++-----------------------------------------------------------------------------------------------------
+    ---------------------++++++++++----------------------------------------------------------------------------------------------------
+    ----------------------+++++++++----------------------------------------------------------------------------------------------------
+    -----------------------+++++++++---------------------------------------------------------------------------------------------------
+    -----------------------+++++++++---------------------------------------------------------------------------------------------------
+    ------------------------+++++++++--------------------------------------------------------------------------------------------------
+    -------------------------++++++++--------------------------------------------------------------------------------------------------
+    -------------------------+++++++++-------------------------------------------------------------------------------------------------
+    -------------------------++++++++++------------------------------------------------------------------------------------------------
+    --------------------------+++++++++------------------------------------------------------------------------------------------------
+    --------------------------+++++++++------------------------------------------------------------------------------------------------
+    --------------------------+++++++++------------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------++++++++++-----------------------------------------------------------------------------------------------
+    --------------------------+++++++++++----------------------------------------------------------------------------------------------
+    ---------------------------++++++++++----------------------------------------------------------------------------------------------
+    ----------------------------+++++++++----------------------------------------------------------------------------------------------
+    ----------------------------++++++++++---------------------------------------------------------------------------------------------
+    -----------------------------++++++++++--------------------------------------------------------------------------------------------
+    -----------------------------++++++++++--------------------------------------------------------------------------------------------
+    ------------------------------++++++++++-------------------------------------------------------------------------------------------
+    -------------------------------+++++++++-------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    -------------------------------++++++++++------------------------------------------------------------------------------------------
+    --------------------------------+++++++++------------------------------------------------------------------------------------------
+    ------------------------------+++++++++++------------------------------------------------------------------------------------------
+    ------------------------------+++++++++++------------------------------------------------------------------------------------------
+    ------------------------------+++++++++++------------------------------------------------------------------------------------------
+    ------------------------------+++++++++++------------------------------------------------------------------------------------------
+    -----------------------------++++++++++--------------------------------------------------------------------------------------------
+    ----------------------------+++++++++++--------------------------------------------------------------------------------------------
+    ----------------------------++++++++++++-------------------------------------------------------------------------------------------
+    ---------------------------+++++++++++++-++++++++++++++++++++++++------------------------------------------------------------------
+    ----------------++--------++++++++++++++++++++++++++++++++++++++++++---------------------------------------------------------------
+    ---------------++++++++--+++++++++++++++++++++++++++++++++++++++++++++++-----------------------------------------------------------
+    --------------+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--------------------------------------------------------
+    --------------++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------------------
+    -------------++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++----------------------------------
+    -------------+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++---------------------------------
+    -------------+++++++++++++++++++++++++++++++++------------------------++++++++++++++++++++++++++++++-------------------------------
+    -------------+++++++++++++++++++++++++++++++++---------------------------+++++++++++++++++++++++++++++-----------------------------
+    -------------++++++++++++++++++++++++--++++++++---------------------------------+++++++++++++++++++++++----------------------------
+    +-----------++++++++++++------+++++-----++++++++----------------------------------++++++++++++++++++++++---------------------------
+    -++++++++++++++++++++++------------------+++++++++----------------------------------------------+++++++++--------------------------
+    -++++++++++++++++++++++--------------------+++++++++---------------------------------------------+++++++++-------------------------
+    --+++++++++++++++++++++---------------------+++++++++---------------------------------------------+++++++++------------------------
+    --+++++++++++++++++++++-----------------------++++++++----------------------------------------------++++++++-----------------------
+    ---++++++++++++++++++++------------------------+++++++-----------------------------------------------++++++++----------------------
+    ---+++++++++++++++++++--------------------------+++++++------------------------------------------------+++++++---------------------
+    ----+++++++++++++++++---------------------------+++++++-------------------------------------------------+++++++--------------------
+    ----+++++++--------------------------------------+++++++-------------------------------------------------+++++++-------------------
+    --------------------------------------------------++++++---------------------------------------------------+++++-------------------
+    --------------------------------------------------+++++++---------------------------------------------------+++++------------------
+    ---------------------------------------------------++++++----------------------------------------------------+++++-----------------
+    ---------------------------------------------------+++++++---------------------------------------------------++++++----------------
+    ---------------------------------------------------+++++++----------------------------------------------------++++++---------------
+    ----------------------------------------------------+++++++----------------------------------------------------+++++---------------
+    ----------------------------------------------------+++++++++---------------------------------------------------+++++--------------
+    -----------------------------------------------------+++++++++--------------------------------------------------++++++-------------
+    ------------------------------------------------------++++++++++-------------------------------------------------++++++------------
+    -------------------------------------------------------+++++++++++------------------------------------------------+++++------------
+    --------------------------------------------------------+++++++++++-----------------------------------------------++++++-----------
+    ---------------------------------------------------------+++++++++++-----------------------------------------------++++++----------
+    -----------------------------------------------------------++++++++++-----------------------------------------------++++++---------
+    ------------------------------------------------------------++++++++++----------------------------------------------+++++++--------
+    --------------------------------------------------------------++++++++-----------------------------------------------+++++++-------
+    ---------------------------------------------------------------++++++++-----------------------------------------------++++++-------
+    ----------------------------------------------------------------++++++++----------------------------------------------+++++++------
+    ----------------------------------------------------------------+++++++++----------------------------------------------+++++++-----
+    -----------------------------------------------------------------++++++++-----------------------------------------------+++++++----
+    -----------------------------------------------------------------+++++++++-----------------------------------------------++++++----
+    ------------------------------------------------------------------++++++++------------------------------------------------++++++---
+    ------------------------------------------------------------------+++++++++-----------------------------------------------+++++++--
+    -------------------------------------------------------------------+++++++++-----------------------------------------------+++++++-
+    -------------------------------------------------------------------+++++++++------------------------------------------------++++++-
+    --------------------------------------------------------------------+++++++++------------------------------------------------++++++
+  AREA 22
+    NAME RevealNorthArea
+    COLOR FF6051
+    SHORTCUT 7
+    LINES 32 4 33 51
+    +++++----------------------------
+    ++++++---------------------------
+    +++++++--------------------------
+    -+++++++-------------------------
+    -++++++++------------------------
+    --+++++++------------------------
+    ---+++++++-----------------------
+    ----+++++++----------------------
+    -----+++++++---------------------
+    ------++++++---------------------
+    -------++++++--------------------
+    --------+++++--------------------
+    ---------+++---------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ------------------------++++-----
+    ------------------------+++++----
+    ------------------------++++++---
+    -------------------------+++++---
+    -------------------------++++++--
+    --------------------------+++++--
+    ----------------------------+----
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------------
+    ---------------------------+++---
+    --------------------------+++++--
+    -------------------------+++++++-
+    ------------------------+++++++++
+    -----------------------++++++++++
+    ---------------------++++++++++++
+    --------------------+++++++++++++
+    -------------------++++++++++++++
+    -------------------+++++++++++++-
+    --------------------+++++++++++--
+    --------------------++++++++++---
+    ---------------------+++++++++---
+    ---------------------+++++++-----
+    ----------------------++++++-----
+    ----------------------+++++------
+    -----------------------++++------
+    ------------------------+++------
+  AREA 23
+    NAME RevealSouthArea
+    COLOR B2FF51
+    SHORTCUT 8
+    LINES 62 69 20 12
+    +++++---------------
+    ++++++++------------
+    ++++++++++++--------
+    -++++++++++++++-----
+    -++++++++++++++++---
+    --++++++++++++++++--
+    ---++++++++++++++++-
+    -----++++++++++++++-
+    -------+++++++++++++
+    ---------+++++++++++
+    -----------+++++++++
+    --------------++++++
+  AREA 24
+    NAME EscapeArea
+    COLOR 13FF51
+    VISIBLE
+    LINES 155 98 10 2
+    +++++++++-
+    ++++++++++
+  AREA 25
+    NAME usParking
+    COLOR FFF28F
+    VISIBLE
+    SHORTCUT 1
+    LINES 32 20 44 70
+    -+------------------------------------------
+    --++----------------------------------------
+    ++++++--------------------------------------
+    +++++++-------------------------------------
+    +++++++++-----------------------------------
+    -+++++++++----------------------------------
+    --++++++++++--------------------------------
+    ---+++++++++++------------------------------
+    ------+++++++++-----------------------------
+    ---------++++++++---------------------------
+    ----------++++++++--------------------------
+    ----------+++++++++-------------------------
+    -----------+++++++++------------------------
+    ------------+++++++++-----------------------
+    -------------++++++++-----------------------
+    --------------++++++++----------------------
+    ---------------+++++++----------------------
+    ----------------++++++----------------------
+    ------------------++++----------------------
+    -------------------+++----------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    --------------------------------------------
+    -----------------------------------+++------
+    ----------------------------------++++++----
+    ----------------------------------+++++++---
+    ---------------------------------++++++++---
+    ---------------------------------+++++++++--
+    ---------------------------------++++++++++-
+    ---------------------------------++++++++++-
+    ---------------------------------++++++++++-
+    ---------------------------------+++++++++++
+    -----------------------------------+++++++++
+    ---------------------------------------+++++
 END_OF_AREAS
 
 SEXTRA
@@ -5668,159 +5791,6 @@ SEXTRA
 
   255
   1
-    130
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    131
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    132
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    134
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    135
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    156
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    157
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    158
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    162
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
     164
     2
       20
@@ -6195,6 +6165,23 @@ SEXTRA
 
   255
   1
+    192
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      0
+    7
+      F
+
+  255
+  1
     193
     2
       20
@@ -6281,6 +6268,40 @@ SEXTRA
   255
   1
     199
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      0
+    7
+      F
+
+  255
+  1
+    200
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      0
+    7
+      F
+
+  255
+  1
+    202
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -6433,7 +6454,7 @@ SEXTRA
 
   255
   1
-    227
+    215
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -6444,75 +6465,7 @@ SEXTRA
     5
       0 0
     6
-      1
-    7
-      F
-
-  255
-  1
-    229
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    230
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    231
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    232
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
+      0
     7
       F
 
@@ -6535,41 +6488,7 @@ SEXTRA
 
   255
   1
-    234
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
     235
-    2
-      20
-      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-    3
-      F
-    4
-      F
-    5
-      0 0
-    6
-      1
-    7
-      F
-
-  255
-  1
-    236
     2
       20
       0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
@@ -6637,6 +6556,23 @@ SEXTRA
 
   255
   1
+    240
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      1
+    7
+      F
+
+  255
+  1
     241
     2
       20
@@ -6682,12 +6618,48 @@ SEXTRA
     5
       0 0
     6
-      0
+      1
+    7
+      F
+
+  255
+  1
+    251
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      1
+    7
+      F
+
+  255
+  1
+    252
+    2
+      20
+      0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+    3
+      F
+    4
+      F
+    5
+      0 0
+    6
+      1
     7
       F
 
   255
   30
   0 254
+  50
+  253
 END_OF_SEXTRA
 

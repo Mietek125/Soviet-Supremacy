@@ -1,62 +1,189 @@
-On BuildingComplete(building) do
+// rozmowa o gatlingu: raz, gdy laboratorium ma juz modul uzbrojenia (rozbudowa zglasza UpgradeComplete)
+Function GatlingLab(building);
 begin
+     if LabDialogDone or GetSide(building) <> 3 then
+        exit;
 
-     if GetSide(building) = 3 and GetBType(building) = b_lab_half then
-     begin
+     if not (GetBType(building) in [b_lab_half, b_lab_full]) then
+        exit;
+
+     if GetLabKind(building, 1) <> b_lab_weapon and GetLabKind(building, 2) <> b_lab_weapon then
+        exit;
+
+     LabDialogDone := True;
      Say(Smirnovsky, 'DVlad-05-01');
      Say(Yakotich, 'DYak-05-02');
      ChangeMissionObjectives('Ob3');
-     end;
+
+     if GatlingBuilt then
+        ChangeMissionObjectives('Ob3a');
 end;
 
-On VehicleRecycled(factory, vehicle, side, nation, x, y, direction, chassis, control, motor, weapon) Do
+On UpgradeComplete(building) do
 begin
+     GatlingLab(building);
+end;
 
-     if not GunDismantled and CanDismantleGun and GetWeapon(weapon) = 3 or GetWeapon(weapon) = 5 or GetWeapon(weapon) = 6 then
-     begin
-          GunDismantled := True;
-          SetTech(tech_gun, 3, state_enabled);
-          SetRestrict(b_ext_gun, 3, state_enabled);
-     end;
+On BuildingComplete(building) do
+begin
+     GatlingLab(building);
+end;
 
+// pierwszy wlasny gatling (pojazd albo wiezyczka) odhacza cel Ob3
+Function GatlingCheck(side, weapon);
+begin
+     if GatlingBuilt or side <> 3 or weapon <> ru_gatling_gun then
+        exit;
+
+     GatlingBuilt := True;
+
+     if LabDialogDone then
+        ChangeMissionObjectives('Ob3a');
+end;
+
+// pierwsze wlasne dzialo: na pojezdzie albo na wiezyczce
+Function FirstGunBuilt(un);
+begin
+     GunBuilt := True;
+     InGameOn;
+     CenterOnUnits(un);
+     Wait(0$3);
+     DialogueOn;
+     Say(Tatiana, 'DTat-08-01');
+     Say(Yakotich, 'DYak-08-02');
+     ChangeMissionObjectives('Ob4a');
+     DialogueOff;
+     InGameOff;
+end;
+
+// dzialo zamontowane na wiezyczce tez zalicza cel Guns (acziw bez pojazdow nie moze go blokowac)
+On WeaponPlaced(building, factory) do
+begin
+     GatlingCheck(GetSide(building), GetBWeapon(building));
+
+     if not GunBuilt and GetSide(building) = 3 and GetSide(Tatiana) = 3 and GetBWeapon(building) = 44 then
+        FirstGunBuilt(building);
 end;
 
 On VehicleConstructed(vehicle, building) Do
 begin
+Soviet_VehicleConstructed(vehicle, building); // waypoint fabryki (Soviet_WeaponsLogic)
 
-     if GetWeapon(vehicle) = 44 then
-     begin
-          InGameOn;
-          CenterOnUnits(vehicle);
-          Wait(0$3);
-          DialogueOn;
-          Say(Tatiana, 'DTat-08-01');
-          Say(Yakotich, 'DYak-08-02');
-          ChangeMissionObjectives('Ob4a');
-          GunBuilt := True;
-          DialogueOff;
-          InGameOff;
-     end;
+     GatlingCheck(GetSide(vehicle), GetWeapon(vehicle));
+
+     // acziw: zadnego pojazdu poza komora ladunkowa
+     if GetSide(vehicle) = 3 and not (GetWeapon(vehicle) in [51, 89, 90]) then
+        AchVehicleBuilt := True;
+
+     if not GunBuilt and GetWeapon(vehicle) = 44 then
+        FirstGunBuilt(vehicle);
 
      if GetWeapon(vehicle) = 51 or GetWeapon(vehicle) = 90 then
      begin
      CargoBuilt := True;
      ChangeMissionObjectives('Ob2a');
      end;
+
+
+     if GetSide(vehicle) = 1 or GetSide(vehicle) = 4 then
+        usMobile := usMobile union vehicle;
+
 end;
 
-Every 0$1 Trigger FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_btype, b_bunker]]) >= 3 do
+// tylko ukonczone (f_constructed = w budowie)
+Every 0$1 Trigger FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_btype, b_bunker], [f_not, [f_constructed]]]) >= 3 do
 begin
      ChangeMissionObjectives('Ob2b');
      BunkerBuilt := True;
 end;
 
-On Contact(side1, side2) do
+On VehicleRecycled(BuildingID, VehicleID, Side, Nation, X,Y, Direction, Chassis, Controller, Engine, Weapon) do
+begin
+if Side = 3 and Nation = 1 and Weapon in [3,5,6] and GunDismantled = false and GetSide(Tatiana) = 3 then
 begin
 
-     if GetSide(side1) = 3 and GetSide(side2) = 4 or GetSide(side1) = 4 and GetSide(side2) = 3 or GetSide(side1) = 3 and GetSide(side2) = 1 or GetSide(side1) = 1 and GetSide(side2) = 3 then
-     begin
-          CenterOnUnits(side2);
-          Say(Yakotich, 'DYak-06-01');
+GunDismantled := True;
+SetTech(39,3,1);
+SetRestrict(17,3,1);
+
+end;
+
+// acziw: 5 rozmontowanych amerykanskich pojazdow
+if Side = 3 and Nation = 1 then
+   begin
+   AchScrapped := AchScrapped + 1;
+
+   if AchScrapped >= 5 then
+      GiveAchiev('SS_02_SCRAP');
+   end;
+
+end;
+
+// pierwszy kontakt z Amerykanami - raz, z widokiem na wroga
+On Contact(side1,side2) do
+var i;
+begin
+    if ((side1 = 4 and side2 = 3) or (side1 = 1 and side2 = 3)) and not FirstContact then
+    begin
+        FirstContact := True;
+        i := FilterAllUnits([[f_side, side1], [f_see, 3]]);
+
+        if i then
+           CenterOnUnits(i[1]);
+
+        Say(Yakotich, 'DYak-06-01');
+
+        // podpowiedz o nagrodzie za nieprzepuszczenie konwojow (Action.src: ConvoyEscapedMembers = 0)
+        if LoadVariable('HintyON', 1) then
+           i := SelectiveQuery('AmericansHintQuery', 1);
     end;
 end;
+
+
+On EvacuateVehicle(driver, veh, p1, p2) do
+begin
+
+     if GetSide(veh) = 1 and veh in usMobile then
+        ComEnterUnit(driver, AmFactory1);
+     if GetSide(veh) = 4 and veh in usMobile then
+        ComEnterUnit(driver, AmFactory2);
+end;
+
+On EnterBuilding(b, un) do
+begin
+     if b in [AmFactory1, AmFactory2] and GetSide(b) in [1, 4] and GetLives(un) < 1000 then
+        SetLives(un, 1000);
+End;
+
+Every 0$1 Trigger IsDead(RuDepot) do
+YouLost('DepotDead');
+
+On UnitDestroyed(un) do
+begin
+     if un in FilterAllUnits([[f_side, 3], [f_not, [f_nation, 0]], [f_type, unit_human]]) diff [Yakotich, Mietek] then
+     Begin
+     YouLost('TeamDead');
+     end;
+
+     if un = Yakotich then
+     YouLost('YakDead');
+
+     if un = Mietek then
+     YouLost('MietekDead');
+
+end;
+
+// acziw: zaden budynek nie stracony; rozebranie wlasnego budynku sie nie liczy (sprawca nie jest wrogiem)
+On UnitDestroyed_Extra(un, killerSide, killerUnit) do
+begin
+     if GetType(un) = unit_building and GetSide(un) = 3 and killerSide in [1, 4] then
+        AchBuildingLost := True;
+end;
+
+Every 0$1 Trigger GetSide(Tatiana) = 3 do
+CanDismantleGun = True;
+
+
+
+Every 0$1 Trigger ConvoyEscapedMembers >= [10,7,5][Difficulty] do
+YouLost('AmericansGotAway');

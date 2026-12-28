@@ -1,12 +1,10 @@
-Every 5$0 do
+// odstep 2$40 zamiast 2$0 = o 25% mniej skrzyn, najwyzej 200 lezacych w strefie
+Every 2$40 Trigger BaseCaptured do
 var i;
-begin
-
-For i = 1 To 4 do
-begin
-CreateCratesArea(rand(2,5),CratesArea,True);
-
+Begin
 enable;
-end;
+
+for i = 1 to 3 do
+CreateCratesLimit(rand(3, 5), CratesArea, 200);
 
 end;

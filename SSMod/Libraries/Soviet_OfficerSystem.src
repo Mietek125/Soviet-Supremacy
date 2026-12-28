@@ -1,0 +1,601 @@
+// Sowiecka Supremacja - system zarzadzania oficerami (issue #5)
+// Logika i drzewka sa w Lua: lua/soviet_officers.lua.
+// Tu: pamiec (zapisywana z gra i miedzy misjami), zlecenie zadania od dowodztwa,
+// ocena wyboru na starcie nastepnej misji i wyprowadzenie wsparcia na mape.
+// Oficera na zadanie wysyla gracz w konsoli radiowej (Lua), tam tez wzywa wsparcie.
+//
+// Wymaga bibliotek: Soviet_GlobalVars (ru_radar, ru_devastator_gun, ru_big_cargo_bay), Soviet_Functions (PrepareVehicle).
+//
+// ===== Podpiecie w misji (od 5. w gore) =====
+// 1. librarysources.txt:  ENABLED Soviet_OfficerSystem
+// 2. Przekazac zdarzenia (w misji moze byc tylko jedno On danego typu):
+//      On CustomCommand(p1, p2, p3, p4, p5, p6) do
+//      begin
+//      Soviet_OfficerCustomCommand(p1, p2, p3, p4, p5, p6);
+//      End;
+//
+//      On MapStart(p) do
+//      begin
+//      Soviet_OfficerMapStart;
+//      End;
+// 3. Na starcie misji:
+//      EnableOfficerSystem(true);
+//      ssOfficerRadioUnits := [Yakotich];     // przycisk radia widac, gdy ktos z listy
+//                                             // zyje i ma klase oficera (31)
+//      ssOfficerSupportArea := supportArea;   // gdzie pojawia sie wsparcie
+//      grade := EvaluateOfficerTask;          // -1 brak zadania, -2 nikogo nie wyslano,
+//                                             // 0 zly, 1 okej, 2 dobry
+//      case grade of
+//          -2: Say(...);  // dialog: opierdol od dowodztwa (bez punktow i lojalnosci)
+//           0: Say(...);  // dialog: chujowy wybor
+//           1: Say(...);
+//           2: Say(...);
+//           end;
+// 4. W trakcie misji, po dialogu z opisem zadania:
+//      OfferOfficerTask(501);   // gracz wybiera oficera w konsoli radiowej
+//    Zadanie 501 musi byc w SS_OFF_CONFIG.TASKS w Lua (nazwa, opis, oceny).
+// 5. Na koniec misji (przed YouWin):
+//      Soviet_OfficerSave;
+// 6. Rozlam: ResolveOfficerAllegiance; potem GetOfficerAllegiance(i)
+//    (1 zostaje, 2 Przymierze, 3 rewolucja).
+// 7. Posilki przychodza OFF_SUPPORT_WAIT (2 min) po wezwaniu; kazde kolejne wezwanie,
+//    gdy poprzednie jeszcze nie dotarlo, najwczesniej OFF_SUPPORT_GAP (30 s) po poprzednim.
+//    Dialogi (opcjonalnie): biblioteka dopisuje numer oficera (1 Bieriezow, 2 Stepanowna,
+//    3 Czarnewicz) do ssOfficerSupportCalled przy wezwaniu i do ssOfficerSupportArrived,
+//    gdy posilki stoja na mapie. W misji np.:
+//      Every 0$1 Trigger ssOfficerSupportCalled do
+//      var o;
+//      begin
+//      enable;
+//      o := ssOfficerSupportCalled[1];
+//      ssOfficerSupportCalled := Delete(ssOfficerSupportCalled, 1);
+//      case o of
+//           1: Say(...);   // Bieriezow: kolumna pancerna wyrusza
+//           2: Say(...);
+//           3: Say(...);
+//           end;
+//      End;
+//    (tak samo ssOfficerSupportArrived). Bez takiego watku listy po prostu rosna.
+
+Export ssOfficerStore, ssOfficerRev, ssOfficerReady;
+Export ssOfficerSupportArea, ssOfficerSupportSide, ssOfficerSupportCustom;
+Export ssOfficerSupport, ssOfficerSupportQueue, ssOfficerEventQueue, ssOfficerTrucks;
+Export ssOfficerRadioUnits, ssOfficerRadioState;
+Export ssOfficerTruckBatch, ssOfficerKeepBatches;
+Export ssOfficerSupportCalled, ssOfficerSupportArrived, ssOfficerSupportNextTick;
+Export OFF_SUPPORT_WAIT, OFF_SUPPORT_GAP;
+
+Export OFF_CMD_SET, OFF_CMD_SYNC, OFF_CMD_ADD, OFF_CMD_SUP_BEGIN, OFF_CMD_SUP_ITEM, OFF_CMD_SUP_END, OFF_CMD_EVENT;
+Export OFF_STORE_SIZE;
+
+// pola pamieci (jak w Lua)
+Export OFF_IDX_ENABLED, OFF_IDX_PEND_TASK, OFF_IDX_PEND_OFF, OFF_IDX_GRADE;
+
+Export Function Soviet_OfficerConstants;
+begin
+OFF_CMD_SET       := 170;
+OFF_CMD_SYNC      := 171;
+OFF_CMD_ADD       := 172;
+OFF_CMD_SUP_BEGIN := 173;
+OFF_CMD_SUP_ITEM  := 174;
+OFF_CMD_SUP_END   := 175;
+OFF_CMD_EVENT     := 176;
+
+OFF_STORE_SIZE    := 100;
+
+OFF_IDX_ENABLED   := 2;
+OFF_IDX_PEND_TASK := 3;
+OFF_IDX_PEND_OFF  := 4;
+OFF_IDX_GRADE     := 5;
+
+OFF_SUPPORT_WAIT  := 2$00;   // posilki docieraja po 2 minutach
+OFF_SUPPORT_GAP   := 0$30;   // odstep miedzy kolejnymi posilkami (zeby sie nie zakorkowaly)
+End;
+
+Function OffIdx(officer, field);
+begin
+result := 10 + (officer - 1) * 20 + field;
+End;
+
+// ---------- Start misji: stan z poprzedniej misji ----------
+Export Function Soviet_OfficerInit;
+var i, loaded;
+begin
+if ssOfficerReady then
+   exit;
+
+Soviet_OfficerConstants;
+
+loaded := LoadVariable('SS_OfficerStore', 0);
+ssOfficerStore := [];
+
+for i := 1 to OFF_STORE_SIZE do
+    begin
+    if loaded and i <= loaded + 0 then
+       ssOfficerStore := Replace(ssOfficerStore, i, loaded[i])
+    else
+       ssOfficerStore := Replace(ssOfficerStore, i, 0);
+    end;
+
+// licznik wezwan wsparcia liczy sie od nowa w kazdej misji
+for i := 1 to 3 do
+    ssOfficerStore := Replace(ssOfficerStore, OffIdx(i, 4), 0);
+
+ssOfficerRev := 1;
+ssOfficerSupport := [];
+ssOfficerSupportQueue := [];
+ssOfficerEventQueue := [];
+ssOfficerTrucks := [];
+ssOfficerKeepBatches := [];
+ssOfficerSupportCalled := [];
+ssOfficerSupportArrived := [];
+ssOfficerSupportNextTick := 0;
+
+if not ssOfficerTruckBatch then
+   ssOfficerTruckBatch := 0;
+
+
+if not ssOfficerSupportSide then
+   ssOfficerSupportSide := your_side;
+
+ssOfficerRadioState := 0;
+ssOfficerReady := true;
+Soviet_OfficerPushAll;
+End;
+
+Export Function Soviet_OfficerSave;
+begin
+if not ssOfficerReady then
+   exit;
+
+SaveVariable(ssOfficerStore, 'SS_OfficerStore');
+End;
+
+// ---------- Pelna synchronizacja SAIL -> Lua ----------
+Export Function Soviet_OfficerPushAll;
+var i, s, n;
+begin
+if not ssOfficerReady then
+   exit;
+
+ToLua('ssOff_SyncBegin(' & ssOfficerRev & ',' & OFF_STORE_SIZE & ');');
+
+s := '';
+n := 0;
+
+for i := 1 to OFF_STORE_SIZE do
+    begin
+    if n = 0 then
+       s := '' & ssOfficerStore[i]
+    else
+       s := s & ',' & ssOfficerStore[i];
+
+    n := n + 1;
+
+    if n = 50 then
+       begin
+       ToLua('ssOff_SyncData(' & (i - 49) & ',"' & s & '");');
+       n := 0;
+       end;
+    end;
+
+if n > 0 then
+   ToLua('ssOff_SyncData(' & (OFF_STORE_SIZE - n + 1) & ',"' & s & '");');
+
+ToLua('ssOff_SyncEnd();');
+ToLua('ssOff_RadioAvailable(' & ssOfficerRadioState & ');');
+End;
+
+Export Function Soviet_OfficerSetValue(index, value);
+begin
+if not ssOfficerReady or index < 1 or index > OFF_STORE_SIZE then
+   exit;
+
+ssOfficerStore := Replace(ssOfficerStore, index, value);
+ssOfficerRev := ssOfficerRev + 1;
+End;
+
+Export Function Soviet_OfficerGetValue(index);
+begin
+result := 0;
+
+if not ssOfficerReady or index < 1 or index > OFF_STORE_SIZE then
+   exit;
+
+result := ssOfficerStore[index];
+End;
+
+// ---------- Rozkazy z Lua ----------
+Export Function Soviet_OfficerCustomCommand(p1, p2, p3, p4, p5, p6);
+var v, arrival;
+begin
+result := false;
+
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+if p2 < OFF_CMD_SET or p2 > OFF_CMD_EVENT then
+   exit;
+
+result := true;
+
+if p2 = OFF_CMD_SET then
+   begin
+   Soviet_OfficerSetValue(p3, p4);
+
+   if p5 > 0 then
+      Soviet_OfficerSetValue(p5, p6);
+   end
+else if p2 = OFF_CMD_SYNC then
+   Soviet_OfficerPushAll
+else if p2 = OFF_CMD_ADD then
+   begin
+   v := Soviet_OfficerGetValue(p3) + p4;
+
+   if v < p5 then
+      v := p5;
+
+   if v > p6 then
+      v := p6;
+
+   Soviet_OfficerSetValue(p3, v);
+   end
+// wsparcie: [oficer, [[kod, ile], ...], [[surowiec, ile], ...], [[klasa, ile], ...], [flagi], poziom ludzi]
+else if p2 = OFF_CMD_SUP_BEGIN then
+   ssOfficerSupport := [p3, [], [], [], [], 4]
+else if p2 = OFF_CMD_SUP_ITEM then
+   begin
+   if not ssOfficerSupport then
+      exit;
+
+   if p3 = 1 then
+      ssOfficerSupport := Replace(ssOfficerSupport, 2, Replace(ssOfficerSupport[2], ssOfficerSupport[2] + 1, [p4, p5]))
+   else if p3 = 2 then
+      ssOfficerSupport := Replace(ssOfficerSupport, 3, Replace(ssOfficerSupport[3], ssOfficerSupport[3] + 1, [p4, p5]))
+   else if p3 = 3 then
+      ssOfficerSupport := Replace(ssOfficerSupport, 4, Replace(ssOfficerSupport[4], ssOfficerSupport[4] + 1, [p4, p5]))
+   else if p3 = 4 then
+      ssOfficerSupport := Replace(ssOfficerSupport, 5, Replace(ssOfficerSupport[5], ssOfficerSupport[5] + 1, p4))
+   else if p3 = 5 then
+      ssOfficerSupport := Replace(ssOfficerSupport, 6, p4);
+   end
+else if p2 = OFF_CMD_SUP_END then
+   begin
+   if ssOfficerSupport then
+      begin
+      // czas dotarcia: za 2 min, ale nie wczesniej niz 30 s po poprzednich posilkach
+      arrival := tick + OFF_SUPPORT_WAIT;
+
+      if arrival < ssOfficerSupportNextTick + OFF_SUPPORT_GAP then
+         arrival := ssOfficerSupportNextTick + OFF_SUPPORT_GAP;
+
+      ssOfficerSupportNextTick := arrival;
+      ssOfficerSupport := Replace(ssOfficerSupport, 7, arrival);
+
+      ssOfficerSupportQueue := Replace(ssOfficerSupportQueue, ssOfficerSupportQueue + 1, ssOfficerSupport);
+      ssOfficerSupportCalled := Replace(ssOfficerSupportCalled, ssOfficerSupportCalled + 1, ssOfficerSupport[1]);
+      ssOfficerSupport := [];
+      end;
+   end
+else if p2 = OFF_CMD_EVENT then
+   ssOfficerEventQueue := Replace(ssOfficerEventQueue, ssOfficerEventQueue + 1, [p3, p4, p5]);
+End;
+
+Export Function Soviet_OfficerMapStart;
+begin
+if not ssOfficerReady then
+   Soviet_OfficerInit
+else
+   Soviet_OfficerPushAll;
+End;
+
+// ---------- API dla skryptu misji ----------
+Export Function EnableOfficerSystem(turnOn);
+begin
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+if turnOn then
+   Soviet_OfficerSetValue(OFF_IDX_ENABLED, 1)
+else
+   Soviet_OfficerSetValue(OFF_IDX_ENABLED, 0);
+
+Soviet_OfficerPushAll;
+End;
+
+// Zadanie od dowodztwa (po dialogu z opisem). Oficera wybiera gracz w konsoli.
+Export Function OfferOfficerTask(taskId);
+begin
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+Soviet_OfficerSetValue(OFF_IDX_PEND_TASK, taskId);
+Soviet_OfficerSetValue(OFF_IDX_PEND_OFF, 0);
+Soviet_OfficerPushAll;
+End;
+
+// Wyslanie oficera ze skryptu (np. fabularnie), z pominieciem konsoli.
+Export Function AssignOfficerTask(taskId, officer);
+begin
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+Soviet_OfficerSetValue(OFF_IDX_PEND_TASK, taskId);
+Soviet_OfficerSetValue(OFF_IDX_PEND_OFF, officer);
+Soviet_OfficerPushAll;
+End;
+
+// Ocena wyboru z poprzedniej misji. Czeka na Lua (max ok. 5 s).
+// Zwraca -1 (nie bylo zadania), -2 (zadanie bylo, nikogo nie wyslano), 0 zly, 1 okej, 2 dobry.
+Export Function EvaluateOfficerTask;
+var task, officer, t;
+begin
+result := -1;
+
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+task := ssOfficerStore[OFF_IDX_PEND_TASK];
+officer := ssOfficerStore[OFF_IDX_PEND_OFF];
+
+if not task then
+   exit;
+
+// zadanie zlecone, ale nikt nie zostal wyslany: opierdol, bez punktow i lojalnosci
+if not officer then
+   begin
+   Soviet_OfficerSetValue(OFF_IDX_PEND_TASK, 0);
+   Soviet_OfficerPushAll;
+   result := -2;
+   exit;
+   end;
+
+Soviet_OfficerSetValue(OFF_IDX_GRADE, 0);
+ToLua('ssOfficers_Evaluate(' & task & ',' & officer & ');');
+
+t := 0;
+
+repeat
+ Wait(0$0.1);
+ t := t + 1;
+until ssOfficerStore[OFF_IDX_GRADE] > 0 or t > 50;
+
+if ssOfficerStore[OFF_IDX_GRADE] > 0 then
+   result := ssOfficerStore[OFF_IDX_GRADE] - 1;
+End;
+
+Export Function ResolveOfficerAllegiance;
+begin
+ToLua('ssOfficers_ResolveAllegiance();');
+Wait(0$1);
+End;
+
+Export Function GetOfficerLoyalty(officer);
+begin
+result := Soviet_OfficerGetValue(OffIdx(officer, 1));
+End;
+
+Export Function GetOfficerPoints(officer);
+begin
+result := Soviet_OfficerGetValue(OffIdx(officer, 2));
+End;
+
+Export Function GetOfficerAllegiance(officer);
+begin
+result := Soviet_OfficerGetValue(OffIdx(officer, 5));
+End;
+
+// ---------- Puls do Lua ----------
+Every 0$1 do
+begin
+enable;
+
+if not ssOfficerReady then
+   Soviet_OfficerInit;
+
+ToLua('ssOff_Heartbeat(' & tick & ',' & ssOfficerRev & ');');
+Soviet_OfficerRadioCheck;
+End;
+
+// Przycisk radia: tylko gdy system wlaczony i ktos z ssOfficerRadioUnits jest oficerem (klasa 31)
+Export Function Soviet_OfficerRadioCheck;
+var i, state;
+begin
+state := 0;
+
+if ssOfficerStore[OFF_IDX_ENABLED] = 1 and ssOfficerRadioUnits then
+   for i in ssOfficerRadioUnits do
+       if IsLive(i) and GetClass(i) = 31 then
+          state := 1;
+
+if state <> ssOfficerRadioState then
+   begin
+   ssOfficerRadioState := state;
+   ToLua('ssOff_RadioAvailable(' & state & ');');
+   end;
+End;
+
+// ---------- Wsparcie na mapie (domyslne). Misja moze to wylaczyc:
+//            ssOfficerSupportCustom := true i obsluzyc ssOfficerSupportQueue sama
+//            (req[7] = tick, o ktorym posilki maja dotrzec) ----------
+Every 0$1 Trigger ssOfficerSupportQueue and not ssOfficerSupportCustom do
+var req;
+begin
+enable;
+req := ssOfficerSupportQueue[1];
+
+if req[7] <= tick then
+   begin
+   ssOfficerSupportQueue := Delete(ssOfficerSupportQueue, 1);
+   Soviet_OfficerDeliverSupport(req);
+   ssOfficerSupportArrived := Replace(ssOfficerSupportArrived, ssOfficerSupportArrived + 1, req[1]);
+   end;
+End;
+
+Export Function Soviet_OfficerDeliverSupport(req);
+var i, j, item, weapon, chassis, engine, un, depot, flags, keepCargo, mat, amount, load, cls;
+begin
+if not ssOfficerSupportArea then
+   exit;
+
+flags := req[5];
+keepCargo := 2 in flags;
+
+if 1 in flags then
+   engine := engine_siberite
+else
+   engine := engine_combustion;
+
+uc_side := ssOfficerSupportSide;
+uc_nation := nation_russian;
+
+// pojazdy komputerowe (kody z Lua: 1 HG, 2 WR, 3 dlugie rakiety, 4 dewastator,
+// 5 radar, 6 ciezarowka, 7 dzwig)
+for item in req[2] do
+    begin
+    chassis := ru_heavy_tracked;
+
+    case item[1] of
+         1: weapon := ru_heavy_gun;
+         2: begin weapon := ru_rocket_launcher; chassis := ru_medium_tracked; end;
+         3: weapon := ru_rocket;
+         4: weapon := ru_devastator_gun;
+         5: begin weapon := ru_radar; chassis := ru_medium_tracked; end;
+         6: begin weapon := ru_cargo_bay; chassis := ru_medium_tracked; end;
+         7: begin weapon := ru_crane; chassis := ru_medium_tracked; end;
+         end;
+
+    for j := 1 to item[2] do
+        begin
+        PrepareVehicle(chassis, engine, control_computer, weapon, 100);
+        un := CreateVehicle;
+        PlaceUnitArea(un, ssOfficerSupportArea, false);
+        end;
+    end;
+
+// surowce (1 skrzynie, 2 ropa, 3 syberyt) przywoza ciezarowki: ponad 100 danego surowca
+// jedzie ciezka komora (ru_big_cargo_bay, CARGO_SIZE 20 = 200), reszta do 100 zwykla,
+// oddaja do magazynu i wracaja do strefy wsparcia (watek nizej je usuwa).
+// Z flaga 2 ciezarowka rozladowana jako ostatnia zostaje u gracza.
+depot := FilterAllUnits([[f_side, ssOfficerSupportSide], [f_or, [f_btype, b_depot], [f_btype, b_warehouse]]]);
+
+ssOfficerTruckBatch := ssOfficerTruckBatch + 1;
+
+if keepCargo then
+   ssOfficerKeepBatches := Replace(ssOfficerKeepBatches, ssOfficerKeepBatches + 1, ssOfficerTruckBatch);
+
+if req[3] then
+   for item in req[3] do
+       begin
+       case item[1] of
+            1: mat := mat_cans;
+            2: mat := mat_oil;
+            3: mat := mat_siberit;
+            end;
+
+       amount := item[2];
+
+       while amount > 0 do
+           begin
+           if amount > 100 then
+              begin
+              load := amount;
+
+              if load > 200 then
+                 load := 200;
+
+              PrepareVehicle(ru_heavy_tracked, engine, control_computer, ru_big_cargo_bay, 100);
+              end
+           else
+              begin
+              load := amount;
+              PrepareVehicle(ru_medium_tracked, engine, control_computer, ru_cargo_bay, 100);
+              end;
+
+           amount := amount - load;
+
+           un := CreateVehicle;
+           PlaceUnitArea(un, ssOfficerSupportArea, false);
+           SetCargo(un, mat, load);
+
+           if depot then
+              begin
+              ComMoveUnit(un, depot[1]);
+              AddComGive(un, depot[1]);
+              end;
+
+           // [pojazd, nr dostawy, wraca]
+           ssOfficerTrucks := Replace(ssOfficerTrucks, ssOfficerTrucks + 1, [un, ssOfficerTruckBatch, false]);
+           end;
+       end;
+
+// ludzie (kody klas z Lua: 1 zolnierz, 2 inzynier, 3 mechanik, 4 naukowiec, 5 snajper, 6 bazooker)
+for item in req[4] do
+    begin
+    case item[1] of
+         1: cls := class_soldier;
+         2: cls := class_engineer;
+         3: cls := class_mechanic;
+         4: cls := class_scientistic;
+         5: cls := class_sniper;
+         6: cls := class_bazooker;
+         end;
+
+    for j := 1 to item[2] do
+        begin
+        InitHc;
+        PrepareHuman(Rand(1, 2), cls, req[6]);
+        un := CreateHuman;
+        PlaceUnitArea(un, ssOfficerSupportArea, false);
+        end;
+    end;
+End;
+
+// Ciezarowki po rozladunku wracaja do strefy wsparcia i znikaja z mapy.
+// Gdy dostawa ma flage 2, ostatnia rozladowana ciezarowka z tej dostawy zostaje u gracza.
+Every 0$1 Trigger ssOfficerTrucks do
+var i, j, t, o, others;
+begin
+enable;
+
+for i := ssOfficerTrucks + 0 downto 1 do
+    begin
+    t := ssOfficerTrucks[i];
+
+    if not IsLive(t[1]) then
+       ssOfficerTrucks := Delete(ssOfficerTrucks, i)
+    else if t[3] then
+       begin
+       // wraca: usun, gdy dojechal
+       if not HasTask(t[1]) and IsInArea(t[1], ssOfficerSupportArea) then
+          begin
+          ssOfficerTrucks := Delete(ssOfficerTrucks, i);
+          RemoveUnit(t[1]);
+          end;
+       end
+    else if not HasTask(t[1]) and GetCargo(t[1], mat_cans) = 0 and GetCargo(t[1], mat_oil) = 0 and GetCargo(t[1], mat_siberit) = 0 then
+       begin
+       // rozladowany: czy to ostatni nierozladowany z tej dostawy?
+       others := 0;
+
+       for j := 1 to ssOfficerTrucks + 0 do
+           begin
+           o := ssOfficerTrucks[j];
+
+           if j <> i and o[2] = t[2] and not o[3] and IsLive(o[1]) then
+              others := others + 1;
+           end;
+
+       if t[2] in ssOfficerKeepBatches and others = 0 then
+          begin
+          ssOfficerKeepBatches := ssOfficerKeepBatches diff [t[2]];
+          ssOfficerTrucks := Delete(ssOfficerTrucks, i);
+          end
+       else
+          begin
+          ComMoveToArea(t[1], ssOfficerSupportArea);
+          ssOfficerTrucks := Replace(ssOfficerTrucks, i, [t[1], t[2], true]);
+          end;
+       end;
+    end;
+End;

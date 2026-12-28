@@ -1,0 +1,42 @@
+Every 0$30 + 0$20 trigger StartEnded do
+var i, tmp;
+begin
+enable;
+
+wait(rand(0$1, 0$11));
+
+tmp := [CratesArea1, CratesArea2, CratesArea3];
+i := tmp[rand(1, Count(tmp))];
+
+// limit na aree: 300 (jednostek), nowe dopiero po zebraniu lub zniszczeniu poprzednich
+CreateCratesLimit(rand(1, 5), i, 300);
+End;
+
+Every 1$30 do
+var i;
+begin
+
+enable;
+
+for i = 1 to 3 do
+CreateCratesAnywhere(5, True);
+
+end;
+
+Every 2$0 do
+var i;
+begin
+
+enable;
+
+CreateCratesLimit(5, LeninCratesSend, 300);
+
+end;
+
+Every 2$0 Trigger PompaEscaped do
+begin
+
+     CreateCratesLimit(5, BukovBaseArea, 300);
+     enable;
+
+end;

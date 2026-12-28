@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Edytor Lua – Original War</title>
+<style>
+:root{--bg:#1b1d1a;--panel:#262923;--panel2:#30342c;--line:#3f443a;--text:#e6e6dc;--dim:#a3a898;--accent:#d0342c;--ok:#8fce7a;--warn:#f0b95a;--err:#ff8a7d;--field:#191b17}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px/1.45 "Segoe UI",Tahoma,sans-serif}
+body{display:grid;grid-template:auto 1fr auto/330px 1fr}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover:not(:disabled){border-color:#7b8270}
+button:disabled{opacity:.4;cursor:default}
+button.main,button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:2px solid #e9c24a;outline-offset:1px}
+input[type=text],input[type=number],select{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+input[type=checkbox]{accent-color:var(--accent)}
+input.bad{border-color:var(--err)}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+#left{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:8px}
+#q{width:100%;margin-bottom:6px}
+#list{overflow:auto;flex:1}
+#list h4{margin:10px 6px 3px;font-size:12px;color:var(--dim);font-weight:600}
+#list button{display:grid;grid-template-columns:34px 1fr auto;gap:6px;width:100%;text-align:left;background:none;border:0;padding:4px 6px}
+#list button.nn{grid-template-columns:1fr auto}
+#list button:hover{background:var(--panel2)}
+#list button.sel{background:#5a2520}
+#list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list i{font-style:normal;color:var(--dim)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+#main{overflow:auto;padding:12px 16px;min-width:0}
+h2{font-size:18px;margin:0 0 8px;font-weight:600}
+h3{font-size:14px;margin:20px 0 6px;font-weight:600}
+p{margin:4px 0 8px;max-width:95ch}
+.dim,small{color:var(--dim)}.warn{color:var(--warn)}.err{color:var(--err)}.okc{color:var(--ok)}
+code,.mono{font-family:Consolas,monospace}
+table{border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:4px 12px 4px 0;text-align:left;vertical-align:middle}
+th{font-weight:600;color:var(--dim)}
+td.c{color:var(--dim);max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0}
+.row label,.arg{display:inline-flex;gap:6px;align-items:center}
+.args{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 16px;margin:4px 0 14px;max-width:1100px}
+.args label{display:grid;grid-template-columns:105px 1fr;gap:6px;align-items:center}
+.args input,.args select{width:100%;min-width:0}
+canvas{background:#23261f;border:1px solid var(--line);border-radius:4px;display:block;max-width:100%}
+canvas.bg1{background:#4b5a35}canvas.bg2{background:#c9cdd0}
+.two{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+pre.snip{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:4px 0;font:12.5px/1.45 Consolas,monospace;white-space:pre-wrap;user-select:all}
+.code{position:relative;display:grid;grid-template-columns:auto 1fr;background:var(--field);border:1px solid var(--line);border-radius:4px;font:13px/18px Consolas,monospace;margin:6px 0}
+.code .gut{padding:8px 8px;text-align:right;color:#6d7363;white-space:pre;border-right:1px solid var(--line);user-select:none}
+.code .in{position:relative;overflow-x:auto}
+.code pre,.code textarea{margin:0;padding:8px;font:inherit;white-space:pre;tab-size:4;border:0;letter-spacing:0}
+.code pre{pointer-events:none;min-width:100%;width:max-content;min-height:34px}
+.code textarea{position:absolute;inset:0;width:100%;height:100%;background:none;color:transparent;caret-color:#fff;resize:none;overflow:hidden;outline-offset:-2px}
+.k{color:#e88a7a}.s{color:#b7d48b}.n{color:#e6c07b}.m{color:#7f8674}.a{color:#8ec7e0}
+footer{grid-column:1/3;display:flex;justify-content:space-between;gap:20px;padding:5px 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--dim)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:16px 18px;max-width:680px;min-width:380px}
+dialog::backdrop{background:#000a}
+dialog label.f{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+dialog p{white-space:pre-line}
+.tex{display:flex;flex-wrap:wrap;gap:10px}.tex div{width:128px;font-size:12px;overflow-wrap:anywhere}.tex canvas{width:128px;height:96px}
+</style>
+</head>
+<body>
+<header>
+  <button class="main" id="bDir" title="Wskaż folder moda, w którym jest podfolder lua (np. Mods/SSMod).">Otwórz folder moda…</button>
+  <button id="bLast" hidden></button>
+  <span class="sep"></span>
+  <button id="bSave" title="Ctrl+S. Przed nadpisaniem robi kopię w Tools/LuaEditor/kopie.">Zapisz</button><button id="bDown" title="Pobiera zmienione pliki, gdy zapis do folderu się nie uda.">Pobierz</button>
+  <span class="sep"></span>
+  <button id="bUndo" title="Ctrl+Z">Cofnij</button><button id="bRedo" title="Ctrl+Y">Ponów</button>
+  <span class="sep"></span>
+  <button data-tab="W">Bronie</button><button data-tab="S">Ustawienia broni</button><button data-tab="P">Cząsteczki</button><button data-tab="C">Panel komend</button><button data-tab="K">Kontrola</button>
+</header>
+<div id="left"><input type="text" id="q" placeholder="Szukaj" aria-label="Szukaj"><div id="list"></div><div class="btns" id="lbtn"></div></div>
+<main id="main"></main>
+<footer><span id="msg">Otwórz folder moda, żeby zacząć.</span><span id="dirty"></span></footer>
+<dialog id="dlg"><form method="dialog"></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// =====================================================================
+//  LUA: analiza składni (Lua 5.1) z pozycjami w pliku
+// =====================================================================
+class LuaErr extends Error{constructor(m,line,pos){super(m);this.line=line;this.pos=pos}}
+const KW=new Set('and break do else elseif end false for function if in local nil not or repeat return then true until while'.split(' '));
+function lex(s){
+  const T=[],C=[];let i=0,l=1;const N=s.length;
+  const long=p=>{let q=p+1,n=0;while(s[q]==='='){q++;n++}if(s[q]!=='[')return null;const z=s.indexOf(']'+'='.repeat(n)+']',q+1);if(z<0)throw new LuaErr('niedomknięty [[',l,p);return{b:q+1,z,e:z+n+2}};
+  while(i<N){
+    const c=s[i];
+    if(c==='\n'){l++;i++;continue}
+    if(c===' '||c==='\t'||c==='\r'||c==='\ufeff'){i++;continue}
+    const st=i,sl=l;
+    if(c==='-'&&s[i+1]==='-'){
+      const L=s[i+2]==='['?long(i+2):null;let e;
+      if(L){e=L.e;for(let k=i;k<e;k++)if(s[k]==='\n')l++}else{e=s.indexOf('\n',i);if(e<0)e=N;if(s[e-1]==='\r')e--}
+      C.push({s:st,e,l:sl,le:l,t:s.slice(st,e)});i=e;continue}
+    if(/[A-Za-z_]/.test(c)){let j=i+1;while(j<N&&/\w/.test(s[j]))j++;const v=s.slice(i,j);T.push({t:KW.has(v)?'kw':'name',v,s:st,e:j,l:sl});i=j;continue}
+    if(/\d/.test(c)||c==='.'&&/\d/.test(s[i+1]||'')){const m=/^(0[xX][\da-fA-F]+|(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?)/.exec(s.slice(i,i+60))[0];if(/\w/.test(s[i+m.length]||''))throw new LuaErr('zła liczba',l,i);T.push({t:'num',v:Number(m),s:st,e:i+m.length,l:sl});i+=m.length;continue}
+    if(c==='"'||c==="'"){let j=i+1,v='';for(;;){const d=s[j];if(d===undefined||d==='\n')throw new LuaErr('niedomknięty napis',sl,i);if(d===c)break;if(d==='\\'){const x=s[j+1];const m=/^\d{1,3}/.exec(s.slice(j+1,j+4));if(m){v+=String.fromCharCode(+m[0]);j+=1+m[0].length}else{if(x==='\n')l++;v+=({n:'\n',t:'\t',r:'\r',a:'\x07',b:'\b',f:'\f',v:'\v'})[x]??x;j+=2}}else{v+=d;j++}}T.push({t:'str',v,s:st,e:j+1,l:sl});i=j+1;continue}
+    if(c==='['&&(s[i+1]==='['||s[i+1]==='=')){const L=long(i);if(L){T.push({t:'str',v:s.slice(L.b,L.z).replace(/^\r?\n/,''),s:st,e:L.e,l:sl});for(let k=i;k<L.e;k++)if(s[k]==='\n')l++;i=L.e;continue}}
+    const op=['...','..','==','~=','<=','>='].find(o=>s.startsWith(o,i))||('+-*/%^#<>=(){}[];:,.'.includes(c)?c:null);
+    if(!op)throw new LuaErr('nieznany znak '+c,l,i);
+    T.push({t:'op',v:op,s:st,e:i+op.length,l:sl});i+=op.length;
+  }
+  T.push({t:'eof',v:'koniec pliku',s:N,e:N,l});return{T,C};
+}
+const PREC={or:[1,1],and:[2,2],'<':[3,3],'>':[3,3],'<=':[3,3],'>=':[3,3],'~=':[3,3],'==':[3,3],'..':[5,4],'+':[6,6],'-':[6,6],'*':[7,7],'/':[7,7],'%':[7,7],'^':[10,9]};
+function parse(src){
+  const{T,C}=lex(src);let p=0;
+  const tk=()=>T[p],is=v=>(tk().t==='op'||tk().t==='kw')&&tk().v===v,pe=()=>T[p-1].e;
+  const fail=w=>{throw new LuaErr(`oczekiwano „${w}”, jest „${tk().v}”`,tk().l,tk().s)};
+  const eat=v=>{if(!is(v))fail(v);return T[p++]},opt=v=>is(v)?(p++,true):false;
+  const name=()=>{if(tk().t!=='name')fail('nazwa');return T[p++]};
+  const N=(k,a,x)=>({k,s:a.s,e:pe(),l:a.l,...x});
+  function block(){const b=[];while(!(tk().t==='eof'||['end','else','elseif','until'].some(is))){if(opt(';'))continue;const x=stat();if(is(';')){p++;x.e=pe()}b.push(x);if(x.k==='Return')break}return b}
+  function stat(){
+    const a=tk();
+    if(opt('if')){const cl=[];let c=expr();eat('then');cl.push([c,block()]);let el=null;for(;;){if(opt('elseif')){c=expr();eat('then');cl.push([c,block()])}else if(opt('else')){el=block();eat('end');break}else{eat('end');break}}return N('If',a,{cl,el})}
+    if(opt('while')){const c=expr();eat('do');const b=block();eat('end');return N('While',a,{c,b})}
+    if(opt('do')){const b=block();eat('end');return N('Do',a,{b})}
+    if(opt('for')){const n=name();if(opt('=')){const x=expr();eat(',');const y=expr(),z=opt(',')?expr():null;eat('do');const b=block();eat('end');return N('NumFor',a,{n:n.v,x,y,z,b})}
+      const ns=[n.v];while(opt(','))ns.push(name().v);eat('in');const ex=list();eat('do');const b=block();eat('end');return N('GenFor',a,{ns,ex,b})}
+    if(opt('repeat')){const b=block();eat('until');const c=expr();return N('Repeat',a,{b,c})}
+    if(opt('function')){const n=name();let t={k:'Name',n:n.v,s:n.s,e:n.e,l:n.l},self=false;while(is('.')||is(':')){self=T[p++].v===':';const f=name();t={k:'Index',o:t,i:{k:'Str',v:f.v,s:f.s,e:f.e,l:f.l},s:n.s,e:f.e,l:n.l};if(self)break}const f=body(a,self);return N('FuncS',a,{t,f,self})}
+    if(opt('local')){if(opt('function')){const n=name();const f=body(a,false);return N('LFunc',a,{n:n.v,f})}const ns=[name().v];while(opt(','))ns.push(name().v);const ex=opt('=')?list():[];return N('Local',a,{ns,ex})}
+    if(opt('return')){const ex=(tk().t==='eof'||['end','else','elseif','until',';'].some(is))?[]:list();return N('Return',a,{ex})}
+    if(opt('break'))return N('Break',a,{});
+    const x=suffixed();
+    if(is('=')||is(',')){const ts=[x];while(opt(','))ts.push(suffixed());for(const t of ts)if(t.k!=='Name'&&t.k!=='Index')throw new LuaErr('do tego nie można przypisać',a.l,a.s);eat('=');const ex=list();return N('Assign',a,{ts,ex})}
+    if(x.k!=='Call'&&x.k!=='Meth')throw new LuaErr(`samo „${src.slice(a.s,Math.min(x.e,a.s+30))}” nie jest poleceniem`,a.l,a.s);
+    return N('CallS',a,{c:x});
+  }
+  function body(a,self){eat('(');const ps=self?['self']:[];let va=false;if(!is(')'))do{if(opt('...')){va=true;break}ps.push(name().v)}while(opt(','));eat(')');const b=block();eat('end');return N('Func',a,{ps,va,b})}
+  const list=()=>{const r=[expr()];while(opt(','))r.push(expr());return r};
+  function primary(){const a=tk();if(a.t==='name'){p++;return N('Name',a,{n:a.v})}if(opt('(')){const x=expr();eat(')');return N('Paren',a,{x})}fail('wyrażenie')}
+  function suffixed(){const a=tk();let x=primary();for(;;){
+    if(opt('.')){const f=name();x=N('Index',a,{o:x,i:{k:'Str',v:f.v,s:f.s,e:f.e,l:f.l}})}
+    else if(opt('[')){const i=expr();eat(']');x=N('Index',a,{o:x,i})}
+    else if(opt(':')){const f=name();x=N('Meth',a,{o:x,m:f.v,a:args()});x.e=pe()}
+    else if(is('(')||is('{')||tk().t==='str'){const g=args();x=N('Call',a,{f:x,a:g})}
+    else return x}}
+  function args(){if(tk().t==='str'){const a=T[p++];return[N('Str',a,{v:a.v})]}if(is('{'))return[table()];eat('(');if(opt(')'))return[];const r=list();eat(')');return r}
+  function table(){const a=eat('{'),f=[];while(!is('}')){const b=tk();if(opt('[')){const k=expr();eat(']');eat('=');const v=expr();f.push(N('F',b,{key:k,v}))}else if(b.t==='name'&&T[p+1].t==='op'&&T[p+1].v==='='){p+=2;const v=expr();f.push(N('F',b,{key:{k:'Str',v:b.v,s:b.s,e:b.e,l:b.l},v}))}else{const v=expr();f.push(N('F',b,{key:null,v}))}if(!opt(',')&&!opt(';'))break}eat('}');return N('Table',a,{f})}
+  function simple(){const a=tk();
+    if(a.t==='num'){p++;return N('Num',a,{v:a.v})}if(a.t==='str'){p++;return N('Str',a,{v:a.v})}
+    if(opt('nil'))return N('Nil',a);if(opt('true'))return N('Bool',a,{v:true});if(opt('false'))return N('Bool',a,{v:false});
+    if(opt('...'))return N('Va',a);if(is('{'))return table();if(opt('function'))return body(a,false);return suffixed()}
+  function expr(lim=0){const a=tk();let x;if(is('not')||is('-')||is('#')){const o=T[p++].v;const y=expr(8);x=N('Un',a,{o,x:y})}else x=simple();
+    for(;;){const o=tk();const q=(o.t==='op'||o.t==='kw')&&Object.hasOwn(PREC,o.v)?PREC[o.v]:null;if(!q||q[0]<=lim)return x;p++;const y=expr(q[1]);x=N('Bin',a,{o:o.v,x,y})}}
+  const b=block();if(tk().t!=='eof')fail('koniec');
+  return{b,C};
+}
+
+// =====================================================================
+//  LUA: wykonanie (tłumaczenie na JS), do podglądu
+// =====================================================================
+class LT{constructor(o){this.m=new Map();this.mt=null;if(o)for(const k of Object.keys(o))if(o[k]!==undefined&&o[k]!==null)this.m.set(/^-?\d+$/.test(k)?+k:k,o[k])}
+  get(k){const v=this.m.get(k);if(v===undefined&&this.mt){const h=this.mt.m.get('__index');if(h)return typeof h==='function'?h([this,k])[0]:h.get(k)}return v}
+  set(k,v){v===undefined?this.m.delete(k):this.m.set(k,v)}
+  len(){let n=0;while(this.m.has(n+1))n++;return n}}
+const t=x=>x!==undefined&&x!==false;
+const ltype=v=>v===undefined?'nil':v instanceof LT?'table':typeof v;
+const lstr=v=>v===undefined?'nil':v instanceof LT?'table':typeof v==='function'?'function':typeof v==='number'?(Number.isInteger(v)?String(v):String(+v.toPrecision(14))):String(v);
+class Lua{
+  constructor(limit=4e6){this.G=new LT();this.l=0;this.n=0;this.limit=limit;this.out=[];this.std()}
+  err(m){throw new LuaErr(m,this.l)}
+  tick(){if(++this.n>this.limit)this.err('skrypt nie kończy pracy (pętla bez końca?)')}
+  num(v,d){if(typeof v==='number')return v;if(typeof v==='string'&&v.trim()!==''&&!isNaN(v))return Number(v);this.err(`działanie na wartości ${ltype(v)}${d?' („'+d+'”)':''}`)}
+  ix(o,k,d){if(o instanceof LT)return o.get(k);if(typeof o==='string')return this.G.get('string').get(k);this.err(`odczyt pola „${lstr(k)}” z wartości ${ltype(o)}${d?' („'+d+'”)':''}`)}
+  si(o,k,v,d){if(!(o instanceof LT))this.err(`zapis pola „${lstr(k)}” do wartości ${ltype(o)}${d?' („'+d+'”)':''}`);if(k===undefined||k!==k)this.err('indeks tablicy jest nil');o.set(k,v)}
+  call(f,a,d){if(typeof f!=='function')this.err(`wywołanie „${d||'?'}”, które jest ${ltype(f)}`);return f(a)}
+  meth(o,m,a,d){return this.call(this.ix(o,m,d),[o,...a],d)}
+  cat(a,b,d){for(const v of[a,b])if(typeof v!=='string'&&typeof v!=='number')this.err(`łączenie napisu z wartością ${ltype(v)}`);return lstr(a)+lstr(b)}
+  cmp(a,b){if(typeof a!==typeof b||typeof a!=='number'&&typeof a!=='string')this.err(`porównanie ${ltype(a)} z ${ltype(b)}`);return a<b?-1:a>b?1:a===b?0:NaN}
+  mod(a,b){return a-Math.floor(a/b)*b}
+  len(v,d){return v instanceof LT?v.len():typeof v==='string'?v.length:this.err('długość wartości '+ltype(v))}
+  reg(o){for(const k in o)this.G.set(k,this.nf(o[k]))}
+  nf(f){return a=>{const r=f.apply(this,a);return r===undefined?[]:Array.isArray(r)?r:[r]}}
+  std(){
+    const G=this.G,R=this,L=(o)=>{const x=new LT();for(const k in o)x.set(k,typeof o[k]==='function'?R.nf(o[k]):o[k]);return x},n=(v)=>R.num(v);
+    const m={pi:Math.PI,huge:Infinity,mod:(a,b)=>n(a)%n(b),fmod:(a,b)=>n(a)%n(b),pow:(a,b)=>n(a)**n(b),deg:a=>n(a)*180/Math.PI,rad:a=>n(a)*Math.PI/180,modf:a=>{a=n(a);const i=Math.trunc(a);return[i,a-i]},max:(...a)=>Math.max(...a.map(n)),min:(...a)=>Math.min(...a.map(n)),log:(a,b)=>b===undefined?Math.log(n(a)):Math.log(n(a))/Math.log(n(b)),randomseed:()=>{},random:(a,b)=>a===undefined?Math.random():b===undefined?1+Math.floor(Math.random()*n(a)):n(a)+Math.floor(Math.random()*(n(b)-n(a)+1))};
+    for(const f of['abs','floor','ceil','sqrt','sin','cos','tan','asin','acos','atan','atan2','exp','log10'])m[f]=(...a)=>Math[f](...a.map(n));
+    G.set('math',L(m));
+    G.set('string',L({len:s=>lstr(s).length,upper:s=>lstr(s).toUpperCase(),lower:s=>lstr(s).toLowerCase(),rep:(s,k)=>lstr(s).repeat(Math.max(0,k)),reverse:s=>[...lstr(s)].reverse().join(''),byte:(s,i=1)=>lstr(s).charCodeAt(i-1),char:(...a)=>String.fromCharCode(...a),
+      sub:(s,i,j=-1)=>{s=lstr(s);if(i<0)i=Math.max(1,s.length+i+1);if(i===0)i=1;if(j<0)j=s.length+j+1;return s.slice(i-1,Math.max(i-1,j))},
+      find:(s,p,i=1)=>{const k=lstr(s).indexOf(p,i-1);return k<0?undefined:[k+1,k+p.length]},
+      format:(f,...a)=>{let k=0;return f.replace(/%([-0]*)(\d*)(?:\.(\d+))?([dsfgxXqi%])/g,(_,fl,w,pr,c)=>{if(c==='%')return'%';const v=a[k++];let r=c==='d'||c==='i'?String(Math.trunc(n(v))):c==='f'?n(v).toFixed(pr??6):c==='x'?n(v).toString(16):c==='X'?n(v).toString(16).toUpperCase():c==='q'?JSON.stringify(v):lstr(v);return fl.includes('-')?r.padEnd(+w):r.padStart(+w,fl.includes('0')?'0':' ')})}}));
+    G.set('table',L({getn:x=>x.len(),insert:(x,a,b)=>{const k=x.len();if(b===undefined)x.set(k+1,a);else{for(let i=k;i>=a;i--)x.set(i+1,x.get(i));x.set(a,b)}},remove:(x,i)=>{const k=x.len();if(!k)return;i??=k;const v=x.get(i);for(let j=i;j<k;j++)x.set(j,x.get(j+1));x.set(k,undefined);return v},concat:(x,s='')=>{const r=[];for(let i=1;i<=x.len();i++)r.push(lstr(x.get(i)));return r.join(s)},
+      sort:(x,f)=>{const a=[];for(let i=1;i<=x.len();i++)a.push(x.get(i));a.sort((p,q)=>f?(t(f([p,q])[0])?-1:t(f([q,p])[0])?1:0):R.cmp(p,q));a.forEach((v,i)=>x.set(i+1,v))}}));
+    const nx=(x,k)=>{if(!(x instanceof LT))R.err('pairs na wartości '+ltype(x));const ks=[...x.m.keys()];let i=k===undefined?0:ks.indexOf(k)+1;return i<ks.length?[ks[i],x.m.get(ks[i])]:undefined};
+    this.reg({type:ltype,tostring:lstr,tonumber:v=>typeof v==='number'?v:typeof v==='string'&&v.trim()!==''&&!isNaN(v)?Number(v):undefined,print:(...a)=>{R.out.push(a.map(lstr).join('\t'))},next:nx,
+      pairs:x=>{if(!(x instanceof LT))R.err('pairs na wartości '+ltype(x));const ks=[...x.m.keys()];let i=0;return[()=>{while(i<ks.length){const k=ks[i++],v=x.m.get(k);if(v!==undefined)return[k,v]}return[]},x]},
+      ipairs:x=>{if(!(x instanceof LT))R.err('ipairs na wartości '+ltype(x));let i=0;return[()=>{const v=x.get(++i);return v===undefined?[]:[i,v]},x]},
+      unpack:x=>{const r=[];for(let i=1;i<=x.len();i++)r.push(x.get(i));return r},select:(i,...a)=>i==='#'?a.length:a.slice(i-1),error:m=>R.err(lstr(m)),assert:(v,m)=>t(v)?v:R.err(m??'assert'),
+      setmetatable:(x,mt)=>{x.mt=mt??null;return x},getmetatable:x=>x.mt??undefined,rawget:(x,k)=>x.m.get(k),rawset:(x,k,v)=>{x.set(k,v);return x},
+      pcall:(f,...a)=>{try{return[true,...R.call(f,a)]}catch(e){if(!(e instanceof LuaErr))throw e;return[false,e.message]}}});
+    G.set('_G',G);
+  }
+  run(src,ast){
+    const code=compile(ast||parse(src),src);
+    try{return new Function('R','t','LT','G',code)(this,t,LT,this.G)}catch(e){throw this.wrap(e)}
+  }
+  wrap(e){return e instanceof LuaErr?e:new LuaErr(e instanceof RangeError?'za głęboka rekurencja':'błąd podglądu: '+e.message,this.l)}
+  has(f){return typeof this.G.get(f)==='function'}
+  fn(name,...a){try{return this.call(this.G.get(name),a,name)}catch(e){throw this.wrap(e)}}
+}
+function compile(ast,src){
+  let u=0,sc=[new Map()];
+  const J=JSON.stringify,d=n=>J(src.slice(n.s,Math.min(n.e,n.s+40)).replace(/\s+/g,' '));
+  const decl=n=>{const v='v'+(u++);sc.at(-1).set(n,v);return v},find=n=>{for(let i=sc.length-1;i>=0;i--)if(sc[i].has(n))return sc[i].get(n);return null};
+  const inS=f=>{sc.push(new Map());const r=f();sc.pop();return r};
+  const multi=n=>n.k==='Call'||n.k==='Meth'||n.k==='Va';
+  const list=a=>'['+a.map((x,i)=>multi(x)&&i===a.length-1?'...'+M(x):E(x)).join(',')+']';
+  const M=n=>n.k==='Va'?'VA':n.k==='Call'?`R.call(${E(n.f)},${list(n.a)},${d(n.f)})`:`R.meth(${E(n.o)},${J(n.m)},${list(n.a)},${d({s:n.s,e:Math.min(n.e,n.o.e+1+n.m.length)})})`;
+  function E(n){switch(n.k){
+    case'Nil':return'undefined';case'Bool':return String(n.v);case'Num':return'('+n.v+')';case'Str':return J(n.v);
+    case'Va':case'Call':case'Meth':return'('+M(n)+')[0]';case'Paren':return'('+E(n.x)+')';
+    case'Name':{const v=find(n.n);return v||`G.m.get(${J(n.n)})`}
+    case'Index':return`R.ix(${E(n.o)},${E(n.i)},${d(n.o)})`;
+    case'Func':return F(n);
+    case'Un':return n.o==='not'?`(!t(${E(n.x)}))`:n.o==='-'?`(-R.num(${E(n.x)},${d(n.x)}))`:`R.len(${E(n.x)})`;
+    case'Table':{let i=1;const p=n.f.map((f,j)=>f.key?`R.si(T,${E(f.key)},${E(f.v)});`:multi(f.v)&&j===n.f.length-1?`${M(f.v)}.forEach((v,q)=>T.set(${i}+q,v));`:`T.set(${i++},${E(f.v)});`).join('');return`(()=>{const T=new LT();${p}return T})()`}
+    case'Bin':{const a=E(n.x),b=E(n.y);switch(n.o){
+      case'and':return`((x)=>t(x)?${b}:x)(${a})`;case'or':return`((x)=>t(x)?x:${b})(${a})`;
+      case'==':return`(${a}===${b})`;case'~=':return`(${a}!==${b})`;
+      case'<':return`(R.cmp(${a},${b})<0)`;case'>':return`(R.cmp(${a},${b})>0)`;case'<=':return`(R.cmp(${a},${b})<=0)`;case'>=':return`(R.cmp(${a},${b})>=0)`;
+      case'..':return`R.cat(${a},${b})`;
+      default:{const A=`R.num(${a},${d(n.x)})`,B=`R.num(${b},${d(n.y)})`;return n.o==='%'?`R.mod(${A},${B})`:n.o==='^'?`Math.pow(${A},${B})`:`(${A}${n.o}${B})`}}}
+  }throw Error('AST '+n.k)}
+  function F(f){return inS(()=>{const ps=f.ps.map(decl);return`((A)=>{R.tick();let ${ps.map((v,i)=>`${v}=A[${i}]`).concat('_').join(',')};${f.va?`const VA=A.slice(${ps.length});`:''}${B(f.b)}return[]})`})}
+  const B=b=>b.map(St).join('');
+  const asg=(n,v)=>{if(n.k==='Name'){const x=find(n.n);return x?`${x}=${v};`:`G.set(${J(n.n)},${v});`}return`R.si(${E(n.o)},${E(n.i)},${v},${d(n.o)});`};
+  function St(n){const L=`R.l=${n.l};`;switch(n.k){
+    case'Local':{const ex=list(n.ex);if(n.ns.length===1&&n.ex.length<=1){const v=n.ex.length?E(n.ex[0]):'undefined';return L+`let ${decl(n.ns[0])}=${v};`}const q='q'+(u++);return L+`const ${q}=${ex};let ${n.ns.map((x,i)=>`${decl(x)}=${q}[${i}]`).join(',')};`}
+    case'LFunc':{const v=decl(n.n);return L+`let ${v};${v}=${F(n.f)};`}
+    case'Assign':if(n.ts.length===1&&n.ex.length===1)return L+asg(n.ts[0],E(n.ex[0]));{const q='q'+(u++);return L+`const ${q}=${list(n.ex)};`+n.ts.map((x,i)=>asg(x,`${q}[${i}]`)).join('')}
+    case'FuncS':return L+asg(n.t,F(n.f));case'CallS':return L+M(n.c)+';';
+    case'Do':return'{'+inS(()=>B(n.b))+'}';case'Break':return'break;';case'Return':return L+`return ${list(n.ex)};`.replace(/^/,'if(1)');
+    case'If':return L+n.cl.map(([c,b],i)=>`${i?'else ':''}if(t(${E(c)})){${inS(()=>B(b))}}`).join('')+(n.el?`else{${inS(()=>B(n.el))}}`:'');
+    case'While':return L+`while(t(${E(n.c)})){R.tick();${inS(()=>B(n.b))}}`;
+    case'Repeat':return L+`while(true){R.tick();${inS(()=>B(n.b)+`if(t(${E(n.c)}))break;`)}}`;
+    case'NumFor':{const a='q'+(u++),x=E(n.x),y=E(n.y),z=n.z?E(n.z):'1';return L+`for(let ${a}=R.num(${x}),${a}l=R.num(${y}),${a}s=R.num(${z});${a}s>0?${a}<=${a}l:${a}>=${a}l;${a}+=${a}s){R.tick();${inS(()=>`let ${decl(n.n)}=${a};`+B(n.b))}}`}
+    case'GenFor':{const a='q'+(u++);return L+`{const ${a}=${list(n.ex)};let ${a}c=${a}[2];while(true){R.tick();const ${a}r=R.call(${a}[0],[${a}[1],${a}c],'iterator');if(${a}r[0]===undefined)break;${a}c=${a}r[0];${inS(()=>`let ${n.ns.map((x,i)=>`${decl(x)}=${a}r[${i}]`).join(',')};`+B(n.b))}}}`}
+  }throw Error('AST '+n.k)}
+  return B(ast.b)+'return[]';
+}
+
+// ---------- budowa pliku: stałe, funkcje, klasy broni ----------
+const isLit=n=>['Num','Str','Bool','Nil'].includes(n.k)||n.k==='Un'&&n.o==='-'&&n.x.k==='Num'||n.k==='Table'&&n.f.every(f=>isLit(f.v)&&(!f.key||isLit(f.key)||f.key.k==='Name'));
+const litVal=n=>n.k==='Un'?-n.x.v:n.k==='Nil'?null:n.v;
+const memo=new Map();
+function analyze(src){
+  if(memo.has(src))return memo.get(src);
+  const A={src,err:null,consts:[],funcs:[],aliases:[],classes:new Map(),windex:[],over:[],C:[]};
+  try{
+    const a=parse(src);A.ast=a;A.C=a.C;
+    const byEnd=new Map(a.C.map(c=>[c.le,c])),byLine=new Map();for(const c of a.C)if(!byLine.has(c.l))byLine.set(c.l,c);
+    const lineOf=(()=>{const st=[0];for(let i=0;i<src.length;i++)if(src[i]==='\n')st.push(i+1);return p=>{let a=0,b=st.length-1;while(a<b){const m=a+b+1>>1;st[m]<=p?a=m:b=m-1}return a+1}})();A.lineOf=lineOf;
+    for(const s of a.b){
+      s.le=lineOf(s.e-1);
+      const lead=[];let q=s.l-1;while(byEnd.has(q)){const c=byEnd.get(q);if(src.slice(src.lastIndexOf('\n',c.s-1)+1,c.s).trim())break;lead.unshift(c);q=c.l-1}
+      const tr=byLine.get(s.le);s.lead=lead;s.trail=tr&&tr.s>=s.e?tr:null;
+      if(s.k==='Assign'&&s.ts.length===1&&s.ex.length===1){
+        const tg=s.ts[0],v=s.ex[0],nm=src.slice(tg.s,tg.e);
+        if(tg.k==='Index'&&tg.o.k==='Name'&&tg.o.n==='WeaponList'&&tg.i.k==='Num')A.windex.push({id:tg.i.v,idN:tg.i,cls:src.slice(v.s,v.e),v,s});
+        else if(tg.k==='Index'&&tg.o.k==='Name'&&tg.o.n==='BUTTON_OVERRIDES')A.over.push({name:src.slice(tg.i.s,tg.i.e),s});
+        else if(tg.k==='Name'&&v.k==='Call'&&v.f.k==='Index'&&v.f.i.v==='make'&&v.f.o.k==='Name')A.classes.set(nm,{name:nm,base:v.f.o.n,s});
+        else if(isLit(v))A.consts.push({name:nm,v,s});
+        else if(tg.k==='Index'&&tg.o.k==='Name'&&tg.i.k==='Str')A.aliases.push({tbl:tg.o.n,f:tg.i.v,v,s});
+      }else if(s.k==='Local'&&s.ns.length===1&&s.ex.length===1&&isLit(s.ex[0]))A.consts.push({name:s.ns[0],v:s.ex[0],s});
+      else if(s.k==='FuncS')A.funcs.push({name:src.slice(s.t.s,s.t.e),tbl:s.t.k==='Index'&&s.t.o.k==='Name'?s.t.o.n:null,m:s.t.k==='Index'?s.t.i.v:s.t.n,f:s.f,s});
+    }
+  }catch(e){if(!(e instanceof LuaErr))throw e;A.err=e}
+  if(memo.size>60)memo.clear();memo.set(src,A);return A;
+}
+function walk(n,f){if(!n||typeof n!=='object')return;if(Array.isArray(n)){for(const x of n)walk(x,f);return}if(n.k){if(f(n)===false)return;for(const k in n)if(k!=='lead'&&k!=='trail'&&typeof n[k]==='object')walk(n[k],f)}}
+const cText=c=>c.t.replace(/^--\[\[|\]\]$/g,'').replace(/^--+/gm,'').trim();
+const about=s=>[s.trail&&cText(s.trail),...(s.trail?[]:s.lead.map(cText))].filter(x=>x&&!/^[-=|\s]*$/.test(x)).join(' ');
+
+// =====================================================================
+//  OBRAZKI GRY (.gma, .gmz z paletą .p16)
+// =====================================================================
+const c565=c=>[(c>>11)*255/31|0,(c>>5&63)*255/63|0,(c&31)*255/31|0];
+function decodeSprite(u,pal){
+  const dv=new DataView(u.buffer,u.byteOffset,u.byteLength),kind=String.fromCharCode(u[6]),n=dv.getUint16(7,true),fr=[];let p=9;
+  for(let i=0;i<n&&p+14<=u.length;i++){
+    const ty=dv.getUint16(p,true),h=ty===0?4:ty,q=p+2+h,x=dv.getInt16(p+2,true),y=dv.getInt16(p+4,true),w=dv.getUint16(q,true),hh=dv.getUint16(q+2,true),sz=dv.getUint32(q+4,true),D=q+8;
+    fr.push({x,y,w,h:hh,D,sz});p=D+sz;
+  }
+  return{kind,n:fr.length,fr,cv(i){const f=fr[i];if(!f)return null;if(f.c!==undefined)return f.c;if(!f.w||!f.h)return f.c=null;
+    const im=new ImageData(f.w,f.h),o=im.data;
+    if(kind==='A'){let q=f.D,k=0;const e=f.D+f.sz,N=f.w*f.h;while(q<e&&k<N){const b=u[q++];if(b<128)k+=b;else{const a=b&127,[r,g,bl]=c565(dv.getUint16(q,true));q+=2;if(a){o[k*4]=Math.min(255,r*8/a);o[k*4+1]=Math.min(255,g*8/a);o[k*4+2]=Math.min(255,bl*8/a);o[k*4+3]=Math.min(255,a*255/8)}k++}}}
+    else{const T0=f.D+4*f.h;for(let y=0;y<f.h;y++){let q=T0+dv.getUint32(f.D+4*y,true),x=0;while(x<f.w){const c=u[q],z=u[q+1];q+=2;if(c===undefined)break;if(c===0){if(!z)break;x+=z}else{const[r,g,b]=pal?c565(pal[c]):[c,c,c],k=(y*f.w+x)*4;o[k]=r;o[k+1]=g;o[k+2]=b;o[k+3]=255;x++}}}}
+    const c=document.createElement('canvas');c.width=f.w;c.height=f.h;c.getContext('2d').putImageData(im,0,0);return f.c=c}};
+}
+let sprites=new Map();
+function sprite(name){ // null = jeszcze się wczytuje, false = brak pliku
+  const k=name.toLowerCase().replace(/\\/g,'/');
+  if(sprites.has(k))return sprites.get(k);
+  sprites.set(k,null);
+  (async()=>{let r=false;try{let u=await FS.read('efects/'+k+'.gma');if(u)r=decodeSprite(u);else if(u=await FS.read('efects/'+k+'.gmz')){const p=await FS.read('efects/'+k+'.p16');r=decodeSprite(u,p&&new Uint16Array(p.slice(0,512).buffer))}}catch(e){r=false}
+    sprites.set(k,r);onSprite()})();
+  return null;
+}
+let sprT=0;const onSprite=()=>{clearTimeout(sprT);sprT=setTimeout(()=>{if(tab==='P')drawTextures();if(tab==='W')drawProj()},60)};
+
+// =====================================================================
+//  PLIKI
+// =====================================================================
+const FILES={weapons:'lua/Instances/weapons.lua',particles:'lua/particles/main.lua',panel:'lua/CommPanel/commpanel.lua',ptxt:'Data/GameInit/particles.txt'};
+const bin=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return s};
+const dec=u=>{try{return{t:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(u),enc:'utf8'}}catch{return{t:bin(u),enc:'bin'}}};
+const enc=(s,e)=>e==='utf8'?new TextEncoder().encode(s):Uint8Array.from(s,c=>{const k=c.charCodeAt(0);if(k>255)throw Error('znak „'+c+'” nie mieści się w kodowaniu tego pliku');return k});
+class DirFS{
+  constructor(h){this.h=h;this.name=h.name;this.c=new Map()}
+  async ls(path){if(this.c.has(path))return this.c.get(path);let m=null;const pp=path.split('/').filter(Boolean),last=pp.pop();
+    if(last===undefined){m=new Map();for await(const[n,h]of this.h.entries())m.set(n.toLowerCase(),h)}
+    else{const up=await this.ls(pp.join('/')),d=up&&up.get(last.toLowerCase());if(d&&d.kind==='directory'){m=new Map();for await(const[n,h]of d.entries())m.set(n.toLowerCase(),h)}}
+    this.c.set(path,m);return m}
+  async fh(path){const pp=path.split('/'),n=pp.pop(),d=await this.ls(pp.join('/'));const h=d&&d.get(n.toLowerCase());return h&&h.kind==='file'?h:null}
+  async read(path){const h=await this.fh(path);return h?new Uint8Array(await(await h.getFile()).arrayBuffer()):null}
+  async put(h,u){const w=await h.createWritable();await w.write(u);await w.close()}
+  async write(path,u){const h=await this.fh(path);if(!h)throw Error('nie ma pliku '+path);await this.put(h,u)}
+  async create(path,u){const pp=path.split('/'),n=pp.pop();let d=this.h;for(const x of pp)d=await d.getDirectoryHandle(x,{create:true});await this.put(await d.getFileHandle(n,{create:true}),u);this.c.clear()}
+  forget(){this.c.clear()}
+}
+let FS=null,S=null,saved=null,ENC={},undo=[],redo=[],REF={},tab='W',sel={W:null,S:'SETTING',P:null,C:'tech'},busy=false;
+const idb=(f)=>new Promise((ok,no)=>{const r=indexedDB.open('LuaEditorOW',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const q=f(r.result.transaction('k','readwrite').objectStore('k'));q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}});
+async function openDir(h){
+  const fs=new DirFS(h);if(!await fs.fh(FILES.weapons)&&!await fs.fh(FILES.particles)){await info('W tym folderze nie ma lua/Instances/weapons.lua ani lua/particles/main.lua. Wskaż główny folder moda, na przykład Mods/SSMod.');return false}
+  FS=fs;const s={};ENC={};for(const k in FILES){const u=await fs.read(FILES[k]);if(u){const d=dec(u);s[k]=d.t;ENC[k]=d.enc}}
+  S=saved=s;undo=[];redo=[];pend=null;sprites=new Map();stopPart();await loadRef();
+  idb(st=>st.put(h,'dir')).catch(()=>{});$('bLast').hidden=true;
+  sel={W:null,S:'SETTING',P:null,C:'tech'};render();
+  msg('Wczytano: '+Object.keys(s).map(k=>FILES[k].split('/').slice(-2).join('/')).join(', ')+'.');return true;
+}
+async function loadRef(){
+  const txt=async p=>{const u=await FS.read(p);return u?dec(u).t:''},G='Data/GameInit/';
+  const R=REF={uses:new Map(),proj:new Map(),tech:new Map(),efx:[],files:[]};
+  for(const[file,re]of[['vehicles.txt',/^\s*WEAPON_TYPE\s+(\d+)/],['people.txt',/^\s*CLASS\s+(\d+)/],['buildings.txt',/^\s*BUILDING\s+(\d+)/]]){
+    const T=await txt(G+file);if(!T)continue;R.files.push(file);let o=null,at=null,n=0;
+    for(const l0 of T.split(/\r?\n/)){const l=l0.replace(/\/\/.*$/,'');let m;
+      if(m=re.exec(l)){o={file,id:+m[1],name:'',sym:''};n=0;at=null}
+      else if(!o)continue;
+      else if((m=/^\s*NAME\s+"(.*)"/.exec(l))&&!o.name){const e=/E\(([^)]*)\)/.exec(m[1]);o.name=e?e[1]:m[1]}
+      else if((m=/^\s*SYMBOL\s+(\S+)/.exec(l))&&!o.sym)o.sym=m[1];
+      else if(/^\s*ATTACK\s*$/.test(l))at={n:++n};
+      else if(at&&(m=/^\s*MINMAX_RANGE\s+(\d+)\s+(\d+)/.exec(l)))at.rng=[+m[1],+m[2]];
+      else if(at&&(m=/^\s*DAMAGE\s+(\d+)\s+(\d+)\s+(\d+)/.exec(l)))at.dmg=[+m[1],+m[2],+m[3]];
+      else if(at&&(m=/^\s*LUA_ID\s+(\d+)/.exec(l))){const k=+m[1];if(!R.uses.has(k))R.uses.set(k,[]);R.uses.get(k).push({...o,at})}
+      else if(/^\s*END_OF_ATTACK/.test(l))at=null}}
+  let id=null;for(const l of(await txt(G+'custom_projectiles.txt')).split(/\r?\n/)){let m;if(m=/^\s*ID\s+(\d+)/.exec(l))id=+m[1];else if((m=/^\s*NAME\s+"(.*)"/.exec(l))&&id!==null)R.proj.set(id,m[1])}
+  id=null;for(const l of(await txt(G+'technologies.txt')).split(/\r?\n/)){let m;if(m=/^\s*TECHNOLOGY\s+(\d+)/.exec(l))id=+m[1];else if((m=/^\s*NAME\s+"(.*)"/.exec(l))&&id!==null)R.tech.set(id,m[1])}
+  for(const p of[G+'TechNames.wri',G+'#POL/TechNames.wri']){const u=await FS.read(p);if(u&&u[0]===255&&u[1]===254)for(const m of new TextDecoder('utf-16le').decode(u).matchAll(/(\d+)\s+"([^"]*)"/g))R.tech.set(+m[1],m[2])}
+  const rec=async(p,d)=>{const m=await FS.ls('efects'+p);if(!m)return;for(const[n,h]of m){if(h.kind==='directory'){if(d<3)await rec(p+'/'+h.name,d+1)}else if(/\.(gma|gmz)$/.test(n))R.efx.push((p+'/'+h.name).slice(1).replace(/\.\w+$/,'').replace(/\//g,'\\'))}};
+  await rec('',0);R.efx=[...new Set(R.efx)].sort();
+}
+const dirtyKeys=()=>S?Object.keys(S).filter(k=>S[k]!==saved[k]):[];
+const stampNow=()=>{const t=new Date(),z=x=>String(x).padStart(2,'0');return`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}${z(t.getSeconds())}`};
+
+// ---------- łączenie zmian (gdy plik na dysku zmienił ktoś inny) ----------
+function diffLines(a,b){ // lista [a0,a1,b0,b1]
+  let s=0,ea=a.length,eb=b.length;while(s<ea&&s<eb&&a[s]===b[s])s++;while(ea>s&&eb>s&&a[ea-1]===b[eb-1]){ea--;eb--}
+  const n=ea-s,m=eb-s;if(!n&&!m)return[];if(!n||!m||n*m>25e6)return[[s,ea,s,eb]];
+  const W=m+1,L=new Uint16Array((n+1)*W);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*W+j]=a[s+i]===b[s+j]?L[(i+1)*W+j+1]+1:Math.max(L[(i+1)*W+j],L[i*W+j+1]);
+  const H=[];let i=0,j=0,h=null;while(i<n||j<m){if(i<n&&j<m&&a[s+i]===b[s+j]){if(h){H.push(h);h=null}i++;j++}else{h??=[s+i,s+i,s+j,s+j];if(j>=m||i<n&&L[(i+1)*W+j]>=L[i*W+j+1])h[1]=s+ ++i;else h[3]=s+ ++j}}if(h)H.push(h);return H}
+function merge3(base,mine,disk){ // tekst albo null, gdy zmiany się nakładają
+  const B=base.split('\n'),M=mine.split('\n'),D=disk.split('\n'),x=diffLines(B,M).map(h=>({a:h[0],b:h[1],t:M.slice(h[2],h[3])})),y=diffLines(B,D).map(h=>({a:h[0],b:h[1],t:D.slice(h[2],h[3])}));
+  for(const p of x)for(const q of y){if(p.a===q.a&&p.b===q.b&&p.t.join('\n')===q.t.join('\n')){q.dup=true;continue}if(p.a<=q.b&&q.a<=p.b)return null}
+  const all=[...x,...y.filter(q=>!q.dup)].sort((p,q)=>q.a-p.a);for(const h of all)B.splice(h.a,h.b-h.a,...h.t);return B.join('\n')}
+async function save(){
+  if(!S||busy||!await flush())return;busy=true;
+  try{
+    const keys=dirtyKeys();if(!keys.length){msg('Nie ma zmian do zapisania.');return}
+    const bad=keys.filter(k=>FILES[k].endsWith('.lua')&&analyze(S[k]).err);
+    if(bad.length&&!await sure(`Błąd składni w pliku: ${bad.map(k=>FILES[k]).join(', ')}. Gra nie wczyta takiego pliku. Zapisać mimo to?`,'Zapisz mimo błędu'))return;
+    if(await FS.h.requestPermission?.({mode:'readwrite'})==='denied'){await info('Przeglądarka nie dostała zgody na zapis. Użyj „Pobierz”.');return}
+    FS.forget();const disk={},out={...S};let merged=[];
+    for(const k of keys){disk[k]=await FS.read(FILES[k]);if(!disk[k])throw Error('na dysku nie ma już pliku '+FILES[k]);const d=dec(disk[k]).t;
+      if(d!==saved[k]){const m=merge3(saved[k],S[k],d);
+        if(m!==null&&!(FILES[k].endsWith('.lua')&&analyze(m).err)){out[k]=m;merged.push(k)}
+        else if(!await sure(`${FILES[k]} zmienił się na dysku w tych samych miejscach, które zmieniasz tutaj. Zapis nadpisze tamte zmiany. Ich wersja zostanie w kopii.`,'Nadpisz'))return}}
+    const st=stampNow();
+    for(const k of keys){const f=`Tools/LuaEditor/kopie/${FILES[k].split('/').slice(-2).join('_').replace(/\.(\w+)$/,`_${st}.$1`)}`;await FS.create(f,disk[k]);if(bin(await FS.read(f))!==bin(disk[k]))throw Error('kopia zapasowa się nie zgadza')}
+    for(const k of keys){const u=enc(out[k],ENC[k]);await FS.write(FILES[k],u);if(bin(await FS.read(FILES[k]))!==bin(u))throw Error(FILES[k]+' po zapisie różni się od oczekiwanego')}
+    if(merged.length){undo=[];redo=[]}S=out; // po połączeniu cofanie skasowałoby cudze zmiany
+    saved={...saved,...Object.fromEntries(keys.map(k=>[k,out[k]]))};render();
+    msg(`Zapisano: ${keys.map(k=>FILES[k]).join(', ')}.`+(merged.length?' Plik zmienił się wcześniej na dysku, więc połączono obie wersje.':'')+' Poprzednia wersja jest w Tools/LuaEditor/kopie.');
+  }catch(e){await info('Zapis się nie udał: '+e.message+'\nZmiany są nadal w programie. Możesz użyć „Pobierz”.')}
+  finally{busy=false}
+}
+async function checkDisk(){ // po powrocie do okna: gdy nic tu nie zmieniono, weź nowszą wersję z dysku
+  if(!S||busy||dirtyKeys().length||pendDirty()||$('dlg').open)return;busy=true;
+  try{const n={...S};let ch=[];for(const k in S){const u=await FS.read(FILES[k]);if(u&&dec(u).t!==S[k]){n[k]=dec(u).t;ch.push(k)}}
+    if(ch.length&&!dirtyKeys().length&&!pendDirty()){S=saved=n;undo=[];redo=[];FS.forget();await loadRef();render();msg('Wczytano nowszą wersję z dysku: '+ch.map(k=>FILES[k]).join(', ')+'.')}}catch{}finally{busy=false}
+}
+async function download(){if(!S||!await flush())return;const ks=dirtyKeys();if(!ks.length){msg('Nie ma zmian do pobrania.');return}for(const k of ks){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([enc(S[k],ENC[k])]));a.download=FILES[k].split('/').pop();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}msg('Pobrano: '+ks.map(k=>FILES[k]).join(', ')+'.')}
+
+// =====================================================================
+//  ZMIANY W TEKŚCIE
+// =====================================================================
+const msg=x=>$('msg').textContent=x;
+const eolOf=k=>S[k].includes('\r\n')?'\r\n':'\n';
+let pend=null; // otwarte pole z kodem: {k,s,e,orig,el}
+const pendDirty=()=>pend&&pend.el.value!==pend.orig;
+function commit(n){undo.push(S);if(undo.length>300)undo.shift();redo=[];S=n;render()}
+function edit(k,edits){ // edits: [[od,do,tekst],...]
+  if(pendDirty()){const p=pend;if(edits.some(([s,e])=>p.k===k&&s<=p.e&&e>=p.s)||chk(p.el.value,p.frag)){flush().then(ok=>ok&&msg('Najpierw zastosowano zmiany z pola kodu. Powtórz ostatnią zmianę.'));return false}
+    const o={...S};if(p.k!==k)o[p.k]=splice(o[p.k],[[p.s,p.e,p.el.value]],p.k);else edits=[...edits,[p.s,p.e,p.el.value]];pend=null;o[k]=splice(o[k],edits,k);commit(o);return true}
+  pend=null;commit({...S,[k]:splice(S[k],edits,k)});return true}
+function splice(x,ed,k){const nl=eolOf(k);for(const[s,e,v]of[...ed].sort((a,b)=>b[0]-a[0]))x=x.slice(0,s)+v.replace(/\r?\n/g,nl)+x.slice(e);return x}
+function chk(v){try{parse(v);return null}catch(e){if(e instanceof LuaErr)return e;throw e}}
+async function flush(){
+  if(!pendDirty()){pend=null;return true}
+  const p=pend,er=chk(p.el.value);
+  if(er){const r=await ask(`<p>Kod w polu ma błąd (wiersz ${er.line}): ${esc(er.message)}.</p>`,[['','Wróć do kodu'],['drop','Odrzuć zmiany w tym polu']]);if(r.v!=='drop')return false;pend=null;return true}
+  pend=null;commit({...S,[p.k]:splice(S[p.k],[[p.s,p.e,p.el.value]],p.k)});return true}
+async function go(f){if(await flush()){f();render()}}
+function ask(html,btns){return new Promise(ok=>{const d=$('dlg'),f=d.firstElementChild;f.innerHTML=html+`<div class="btns" style="justify-content:flex-end;margin-top:14px">${btns.map(([v,l],i)=>`<button value="${v}" class="${i===0?'main':''}">${esc(l)}</button>`).join('')}</div>`;d.returnValue='';d.onclose=()=>ok({v:d.returnValue,f:Object.fromEntries(new FormData(f)),all:n=>new FormData(f).getAll(n)});d.showModal()})}
+const info=x=>ask(`<p>${esc(x)}</p>`,[['ok','OK']]);
+const sure=async(x,yes)=>(await ask(`<p>${esc(x)}</p>`,[['ok',yes],['','Anuluj']])).v==='ok';
+
+// =====================================================================
+//  WIDOK: części wspólne
+// =====================================================================
+let ACT=[];const act=f=>{ACT.push(f);return`data-i="${ACT.length-1}"`};
+const isExpr=v=>{try{const a=parse('x='+v);return a.b.length===1&&a.b[0].k==='Assign'&&a.b[0].ex.length===1}catch{return false}};
+function hl(s){let o='',p=0,X;try{X=lex(s)}catch{return esc(s)}
+  for(const x of[...X.T.filter(x=>x.t!=='eof'&&x.t!=='op'),...X.C.map(c=>({...c,t:'com'}))].sort((a,b)=>a.s-b.s)){const c=x.t==='kw'?'k':x.t==='str'?'s':x.t==='num'?'n':x.t==='com'?'m':/^(OW_|PARTICLE_SET|CLOUD_KILL|GET_|LUA_TO)/.test(x.v)?'a':'';o+=esc(s.slice(p,x.s))+(c?`<span class="${c}">${esc(s.slice(x.s,x.e))}</span>`:esc(s.slice(x.s,x.e)));p=x.e}return o+esc(s.slice(p))}
+function codeBox(k,s,e){const v=S[k].slice(s,e).replace(/\r\n/g,'\n'),l=analyze(S[k]).lineOf?.(s)??1;
+  return`<div class="code" data-code="${k},${s},${e},${l}"><div class="gut"></div><div class="in"><pre></pre><textarea spellcheck="false" autocomplete="off" wrap="off" aria-label="Kod Lua">${esc(v)}</textarea></div></div><div class="btns"><button id="cOk" disabled>Zastosuj kod</button><button id="cNo" disabled>Odrzuć</button><span id="cMsg" class="dim">Ctrl+Enter stosuje zmiany.</span></div>`}
+function wireCode(){const c=$('main').querySelector('[data-code]');if(!c)return;const[k,s,e,l]=c.dataset.code.split(','),ta=c.querySelector('textarea'),pre=c.querySelector('pre');
+  pend={k,s:+s,e:+e,el:ta,orig:ta.value};
+  const up=()=>{const v=ta.value,er=chk(v),d=v!==pend?.orig;pre.innerHTML=hl(v)+'\n';c.querySelector('.gut').textContent=v.split('\n').map((_,i)=>+l+i).join('\n');$('cOk').disabled=!d||!!er;$('cNo').disabled=!d;$('cMsg').className=er?'err':'dim';$('cMsg').textContent=er?`Wiersz ${+l+er.line-1}: ${er.message}`:'Ctrl+Enter stosuje zmiany.';foot()};
+  ta.oninput=up;ta.onkeydown=ev=>{if(ev.key==='Tab'&&!ev.shiftKey){ev.preventDefault();document.execCommand('insertText',false,'\t')}else if(ev.key==='Enter'&&ev.ctrlKey){ev.preventDefault();flush()}};
+  $('cOk').onclick=()=>flush();$('cNo').onclick=()=>{ta.value=pend.orig;up()};up()}
+const KIND3=['ludzie','pojazdy','budynki'];
+function constEditor(k,c){
+  const v=c.v,src=S[k],set=(n,x)=>edit(k,[[n.s,n.e,x]]);
+  const one=(n,w=90)=>{
+    if(n.k==='Bool')return`<input type="checkbox" ${n.v?'checked':''} aria-label="${esc(c.name)}" ${act(el=>set(n,String(el.checked)))}>`;
+    if(n.k==='Num'||n.k==='Un')return`<input type="number" step="any" style="width:${w}px" value="${litVal(n)}" aria-label="${esc(c.name)}" ${act(el=>{if(el.value===''||!isFinite(el.value)){el.classList.add('bad');return msg('Wpisz liczbę.')}set(n,String(+el.value))})}>`;
+    return`<input type="text" style="width:240px" value="${esc(src.slice(n.s,n.e))}" aria-label="${esc(c.name)}" ${act(el=>{if(!isExpr(el.value)){el.classList.add('bad');return msg('To nie jest poprawna wartość Lua.')}set(n,el.value)})}>`};
+  if(v.k==='Table'&&v.f.length&&v.f.length<=8&&v.f.every(f=>f.v.k==='Num'||f.v.k==='Un')){const dmg=/DAMAGE/.test(c.name)&&v.f.length===3;return v.f.map((f,i)=>`<label class="arg"><small>${dmg?KIND3[i]:esc(f.key?src.slice(f.key.s,f.key.e):i+1)}</small>${one(f.v,72)}</label>`).join(' ')}
+  return one(v)}
+function constTable(k,cs){if(!cs.length)return'<p class="dim">Brak.</p>';return`<table><tr><th>Nazwa</th><th>Wartość</th><th>Opis z pliku</th></tr>${cs.map(c=>`<tr><td class="mono">${esc(c.name)}</td><td>${constEditor(k,c)}</td><td class="c">${esc(about(c.s))}</td></tr>`).join('')}</table>`}
+const synErr=k=>{const A=analyze(S[k]);return A.err?`<p class="err">Błąd składni w ${FILES[k]}, wiersz ${A.err.line}: ${esc(A.err.message)}.</p><p>Popraw plik w edytorze tekstu albo cofnij zmianę.</p>`:''};
+
+let q='';
+function render(){
+  stopSim();ACT=[];const act0=document.activeElement?.dataset?.i,sc=$('main').scrollTop,ls=$('list').scrollTop,key=tab+sel[tab];
+  for(const b of document.querySelectorAll('[data-tab]')){b.disabled=!S;b.classList.toggle('on',!!S&&b.dataset.tab===tab)}
+  $('bSave').disabled=$('bDown').disabled=!S;$('bUndo').disabled=!undo.length;$('bRedo').disabled=!redo.length;
+  if(!S){$('main').innerHTML=`<h2>Edytor plików Lua moda</h2><p>Wskaż główny folder moda (na przykład <code>Mods/SSMod</code>). Program otworzy <code>weapons.lua</code>, <code>particles/main.lua</code>, <code>commpanel.lua</code> i <code>particles.txt</code>.</p><p>Nic nie zapisuje się samo. Przed każdym zapisem powstaje kopia w <code>Tools/LuaEditor/kopie</code>.</p>${window.showDirectoryPicker?'':'<p class="err">Ta przeglądarka nie umie otwierać folderów. Użyj Chrome albo Edge.</p>'}`;return}
+  const T={W:viewW,S:viewS,P:viewP,C:viewC,K:viewK}[tab];$('lbtn').innerHTML='';$('list').innerHTML='';$('q').disabled=tab==='K';
+  pend=null;$('main').innerHTML=T();wireCode();
+  if(tab==='W')afterW();if(tab==='P')afterP();else stopPart();
+  $('list').scrollTop=ls;if(render.key===key){$('main').scrollTop=sc;if(act0!==undefined)$('main').querySelector(`[data-i="${act0}"]`)?.focus({preventScroll:true})}else $('main').scrollTop=0;render.key=key;foot()}
+function foot(){const d=dirtyKeys();$('dirty').textContent=S?(d.length||pendDirty()?'Niezapisane: '+[...new Set([...d,...(pendDirty()?[pend.k]:[])])].map(k=>FILES[k].split('/').slice(-2).join('/')).join(', '):'Zapisane')+` (${FS.name})`:''}
+function list(items){const s=q.toLowerCase();let h='',g=null;for(const x of items){if(s&&!(x.id+' '+x.t+' '+(x.x||'')+' '+(x.q||'')).toLowerCase().includes(s))continue;if(x.g!==g){g=x.g;if(g)h+=`<h4>${esc(g)}</h4>`}h+=`<button class="${x.v===sel[tab]?'sel ':''}${x.id===undefined?'nn':''}" ${x.v===sel[tab]?'aria-current="true"':''} title="${esc(x.t)}" ${act(()=>go(()=>{sel[tab]=x.v}))}>${x.id===undefined?'':`<b>${x.id}</b>`}<span>${esc(x.t)}</span><i>${esc(x.x||'')}</i></button>`}$('list').innerHTML=h||'<p class="dim">Nic nie pasuje.</p>'}
+
+// =====================================================================
+//  BRONIE
+// =====================================================================
+const METH={doShoot:'cykl strzału: kiedy wystrzelić',doFireWeapon:'wystrzał: czas lotu i zgłoszenie ataku',doDrawAttack:'wygląd pocisku',doAttack:'trafienie: obrażenia i skutki',doIdle:'gdy broń nie strzela (błysk, odrzut)',doProcessActivity:'co tick, zamiast zwykłego strzelania',doUpdateParameters:'zmiana obrażeń od ulepszeń'};
+const MODES={1:'1 – bazooka (grafika z exe)',2:'2 – moździerz (grafika z exe)',3:'3 – balista (grafika z exe)',4:'4 – rakieta syberytowa USA (z exe)',5:'5 – miotacz ognia (z exe)',6:'6 – rakieta syberytowa RU (z exe)',7:'7 – rakieta USA (z exe)',8:'8 – rakieta RU (z exe)',9:'9 – rakieta arabska (z exe)',10:'10 – własny pocisk jak bazooka',11:'11 – własny pocisk bez dymu (łuk)',12:'12 – własna rakieta syberytowa',13:'13 – własna rakieta z dymem',14:'14 – własny płomień (.gma)'};
+const AFTER={'-1':'-1 – nic',0:'0 – brak',1:'1 – bazooka',2:'2 – moździerz',3:'3 – bazooka czasowa',4:'4 – rakieta'};
+const BUILTIN={1:'missiles/projektil_bazooka_us',2:'missiles/projektil_mortar',3:'missiles/projektil_balista',4:'missiles/projektil_w-u-srock',5:'missiles/plamenomet',6:'missiles/projektil_w-r-srock',7:'missiles/projektil_w-u-rocket',8:'missiles/projektil_w-r-rocket',9:'missiles/projektil_w-a-rocket'};
+const CALLS={
+  OW_DRAW_ATTACK_EX:['Pocisk własny',['czas lotu','X','Y','podheks','pocisk','kolor strony','sposób rysowania','po trafieniu','wysokość łuku','druga lufa','start X','start Y']],
+  OW_DRAW_ATTACK:['Pocisk z gry',['czas lotu','X','Y','podheks','wygląd jak broń','druga lufa','start X','start Y']],
+  OW_DRAW_EXPLOSION:['Wybuch',['X','Y','podheks','rodzaj wybuchu','styl','opóźnienie']],
+  OW_REGISTER_ATTACK:['Zgłoszenie ataku',['czas do trafienia','typ ataku','X','Y','podheks','start X','start Y']],
+  OW_REGISTER_ATTACK_EX:['Zgłoszenie ataku z obrażeniami',['czas do trafienia','typ ataku','X','Y','podheks','obrażenia','atakujący','start X','start Y']],
+  OW_REGISTER_SPECIAL_ATTACK:['Strefa / atak specjalny',['czas trwania','typ','X','Y','podheks','zasięg']],
+  OW_REGISTER_SPECIAL_ATTACK_EX:['Strefa z obrażeniami',['czas trwania','typ','X','Y','podheks','dodatkowe','obrażenia']],
+  OW_WEAPON_APPLY_ATTACK:['Trafienie celu',['mnożnik obrażeń','mnożnik doświadczenia']],
+  OW_WEAPON_APPLY_ATTACK_EX:['Trafienie jednostki',['jednostka','obrażenia','mnożnik obrażeń','mnożnik doświadczenia','atakujący']],
+  registerCustomContamination:['Skażenie (funkcja moda)',['X','Y','strona','strzelec','ulepszenie obrażeń']]};
+function resolve(A,cls,m,seen=new Set()){ // gdzie naprawdę jest metoda
+  if(seen.has(cls+m))return null;seen.add(cls+m);
+  const f=A.funcs.filter(x=>x.tbl===cls&&x.m===m).at(-1),al=A.aliases.filter(x=>x.tbl===cls&&x.f===m).at(-1);
+  if(f&&(!al||f.s.s>al.s.s))return{how:'own',owner:cls,fn:f};
+  if(al){if(al.v.k==='Func')return{how:'own',owner:cls,fn:{s:al.s,f:al.v,name:cls+'.'+m}};if(al.v.k==='Index'&&al.v.o.k==='Name'&&al.v.i.k==='Str'){const r=resolve(A,al.v.o.n,al.v.i.v,seen);return{how:'alias',from:al.v.o.n,al,owner:r?.owner,fn:r?.fn}}return null}
+  const c=A.classes.get(cls);if(c&&c.base!==cls){const r=resolve(A,c.base,m,seen);if(r)return{how:'base',from:c.base,owner:r.owner,fn:r.fn}}return null}
+const usersOf=(A,owner,m)=>[...A.classes.keys()].filter(c=>resolve(A,c,m)?.owner===owner);
+const wSel=A=>{const v=sel.W;if(typeof v==='number')return{e:A.windex.find(x=>x.id===v)};if(typeof v==='string'&&v[0]==='c')return{c:v.slice(1)};if(typeof v==='string')return{f:v.slice(1)};return{}};
+let methSel='doAttack',simO={kind:1,dist:9,nation:3,avg:true},projAng=0;
+function viewW(){
+  if(!S.weapons)return'<p>W tym modzie nie ma lua/Instances/weapons.lua.</p>';
+  const A=analyze(S.weapons);if(A.err)return synErr('weapons');
+  const idx=[...A.windex].sort((a,b)=>a.id-b.id),used=new Set(idx.map(x=>x.cls));
+  if(sel.W===null||wSel(A).e===undefined&&typeof sel.W==='number')sel.W=idx.find(x=>x.id>=200)?.id??idx[0]?.id??null;
+  const items=[...idx.map(x=>({id:x.id,t:x.cls,v:x.id,g:'Indeks broni (LUA_ID)',x:REF.uses.has(x.id)?'użyta':'',q:(REF.uses.get(x.id)||[]).map(u=>u.sym+' '+u.name).join(' ')})),
+    ...[...A.classes.keys()].filter(c=>!used.has(c)).map(c=>({t:c,v:'c'+c,g:'Klasy poza indeksem'})),
+    ...A.funcs.filter(f=>!f.tbl||!A.classes.has(f.tbl)).map(f=>({t:f.name,v:'f'+f.name,g:'Funkcje wspólne'}))];
+  list(items);
+  const W=wSel(A);
+  $('lbtn').innerHTML=`<button ${act(newWeapon)}>Nowa broń…</button><button ${W.e?'':'disabled'} ${act(()=>delWeapon(W.e))}>Usuń z indeksu</button>`;
+  if(W.f){const f=A.funcs.find(x=>x.name===W.f);if(!f){sel.W=null;return viewW()}return`<h2 class="mono">${esc(f.name)}</h2><p class="dim">${esc(about(f.s))}</p>${codeBox('weapons',f.s.s,f.s.e)}`}
+  const cls=W.e?W.e.cls:W.c;if(!cls)return'<p>Brak broni w pliku.</p>';
+  const uses=W.e?REF.uses.get(W.e.id)||[]:[];
+  let h=`<h2>${W.e?W.e.id+' – ':''}<span class="mono">${esc(cls)}</span></h2>`;
+  if(W.e){h+=`<div class="row"><label>LUA_ID <input type="number" min="0" max="999" style="width:80px" value="${W.e.id}" ${act(el=>setWid(W.e,+el.value))}></label><label>Klasa <select ${act(el=>edit('weapons',[[W.e.v.s,W.e.v.e,el.value]]))}>${[...new Set([cls,...A.classes.keys()])].map(c=>`<option ${c===cls?'selected':''}>${esc(c)}</option>`).join('')}</select></label><span class="dim">${esc(W.e.s.trail?cText(W.e.s.trail):'')}</span></div>`;
+    h+=uses.length?`<table><tr><th>Używa jej</th><th>Atak</th><th>Zasięg</th><th>Obrażenia (ludzie / pojazdy / budynki)</th></tr>${uses.map(u=>`<tr><td>${esc(u.file.replace('.txt',''))} ${u.id}: ${esc(u.name)} <span class="mono dim">${esc(u.sym)}</span></td><td>${u.at.n}</td><td>${u.at.rng?u.at.rng.join('–'):''}</td><td>${u.at.dmg?u.at.dmg.join(' / '):''}</td></tr>`).join('')}</table>`:`<p class="dim">Żaden ATTACK w ${REF.files.join(', ')||'plikach GameInit'} nie ma LUA_ID ${W.e.id}.${W.e.id<33?' Numery 0–32 to też typy ataku z gry.':' Broń może być też wołana z SAIL (miny) albo z innej broni.'}</p>`}
+  if(!A.classes.has(cls))return h+`<p class="err">Klasa ${esc(cls)} nie jest zdefiniowana w pliku.</p>`;
+  // pocisk
+  const dr=resolve(A,cls,'doDrawAttack'),dcalls=dr?.fn?callsIn(A,dr.fn).filter(c=>/^OW_DRAW_ATTACK/.test(c.n)):[];
+  h+=`<div class="two"><div><h3>Strzał i obrażenia</h3>${simControls()}<canvas id="sim" width="860" height="400" title="Czerwone pola dostają obrażenia, niebieskie to strefy."></canvas><div id="simInfo"></div></div><div><h3>Pocisk</h3><canvas id="proj" width="240" height="160"></canvas><div id="projInfo" class="dim"></div></div></div>`;
+  // parametry
+  h+='<h3>Parametry wywołań</h3>';let any=false;
+  for(const m of['doDrawAttack','doFireWeapon','doAttack']){const r=resolve(A,cls,m);if(!r?.fn)continue;const cs=callsIn(A,r.fn);if(!cs.length)continue;any=true;
+    const oth=usersOf(A,r.owner,m).filter(c=>c!==cls);
+    h+=`<p><b>${METH[m]}</b> <span class="mono dim">${esc(r.owner)}:${m}</span>${oth.length?` <span class="warn">Wspólne z: ${oth.slice(0,6).map(esc).join(', ')}${oth.length>6?` i ${oth.length-6} innymi`:''}.</span> ${r.how!=='own'?`<button ${act(()=>ownCopy(cls,m,r))}>Zrób własną kopię dla ${esc(cls)}</button>`:''}`:''}</p>`;
+    for(const c of cs)h+=callForm(A,c)}
+  if(!any)h+='<p class="dim">Ta broń nie ma wywołań, które da się tu ustawić.</p>';
+  // metody
+  const extra=[...new Set([...A.funcs.filter(f=>f.tbl===cls).map(f=>f.m),...A.aliases.filter(a=>a.tbl===cls).map(a=>a.f)])].filter(m=>!METH[m]),ms=[...Object.keys(METH),...extra];
+  if(!ms.includes(methSel))methSel='doAttack';
+  h+=`<h3>Kod</h3><table>${ms.map(m=>{const r=resolve(A,cls,m);return`<tr><td><button class="${m===methSel?'on':''}" ${act(()=>go(()=>{methSel=m}))}>${esc(m)}</button></td><td>${esc(METH[m]||'dodatkowe pole klasy')}</td><td class="dim">${!r?'brak':r.how==='own'?'własna':r.how==='alias'?'wzięta z '+esc(r.from):'domyślna ('+esc(r.from)+')'}</td></tr>`}).join('')}</table>`;
+  const r=resolve(A,cls,methSel);
+  if(r?.fn){if(r.how!=='own')h+=`<p class="warn">To kod z ${esc(r.owner)}. Zmiana zadziała też w: ${usersOf(A,r.owner,methSel).filter(c=>c!==cls).slice(0,8).map(esc).join(', ')||'żadnej innej broni'}. <button ${act(()=>ownCopy(cls,methSel,r))}>Zrób własną kopię</button></p>`;h+=codeBox('weapons',r.fn.s.s,r.fn.s.e)}
+  else if(r?.how==='alias')h+=codeBox('weapons',r.al.s.s,r.al.s.e);
+  else h+=`<p class="dim">Klasa nie ma tej metody.</p>`;
+  return h}
+function callsIn(A,fn){const r=[];walk(fn.f,n=>{if(n.k==='Call'&&n.f.k==='Name'&&CALLS[n.f.n]&&!(n.a.length===0))r.push({n:n.f.n,a:n.a,c:n})});return r}
+function callForm(A,c){const[nm,lab]=CALLS[c.n],src=S.weapons,val=n=>src.slice(n.s,n.e);
+  const opts=(o,v)=>`<option value="">własne: ${esc(v)}</option>`+Object.entries(o).map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('');
+  return`<div class="mono" style="font-size:12px">${esc(nm)} <span class="dim">(${c.n}, wiersz ${c.c.l})</span></div><div class="args">${c.a.map((n,i)=>{const v=val(n),l=lab[i]||'arg '+(i+1);if(['X','Y','podheks'].includes(l)&&/^(X|Y|DIRECTION)$/.test(v))return'';
+    let o=null;if(l==='pocisk')o=Object.fromEntries([...REF.proj].map(([k,x])=>[k,k+' – '+x.replace(/^missiles\\/i,'')]));if(l==='sposób rysowania')o=MODES;if(l==='po trafieniu')o=AFTER;if(l==='kolor strony')o={0:'0 – bez kolorów strony','UNIT.SIDE':'UNIT.SIDE – kolor strony'};if(l==='rodzaj wybuchu')o=Object.fromEntries(A.consts.filter(c=>/^EXPLOSION_/.test(c.name)).map(c=>[c.name,c.name.replace('EXPLOSION_','')]));
+    const set=x=>edit('weapons',[[n.s,n.e,x]]);
+    return`<label><small>${esc(l)}</small><span style="display:grid;gap:3px">${o&&Object.keys(o).length?`<select ${act(el=>el.value!==''&&set(el.value))}>${opts(o,v)}</select>`:''}${o&&v in o?'':`<input type="text" class="mono" value="${esc(v)}" ${act(el=>{if(!isExpr(el.value)){el.classList.add('bad');return msg('To nie jest poprawne wyrażenie Lua.')}set(el.value)})}>`}</span></label>`}).join('')}</div>`}
+async function setWid(e,v){const A=analyze(S.weapons);if(!Number.isInteger(v)||v<0){msg('LUA_ID to liczba całkowita od 0.');return render()}if(A.windex.some(x=>x.id===v&&x!==e)){await info(`Numer ${v} jest już zajęty.`);return render()}
+  if(REF.uses.has(e.id))await info(`LUA_ID ${e.id} jest wpisany w ${[...new Set(REF.uses.get(e.id).map(u=>u.file))].join(', ')}. Ten program nie zmienia tamtych plików, więc popraw tam numer na ${v}.`);
+  sel.W=v;edit('weapons',[[e.idN.s,e.idN.e,String(v)]])}
+async function delWeapon(e){const u=REF.uses.get(e.id);if(!await sure(`Usunąć z indeksu wpis ${e.id} = ${e.cls}?${u?` Uwaga: używa go ${u.length} atak(i) w ${[...new Set(u.map(x=>x.file))].join(', ')} i przestanie działać.`:''} Kod klasy zostanie w pliku.`,'Usuń wpis'))return;
+  const x=S.weapons;let a=x.lastIndexOf('\n',e.s.s-1)+1,b=x.indexOf('\n',e.s.e);b=b<0?x.length:b+1;sel.W=null;edit('weapons',[[a,b,'']])}
+function ownCopy(cls,m,r){const src=S.weapons,A=analyze(src);let code=src.slice(r.fn.s.s,r.fn.s.e);const t=r.fn.s.t;if(!t)return info('Tej metody nie da się skopiować automatycznie.');
+  const head=t.s-r.fn.s.s;code=code.slice(0,head)+code.slice(head).replace(/^[\w.]+[:.]\w+/,cls+src[t.i.s-1]+m);
+  methSel=m;
+  if(r.how==='alias')return edit('weapons',[[r.al.s.s,r.al.s.e,code]]);
+  const last=Math.max(...[A.classes.get(cls).s,...A.funcs.filter(f=>f.tbl===cls).map(f=>f.s),...A.aliases.filter(a=>a.tbl===cls).map(a=>a.s)].map(s=>s.trail?s.trail.e:s.e));edit('weapons',[[last,last,'\n\n'+code]])}
+async function newWeapon(){
+  if(!await flush())return;const A=analyze(S.weapons),ids=new Set(A.windex.map(x=>x.id));let free=200;while(ids.has(free)||free>=230&&free<240)free++;
+  const bases=[...A.classes.values()].filter(c=>c.base==='BasicWeapon').map(c=>c.name),op=(o,s)=>Object.entries(o).map(([k,l])=>`<option value="${k}" ${k===String(s)?'selected':''}>${esc(l)}</option>`).join('');
+  const r=await ask(`<h2>Nowa broń</h2><label class="f">LUA_ID <input type="number" name="id" min="0" max="999" value="${free}"></label><label class="f">Nazwa klasy <input type="text" name="name" value="Weap_Nowa"></label><label class="f">Działa jak <select name="base">${bases.map(b=>`<option ${b==='Weap_RocketLauncher'?'selected':''}>${esc(b)}</option>`).join('')}</select></label>
+  <label class="f">Wygląd pocisku <select name="look"><option value="own">własny, ustawiony niżej</option><option value="base">taki sam jak w broni wyżej</option></select></label><label class="f">Pocisk <select name="proj">${[...REF.proj].map(([k,x])=>`<option value="${k}">${k} – ${esc(x)}</option>`).join('')||'<option value="1">1</option>'}</select></label><label class="f">Sposób rysowania <select name="mode">${op(Object.fromEntries(Object.entries(MODES).filter(([k])=>k>9)),10)}</select></label><label class="f">Po trafieniu <select name="after">${op(AFTER,4)}</select></label><label class="f">Wysokość łuku <input type="number" name="arc" value="0"></label><label class="f">Kolory strony <select name="pal"><option value="UNIT.SIDE">tak</option><option value="0">nie</option></select></label>
+  <label class="f">Czas lotu na heks (ticki) <input type="text" name="tim" placeholder="puste = jak w broni wyżej"></label><p class="dim">Rozstrzał, obrażenia i promień ustawisz potem na karcie broni.</p>`,[['ok','Dodaj'],['','Anuluj']]);
+  if(r.v!=='ok')return;const f=r.f,id=+f.id;
+  if(!Number.isInteger(id)||id<0||f.id===''||ids.has(id))return info(`Numer ${f.id||'(pusty)'} jest zajęty albo niepoprawny.`);
+  if(!/^[A-Za-z_]\w*$/.test(f.name)||KW.has(f.name)||A.classes.has(f.name)||A.funcs.some(x=>x.name===f.name)||A.consts.some(x=>x.name===f.name))return info('Nazwa klasy jest zajęta albo ma niedozwolone znaki (litery bez polskich znaków, cyfry, _).');
+  if(f.tim&&!(+f.tim>0))return info('Czas lotu musi być liczbą większą od zera.');
+  const own=f.look==='own',fields=[...new Set([...Object.keys(METH).filter(m=>{const x=resolve(A,f.base,m);return x&&x.how!=='base'}),...A.funcs.filter(x=>x.tbl===f.base).map(x=>x.m),...A.aliases.filter(x=>x.tbl===f.base).map(x=>x.f)])].filter(m=>!(own&&m==='doDrawAttack')&&!(f.tim&&m==='doFireWeapon'));
+  const pad=Math.max(0,...fields.map(m=>m.length));
+  let c=`--[[\n ${f.name} (LUA_ID ${id}): dziala jak ${f.base}\n--]]\n${f.name}${' '.repeat(pad+1)} = BasicWeapon.make();\n`+fields.map(m=>`${f.name}.${m.padEnd(pad)} = ${f.base}.${m};\n`).join('');
+  if(f.tim)c+=`\nfunction ${f.name}:doFireWeapon(ATTACKTARGET, X, Y, FIRST)\n\tlocal sm = math.random(6);\n\tlocal tim = math.floor(OW_DISTANCE(UNIT.XS,UNIT.YS,X,Y)*${+f.tim})+1;\n\tOW_REGISTER_ATTACK(tim,WEAPONTYPE_LUAWEAPON,X,Y,sm);\nend;\n`;
+  if(own)c+=`\nfunction ${f.name}:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)\n\tOW_DRAW_ATTACK_EX(TIME, X, Y, DIRECTION, ${f.proj}, ${f.pal}, ${f.mode}, ${f.after}, ${+f.arc||0});\nend;\n`;
+  // miejsce: klasa przed nagłówkiem indeksu, wpis po ostatnim mniejszym numerze
+  const src=S.weapons,first=A.windex[0];if(!first)return info('W pliku nie ma indeksu WeaponList.');
+  const hd=A.C.filter(x=>x.e<=first.s.s&&/WEAPON INDEX/.test(x.t)).at(-1);let at=first.s.s;if(hd){let l=hd.l;at=hd.s;for(const x of[...A.C].reverse())if(x.le===l-1&&/^-+$/.test(x.t)){at=x.s;l=x.l}}
+  const prev=A.windex.filter(x=>x.id<id).sort((a,b)=>a.id-b.id).at(-1),line=`WeaponList[${id}] = ${f.name};`;
+  const pe=prev?(prev.s.trail?prev.s.trail.e:prev.s.e):null;
+  sel.W=id;methSel='doDrawAttack';if(!edit('weapons',[[at,at,c+'\n'],prev?[pe,pe,'\n'+line]:[first.s.s,first.s.s,line+'\n']]))return;
+  await ask(`<h2>Dodano broń ${id}</h2><p>Żeby pojazd albo postać jej używała, w bloku ATTACK wybranej broni (vehicles.txt lub people.txt) druga liczba w ANIM ma być 32, a niżej ma być numer broni:</p><pre class="snip">ANIM  1  32  3\nLUA_ID ${id}</pre><p class="dim">Pierwszą i trzecią liczbę ANIM zostaw takie, jakie były. Ten program nie zmienia vehicles.txt ani people.txt. Zmiana .exe nie jest potrzebna.</p>`,[['ok','OK']])}
+
+// ---------- symulacja strzału ----------
+const DX=[0,1,1,0,-1,-1,0],DY=[-1,0,1,1,0,-1,0];
+const hd=(x1,y1,x2,y2)=>{const a=x2-x1,b=y2-y1;return Math.max(Math.abs(a),Math.abs(b),Math.abs(a-b))};
+const hexXY=(x,y)=>[28*x-14*y,18*y];
+const toHex=(px,py)=>{let b=null,bd=1e9;const y0=Math.round(py/18);for(let y=y0-1;y<=y0+1;y++){const x0=Math.round((px+14*y)/28);for(let x=x0-1;x<=x0+1;x++){const[a,c]=hexXY(x,y),d=(a-px)**2+(c-py)**2*2;if(d<bd){bd=d;b=[x,y]}}}return b};
+const dirOf=(x1,y1,x2,y2)=>{const[a,b]=hexXY(x2-x1,y2-y1);if(!a&&!b)return 0;let r=0,m=-2;for(let i=0;i<6;i++){const[c,d]=hexXY(DX[i],DY[i]),k=(a*c+b*d*1.82)/Math.hypot(a,b*1.35)/Math.hypot(c,d*1.35);if(k>m){m=k;r=i}}return r};
+const UPG={16:100,19:0,27:0,36:100,37:100,38:100,39:100,47:2,51:1,52:90,71:1,72:90,109:100};
+function simulate(id,o){
+  const A=analyze(S.weapons),L=new Lua(6e7),W=id,ent=A.windex.filter(x=>x.id===id).at(-1),spec=A.classes.get(ent?.cls)?.base==='SpecialWeapon',R=26,TX=o.dist,TY=0;
+  const res={hit:new Map(),draws:[],zones:[],log:[],shots:0,err:null,spec,dmg:o.dmg};
+  let q=[],fires=[],tick=1000,cur=null,specT=null,first=true,dmgLT=()=>new LT({1:o.dmg[0],2:o.dmg[1],3:o.dmg[2]});
+  const ok=(x,y)=>Number.isInteger(x)&&Number.isInteger(y)&&hd(TX>>1,0,x,y)<=R,uid=(x,y)=>x===0&&y===0?1:1000+(x+60)*200+(y+60),ofId=i=>i===1?[0,0]:[Math.floor((i-1000)/200)-60,(i-1000)%200-60];
+  const unit=i=>{const[x,y]=ofId(i);const u=new LT({ID:i,NATION:o.nation,SIDE:i===1?1:2,TYP:i===1?2:o.kind,XS:x,YS:y,DIR:1,HEALTH:500,MAXHEALTH:1000,LIVES:1,USE_ATTACK:1,ACTIVEATTACK:1,SHOOTING_PHASE:0,SHOOTING_TICK:0,WEAPON_LOADED:0,ACTIVITY:0,PHASE:0,PHASE_COUNT:0,ATTACK_SITE_X:TX,ATTACK_SITE_Y:TY,CLASS:1,SLEPT:0,CHARGE:0,CONTROLLER:3,OUT_OF_FUEL:false,KEEP_ATTACK_TYPE:false,DAMAGE:dmgLT(),TASKS:new LT({COUNT:0})});
+    u.set('DEFATTACK',new LT({1:new LT({FIRING_TIME:40,AIMING_TIME:20,AIMING_TIME2:1,MINRANGE:1,MAXRANGE:30,LUA:new LT({ID:id})})}));return u};
+  const put=(x,y,v)=>{const k=x+','+y;res.hit.set(k,(res.hit.get(k)||0)+v)},lg=s=>{if(first)res.log.push(s)},T3=(d,k)=>{const v=d instanceof LT?d.get(k):undefined;return typeof v==='number'?v:0};
+  const real=(x,y)=>Math.round(86*Math.hypot(x-y/2,y*Math.sqrt(3)/2)),rv=new LT();rv.mt=new LT();rv.mt.set('__index',a=>{const r=new LT();r.mt=new LT();r.mt.set('__index',b=>[real(a[1],b[1])]);return[r]});
+  const within=(r,X,Y)=>{const u=new LT();let n=0;for(let y=-R;y<=R;y++)for(let x=-R;x<=TX+R;x++){if(!ok(x,y)||x===0&&y===0)continue;const d=hd(X,Y,x,y);if(d<=r)u.set(++n,new LT({ID:uid(x,y),XS:x,YS:y,DISTANCE:d}))}return new LT({UNITS:u,COUNT:n})};
+  const zone=(time,ty,x,y,ex)=>{if(first&&res.zones.length<3000)res.zones.push({time,ty,x,y,r:ty===21?ex:null})};
+  const noop=()=>{},say=n=>()=>lg(n);
+  L.reg({LUA_TO_DEBUGLOG:s=>lg('log: '+s),OW_GET_RVZD:()=>rv,OW_RANDOM:n=>Math.floor(Math.random()*Math.max(1,n)),OW_ROUND:v=>Math.round(v),OW_GET_TICK:()=>tick,OW_GET_STOP_ACTION:()=>false,
+    OW_DISTANCE:hd,OW_GET_DIRECTION:dirOf,OW_VALID_HEX:ok,OW_INVALID_HEX:(x,y)=>!ok(x,y),OW_GET_HEX:(x,y)=>ok(x,y)?new LT({UNIT:unit(uid(x,y))}):new LT(),OW_GET_UNIT:i=>typeof i==='number'&&(i===1||i>=1000)?unit(i):undefined,OW_GET_UNITS_WITHIN_RANGE:within,
+    OW_GET_UPGRADE_VALUE:u=>UPG[u]??100,OW_GET_ATTITUDES:()=>{const a=new LT();for(let i=0;i<10;i++){const b=new LT();for(let j=0;j<10;j++)b.set(j,i===j?1:2);a.set(i,b)}return a},
+    OW_GET_BALISTA_TARGETS:(a,b,c,d)=>{const r=new LT(),[x1,y1]=hexXY(a,b),[x2,y2]=hexXY(c,d),k=5.19/7,dx=x2-x1,dy=(y2-y1)/k,v=Math.hypot(dx,dy),al=Math.atan2(dx,-dy),rn=()=>Math.floor(Math.random()*41)+80;for(let i=1;i<=5;i++){const g=al+rn()*(i-3)*10/100*Math.PI/180,w=rn()/100*v,[hx,hy]=toHex(x1+Math.sin(g)*w,y1-Math.cos(g)*w*k);r.set(i,new LT({X:hx,Y:hy,SM:Math.floor(Math.random()*7),DISTANCE:1}))}return r},
+    OW_CAN_BE_BURNED:()=>false,OW_GET_SOURCE:()=>2,OW_UNIT_READY_FOR_FIRE:()=>true,OW_UNIT_READY_FOR_FIRE_IGNORE_NONCOMBAT:()=>true,OW_UNIT_TARGET_IN_RANGE:()=>true,OW_UNIT_SELECT_ATTACK_TARGET:()=>unit(uid(TX,TY)),OW_IS_UNIT_SPEC_SOUND_PLAYING:()=>false,
+    OW_GET_HUMAN_DISMANTLE_DAMAGE:dmgLT,OW_GET_UNIT_BASIC_DAMAGE:dmgLT,
+    OW_FIRE_WEAPON:(x,y)=>{fires.push([x,y])},OW_FIRE_WEAPON_EX:(i,x,y)=>{fires.push([x,y])},
+    OW_REGISTER_ATTACK:(time,w,x,y,d,sx,sy)=>{q.push({time,w,x,y,d,sx,sy,dmg:null})},OW_REGISTER_ATTACK_EX:(time,w,x,y,d,dm,_,sx,sy)=>{q.push({time,w,x,y,d,sx,sy,dmg:dm})},
+    OW_REGISTER_SPECIAL_ATTACK:(time,ty,x,y,d,ex)=>zone(time,ty,x,y,ex),OW_REGISTER_SPECIAL_ATTACK_EX:(time,ty,x,y,d,ex)=>zone(time,ty,x,y,ex),OW_REGISTER_SPECIAL_ATTACK_LUAWEAPON:(time,ty,x,y,d,ex)=>zone(time,-Math.abs(ty),x,y,ex),OW_REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON:(time,ty,x,y,d,ex)=>zone(time,-Math.abs(ty),x,y,ex),
+    OW_DRAW_ATTACK:(time,x,y,d,w,b,sx,sy)=>{if(first)res.draws.push({time,x,y,old:w,sx:sy===undefined?undefined:sx,sy})},
+    OW_DRAW_ATTACK_EX:(time,x,y,d,p,pal,mode,aft,arc,b,sx,sy)=>{if(first)res.draws.push({time,x,y,p,pal,mode,aft,arc,sx:sy===undefined?undefined:sx,sy})},
+    OW_DRAW_EXPLOSION:(x,y,d,i)=>lg(`wybuch rodzaju ${i}`),
+    OW_WEAPON_APPLY_ATTACK:k=>{put(TX,TY,T3(cur.get('DAMAGE'),o.kind)*k)},OW_WEAPON_APPLY_ATTACK_EX:(i,d,k)=>{if(typeof i!=='number')L.err('OW_WEAPON_APPLY_ATTACK_EX bez numeru jednostki');put(...ofId(i),T3(d,i===1?2:o.kind)*L.num(k))},
+    OW_SET_SPECIAL_ATTACK_TIME:v=>{specT=v},OW_REGISTER_TIMESHIFTING:noop,OW_SPACESHIFT_UNIT:say('przeniesienie jednostek'),OW_HEX_EXPLOSION_EFFECT:noop,OW_BURN_ENVIRONMENT:noop,OW_DESTROY_ENVIRONMENT:noop,OW_CUT_HEX_GRASS:noop,OW_CHANGE_SHADE_HEX_GRASS:noop,OW_WEAPON_SOUND:noop,OW_WEAPON_SOUND_STOP:noop,OW_ENGINE_SOUND:noop,OW_UNIT_PLAY_SPEC_SOUND:noop,OW_REMOVE_FIRST_TASK:noop,OW_CHANGE_ACTIVE_ATTACK:noop,OW_DESTROY_UNIT:say('strzelec ginie'),OW_SET_UNIT_HEALTH:say('zmiana zdrowia jednostki'),OW_SET_UNIT_ATTACK_TARGET:noop,OW_DESTROY_SOURCE:noop});
+  for(let i=0;i<=11;i++)L.G.set('OW_SAILEVENT'+(i||''),L.nf((...a)=>lg('zdarzenie SAIL '+a.slice(0,2).join(', '))));
+  try{
+    L.run(S.weapons,A.ast);const t0=performance.now(),max=o.avg?200:1;
+    const drain=()=>{let n=0;while(q.length&&n++<400){const a=q.shift();cur=unit(1);if(L.has('doDrawAttack'))L.fn('doDrawAttack',cur,a.time,a.x,a.y,a.d,a.sx,a.sy,a.w);L.fn('doAttack',cur,a.time,a.x,a.y,a.d,a.dmg||dmgLT(),Math.abs(a.w),a.sx,a.sy,false)}};
+    do{
+      tick+=1000;L.n=0;q=[];fires=[];cur=unit(1);
+      if(spec){const n=[20,102,103,104].includes(id)?10:1;for(let i=0;i<n;i++){tick++;L.fn('doAttack',cur=unit(1),50,TX,TY,6,dmgLT(),id,undefined,undefined,true);first=false}res.ticks=n}
+      else{L.fn('doFireWeapon',cur,unit(uid(TX,TY)),TX,TY,true);
+        if(!q.length&&!res.hit.size&&!res.zones.length&&res.shots===0||res.act){cur=unit(1);fires=[];L.fn('doProcessActivity',cur);if(fires.length||q.length||res.zones.length||res.hit.size){res.act=true;const f=fires;fires=[];for(const[x,y]of f){cur=unit(1);L.fn('doFireWeapon',cur,unit(uid(TX,TY)),x,y,true)}}}
+        drain()}
+      first=false;res.shots++;
+    }while(res.shots<max&&performance.now()-t0<500);
+    for(const[k,v]of res.hit)res.hit.set(k,v/res.shots);
+  }catch(e){if(!(e instanceof LuaErr))throw e;res.err=e}
+  return res}
+function simControls(){const s=(n,o)=>`<select ${act(el=>{simO[n]=+el.value;startSim()})}>${Object.entries(o).map(([k,l])=>`<option value="${k}" ${+k===simO[n]?'selected':''}>${l}</option>`).join('')}</select>`;
+  return`<div class="row"><label>Cel ${s('kind',{1:'ludzie',2:'pojazdy',3:'budynki'})}</label><label>Strzela ${s('nation',{1:'USA',2:'Arabowie',3:'Rosjanie'})}</label><label>Odległość <input type="number" min="1" max="20" style="width:64px" value="${simO.dist}" ${act(el=>{simO.dist=Math.min(20,Math.max(1,Math.round(+el.value)||1));el.value=simO.dist;startSim()})}></label><label><input type="checkbox" ${simO.avg?'checked':''} ${act(el=>{simO.avg=el.checked;startSim()})}> średnia z 200 strzałów</label><button ${act(()=>startSim())}>Strzel ponownie</button></div>`}
+let simRaf=0,simR=null;const stopSim=()=>{cancelAnimationFrame(simRaf);simRaf=0};
+function drawFrame(g,sp,i,x,y,z=1){const f=sp&&sp.fr[i];if(!f)return false;const c=sp.cv(i);if(c)g.drawImage(c,x+f.x*z,y+f.y*z,f.w*z,f.h*z);return true}
+function projSprite(d){if(!d)return null;if(d.mode===undefined){const m={4:1,6:2,7:7,9:3,10:5,15:1,16:1,23:4}[Math.abs(d.old??-1)];return m?{n:BUILTIN[m],m}:{laser:true}}const m=d.mode;if(m<10)return{n:BUILTIN[m],m};const n=REF.proj.get(d.p);return{n:n||null,m,miss:n?null:d.p}}
+function startSim(){
+  stopSim();const cv=$('sim');if(!cv)return;const A=analyze(S.weapons),W=wSel(A);
+  if(!W.e){cv.hidden=true;$('simInfo').innerHTML='<p class="dim">Podgląd działa dla broni z numerem w indeksie.</p>';$('proj').hidden=true;return}
+  const u=(REF.uses.get(W.e.id)||[]).find(x=>x.at.dmg),dmg=u?u.at.dmg:[100,100,100],r=simR=simulate(W.e.id,{...simO,dmg});
+  const base=dmg[simO.kind-1],hit=[...r.hit].filter(([,v])=>v>0.004),mx=Math.max(1e-9,...hit.map(x=>x[1])),zn=new Map();for(const z of r.zones)zn.set(z.ty,(zn.get(z.ty)||0)+1);
+  const zt=z=>({21:'spowolnienie czasu',24:'wybuch syberytowy'}[z]||(z<0?`skażenie lub atak Lua ${-z}`:'atak specjalny '+z));
+  $('simInfo').innerHTML=r.err?`<p class="err">Podgląd zatrzymał się na błędzie Lua, wiersz ${r.err.line}: ${esc(r.err.message)}</p>`:
+    `<p>${hit.length?`Liczby na polach to obrażenia ${r.ticks>1?'zadane przez 10 ticków':'z jednego strzału'} przed pancerzem, przy DAMAGE ${dmg.join(' / ')}${u?'':' (przykładowe, bo broni nikt nie używa)'}. Najmocniejsze pole: ${+mx.toFixed(1)} (${base?Math.round(mx/base*100):0}%).`:'Ten strzał nie zadaje obrażeń.'}${zn.size?' Niebieskie pola: '+[...zn].map(([k,n])=>`${zt(k)} na ${r.zones.find(z=>z.ty===k).time} ticków`).join(', ')+'.':''}${r.log.length?' Poza tym: '+esc([...new Set(r.log)].slice(0,6).join('; '))+'.':''}</p><p class="dim">Każde pole ma osobną jednostkę, ulepszenia są na poziomie podstawowym. Podgląd wykonuje kod z pliku, ale nie zastąpi testu w grze.</p>`;
+  const g=cv.getContext('2d'),Z=Math.min(1.55,cv.width/((simO.dist+9)*28)),ox=Math.max(46,cv.width/2-simO.dist*14*Z),oy=cv.height/2,P=(x,y)=>{const[a,b]=hexXY(x,y);return[ox+a*Z,oy+b*Z]};
+  const hexP=(x,y)=>{const[a,b]=P(x,y);g.beginPath();[[0,-12],[14,-6],[14,6],[0,12],[-14,6],[-14,-6]].forEach(([p,q],i)=>g[i?'lineTo':'moveTo'](a+p*Z,b+q*Z));g.closePath();return[a,b]};
+  const zones=new Set();for(const z of r.zones){const rr=z.r||(z.ty<0?({102:3,103:4,104:5}[-z.ty]||0):0);for(let y=-rr;y<=rr;y++)for(let x=-rr;x<=rr;x++)if(hd(0,0,x,y)<=rr)zones.add((z.x+x)+','+(z.y+y))}
+  const dr=r.draws.slice(0,30),dur=Math.max(12,...dr.map(d=>+d.time||0)),t0=performance.now();
+  const paint=now=>{const tk=(now-t0)/1000*35%(dur+70),show=tk>=dur||!dr.length;
+    g.clearRect(0,0,cv.width,cv.height);g.lineWidth=1;g.textAlign='center';g.textBaseline='middle';g.font='11px Segoe UI';
+    for(let y=-13;y<=13;y++)for(let x=-14;x<=36;x++){const[a,b]=P(x,y);if(a<-20||a>cv.width+20||b<-20||b>cv.height+20)continue;hexP(x,y);const k=x+','+y,v=r.hit.get(k)||0;
+      if(show&&zones.has(k)){g.fillStyle='#3f7fb566';g.fill()}if(show&&v>0.004){g.fillStyle=`rgba(208,52,44,${0.18+0.72*v/mx})`;g.fill()}g.strokeStyle='#3a3f35';g.stroke();
+      if(show&&v>0.004){g.fillStyle='#fff';g.fillText(v>=10?Math.round(v):+v.toFixed(1),a,b)}}
+    hexP(simO.dist,0);g.strokeStyle='#e9c24a';g.lineWidth=2;g.stroke();if(!r.spec){const[a,b]=hexP(0,0);g.fillStyle='#8fce7a';g.fill();g.fillStyle='#10120f';g.fillText('S',a,b)}
+    for(const d of dr){const f=tk/Math.max(1,d.time);if(f>1)continue;const ps=projSprite(d),[x1,y1]=P(d.sx??0,d.sy??0),[x2,y2]=P(d.x,d.y);
+      if(ps?.laser){g.strokeStyle='#ff6a5e';g.lineWidth=2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();continue}
+      const arc=(d.mode===undefined?(ps?.m===2||ps?.m===4?75:0):(d.arc||0)),h=arc?(arc+10)*4*f*(1-f):0,x=x1+(x2-x1)*f,y=y1+(y2-y1)*f-h*Z,vy=(y2-y1)-(arc?(arc+10)*4*(1-2*f)*Z:0),ang=(Math.atan2(x2-x1,-vy)*180/Math.PI+360)%360,sp=ps?.n?sprite(ps.n):false;
+      const fr=sp?(sp.kind==='A'?Math.min(sp.n-1,Math.floor(f*sp.n)):Math.round(ang/5)%72%sp.n):0;
+      if(!sp||!drawFrame(g,sp,fr,x,y,Z)){g.fillStyle='#f0b95a';g.beginPath();g.arc(x,y,4,0,7);g.fill()}}
+    simRaf=requestAnimationFrame(paint)};
+  drawProj();if(document.hidden)paint(t0+(dur+1)*1000/35);else simRaf=requestAnimationFrame(paint)}
+function drawProj(){const cv=$('proj');if(!cv||!simR)return;const d=simR.draws[0],ps=projSprite(d),g=cv.getContext('2d'),I=$('projInfo');g.clearRect(0,0,240,160);
+  if(!d){I.textContent='Ta broń nie rysuje pocisku.';return}if(ps.laser){I.textContent='Rysuje gra (na przykład laser), bez własnego obrazka.';return}
+  if(ps.miss!=null){I.innerHTML=`<span class="err">Pocisku ${esc(ps.miss)} nie ma w custom_projectiles.txt.</span>`;return}
+  const sp=sprite(ps.n);if(sp===null){I.textContent='Wczytuję obrazek…';return}if(sp===false){I.textContent=`Obrazka ${ps.n} nie ma w plikach moda${ps.m<10?' (jest w paczkach gry)':''}.`;return}
+  const N=sp.n;[0,9,18,27,36,45,54,63].forEach((k,i)=>drawFrame(g,sp,k%N,30+i%4*60,42+(i>>2)*76,1.4));I.textContent=`${ps.n.replace(/\\/g,'/')}, ${N} klatek${d.pal?', w grze w kolorach strony':''}`}
+function afterW(){if($('sim'))setTimeout(startSim,0)}
+
+// =====================================================================
+//  USTAWIENIA BRONI
+// =====================================================================
+const groupOf=n=>/^SETTING_/.test(n)?'SETTING':n.includes('_')?n.split(/[_[]/)[0]:'inne';
+function viewS(){if(!S.weapons)return'<p>Brak weapons.lua.</p>';const A=analyze(S.weapons);if(A.err)return synErr('weapons');return constView('weapons',A,'S')}
+function constView(k,A,t){const g=new Map();for(const c of A.consts){const n=groupOf(c.name);if(!g.has(n))g.set(n,[]);g.get(n).push(c)}
+  const s=q.toLowerCase();if(s){list([]);$('list').innerHTML='<p class="dim">Wyniki szukania są po prawej.</p>';return`<h2>Szukaj: ${esc(q)}</h2>${constTable(k,A.consts.filter(c=>(c.name+' '+about(c.s)).toLowerCase().includes(s)).slice(0,200))}`}
+  if(!g.has(sel[t]))sel[t]=[...g.keys()][0];
+  list([...g].sort((a,b)=>(b[0]==='SETTING')-(a[0]==='SETTING')).map(([n,c])=>({t:n==='SETTING'?'Ustawienia (SETTING_…)':n+'…',v:n,x:String(c.length),g:n==='SETTING'?'':'Stałe z gry i pomocnicze'})));
+  return`<h2>${sel[t]==='SETTING'?'Ustawienia broni':esc(sel[t])+'…'}</h2>${sel[t]==='SETTING'?'<p class="dim">Zasięgi są w heksach, czasy w tickach (35 ticków = 1 s), chyba że opis mówi inaczej.</p>':'<p class="warn">To numery używane przez grę albo zmienne pomocnicze. Zwykle się ich nie zmienia.</p>'}${constTable(k,g.get(sel[t])||[])}`}
+
+// =====================================================================
+//  CZĄSTECZKI
+// =====================================================================
+const ptNames=()=>[...(S.ptxt||'').matchAll(/^[ \t]*NAME[ \t]+"([^"\r\n]*)"/gm)].map(m=>m[1]);
+const normT=s=>s.toLowerCase().replace(/\\/g,'/');
+const partTypes=A=>[...new Set(A.funcs.filter(f=>f.tbl&&f.m==='tick').map(f=>f.tbl))].filter(n=>A.funcs.some(f=>f.tbl===n&&f.m==='add'));
+let pO={count:40,speed:1,bg:0,zoom:1.5,pre:'',preN:3},pFn=null,pt=null;
+function viewP(){
+  if(!S.particles)return'<p>W tym modzie nie ma lua/particles/main.lua.</p>';const A=analyze(S.particles);if(A.err)return synErr('particles');
+  const T=partTypes(A);if(!sel.P||sel.P[0]==='t'&&!T.includes(sel.P.slice(1)))sel.P=T.length?'t'+(T.includes('SLEEPGAS')?'SLEEPGAS':T[0]):'x';
+  list([...T.map(n=>({t:n,v:'t'+n,g:'Chmury'})),{t:'Obrazki (particles.txt)',v:'x',g:'Wspólne',x:String(ptNames().length)},{t:'Stałe',v:'k',g:'Wspólne'},...A.funcs.filter(f=>!T.includes(f.tbl)).map(f=>({t:f.name,v:'f'+f.name,g:'Funkcje wspólne'}))]);
+  $('lbtn').innerHTML=`<button ${act(newCloud)}>Nowa chmura…</button>`;
+  const v=sel.P;
+  if(v==='x')return texView();
+  if(v==='k')return`<h2>Stałe</h2>${constTable('particles',A.consts)}`;
+  if(v[0]==='f'){const f=A.funcs.find(x=>x.name===v.slice(1));if(!f){sel.P=null;return viewP()}return`<h2 class="mono">${esc(f.name)}</h2>${codeBox('particles',f.s.s,f.s.e)}`}
+  const n=v.slice(1),fs=A.funcs.filter(f=>f.tbl===n),pfx=n+'_',cs=A.consts.filter(c=>c.name.startsWith(pfx)||(n.length>4&&c.name.startsWith(n.slice(0,5)+'_')));
+  if(viewP.last!==n){viewP.last=n;pO.pre=n==='TESLABEAM'&&T.includes('TESLASRC')?'TESLASRC':'';pO.count=n==='TESLABEAM'?24:n==='GHOST'?6:40}
+  if(!fs.some(f=>f.m===pFn))pFn='tick';const f=fs.find(f=>f.m===pFn),use=texUse(A,fs),have=new Set(ptNames().map(normT)),miss=use.filter(x=>!have.has(normT(x)));
+  const num=(k,a,b,st='1')=>`<input type="number" min="${a}" max="${b}" step="${st}" style="width:70px" value="${pO[k]}" ${act(el=>{pO[k]=Math.min(b,Math.max(a,+el.value||a));el.value=pO[k];startPart()})}>`;
+  return`<h2 class="mono">${esc(n)}</h2><div class="two"><div><div class="row"><label>Cząsteczek ${num('count',1,500)}</label><label>Tempo ${num('speed',.1,4,'0.1')}</label><label>Powiększenie ${num('zoom',.5,4,'0.5')}</label><label>Tło <select ${act(el=>{pO.bg=+el.value;$('pc').className='bg'+pO.bg})}>${['ciemne','trawa','śnieg'].map((x,i)=>`<option value="${i}" ${i===pO.bg?'selected':''}>${x}</option>`).join('')}</select></label></div>
+  <div class="row"><label title="Niektóre chmury potrzebują innej, utworzonej tuż przed nimi (wiązka Tesli bierze początek z TESLASRC).">Najpierw chmura <select ${act(el=>{pO.pre=el.value;startPart()})}><option value="">brak</option>${T.filter(x=>x!==n).map(x=>`<option ${x===pO.pre?'selected':''}>${x}</option>`).join('')}</select></label>${pO.pre?`<label>liczba (tu: strona + 1) ${num('preN',1,500)}</label>`:''}</div>
+  <canvas id="pc" class="bg${pO.bg}" width="640" height="400" title="Kliknij, żeby przenieść chmurę."></canvas><div class="btns"><button ${act(()=>startPart())}>Od nowa</button><button id="pPause" ${act(()=>{if(pt){pt.pause=!pt.pause;$('pPause').textContent=pt.pause?'Wznów':'Pauza'}})}>Pauza</button><button ${act(()=>pt?.fade())} title="To samo robi DeleteParticleCloud(chmura, false).">Wygaś</button><span id="pInfo" class="dim"></span></div><div id="pErr"></div></div>
+  <div style="max-width:520px"><h3 style="margin-top:0">Ustawienia</h3>${cs.length?constTable('particles',cs):'<p class="dim">Ta chmura nie ma własnych stałych. Liczby są wpisane w kodzie niżej.</p>'}
+  <h3>Obrazki</h3><p>${use.map(x=>`<code class="${have.has(normT(x))?'':'err'}">${esc(x)}</code>`).join(', ')||'<span class="dim">Nazwy składane w kodzie albo brak.</span>'}</p>${miss.length&&S.ptxt?`<p class="err">Brakuje w particles.txt, gra ich nie narysuje. ${miss.map(x=>`<button ${act(()=>addTex(x))}>Dopisz ${esc(x)}</button>`).join(' ')}</p>`:''}
+  <h3>Wywołanie w SAIL</h3><pre class="snip">cloud := AddParticleCloud_XY(x, y, ${pO.count}, '${esc(n)}');\n// później:\nDeleteParticleCloud(cloud, true);</pre></div></div>
+  <h3>Kod</h3><div class="btns">${fs.map(x=>`<button class="${x===f?'on':''}" ${act(()=>go(()=>{pFn=x.m}))}>${esc(x.m)}</button>`).join('')}</div>${codeBox('particles',f.s.s,f.s.e)}`}
+function texUse(A,fs){const r=new Set();for(const f of fs)walk(f.f,n=>{if(n.k==='Call'&&n.f.k==='Name'&&n.f.n==='SET_TEX'&&n.a[2]?.k==='Str')r.add(n.a[2].v)});for(const f of fs)for(const c of A.consts)if(c.name.startsWith(f.tbl+'_TEX')&&c.v.k==='Table')for(const x of c.v.f)if(x.v.k==='Str')r.add(x.v.v);return[...r]}
+function texView(){const N=ptNames();return`<h2>Obrazki cząsteczek</h2><p class="dim">Gra wczytuje tylko obrazki wpisane w Data/GameInit/particles.txt. W kodzie podaje się je w SET_TEX, na przykład <code>'ohen/obl0'</code>. Klatki liczą się od 1.</p>${S.ptxt?'':'<p class="err">W modzie nie ma Data/GameInit/particles.txt.</p>'}<div class="tex">${N.map((n,i)=>`<div><canvas width="128" height="96" data-tex="${esc(n)}"></canvas><span>${esc(n)}</span><br><small data-tn></small> <button style="padding:1px 6px" ${act(()=>delTex(i))}>Usuń</button></div>`).join('')}</div>
+  <h3>Dopisz obrazek</h3><div class="row"><input type="text" id="txN" list="efx" style="width:320px" placeholder="folder\\nazwa, bez rozszerzenia" aria-label="Nazwa obrazka"><datalist id="efx">${REF.efx.filter(x=>!N.some(n=>normT(n)===normT(x))).map(x=>`<option value="${esc(x)}">`).join('')}</datalist><button ${act(()=>addTex($('txN').value.trim()))}>Dopisz</button></div>`}
+function addTex(n){n=n.replace(/\//g,'\\').replace(/\.(gma|gmz)$/i,'');if(!/^[\w\\.\- ]+$/.test(n)||n.length>50)return info('Podaj nazwę obrazka z folderu efects, najwyżej 50 znaków, bez polskich liter.');if(ptNames().some(x=>normT(x)===normT(n)))return msg('Ten obrazek już jest na liście.');
+  const m=/^[ \t]*END_OF_CUSTOMPARTICLES/m.exec(S.ptxt);if(!m)return info('W particles.txt nie ma END_OF_CUSTOMPARTICLES.');edit('ptxt',[[m.index,m.index,`    NAME "${n}"\n`]])}
+async function delTex(i){const m=[...S.ptxt.matchAll(/^[ \t]*NAME[ \t]+"([^"\r\n]*)"[^\n]*\n?/gm)][i];if(m&&await sure(`Usunąć ${m[1]} z particles.txt? Chmury, które go używają, przestaną być widoczne.`,'Usuń'))edit('ptxt',[[m.index,m.index+m[0].length,'']])}
+function drawTextures(){for(const c of document.querySelectorAll('[data-tex]')){const sp=sprite(c.dataset.tex),g=c.getContext('2d'),l=c.parentElement.querySelector('[data-tn]');g.clearRect(0,0,128,96);if(sp===null)continue;if(!sp){l.textContent='brak pliku w modzie';l.className='warn';continue}l.textContent=sp.n+' klatek';const i=Math.floor(sp.n/3),f=sp.fr[i]||sp.fr[0];if(!f)continue;const z=Math.min(3,120/Math.max(1,f.w),88/Math.max(1,f.h));drawFrame(g,sp,i,64-(f.x+f.w/2)*z,48-(f.y+f.h/2)*z,z)}}
+const stopPart=()=>{if(pt){pt.dead=true;cancelAnimationFrame(pt.raf);pt=null}};
+class PartSim{ // uruchamia prawdziwy main.lua
+  constructor(src,ast,names){this.L=new Lua(3e7);this.C=new Map();this.uid=0;this.names=new Set(names.map(normT));this.miss=new Set();this.ticks=0;const L=this.L;
+    for(const[k,v]of Object.entries({X:0,Y:1,VIS:3,FRAME:4,TEX:5,Z:6}))L.G.set('PARTICLE_SET_'+k,v);
+    L.reg({PARTICLE_SET:(u,p,k,v)=>{const q=this.C.get(u)?.P[p];if(!q)return;if(k===0)q.X=Math.trunc(L.num(v));else if(k===1)q.Y=Math.trunc(L.num(v));else if(k===6)q.Z=Math.trunc(L.num(v));else if(k===3)q.VIS=t(v);else if(k===4)q.FRAME=Math.trunc(L.num(v));else if(k===5){const n=normT(lstr(v));q.TEX=n;if(!this.names.has(n))this.miss.add(n)}},CLOUD_KILL:u=>{this.C.delete(u);this.killed=true},LUA_TO_DEBUGLOG:()=>{}});L.run(src,ast)}
+  call(ty,m,...a){const L=this.L;L.n=0;try{const T=L.G.get(ty);L.call(L.ix(T,m,ty),a,ty+'.'+m)}catch(e){throw L.wrap(e)}}
+  add(ty,x,y,n){const u=this.uid++;this.C.set(u,{ty,x,y,P:Array.from({length:n},()=>({VIS:false,X:0,Y:0,Z:0,FRAME:0,TEX:null}))});this.call(ty,'add',u,x,y,n);return u}
+  tick(){this.ticks++;for(const[u,c]of[...this.C]){const T=new LT();c.P.forEach((p,i)=>T.set(i+1,new LT({VIS:p.VIS,X:p.X,Y:p.Y,Z:p.Z,FRAME:p.FRAME})));this.call(c.ty,'tick',u,c.x,c.y,T)}}
+}
+function startPart(){
+  stopPart();const cv=$('pc');if(!cv)return;const A=analyze(S.particles),n=sel.P.slice(1),me={raf:0,pause:false,dead:false,x:0,y:0};pt=me;$('pErr').innerHTML='';if($('pPause'))$('pPause').textContent='Pauza';
+  let sim,u;const oops=e=>{if(!(e instanceof LuaErr))throw e;stopPart();$('pErr').innerHTML=`<p class="err">Błąd Lua, wiersz ${e.line}: ${esc(e.message)}. W grze pokaże się okno „Custom Particle LUA Error”.</p>`};
+  try{sim=new PartSim(S.particles,A.ast,ptNames());if(pO.pre){sim.add(pO.pre,-150,30,pO.preN);me.x=110}u=sim.add(n,me.x,me.y,pO.count)}catch(e){return oops(e)}
+  me.sim=sim;me.fade=()=>{try{if(sim.C.has(u))sim.call(n,'fade',u)}catch(e){oops(e)}};
+  const g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  cv.onclick=e=>{const b=cv.getBoundingClientRect(),c=sim.C.get(u);if(c){c.x=Math.round(((e.clientX-b.left)*W/b.width-W/2)/pO.zoom);c.y=Math.round(((e.clientY-b.top)*H/b.height-H*.6)/pO.zoom)}};
+  me.draw=()=>{const Z=pO.zoom;g.clearRect(0,0,W,H);g.save();g.translate(W/2,H*.6);g.imageSmoothingEnabled=false;let vis=0;for(const c of sim.C.values()){g.strokeStyle='#e9c24a88';g.beginPath();[[0,-12],[14,-6],[14,6],[0,12],[-14,6],[-14,-6]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo']((c.x+a)*Z,(c.y+b)*Z));g.closePath();g.stroke();
+      for(const p of c.P){if(!p.VIS)continue;vis++;const sp=p.TEX&&sim.names.has(p.TEX)?sprite(p.TEX):false;if(sp)drawFrame(g,sp,Math.min(sp.n,Math.max(1,p.FRAME))-1,p.X*Z,p.Y*Z,Z);else if(sp===false&&p.TEX&&sim.names.has(p.TEX)){g.strokeStyle='#ff8a7d';g.beginPath();g.arc(p.X*Z,p.Y*Z,5,0,7);g.stroke()}}}
+    g.restore();$('pInfo').textContent=`Widocznych: ${vis}, czas: ${(sim.ticks/35).toFixed(1)} s${sim.killed?', chmura usunięta przez CLOUD_KILL':''}${sim.miss.size?`. Brak w particles.txt: ${[...sim.miss].join(', ')}`:''}`};
+  let last=performance.now(),acc=0;me.step=k=>{try{for(let i=0;i<k;i++)sim.tick();return true}catch(e){oops(e);return false}};
+  const loop=now=>{if(me.dead)return;acc+=Math.min(200,now-last)/1000*35*pO.speed;last=now;if(me.pause)acc=0;const k=Math.floor(acc);acc-=k;if(k&&!me.step(k))return;me.draw();me.raf=requestAnimationFrame(loop)};
+  me.draw();me.raf=requestAnimationFrame(loop)}
+function afterP(){if($('pc'))startPart();else stopPart();drawTextures()}
+async function newCloud(){
+  if(!await flush())return;const A=analyze(S.particles),N=ptNames();
+  const r=await ask(`<h2>Nowa chmura cząsteczek</h2><label class="f">Nazwa (dla SAIL) <input type="text" name="n" maxlength="50" value="NOWYDYM"></label><label class="f">Obrazki (Ctrl = kilka) <select name="tex" multiple size="6">${N.map((x,i)=>`<option value="${esc(x.replace(/\\/g,'/'))}" ${/obl/.test(x)?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="f">Klatki od – do <span><input type="number" name="f1" value="1" min="1" style="width:70px"> <input type="number" name="f2" value="15" min="1" style="width:70px"></span></label><label class="f">Klatek na sekundę <input type="number" name="fps" value="12" min="1" max="35"></label><label class="f">Rozrzut w poziomie (piksele) <input type="number" name="sx" value="60" min="0"></label><label class="f">Rozrzut w pionie (piksele) <input type="number" name="sy" value="40" min="0"></label><label class="f">Ruch w górę na klatkę <input type="number" step="any" name="up" value="2"></label><label class="f">Wiatr w prawo na klatkę <input type="number" step="any" name="wi" value="0"></label><label class="f">Odstęp między cząsteczkami (s) <input type="number" step="any" name="de" value="0.05" min="0"></label><label class="f">Odradzanie <select name="lo"><option value="false">nie, jeden wyrzut</option><option value="true">tak, aż do wygaszenia</option></select></label><p class="dim">Wszystko zmienisz potem na karcie chmury i od razu zobaczysz w podglądzie.</p>`,[['ok','Dodaj'],['','Anuluj']]);
+  if(r.v!=='ok')return;const f=r.f,n=f.n.trim(),tex=r.all('tex');
+  if(!/^[A-Za-z_]\w*$/.test(n)||KW.has(n)||A.funcs.some(x=>x.tbl===n||x.name===n)||A.consts.some(c=>c.name===n||c.name.startsWith(n+'_')))return info('Nazwa jest zajęta albo ma niedozwolone znaki (litery bez polskich znaków, cyfry, _).');
+  if(!tex.length)return info('Wybierz przynajmniej jeden obrazek.');const x=k=>Number.isFinite(+f[k])?+f[k]:0;if(x('f2')<x('f1')||x('f1')<1||x('fps')<=0)return info('Klatki muszą iść od mniejszej do większej, a tempo być większe od zera.');
+  const c=`
+
+------------------------| SSMod: ${n} |------------------------
+-- SAIL: cloud := AddParticleCloud_XY(x, y, ilosc, '${n}');  usuwanie: DeleteParticleCloud(cloud, true);
+-- NIE wolac tu CLOUD_KILL (kilka chmur konczacych sie naraz wywala gre), chmury usuwa SAIL.
+
+${n}_TEX = {${tex.map(t=>`'${t}'`).join(', ')}}; -- obrazki z particles.txt, losowane dla kazdej czasteczki
+${n}_FIRST = ${x('f1')}; -- pierwsza klatka
+${n}_LAST = ${x('f2')}; -- ostatnia klatka
+${n}_FPS = ${x('fps')}; -- klatek na sekunde
+${n}_SPREADX = ${x('sx')}; -- rozrzut w poziomie (piksele)
+${n}_SPREADY = ${x('sy')}; -- rozrzut w pionie (piksele)
+${n}_RISE = ${x('up')}; -- ruch w gore na klatke (piksele)
+${n}_WIND = ${x('wi')}; -- ruch w prawo na klatke (piksele)
+${n}_DELAY = ${x('de')}; -- odstep miedzy czasteczkami (sekundy)
+${n}_LOOP = ${f.lo}; -- true = czasteczki odradzaja sie az do wygaszenia
+${n}_DEPTH = 10; -- glebia rysowania (nie przesuwa obrazka)
+
+${n} = {LIST={}};
+
+function ${n}.add(UID,X,Y,COUNT)
+	local CLOUD = {PARTICLES={}, C = COUNT, FADEOUT = false};
+
+	for i = 1,COUNT do
+		CLOUD.PARTICLES[i] = {TIME=-(i-1)*${n}_DELAY, X=0, Y=0};
+	end;
+
+	${n}.LIST[UID+1] = CLOUD;
+end;
+
+function ${n}.tick(UID,X,Y,PARTICLES)
+	local CLOUD = ${n}.LIST[UID+1];
+
+	if CLOUD == nil then
+		return;
+	end;
+
+	for I = 1,CLOUD.C do
+		local P = CLOUD.PARTICLES[I];
+
+		P.TIME = P.TIME + CONST_TIME;
+
+		if not PARTICLES[I].VIS then
+			if (not CLOUD.FADEOUT) and (not P.DONE) and (P.TIME >= 0) then
+				P.X = X + (math.random()*2-1)*${n}_SPREADX;
+				P.Y = Y + (math.random()*2-1)*${n}_SPREADY;
+				P.TIME = 0;
+				SET_TEX(UID,I,${n}_TEX[math.random(#${n}_TEX)]);
+				SET_XY(UID,I,math.floor(P.X),math.floor(P.Y));
+				SET_Z(UID,I,${n}_DEPTH);
+				SET_FRAME(UID,I,${n}_FIRST);
+				SET_VIS(UID,I,true);
+			end;
+		elseif P.TIME >= 1/${n}_FPS then
+			P.TIME = P.TIME - 1/${n}_FPS;
+
+			if PARTICLES[I].FRAME >= ${n}_LAST then
+				SET_VIS(UID,I,false);
+				P.TIME = 0;
+				P.DONE = not ${n}_LOOP;
+			else
+				P.X = P.X + ${n}_WIND;
+				P.Y = P.Y - ${n}_RISE;
+				SET_XY(UID,I,math.floor(P.X),math.floor(P.Y));
+				SET_FRAME(UID,I,PARTICLES[I].FRAME+1);
+			end;
+		end;
+	end;
+end;
+
+function ${n}.fade(UID)
+	local CLOUD = ${n}.LIST[UID+1];
+
+	if CLOUD ~= nil then
+		CLOUD.FADEOUT = true;
+	end;
+end;
+`;
+  const e=S.particles.trimEnd().length;sel.P='t'+n;pFn='tick';edit('particles',[[e,S.particles.length,c]])}
+
+// =====================================================================
+//  PANEL KOMEND
+// =====================================================================
+const NAT={1:'USA',2:'Arabowie',3:'Rosjanie'};
+function viewC(){
+  if(!S.panel)return'<p>W tym modzie nie ma lua/CommPanel/commpanel.lua.</p>';const A=analyze(S.panel);if(A.err)return synErr('panel');
+  const tg=A.consts.find(c=>c.name==='TECHGROUP_BUTTONS'),gs=[...new Set(A.consts.filter(c=>c!==tg).map(c=>groupOf(c.name)))];
+  if(sel.C==='tech'&&!tg)sel.C='g'+gs[0];
+  list([...(tg?[{t:'Grupy technologii',v:'tech',g:'Tabele'}]:[]),...gs.map(g=>({t:g+'…',v:'g'+g,g:'Stałe',x:String(A.consts.filter(c=>groupOf(c.name)===g).length)})),...A.over.map(o=>({t:o.name,v:'o'+o.name,g:'Podmiany przycisków'})),...A.funcs.map(f=>({t:f.name,v:'f'+f.name,g:'Funkcje'}))]);
+  const v=sel.C;
+  if(v==='tech')return techView(A,tg);
+  if(v[0]==='g')return`<h2>${esc(v.slice(1))}…</h2>${constTable('panel',A.consts.filter(c=>c!==tg&&groupOf(c.name)===v.slice(1)))}`;
+  const x=v[0]==='o'?A.over.find(o=>o.name===v.slice(1)):A.funcs.find(f=>f.name===v.slice(1));if(!x){sel.C='tech';return viewC()}
+  return`<h2 class="mono">${esc(v.slice(1))}</h2><p class="dim">${esc(about(x.s))}</p>${codeBox('panel',x.s.s,x.s.e)}`}
+function techView(A,tg){const src=S.panel,bn=new Map(A.consts.filter(c=>/^BUTTON_/.test(c.name)&&c.v.k==='Num').map(c=>[c.v.v,c.name]));
+  const parseL=s=>{const a=s.split(/[\s,;]+/).filter(Boolean);return a.every(x=>/^\d+$/.test(x))?a.join(','):null};
+  return`<h2>Grupy technologii w laboratorium</h2><p>Przycisk podstrony pokazuje się jako zbadany, gdy strona ma wszystkie technologie z listy. Wpisz numery technologii po przecinku. Lista musi się zgadzać ze stronami IG_…Research w CommButtons.dat, których ten program nie zmienia.</p><table><tr><th>Przycisk</th>${Object.values(NAT).map(x=>`<th>${x}</th>`).join('')}</tr>${tg.v.f.filter(f=>f.v.k==='Table'&&f.key).map(f=>{const id=f.key.v,line=A.lineOf(f.e),cm=A.C.find(c=>c.l===line&&c.s>f.e);
+    return`<tr><td>${esc(id??src.slice(f.key.s,f.key.e))}<br><span class="dim">${esc(cm?cText(cm):bn.get(id)||'')}</span></td>${[1,2,3].map(n=>{const c=f.v.f.find(x=>x.key?.v===n),ids=c&&c.v.k==='Table'?c.v.f.map(x=>src.slice(x.v.s,x.v.e)):[];
+      return`<td><input type="text" style="width:230px" value="${ids.join(', ')}" aria-label="Technologie ${id}, ${NAT[n]}" ${act(el=>{const l=parseL(el.value);if(l===null){el.classList.add('bad');return msg('Wpisz same numery technologii, po przecinku.')}
+        if(c)edit('panel',[[c.v.s,c.v.e,`{${l}}`]]);else if(l){const fs=f.v.f,at=fs.length?fs.at(-1).e:f.v.s+1;edit('panel',[[at,at,`${fs.length?',':''} [${n}] = {${l}}`]])}})}><div class="dim" style="max-width:230px;font-size:12px">${ids.map(i=>esc(REF.tech.get(+i)||'?')).join(', ')}</div></td>`}).join('')}</tr>`}).join('')}</table>`}
+
+// =====================================================================
+//  KONTROLA
+// =====================================================================
+const STDG=new Set('_G math string table pairs ipairs next type tostring tonumber print select unpack error assert pcall setmetatable getmetatable rawget rawset loadstring include arg io os'.split(' '));
+const APIW=new Set(`LUA_TO_DEBUGLOG ${'BURN_ENVIRONMENT CAN_BE_BURNED CHANGE_ACTIVE_ATTACK CHANGE_SHADE_HEX_GRASS CUT_HEX_GRASS DESTROY_ENVIRONMENT DESTROY_SOURCE DESTROY_UNIT DISTANCE DRAW_ATTACK DRAW_ATTACK_EX DRAW_EXPLOSION ENGINE_SOUND FIRE_WEAPON FIRE_WEAPON_EX GET_ATTITUDES GET_BALISTA_TARGETS GET_DIRECTION GET_HEX GET_HUMAN_DISMANTLE_DAMAGE GET_RVZD GET_SOURCE GET_STOP_ACTION GET_TICK GET_UNIT GET_UNIT_BASIC_DAMAGE GET_UNITS_WITHIN_RANGE GET_UPGRADE_VALUE HEX_EXPLOSION_EFFECT INVALID_HEX IS_UNIT_SPEC_SOUND_PLAYING RANDOM REGISTER_ATTACK REGISTER_ATTACK_EX REGISTER_SPECIAL_ATTACK REGISTER_SPECIAL_ATTACK_EX REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON REGISTER_SPECIAL_ATTACK_LUAWEAPON REGISTER_TIMESHIFTING REMOVE_FIRST_TASK ROUND SAILEVENT SAILEVENT1 SAILEVENT2 SAILEVENT3 SAILEVENT4 SAILEVENT5 SAILEVENT7 SAILEVENT8 SAILEVENT10 SAILEVENT11 SET_SPECIAL_ATTACK_TIME SET_UNIT_ATTACK_TARGET SET_UNIT_HEALTH SPACESHIFT_UNIT UNIT_PLAY_SPEC_SOUND UNIT_READY_FOR_FIRE UNIT_READY_FOR_FIRE_IGNORE_NONCOMBAT UNIT_SELECT_ATTACK_TARGET UNIT_TARGET_IN_RANGE VALID_HEX WEAPON_APPLY_ATTACK WEAPON_APPLY_ATTACK_EX WEAPON_SOUND WEAPON_SOUND_STOP'.split(' ').map(x=>'OW_'+x).join(' ')}`.split(' '));
+const APIP=new Set('PARTICLE_SET CLOUD_KILL PARTICLE_SET_X PARTICLE_SET_Y PARTICLE_SET_Z PARTICLE_SET_VIS PARTICLE_SET_FRAME PARTICLE_SET_TEX LUA_TO_DEBUGLOG'.split(' '));
+const APIC=new Set('LUA_TO_DEBUGLOG GET_BUTTON GET_TAG GET_TECH GET_UPGRADE_LEVEL CP_BYTESET'.split(' '));
+function undef(A,api){ // nazwy globalne, których nikt nie definiuje
+  const W=new Set(),R=new Map();
+  const st=(b,sc)=>{sc=new Set(sc);for(const s of b)one(s,sc)},ex=(n,sc)=>{if(!n)return;if(Array.isArray(n))return n.forEach(x=>ex(x,sc));if(n.k==='Name'){if(!sc.has(n.n)&&!R.has(n.n))R.set(n.n,n.l);return}if(n.k==='Func'){st(n.b,new Set([...sc,...n.ps]));return}for(const k in n)if(n[k]&&typeof n[k]==='object')ex(n[k],sc)};
+  const one=(s,sc)=>{switch(s.k){case'Local':ex(s.ex,sc);s.ns.forEach(n=>sc.add(n));break;case'LFunc':sc.add(s.n);ex(s.f,sc);break;case'Assign':ex(s.ex,sc);for(const x of s.ts)if(x.k==='Name'){if(!sc.has(x.n))W.add(x.n)}else ex(x,sc);break;case'FuncS':if(s.t.k==='Name')W.add(s.t.n);else ex(s.t,sc);ex(s.f,sc);break;case'If':for(const[c,b]of s.cl){ex(c,sc);st(b,sc)}if(s.el)st(s.el,sc);break;case'While':ex(s.c,sc);st(s.b,sc);break;case'Repeat':st(s.b,sc);break;case'Do':st(s.b,sc);break;case'NumFor':ex([s.x,s.y,s.z],sc);st(s.b,new Set([...sc,s.n]));break;case'GenFor':ex(s.ex,sc);st(s.b,new Set([...sc,...s.ns]));break;case'Return':ex(s.ex,sc);break;case'CallS':ex(s.c,sc)}};
+  st(A.ast.b,new Set());return[...R].filter(([n])=>!W.has(n)&&!STDG.has(n)&&!api.has(n))}
+function control(){
+  const I=[],add=(s,k,l,m,go)=>I.push({s,k,l,m,go});
+  for(const k of['weapons','particles','panel']){if(!S[k])continue;const A=analyze(S[k]);if(A.err){add('e',k,A.err.line,'Błąd składni: '+A.err.message);continue}
+    for(const[n,l]of undef(A,{weapons:APIW,particles:APIP,panel:APIC}[k]))add('w',k,l,`Nazwa ${n} nie jest nigdzie zdefiniowana w tym pliku. Jeśli to nie funkcja z gry, jest równa nil.`);
+    const seen=new Map();for(const c of A.consts){const v=S[k].slice(c.v.s,c.v.e);if(seen.has(c.name)&&seen.get(c.name).v!==v)add('w',k,c.s.l,`${c.name} jest ustawiane drugi raz (wiersz ${seen.get(c.name).l}: ${seen.get(c.name).v}, tutaj: ${v}). Liczy się ostatnia wartość.`);seen.set(c.name,{v,l:c.s.l})}
+    if(k==='weapons'){
+      const ids=new Map();for(const w of A.windex){if(ids.has(w.id))add('e',k,w.s.l,`LUA_ID ${w.id} jest w indeksie dwa razy (${ids.get(w.id)}, ${w.cls}). Działa ostatni wpis.`);ids.set(w.id,w.cls);if(!A.classes.has(w.cls)&&/^\w+$/.test(w.cls))add('e',k,w.s.l,`Broń ${w.id} wskazuje na klasę ${w.cls}, której nie ma w pliku.`)}
+      for(const[id,u]of REF.uses)if(!ids.has(id))add('e',k,null,`${u.map(x=>`${x.file} ${x.id} (${x.name})`).join(', ')} używa LUA_ID ${id}, którego nie ma w indeksie.`);
+      for(const w of A.windex)if(w.id>=200&&w.id<230&&!REF.uses.has(w.id))add('i',k,w.s.l,`Broni ${w.id} (${w.cls}) nie używa żaden ATTACK w ${REF.files.join(', ')}.`,()=>{tab='W';sel.W=w.id});
+      const typ=[];walk(A.ast.b,n=>{if(n.k==='Index'&&n.i.k==='Str'&&n.i.v==='typ')typ.push(n.l)});if(typ.length)add('w',k,typ[0],`Pole „typ” małymi literami (${typ.length} razy, wiersze ${[...new Set(typ)].join(', ')}). Według zdekompilowanego kodu gra podaje „TYP”, a wielkość liter ma znaczenie, więc te warunki porównują nil.`);
+      walk(A.ast.b,n=>{if(n.k==='Call'&&n.f.k==='Name'&&n.f.n==='OW_DRAW_ATTACK_EX'){const p=n.a[4],m=n.a[6];if(n.a.length<9)add('e',k,n.l,'OW_DRAW_ATTACK_EX ma za mało argumentów (potrzeba 9).');else if(p.k==='Num'&&m.k==='Num'&&m.v>9&&REF.proj.size&&!REF.proj.has(p.v))add('e',k,n.l,`Pocisku ${p.v} nie ma w custom_projectiles.txt.`)}});
+      try{const L=new Lua(4e6);L.reg({OW_GET_RVZD:()=>new LT()});L.run(S.weapons,A.ast)}catch(e){if(!(e instanceof LuaErr))throw e;add('e',k,e.line,'Plik nie wczyta się: '+e.message)}}
+    if(k==='particles'){
+      const have=new Set(ptNames().map(normT));for(const n of partTypes(A)){const fs=A.funcs.filter(f=>f.tbl===n);if(!fs.some(f=>f.m==='fade'))add('w',k,fs[0].s.l,`Chmura ${n} nie ma funkcji fade. DeleteParticleCloud z wygaszaniem wywoła błąd.`);for(const x of texUse(A,fs))if(!have.has(normT(x)))add('w',k,fs[0].s.l,`Chmura ${n} używa obrazka ${x}, którego nie ma w particles.txt.`,()=>{tab='P';sel.P='t'+n})}
+      for(const n of ptNames())if(!REF.efx.some(x=>normT(x)===normT(n)))add('i','ptxt',null,`Obrazka ${n} nie ma w folderze efects moda. Gra może mieć go w swoich paczkach.`);
+      try{new PartSim(S.particles,A.ast,[])}catch(e){if(!(e instanceof LuaErr))throw e;add('e',k,e.line,'Plik nie wczyta się: '+e.message)}}}
+  return I.sort((a,b)=>'ewi'.indexOf(a.s)-'ewi'.indexOf(b.s))}
+function viewK(){const I=control(),L={e:['Błąd','err'],w:['Uwaga','warn'],i:['Informacja','dim']};$('list').innerHTML=`<p>Błędy: ${I.filter(x=>x.s==='e').length}<br>Uwagi: ${I.filter(x=>x.s==='w').length}<br>Informacje: ${I.filter(x=>x.s==='i').length}</p>`;
+  return`<h2>Kontrola</h2>${I.length?`<table><tr><th>Rodzaj</th><th>Plik</th><th>Wiersz</th><th>Opis</th><th></th></tr>${I.map(x=>`<tr><td class="${L[x.s][1]}">${L[x.s][0]}</td><td class="mono">${FILES[x.k].split('/').pop()}</td><td>${x.l??''}</td><td style="max-width:90ch">${esc(x.m)}</td><td>${x.go?`<button ${act(()=>go(x.go))}>Pokaż</button>`:''}</td></tr>`).join('')}</table>`:'<p class="okc">Nic nie znaleziono.</p>'}`}
+
+// =====================================================================
+//  ZDARZENIA
+// =====================================================================
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b&&!b.disabled)ACT[b.dataset.i]?.(b)});
+document.addEventListener('change',e=>{const i=e.target.dataset?.i;if(i!==undefined&&e.target.tagName!=='BUTTON'){e.target.classList.remove('bad');ACT[i]?.(e.target)}});
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>go(()=>{tab=b.dataset.tab;q=$('q').value=''});
+$('q').oninput=()=>{if(!S)return;const v=$('q').value;if(pendDirty()){flush().then(o=>{if(o){q=v;render()}});return}q=v;const p=$('q').selectionStart;render();$('q').focus();$('q').setSelectionRange(p,p)};
+const canDrop=async()=>!S||!(dirtyKeys().length||pendDirty())||sure('Masz niezapisane zmiany. Otwarcie folderu je odrzuci.','Odrzuć zmiany i otwórz');
+$('bDir').onclick=async()=>{if(!window.showDirectoryPicker)return info('Ta przeglądarka nie umie otwierać folderów. Użyj Chrome albo Edge.');if(!await canDrop())return;let h;try{h=await showDirectoryPicker({mode:'readwrite',id:'luaeditor'})}catch(e){if(e.name!=='AbortError')info('Nie udało się otworzyć folderu: '+e.message);return}try{await openDir(h)}catch(e){info('Nie udało się wczytać folderu: '+e.message)}};
+idb(s=>s.get('dir')).then(h=>{if(!h||S)return;const b=$('bLast');b.hidden=false;b.textContent='Otwórz ostatni: '+h.name;b.onclick=async()=>{if(!await canDrop())return;try{if(await h.requestPermission({mode:'readwrite'})!=='granted')return;await openDir(h)}catch(e){info('Nie udało się otworzyć ostatniego folderu: '+e.message)}}}).catch(()=>{});
+$('bSave').onclick=save;$('bDown').onclick=download;
+const doUndo=async()=>{if(!await flush()||!undo.length)return;redo.push(S);S=undo.pop();render()},doRedo=async()=>{if(!await flush()||!redo.length)return;undo.push(S);S=redo.pop();render()};
+$('bUndo').onclick=doUndo;$('bRedo').onclick=doRedo;
+document.addEventListener('keydown',e=>{if(!e.ctrlKey||$('dlg').open)return;const k=e.key.toLowerCase(),inT=/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&e.target.type!=='checkbox';if(k==='s'){e.preventDefault();e.target.blur?.();save()}else if(!inT&&k==='z'){e.preventDefault();doUndo()}else if(!inT&&k==='y'){e.preventDefault();doRedo()}});
+window.addEventListener('focus',checkDisk);
+window.addEventListener('beforeunload',e=>{if(S&&(dirtyKeys().length||pendDirty()))e.preventDefault()});
+render();
+</script>
+</body>
+</html>

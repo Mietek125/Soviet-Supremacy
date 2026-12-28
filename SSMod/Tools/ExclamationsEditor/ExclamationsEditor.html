@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Edytor odzywek – Original War</title>
+<style>
+:root{--bg:#1b1d1a;--panel:#262923;--panel2:#30342c;--line:#3f443a;--text:#e6e6dc;--dim:#a3a898;--accent:#d0342c;--ok:#8fce7a;--warn:#f0b95a;--err:#ff8a7d;--field:#191b17}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI",Tahoma,sans-serif}
+body{display:grid;grid-template:auto 1fr auto/320px 1fr}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover:not(:disabled){border-color:#7b8270}
+button:disabled{opacity:.4;cursor:default}
+button.main,button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:focus-visible{outline:2px solid #e9c24a;outline-offset:1px}
+input[type=text],input[type=number],select{background:var(--field);border:1px solid var(--line);border-radius:4px;padding:4px 6px}
+input[type=checkbox]{accent-color:var(--accent)}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+#left{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:8px}
+#q{width:100%;margin-bottom:6px}
+#list{overflow:auto;flex:1}
+#list button{display:grid;grid-template-columns:24px 24px 1fr auto;gap:6px;width:100%;text-align:left;background:none;border:0;padding:4px 6px}
+#list button:hover{background:var(--panel2)}
+#list button.sel{background:#5a2520}
+#list b{font-family:Consolas,monospace}
+#list span{color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list i{font-style:normal;color:var(--warn)}#list i.e{color:var(--err)}
+.btns{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+#main{overflow:auto;padding:12px 14px;min-width:0}
+h2{font-size:17px;margin:0 0 10px;font-weight:600}
+.fields{display:grid;grid-template-columns:auto auto 1fr;gap:5px 10px;align-items:center;margin-bottom:12px;max-width:900px}
+.fields small,.dim{color:var(--dim)}
+.fields input{width:80px}.fields input[type=checkbox]{width:auto;justify-self:start}
+#bar{position:sticky;top:-12px;z-index:3;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+table{border-collapse:separate;border-spacing:0}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 8px;text-align:left;white-space:nowrap}
+#grid{user-select:none}
+#grid th{background:var(--panel);font-weight:600;cursor:pointer}
+#grid tbody th{position:sticky;left:-14px;z-index:1}
+#grid td{min-width:118px;cursor:cell}
+#grid td.u{color:var(--ok)}#grid td.n{color:#777c6d}#grid td.r{color:var(--warn)}#grid td.m{color:var(--err);font-style:italic}
+#grid td.s{background:#454b3b;box-shadow:inset 0 0 0 1px #aeb898}
+#grid .tx{color:var(--text);font-style:normal;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+#grid td small{color:var(--dim)}#grid td small.no{color:var(--err)}
+.iss{display:grid;grid-template-columns:70px 1fr auto;gap:10px;padding:6px 8px;border-bottom:1px solid var(--line);align-items:start}
+.iss.e>b{color:var(--err)}.iss.w>b{color:var(--warn)}.iss.i>b{color:var(--dim)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:12px;max-width:900px}
+footer{grid-column:1/3;padding:4px 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--dim);display:flex;gap:16px;min-height:27px}
+#dirty{color:var(--warn);margin-left:auto}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:16px 20px;max-width:560px}
+dialog::backdrop{background:#000a}
+dialog p{white-space:pre-line;margin:0 0 12px}
+dialog label{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <button class="main" id="bDir" title="Wskaż folder Data/GameInit. Program wczyta oba pliki i będzie mógł je zapisać.">Otwórz folder GameInit…</button>
+  <button id="bFiles" title="Zaznacz naraz Exclamations.txt i Voices.txt. Wynik zapiszesz przyciskiem Pobierz.">Otwórz pliki…</button>
+  <span class="sep"></span>
+  <button id="bSave" title="Ctrl+S. Przed nadpisaniem robi kopię w podfolderze kopie_edytora_odzywek.">Zapisz</button><button id="bDown">Pobierz</button>
+  <span class="sep"></span>
+  <button id="bUndo" title="Ctrl+Z">Cofnij</button><button id="bRedo" title="Ctrl+Y">Ponów</button>
+  <span class="sep"></span>
+  <button id="tE">Odzywki</button><button id="tV">Głosy</button><button id="tC">Kontrola</button>
+  <span class="sep"></span>
+  <button id="bSnd" title="Wskaż folder Exclamations z plikami .wav. Tabela pokaże, których plików brakuje. Niczego nie zmienia.">Porównaj z dźwiękami…</button>
+  <button id="bTxt" title="Wczytaj listę tekstów (.txt) albo Exclamations.wri. Plik jest tylko czytany.">Wczytaj teksty…</button>
+</header>
+<div id="left"><input type="text" id="q" placeholder="Szukaj: ID, nazwa lub opis" aria-label="Szukaj odzywki"><div id="list"></div>
+  <div class="btns"><button id="xAdd">Dodaj</button><button id="xDup">Duplikuj</button><button id="xDel">Usuń</button></div></div>
+<main id="main"></main>
+<footer><span id="msg">Otwórz folder Data/GameInit moda.</span><span id="dirty"></span></footer>
+<input type="file" id="fFiles" accept=".txt" multiple hidden>
+<input type="file" id="fTxt" accept=".txt,.wri" hidden>
+<input type="file" id="fSnd" webkitdirectory hidden>
+<dialog id="dlg"><form method="dialog"></form></dialog>
+
+<script>
+'use strict';
+/* Plik to tablica niezmiennych linii {raw,k,a,b}. Edycja podmienia tylko dany wyraz w linii,
+   więc wcięcia, spacje, komentarze i nieznane linie zostają bajt w bajt.
+   Zasady i limity gry odczytane z OwarOGL_SGUI_DEBUG.exe (read_exclamations, GetProbNumber, GetExclamationIdent). */
+const $=id=>document.getElementById(id), FL=['LOG','DISPLAY','ENEMY','FADE','HINT'];
+const HELP={LOG:'Zostawia wpis w logach. Tekst jest na stałe w grze.',DISPLAY:'Wyświetla odzywkę jako dialog w lewym górnym rogu.',ENEMY:'Wypowiadają ją też jednostki innej strony niż aktualnie sterowana.',FADE:'Napis info nad dolnym interfejsem. Tekst jest na stałe w grze.',HINT:'Zostawia hint. Typ i tekst są na stałe w grze.'};
+// Znaczenie odzywki wynika z ID, bo gra wywołuje je po numerze.
+const DESC=['','gotowość – ogólna','gotowość w walce','gotowość w pojeździe','gotowość – zdalnie sterowany pojazd','gotowość w budynku','potwierdzenie rozkazu – ogólne','rozkaz ruchu','rozkaz ruchu w grupie','rozkaz ataku','rozkaz budowy','rozkaz leczenia','rozkaz badań','rozkaz oswojenia','rozkaz samozniszczenia','rozkaz niemożliwy','rozkaz wykonany – ogólne','wykonane: dotarcie na miejsce','wykonane: wejście do pojazdu','wykonane: koniec walki','wykonane: ukończony budynek','wykonane: ukończony pojazd','wykonane: leczenie','wykonane: badania','wykonane: oswojony małpolud','wykonane: oswojony mastodont','wykonane: oswojony tygrys','wykonane: przejęty pojazd','wykonane: przejęty budynek','w walce – ogólna','w walce: żołnierz','w walce: snajper','w walce: bazooka','w walce: moździerz','pod ostrzałem','trafienie','ciężkie rany','utrata przytomności','bezczynność','odkrycie: materiały z przyszłości','odkrycie: syberyt','odkrycie: ropa','odkrycie: nowa postać','odkrycie: wróg','awans: żołnierz','awans: mechanik','awans: inżynier','awans: naukowiec','nie może wyjść z budynku','złoże zniszczone','złoże skażone','mało paliwa','brak paliwa','po przybyciu'];
+const desc=e=>DESC[e.id]||'bez opisu';
+const LIM={excl:300,prob:10,items:255,voice:255,ref:127};
+let S=null, saved=null, undo=[], redo=[], dirH=null, orig=null, tab='E', cur=null, sel=new Set(), anchor=null, D=null, snd=null, txts=null, eol='\r\n';
+
+// ---------- plik <-> linie ----------
+const bin=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return s};
+const bytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+const mk=raw=>{const t=raw.trim().split(/\s+/);return Object.freeze({raw,k:t[0]||'',a:t[1],b:t[2]})};
+const split=s=>(s.match(/[^\n]*\n|[^\n]+$/g)||[]).map(mk);
+const join=L=>L.map(l=>l.raw).join('');
+function setTok(l,n,v){let i=-1;return mk(l.raw.replace(/\S+/g,m=>++i===n?String(v):m))}
+const int=x=>/^-?\d+$/.test(x||'')?+x:NaN;
+
+function derive(s,light){
+  const d={voices:[],ex:[],odd:[],vi:new Map(),byId:new Map()};
+  let end=false;
+  s.vo.forEach((l,i)=>{
+    if(l.k==='ITEM'&&!end){const v={id:int(l.a),name:l.b||'',li:i};d.voices.push(v);if(!d.vi.has(v.id))d.vi.set(v.id,d.voices.length-1)}
+    else if(l.k==='END_OF_VOICES')end=true;
+    else if(l.k&&!['GAMEINIT','VOICES','END_OF_GAMEINIT'].includes(l.k))d.odd.push(['Voices.txt',i,l]);
+  });
+  let e=null,p=null;end=false;
+  s.ex.forEach((l,i)=>{
+    if(end){if(l.k&&l.k!=='END_OF_GAMEINIT')d.odd.push(['Exclamations.txt',i,l]);return}
+    if(l.k==='EXCL'){e={id:int(l.a),name:'',f:{},li:i,last:i,probs:[]};p=null;d.ex.push(e);if(!d.byId.has(e.id))d.byId.set(e.id,e)}
+    else if(l.k==='NAME'&&e){e.name=l.a||'';e.nameLi=i;e.last=i}
+    else if(FL.includes(l.k)&&e){e.f[l.k]={v:int(l.a),li:i};e.last=i}
+    else if(l.k==='PROB'&&e){p={n:int(l.a),li:i,last:i,items:[],by:new Map()};e.probs.push(p);e.last=i}
+    else if(l.k==='ITEM'&&p){const t={v:int(l.a),val:int(l.b),li:i};p.items.push(t);if(!p.by.has(t.v))p.by.set(t.v,t);p.last=e.last=i}
+    else if(l.k==='END_OF_EXCLAMATIONS')end=true;
+    else if(l.k&&!(l.k==='GAMEINIT'||l.k==='EXCLAMATIONS'))d.odd.push(['Exclamations.txt',i,l]);
+  });
+  d.endOk=end;
+  d.issues=light?[]:check(d);
+  return d;
+}
+
+// ---------- kontrola ----------
+const dups=a=>[...new Set(a.filter((x,i)=>a.indexOf(x)!==i))];
+const vn=(d,id)=>id+' '+(d.vi.has(id)?d.voices[d.vi.get(id)].name:'?');
+const short=a=>a.length>8?a.slice(0,8).join(', ')+' i '+(a.length-8)+' innych':a.join(', ');
+// Co gra zrobi z zastępstwem: bierze ITEM na tej samej POZYCJI w wylosowanym wariancie celu i nie idzie dalej.
+function redirect(d,e,p,pos){
+  const t=p.items[pos],T=d.byId.get(t.val),lastId=d.ex.length?d.ex[d.ex.length-1].id:0;
+  if(!T)return{k:'none'};
+  if(t.val>=lastId)return{k:'last'};
+  let play=0,shift=0;
+  for(const q of T.probs){const z=q.items[pos];if(!z||z.v!==t.v)shift++;const own=q.by.get(t.v);if(own&&own.val===0)play++}
+  return{k:play?'ok':'silent',play,n:T.probs.length,shift};
+}
+function check(d){
+  const R=[],add=(s,t,x={})=>R.push({s,t,...x}), ids=d.voices.map(v=>v.id);
+  if(!d.endOk)add('e','Exclamations.txt nie ma linii END_OF_EXCLAMATIONS.');
+  for(const[f,i,l]of d.odd)add('i',`${f}, linia ${i+1}: nieznany wpis „${l.raw.trim().slice(0,60)}”. Zostaje bez zmian. Jeśli to nie jest poprawny komentarz, gra zgłosi błąd wczytywania.`);
+  for(const x of dups(ids))add('e',`Voices.txt: głos ${x} jest zdefiniowany więcej niż raz.`,{v:1});
+  for(const v of d.voices){if(!(v.id>=0&&v.id<=LIM.voice))add('e',`Voices.txt, linia ${v.li+1}: ID głosu musi być od 0 do ${LIM.voice}.`,{v:1});if(!v.name)add('e',`Voices.txt, linia ${v.li+1}: głos ${v.id} nie ma nazwy.`,{v:1})}
+  for(const x of dups(d.voices.map(v=>v.name.toLowerCase()).filter(Boolean)))add('w',`Voices.txt: nazwa głosu „${x}” się powtarza, więc te głosy używają tych samych plików.`,{v:1});
+  if(ids.length>LIM.items)add('e',`Za dużo głosów: ${ids.length}. Gra mieści ${LIM.items}.`,{v:1});
+  for(const x of dups(d.ex.map(e=>e.id)))add('e',`Odzywka ${x} jest zdefiniowana więcej niż raz.`,{e:x});
+  for(const x of dups(d.ex.map(e=>e.name).filter(Boolean)))add('w',`Nazwa „${x}” powtarza się w odzywkach ${d.ex.filter(e=>e.name===x).map(e=>e.id).join(', ')}, więc używają tych samych plików.`,{e:d.ex.find(e=>e.name===x).id});
+  if(d.ex.some((e,i)=>i&&e.id<d.ex[i-1].id))add('e','Odzywki nie są ułożone rosnąco według ID. Gra bierze limit zastępstw z ostatniej w pliku.',{fix:'sort'});
+  for(const e of d.ex){
+    const at={e:e.id},N=`${e.id} ${e.name}`;
+    if(!(e.id>=1&&e.id<=LIM.excl))add('e',`Odzywka ${N}: ID musi być od 1 do ${LIM.excl}.`,at);
+    if(e.name.length!==2)add('e',`Odzywka ${N}: nazwa musi mieć dokładnie 2 znaki, bo gra pamięta tylko 2.`,at);
+    for(const f of FL)if(!e.f[f])add('w',`Odzywka ${N}: brakuje pola ${f}.`,{...at,fix:'field',f});
+    if(!e.probs.length)add('w',`Odzywka ${N}: nie ma żadnego wariantu, więc jest zawsze cicha.`,at);
+    const ns=e.probs.map(p=>p.n);
+    for(const x of dups(ns))add('e',`Odzywka ${N}: wariant ${x} jest zdefiniowany więcej niż raz.`,at);
+    if(ns.some(n=>!(n>=1&&n<=LIM.prob)))add('e',`Odzywka ${N}: numer wariantu musi być od 1 do ${LIM.prob}.`,at);
+    else if(!dups(ns).length&&ns.length&&Math.max(...ns)!==ns.length)add('e',`Odzywka ${N}: luka w numerach wariantów (${ns.join(', ')}). Gra losuje od 1 do liczby wariantów, więc ostatni nigdy nie zagra.`,at);
+    const quiet=[],last=[],shift=[];
+    for(const p of e.probs){
+      const P=`Odzywka ${N}, wariant ${p.n}`,have=p.items.map(t=>t.v);
+      const miss=ids.filter(v=>!p.by.has(v)),extra=[...new Set(have.filter(v=>!d.vi.has(v)))],du=dups(have);
+      if(miss.length)add('w',`${P}: brakuje ${miss.length} ITEM-ów (${short(miss.map(v=>vn(d,v)))}). Te głosy milczą.`,{...at,fix:'norm'});
+      if(extra.length)add('w',`${P}: ITEM-y głosów, których nie ma w Voices.txt: ${short(extra)}.`,{...at,fix:'extra',p:p.n});
+      for(const x of du){const vals=new Set(p.items.filter(t=>t.v===x).map(t=>t.val));add('e',`${P}: głos ${vn(d,x)} występuje więcej niż raz${vals.size>1?' z różnymi wartościami; gra bierze pierwszą':''}.`,vals.size>1?at:{...at,fix:'dup'})}
+      if(!miss.length&&!extra.length&&!du.length&&have.some((v,i)=>v!==ids[i]))add('w',`${P}: kolejność ITEM-ów inna niż w Voices.txt, przez co zastępstwa trafiają w zły głos.`,{...at,fix:'norm'});
+      p.items.forEach((t,i)=>{
+        if(Number.isNaN(t.v)||Number.isNaN(t.val)){add('e',`${P}, linia ${t.li+1}: niepełny lub nieliczbowy ITEM.`,at);return}
+        if(t.val>LIM.ref||t.val<-128)add('e',`${P}, głos ${vn(d,t.v)}: wartość ${t.val} nie mieści się w grze (najwyżej ${LIM.ref}).`,at);
+        else if(t.val<-1)add('w',`${P}, głos ${vn(d,t.v)}: wartość ${t.val} działa jak -1.`,at);
+        else if(t.val>0){const r=redirect(d,e,p,i),w=`wariant ${p.n}: ${vn(d,t.v)} → ${t.val}`;
+          if(r.k==='none')add('e',`${P}, głos ${vn(d,t.v)}: zastępstwo wskazuje na nieistniejącą odzywkę ${t.val}.`,at);
+          else if(r.k==='last')last.push(w);else if(r.k==='silent')quiet.push(w);
+          if(r.shift)shift.push(w)}
+      });
+    }
+    if(last.length)add('w',`Odzywka ${N}: zastępstwo odzywką o najwyższym ID w grze nie działa i daje ciszę (${short(last)}).`,at);
+    if(quiet.length)add('w',`Odzywka ${N}: ${quiet.length} zastępstw zawsze kończy się ciszą, bo cel dla tego głosu też nie jest „używany”. Gra nie idzie po łańcuchu ani pętli zastępstw (${short(quiet)}).`,at);
+    if(shift.length)add('w',`Odzywka ${N}: ${shift.length} zastępstw trafia w docelowej odzywce w ITEM innego głosu, bo listy nie są pełne lub mają inną kolejność.`,{...at,fix:'norm'});
+  }
+  const o={e:0,w:1,i:2};return R.sort((a,b)=>o[a.s]-o[b.s]);
+}
+
+// ---------- zmiany ----------
+function commit(n){ if(n.ex===S.ex&&n.vo===S.vo)return; undo.push(S);redo=[];S=n;refresh() }
+const E=()=>D.byId.get(cur);
+const mapLines=(L,m)=>L.map((l,i)=>m.has(i)?m.get(i):l);
+function setCells(cells,val){ // cells: [voiceId, PROB]
+  const m=new Map(),ins=[];
+  for(const[v,p]of cells){const t=p.by.get(v);if(t){if(t.val!==val)m.set(t.li,setTok(S.ex[t.li],2,val))}else ins.push([after(D,p,v),v])}
+  const L=mapLines(S.ex,m);
+  insertItems(L,ins,()=>val);
+  return m.size||ins.length?L:S.ex;
+}
+// Linia, za którą wstawić głos v, żeby zachować kolejność z Voices.txt
+function after(d,p,v,order=d.voices.map(x=>x.id)){for(let i=order.indexOf(v)-1;i>=0;i--){const t=p.by.get(order[i]);if(t)return t.li}return p.li}
+function insertItems(L,ins,val){
+  const by=new Map();for(const[li,v]of ins)(by.get(li)||by.set(li,[]).get(li)).push(v);
+  const ord=v=>D.vi.has(v)?D.vi.get(v):1e9;
+  for(const li of[...by.keys()].sort((a,b)=>b-a)){fixEol(L,li);L.splice(li+1,0,...by.get(li).sort((a,b)=>ord(a)-ord(b)).map(v=>item(v,val(v,li))))}
+}
+const fixEol=(L,i)=>{if(i>=0&&!L[i].raw.endsWith('\n'))L[i]=mk(L[i].raw+eol)};
+const item=(v,x)=>mk(`       ITEM  ${v}  ${x}${eol}`);
+const probLines=(n,f)=>[mk(`     PROB  ${n} ${eol}`),...D.voices.map(v=>item(v.id,f(v.id)))];
+const without=(L,set)=>L.filter((l,i)=>!set.has(i));
+// Usuwa tylko linie należące do bloku; nieznane linie i komentarze zostają.
+const known=new Set(['EXCL','NAME','PROB','ITEM',...FL]);
+function blockSet(a,b){const s=new Set();for(let i=a;i<=b;i++)if(known.has(S.ex[i].k))s.add(i);return s}
+function insertAt(id){let li=S.ex.findIndex(l=>l.k==='EXCLAMATIONS');for(const e of D.ex)if(e.id<id)li=Math.max(li,e.last);return li}
+function refsTo(id,skip){let r=[];for(const e of D.ex)if(e.id!==skip)for(const p of e.probs)for(const t of p.items)if(t.val===id&&id>0)r.push([e,p,t]);return r}
+function freeId(){let i=1;while(D.byId.has(i))i++;return i}
+function normalize(L){ // pełne listy w kolejności Voices.txt; brakujące = -1; dodatkowe i zdublowane bez zmian, na końcu
+  const d=deriveLight(L);const out=[...L];const order=new Map(D.voices.map((v,i)=>[v.id,i]));
+  for(const e of[...d].reverse())for(const p of[...e.probs].reverse()){
+    const slots=p.items.map(t=>t.li);const lines=p.items.map(t=>({v:t.v,l:L[t.li]}));
+    const seen=new Set(lines.map(x=>x.v));for(const v of D.voices)if(!seen.has(v.id)){lines.push({v:v.id,l:item(v.id,-1)});seen.add(v.id)}
+    const used=new Set();lines.forEach(x=>{x.o=order.has(x.v)&&!used.has(x.v)?order.get(x.v):1e6;used.add(x.v)});
+    lines.sort((a,b)=>a.o-b.o);
+    const last=slots.length?slots[slots.length-1]:p.li;
+    fixEol(out,last);
+    slots.forEach((li,i)=>{const l=lines[i].l;out[li]=l.raw.endsWith('\n')?l:mk(l.raw+eol)});
+    out.splice(last+1,0,...lines.slice(slots.length).map(x=>x.l.raw.endsWith('\n')?x.l:mk(x.l.raw+eol)));
+  }
+  return out.length===L.length&&out.every((l,i)=>l.raw===L[i].raw)?L:out;
+}
+const deriveLight=L=>derive({ex:L,vo:S.vo},true).ex;
+const FIX={
+  norm:['Uzupełnij i ułóż wszystkie listy',()=>normalize(S.ex)],
+  dup:['Usuń powtórki',()=>{const x=new Set();for(const e of D.ex)for(const p of e.probs){const seen=new Map();for(const t of p.items){if(seen.has(t.v)){if(seen.get(t.v)===t.val)x.add(t.li)}else seen.set(t.v,t.val)}}return without(S.ex,x)}],
+  extra:['Usuń nadmiarowe',()=>{const x=new Set();for(const e of D.ex)for(const p of e.probs)for(const t of p.items)if(!D.vi.has(t.v))x.add(t.li);return without(S.ex,x)}],
+  sort:['Ułóż rosnąco',()=>{const st=D.ex.map(e=>e.li),fin=S.ex.findIndex(l=>l.k==='END_OF_EXCLAMATIONS'),end=fin<0?S.ex.length:fin;const bl=D.ex.map((e,i)=>({id:e.id,L:S.ex.slice(e.li,i+1<st.length?st[i+1]:end)}));bl.sort((a,b)=>a.id-b.id);return[...S.ex.slice(0,st[0]),...bl.flatMap(b=>b.L),...S.ex.slice(end)]}],
+  field:['Dopisz pole z wartością 0',x=>{const e=D.byId.get(x.e),L=[...S.ex];let li=e.nameLi??e.li;for(const f of FL){if(f===x.f)break;if(e.f[f])li=Math.max(li,e.f[f].li)}fixEol(L,li);L.splice(li+1,0,mk(`     ${x.f} 0 ${eol}`));return L}]
+};
+
+// ---------- widok ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const msg=t=>$('msg').textContent=t;
+const dirty=()=>S&&saved&&(S.ex!==saved.ex||S.vo!==saved.vo)&&(join(S.ex)!==orig.ex||join(S.vo)!==orig.vo);
+function refresh(){
+  D=S?derive(S):null;
+  if(D&&!D.byId.has(cur)){cur=D.ex[0]?.id??null;sel.clear()}
+  const on=!!S;for(const b of['bDown','tE','tV','tC','bSnd','bTxt','xAdd'])$(b).disabled=!on;
+  $('bSave').disabled=!on||!dirH;$('xDup').disabled=$('xDel').disabled=!on||cur===null;
+  $('bUndo').disabled=!undo.length;$('bRedo').disabled=!redo.length;
+  $('dirty').textContent=on&&dirty()?'Niezapisane zmiany':'';
+  for(const t of'EVC')$('t'+t).classList.toggle('on',t===tab);
+  if(D){const e=D.issues.filter(x=>x.s==='e').length,w=D.issues.filter(x=>x.s==='w').length;$('tC').textContent=`Kontrola (błędy: ${e}, uwagi: ${w})`}
+  drawList();draw();
+}
+function drawList(){
+  if(!D){$('list').innerHTML='';return}
+  const q=$('q').value.trim().toLowerCase(),bad=new Map();
+  for(const x of D.issues)if(x.e!==undefined&&x.s!=='i'&&bad.get(x.e)!=='e')bad.set(x.e,x.s);
+  $('list').innerHTML=D.ex.filter(e=>!q||String(e.id)===q||(/^\d+$/.test(q)?String(e.id).startsWith(q):(e.name+' '+desc(e)).toLowerCase().includes(q)))
+    .map(e=>`<button data-id="${e.id}" class="${e.id===cur?'sel':''}"><span>${e.id}</span><b>${esc(e.name)}</b><span>${esc(desc(e))}</span><i class="${bad.get(e.id)||''}" title="${bad.has(e.id)?'Szczegóły w Kontroli':''}">${bad.has(e.id)?'!':''}</i></button>`).join('')||'<p class="dim">Nic nie znaleziono.</p>';
+}
+const refOpts=()=>D.ex.map(e=>`<option value="${e.id}">${e.id} ${esc(e.name)} – ${esc(desc(e))}</option>`).join('');
+const wav=(e,v,n)=>`EX_${e.name.slice(0,2)}-${v.name}-${n}`;
+function draw(){
+  const m=$('main');
+  if(!S){m.innerHTML=`<div class="box"><h2>Edytor odzywek</h2><p>Kliknij „Otwórz folder GameInit…” i wskaż <b>SSMod/Data/GameInit</b>. Program wczyta Exclamations.txt i Voices.txt. Nic nie zmieni się na dysku, dopóki nie klikniesz „Zapisz”.</p></div>`;return}
+  const st=m.scrollTop,sl=m.scrollLeft;
+  if(tab==='E')drawExcl(m);else if(tab==='V')drawVoices(m);else drawCheck(m);
+  m.scrollTop=st;m.scrollLeft=sl;
+}
+function drawExcl(m){
+  const e=E();if(!e){m.innerHTML='<p class="dim">Brak odzywek.</p>';return}
+  m.innerHTML=`<h2>Odzywka ${e.id} ${esc(e.name)} <span class="dim">${esc(desc(e))}</span></h2>
+  <div class="fields"><label for="fId">ID</label><input type="number" id="fId" min="1" max="${LIM.excl}" value="${e.id}"><small>Od 1 do ${LIM.excl}. Zmiana poprawi też zastępstwa, które na nią wskazują.</small>
+  <label for="fName">NAME</label><input type="text" id="fName" maxlength="2" value="${esc(e.name)}"><small>Dokładnie 2 znaki, część nazwy pliku dźwiękowego.</small>
+  ${FL.map(f=>`<label for="f${f}">${f}</label><input type="checkbox" id="f${f}" data-f="${f}" ${e.f[f]?.v?'checked':''}><small>${HELP[f]}</small>`).join('')}</div>
+  <div id="bar"><b>Zaznaczone (<span id="cnt">${sel.size}</span>):</b><button data-set="0">Używana</button><button data-set="-1">Nieużywana</button><button data-set="ref">Zastąp odzywką</button><select id="ref" aria-label="Odzywka zastępcza" style="max-width:260px">${refOpts()}</select>
+  <span class="sep"></span><button id="pAdd">Dodaj wariant</button><button id="pDup">Duplikuj wariant</button><button id="pDel">Usuń wariant</button><button id="all">Zaznacz wszystko</button></div>
+  <p class="dim" style="margin:0 0 8px">Kliknij komórkę, przeciągnij lub użyj Shift i Ctrl. Nagłówek zaznacza cały wariant, nazwa głosu cały wiersz. Klawisze: 0 = używana, minus = nieużywana.</p>
+  <table id="grid"><thead><tr><th data-all>Głos</th>${e.probs.map((p,c)=>`<th data-c="${c}" title="Szansa, że gra wylosuje ten wariant. Głos, który jest w nim nieużywany, wtedy milczy.">Wariant ${p.n} <small class="dim">${chance(e.probs.length,p.n)}%</small></th>`).join('')}</tr></thead><tbody>
+  ${D.voices.map((v,r)=>`<tr><th data-r="${r}">${v.id} ${esc(v.name)}</th>${e.probs.map((p,c)=>cell(e,v,p,r,c)).join('')}</tr>`).join('')}</tbody></table>`;
+  if(lastRef&&D.byId.has(lastRef))$('ref').value=lastRef;
+}
+let lastRef=null;
+const chance=(n,k)=>n===2?[67,33][k-1]??0:n===3?[50,33,17][k-1]??0:k<=n?Math.round(100/n):0; // GetProbNumber
+function cell(e,v,p,r,c){const x=textOf(e,v,p.n),h=cell0(e,v,p,r,c);return x?h.replace(/<\/td>$/,()=>`<div class="tx" title="${esc(x.text)}">„${esc(x.text)}”</div></td>`):h}
+function cell0(e,v,p,r,c){
+  const t=p.by.get(v.id),k=r+','+c,s=sel.has(k)?' s':'';
+  if(!t)return`<td data-k="${k}" class="m${s}" title="W pliku nie ma ITEM-u tego głosu. Gra traktuje to jak nieużywaną.">brak ITEM</td>`;
+  if(t.val===0){const f=wav(e,v,p.n),no=snd&&snd.voices.has(v.name.toLowerCase())&&!snd.files.has(f.toLowerCase());return`<td data-k="${k}" class="u${s}" title="Plik: ${esc(f)}.wav${no?' (brak w wybranym folderze)':''}">używana <small class="${no?'no':''}">${esc(f)}${no?' brak':''}</small></td>`}
+  if(t.val<0)return`<td data-k="${k}" class="n${s}">nieużywana</td>`;
+  const T=D.byId.get(t.val);return`<td data-k="${k}" class="r${s}" title="Zagra odzywkę ${t.val}${T?' – '+esc(desc(T)):''}, z jej własnym wylosowanym wariantem">→ ${t.val} ${T?esc(T.name):'nie istnieje'}</td>`;
+}
+function drawVoices(m){
+  m.innerHTML=`<h2>Głosy z Voices.txt (${D.voices.length})</h2><p class="dim">Nazwa jest częścią nazwy pliku dźwiękowego. Dodanie, usunięcie i zmiana ID działają od razu we wszystkich odzywkach.</p>
+  <div class="btns" style="margin-bottom:10px"><button class="main" id="vAdd">Dodaj głos…</button></div>
+  <table><thead><tr><th>ID</th><th>Nazwa</th><th>Używana</th><th>Zastąpiona</th><th></th></tr></thead><tbody>${D.voices.map((v,i)=>{let u=0,r=0;for(const e of D.ex)for(const p of e.probs){const t=p.by.get(v.id);if(t)t.val===0?u++:t.val>0&&r++}
+  return`<tr><td><input type="number" data-vid="${i}" min="0" max="255" value="${v.id}" style="width:80px" aria-label="ID głosu"></td><td><input type="text" data-vname="${i}" value="${esc(v.name)}" aria-label="Nazwa głosu"></td><td>${u}</td><td>${r}</td><td><button data-vdel="${i}">Usuń</button></td></tr>`}).join('')}</tbody></table>`;
+}
+function drawCheck(m){
+  const kinds=[...new Set(D.issues.map(x=>x.fix).filter(f=>f&&f!=='field'))];
+  m.innerHTML=`<h2>Kontrola</h2>${kinds.length?`<div class="box"><b>Naprawy całego pliku</b> (można je cofnąć, na dysk trafią dopiero po „Zapisz”)<div class="btns">${kinds.map(k=>`<button data-fix="${k}">${FIX[k][0]}</button>`).join('')}</div>${kinds.includes('norm')?'<p class="dim" style="margin:8px 0 0">Uzupełnienie wpisuje brakującym głosom -1 (nieużywana) i ustawia ITEM-y w kolejności z Voices.txt. Zastępstwa zaczną wtedy trafiać we właściwy głos, więc część odzywek może zagrać inaczej niż dotąd.</p>':''}</div>`:''}
+  ${textReport()}${sndReport()}${D.issues.map((x,i)=>`<div class="iss ${x.s}"><b>${{e:'Błąd',w:'Uwaga',i:'Informacja'}[x.s]}</b><span>${esc(x.t)}</span><span>${x.fix==='field'?`<button data-one="${i}">${FIX.field[0]}</button> `:''}${x.e!==undefined?`<button data-go="${x.e}">Pokaż</button>`:x.v?'<button data-gov>Pokaż</button>':''}</span></div>`).join('')||'<p>Nie znaleziono błędów.</p>'}`;
+}
+function sndReport(){
+  if(!snd)return'';
+  const miss=[],need=new Set();
+  for(const e of D.ex)for(const p of e.probs)for(const v of D.voices){const t=p.by.get(v.id);if(t&&t.val===0){const f=wav(e,v,p.n);need.add(f.toLowerCase());if(snd.voices.has(v.name.toLowerCase())&&!snd.files.has(f.toLowerCase()))miss.push(f)}}
+  const extra=[...snd.files.values()].filter(f=>/^EX_[^-_]+-.+-\d+$/i.test(f)&&!need.has(f.toLowerCase()));
+  return`<div class="box"><b>Dźwięki: ${snd.files.size} plików w wybranym folderze</b><br>Zła nazwa (gra ich nie znajdzie): ${esc(snd.bad.join(', ')||'brak')}<br>Brakujące pliki: ${esc(miss.join(', ')||'brak')}<br>Pliki, których żadna odzywka nie używa: ${esc(extra.join(', ')||'brak')}<br><span class="dim">Sprawdzane są tylko głosy, które mają w tym folderze choć jeden plik.</span></div>`;
+}
+
+// ---------- teksty odzywek (tylko odczyt) ----------
+function decode(u){ // .wri jest w UTF-16, listy .txt w UTF-8 albo windows-1250
+  if(u[0]===0xff&&u[1]===0xfe)return new TextDecoder('utf-16le').decode(u);
+  if(u[0]===0xfe&&u[1]===0xff)return new TextDecoder('utf-16be').decode(u);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(u)}catch{return new TextDecoder('windows-1250').decode(u)}
+}
+const tkey=(name,voice,n)=>`${name}-${voice}-${n}`.toLowerCase();
+function parseTexts(s,file){
+  const T={file,by:new Map(),list:[],typos:[],dup:[],bad:[],voices:new Map()};
+  s.split(/\r?\n/).forEach((l,i)=>{
+    if(!/^\s*EX[_-]/i.test(l))return;
+    const m=/^\s*EX([_-])([A-Za-z0-9]{2})([_-])(.+?)([_-])(\d+)\s*["„”“](.*?)["”“]?\s*$/i.exec(l);
+    if(!m){T.bad.push(`linia ${i+1}: ${l.trim().slice(0,60)}`);return}
+    const[,a,name,b,voice,c,n,text]=m,x={name:name.toUpperCase(),voice,n:+n,text},k=tkey(name,voice,+n);
+    if(a!=='_'||b!=='-'||c!=='-')T.typos.push(`${l.trim().split(/\s/)[0]} → EX_${x.name}-${voice}-${+n} (linia ${i+1})`);
+    if(T.by.has(k)){T.dup.push(`EX_${x.name}-${voice}-${+n} (linia ${i+1}: „${text.slice(0,40)}”)`);return}
+    T.by.set(k,x);T.list.push(x);T.voices.set(voice.toLowerCase(),voice);
+  });
+  return T;
+}
+const textOf=(e,v,n)=>txts?.by.get(tkey(e.name,v.name,n));
+function textCheck(v){ // porównanie tekstów jednego głosu z Exclamations.txt
+  const r={off:[],none:[],repl:[],need:[]},vl=v.name.toLowerCase();
+  for(const x of txts.list)if(x.voice.toLowerCase()===vl){
+    const e=D.ex.find(q=>q.name.toUpperCase()===x.name),t=e?.probs.find(p=>p.n===x.n)?.by.get(v.id),f=`${x.name}-${x.n}`;
+    if(!e||!e.probs.some(p=>p.n===x.n))r.none.push(f);else if(!t||t.val<0)r.off.push(f);else if(t.val>0)r.repl.push(`${f} → ${t.val}`);
+  }
+  for(const e of D.ex)for(const p of e.probs)if(p.by.get(v.id)?.val===0&&!textOf(e,v,p.n))r.need.push(`${e.name}-${p.n}`);
+  return r;
+}
+const textVoices=()=>D.voices.filter(v=>txts.voices.has(v.name.toLowerCase()));
+function textReport(){
+  if(!txts)return'';
+  const vs=textVoices(),known=new Set(D.voices.map(v=>v.name.toLowerCase())),un=[...txts.voices].filter(([k])=>!known.has(k)).map(x=>x[1]);
+  const line=(t,a)=>a.length?`<div><span class="dim">${t} (${a.length}):</span> ${esc(a.join(', '))}</div>`:'';
+  return`<div class="box"><b>Teksty: ${txts.list.length} z pliku ${esc(txts.file)}</b>
+  ${txts.typos.length?`<div style="color:var(--warn)">Literówki w nazwach, program je przyjął, ale gra ich nie rozpozna: ${esc(txts.typos.join(', '))}</div>`:''}
+  ${txts.dup.length?`<div style="color:var(--warn)">Powtórzone wpisy, użyto pierwszego: ${esc(txts.dup.join(', '))}</div>`:''}
+  ${txts.bad.length?`<div style="color:var(--warn)">Nieczytelne linie: ${esc(txts.bad.join(', '))}</div>`:''}
+  ${un.length?`<div style="color:var(--warn)">Głosy, których nie ma w Voices.txt: ${esc(un.join(', '))}</div>`:''}
+  ${vs.map(v=>{const r=textCheck(v),n=r.off.length+r.none.length+r.repl.length+r.need.length;return`<details ${vs.length<3?'open':''}><summary>${v.id} ${esc(v.name)}: ${n?'różnice '+n:'zgodny'}</summary><div style="padding:2px 0 6px 16px">${line('Tekst jest, ale wariant nieużywany',r.off)}${line('Tekst jest, ale nie ma takiego wariantu',r.none)}${line('Tekst jest, ale gra zastępuje go inną odzywką',r.repl)}${line('Używany wariant bez tekstu',r.need)}<div class="btns"><button data-plan="${v.id}">Ustaw ITEM-y głosu według tekstów…</button></div></div></details>`}).join('')}</div>`;
+}
+// Wynik: nowe linie Exclamations.txt i lista zmian. Niczego jeszcze nie zmienia.
+function planTexts(v,opt){
+  const on=[],off=[],log=[],skip=[],add=new Map(),st=x=>x===undefined?'brak ITEM':x<0?'nieużywana':x===0?'używana':'→ '+x;
+  for(const e of D.ex){
+    const have=e.probs.map(p=>p.n);
+    for(const p of e.probs){const t=p.by.get(v.id)?.val,has=!!textOf(e,v,p.n),w=`${e.id} ${e.name}, wariant ${p.n}: ${st(t)} → `;
+      if(has&&t!==0&&!(t>0&&opt.repl==='keep')){on.push([v.id,p]);log.push(w+'używana')}
+      else if(!has&&t===0&&opt.need==='off'){off.push([v.id,p]);log.push(w+'nieużywana')}}
+    const miss=txts.list.filter(x=>x.voice.toLowerCase()===v.name.toLowerCase()&&x.name===e.name.toUpperCase()&&!have.includes(x.n)).map(x=>x.n).sort((a,b)=>a-b);
+    let next=e.probs.length+1;
+    for(const n of miss){if(opt.none==='add'&&n===next&&n<=LIM.prob&&have.every((h,i)=>h===i+1)){(add.get(e.id)||add.set(e.id,[]).get(e.id)).push(n);log.push(`${e.id} ${e.name}: nowy wariant ${n}, używany tylko przez ten głos`);next++}else skip.push(`${e.name}-${n}`)}
+  }
+  for(const x of txts.list)if(x.voice.toLowerCase()===v.name.toLowerCase()&&!D.ex.some(e=>e.name.toUpperCase()===x.name))skip.push(`${x.name}-${x.n}`);
+  let s={...S,ex:setCells(on,0)};
+  if(off.length){const m=new Map(),d=derive(s,true);for(const[id,p]of off){const q=d.byId.get(D.ex.find(e=>e.probs.includes(p)).id).probs.find(z=>z.n===p.n),t=q.by.get(id);m.set(t.li,setTok(s.ex[t.li],2,-1))}s={...s,ex:mapLines(s.ex,m)}}
+  for(const[id,ns]of add)for(const n of ns){const e=derive(s,true).byId.get(id),L=[...s.ex];fixEol(L,e.last);L.splice(e.last+1,0,...probLines(n,x=>x===v.id?0:-1));s={...s,ex:L}}
+  return{s,log,skip};
+}
+async function setByTexts(id){
+  const v=D.voices[D.vi.get(id)];
+  const r=await ask(`<h2>Głos ${v.id} ${esc(v.name)} według tekstów</h2><p>Warianty, które mają tekst, zostaną ustawione jako używane.</p>
+  <label>Używane bez tekstu <select name="need"><option value="keep">zostaw</option><option value="off">ustaw na nieużywane</option></select></label>
+  <label>Zastąpione, a tekst jest <select name="repl"><option value="set">ustaw na używane</option><option value="keep">zostaw zastępstwo</option></select></label>
+  <label>Brakujące warianty <select name="none"><option value="skip">pomiń</option><option value="add">dodaj (inne głosy będą w nich milczeć)</option></select></label>`,[['ok','Pokaż zmiany'],['','Anuluj']]);
+  if(r.v!=='ok')return;
+  const p=planTexts(v,r.f),sk=p.skip.length?`<p class="dim">Pominięte teksty bez wariantu: ${esc(p.skip.join(', '))}</p>`:'';
+  if(!p.log.length){await ask(`<h2>Nie ma nic do zmiany</h2>${sk}`,[['ok','OK']]);return}
+  if((await ask(`<h2>Zmiany: ${p.log.length}</h2><div style="max-height:50vh;overflow:auto;margin-bottom:10px">${p.log.map(x=>`<div>${esc(x)}</div>`).join('')}</div>${sk}`,[['ok','Zastosuj'],['','Anuluj']])).v!=='ok')return;
+  sel.clear();commit(p.s);msg(`Ustawiono głos ${v.name}, zmian: ${p.log.length}. Można to cofnąć.`);
+}
+
+// ---------- okna ----------
+function ask(html,buttons){return new Promise(res=>{const f=$('dlg').firstElementChild;f.innerHTML=html+`<div class="btns">${buttons.map(([v,t],i)=>`<button value="${v}" class="${i?'':'main'}">${t}</button>`).join('')}</div>`;$('dlg').returnValue='';$('dlg').onclose=()=>res({v:$('dlg').returnValue,f:Object.fromEntries([...f.querySelectorAll('input,select')].map(x=>[x.name,x.value]))});$('dlg').showModal()})}
+const info=t=>ask(`<p>${esc(t)}</p>`,[['ok','OK']]);
+const sure=async(t,yes)=>(await ask(`<p>${esc(t)}</p>`,[['ok',yes],['','Anuluj']])).v==='ok';
+
+// ---------- wczytanie i zapis ----------
+async function load(ex,vo,handle){
+  for(const[n,u]of[['Exclamations.txt',ex],['Voices.txt',vo]])if(u[0]===0xff&&u[1]===0xfe||u[0]===0xfe&&u[1]===0xff){await info(n+' jest w UTF-16, a gra czyta ten plik jako zwykły tekst. Nie wczytano.');return false}
+  const a=bin(ex),b=bin(vo);
+  if(!/^\s*EXCLAMATIONS\s*$/m.test(a)||!/^\s*VOICES\s*$/m.test(b)){await info('To nie wygląda na Exclamations.txt i Voices.txt. Nie wczytano.');return false}
+  eol=a.includes('\r\n')||!a.includes('\n')?'\r\n':'\n';
+  orig={ex:a,vo:b};S=saved={ex:split(a),vo:split(b)};undo=[];redo=[];sel.clear();cur=null;snd=null;txts=null;dirH=handle||null;tab='E';refresh();
+  msg(`Wczytano ${D.ex.length} odzywek i ${D.voices.length} głosów.`+(handle?'':' Otwarto same pliki, więc użyj „Pobierz”.'));return true;
+}
+const readH=async(d,n)=>new Uint8Array(await(await(await d.getFileHandle(n)).getFile()).arrayBuffer());
+async function writeH(d,n,u){const w=await(await d.getFileHandle(n,{create:true})).createWritable();await w.write(u);await w.close()}
+async function openDir(h){let a,b;try{a=await readH(h,'Exclamations.txt');b=await readH(h,'Voices.txt')}catch{await info('W tym folderze nie ma obu plików: Exclamations.txt i Voices.txt.');return false}return load(a,b,h)}
+const canDrop=async()=>!dirty()||sure('Masz niezapisane zmiany. Otwarcie innych plików je odrzuci.','Odrzuć zmiany i otwórz');
+let busy=false;
+async function save(){
+  if(!S||!dirH||busy)return;busy=true;
+  try{
+    const now={ex:join(S.ex),vo:join(S.vo)},jobs=[['Exclamations.txt','ex'],['Voices.txt','vo']].filter(([,k])=>now[k]!==orig[k]);
+    if(!jobs.length){msg('Nie ma zmian do zapisania.');return}
+    const er=D.issues.filter(x=>x.s==='e').length;
+    if(er&&!await sure(`Kontrola pokazuje błędy: ${er}. Gra może nie wczytać pliku albo zadziałać inaczej. Zapisać mimo to?`,'Zapisz mimo błędów'))return;
+    if(await dirH.requestPermission?.({mode:'readwrite'})==='denied'){await info('Przeglądarka nie dostała zgody na zapis. Użyj „Pobierz”.');return}
+    const disk={};for(const[n,k]of jobs)disk[k]=await readH(dirH,n);
+    if(jobs.some(([,k])=>bin(disk[k])!==orig[k])&&!await sure('Plik na dysku zmienił się od czasu wczytania. Zapis nadpisze tamte zmiany, a ich wersja zostanie w kopii.','Nadpisz'))return;
+    const t=new Date(),z=x=>String(x).padStart(2,'0'),stamp=`${t.getFullYear()}${z(t.getMonth()+1)}${z(t.getDate())}-${z(t.getHours())}${z(t.getMinutes())}${z(t.getSeconds())}`;
+    const bk=await dirH.getDirectoryHandle('kopie_edytora_odzywek',{create:true});
+    for(const[n,k]of jobs){const f=n.replace('.txt',`_${stamp}.txt`);await writeH(bk,f,disk[k]);if(bin(await readH(bk,f))!==bin(disk[k]))throw Error('kopia zapasowa się nie zgadza')}
+    for(const[n,k]of jobs){await writeH(dirH,n,bytes(now[k]));if(bin(await readH(dirH,n))!==now[k])throw Error(n+' po zapisie różni się od oczekiwanego')}
+    orig=now;saved=S;refresh();msg(`Zapisano: ${jobs.map(j=>j[0]).join(', ')}. Poprzednia wersja jest w kopie_edytora_odzywek.`);
+  }catch(e){await info('Zapis się nie udał: '+e.message+'\nZmiany są nadal w programie. Użyj „Pobierz”.')}
+  finally{busy=false}
+}
+function download(){for(const[n,k]of[['Exclamations.txt','ex'],['Voices.txt','vo']]){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes(join(S[k]))]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}msg('Pobrano oba pliki. Skopiuj je do Data/GameInit.')}
+
+// ---------- operacje ----------
+async function addExcl(){
+  const r=await ask(`<h2>Nowa odzywka</h2><label>ID <input type="number" name="id" min="1" max="${LIM.excl}" value="${Math.min(LIM.excl,Math.max(0,...D.ex.map(e=>e.id))+1)}"></label><label>Nazwa (2 znaki) <input type="text" name="name" maxlength="2"></label><label>Głosy na start <select name="val"><option value="-1">nieużywana</option><option value="0">używana</option></select></label><p class="dim">Gra sama nie wywoła nowej odzywki. Trzeba ją uruchomić w misji przez ForceExclamation(jednostka, ID).</p>`,[['ok','Dodaj'],['','Anuluj']]);
+  if(r.v!=='ok')return;const id=int(r.f.id),name=r.f.name.trim();if(!await okId(id)||!await okName(name))return;
+  putExcl(id,[mk(`   EXCL  ${id} ${eol}`),mk(`     NAME ${name}${eol}`),...FL.map(f=>mk(`     ${f} 0 ${eol}`)),...probLines(1,()=>+r.f.val)]);
+}
+function putExcl(id,B){const li=insertAt(id),L=[...S.ex];fixEol(L,li);L.splice(li+1,0,...B);cur=id;sel.clear();tab='E';commit({...S,ex:L})}
+async function okId(id,self){if(!(id>=1&&id<=LIM.excl)){await info(`ID odzywki musi być od 1 do ${LIM.excl}.`);return false}if(id!==self&&D.byId.has(id)){await info(`Odzywka ${id} już istnieje.`);return false}return true}
+async function okName(n){if(!/^[A-Za-z0-9]{2}$/.test(n)){await info('Nazwa musi mieć dokładnie 2 znaki: litery bez polskich znaków lub cyfry.');return false}return true}
+async function dupExcl(){
+  const e=E();const r=await ask(`<h2>Duplikat odzywki ${e.id} ${esc(e.name)}</h2><label>Nowe ID <input type="number" name="id" min="1" max="${LIM.excl}" value="${Math.min(LIM.excl,Math.max(...D.ex.map(x=>x.id))+1)}"></label><label>Nazwa (2 znaki) <input type="text" name="name" maxlength="2" value="${esc(e.name)}"></label>`,[['ok','Duplikuj'],['','Anuluj']]);
+  if(r.v!=='ok')return;const id=int(r.f.id),name=r.f.name.trim();if(!await okId(id)||!await okName(name))return;
+  putExcl(id,S.ex.slice(e.li,e.last+1).map(l=>l.k==='EXCL'?setTok(l,1,id):l.k==='NAME'?setTok(l,1,name):l.raw.endsWith('\n')?l:mk(l.raw+eol)));
+}
+async function delExcl(){
+  const e=E(),r=refsTo(e.id,e.id);let val=null;
+  if(r.length){const w=[...new Set(r.map(x=>x[0].id+' '+x[0].name))];
+    const a=await ask(`<h2>Usunąć odzywkę ${e.id} ${esc(e.name)}?</h2><p>Wskazuje na nią ${r.length} zastępstw w odzywkach: ${esc(short(w))}.</p><label>Te zastępstwa <select name="val"><option value="-1">ustaw na nieużywane</option><option value="0">ustaw na używane</option><option value="">zostaw (będą błędem)</option></select></label>`,[['ok','Usuń'],['','Anuluj']]);if(a.v!=='ok')return;val=a.f.val===''?null:+a.f.val}
+  else if(!await sure(`Usunąć odzywkę ${e.id} ${e.name}? Można to cofnąć.`,'Usuń'))return;
+  let L=S.ex;if(val!==null)L=mapLines(L,new Map(r.map(([,,t])=>[t.li,setTok(L[t.li],2,val)])));
+  L=without(L,blockSet(e.li,e.last));const i=D.ex.indexOf(e);cur=(D.ex[i+1]||D.ex[i-1])?.id??null;sel.clear();commit({...S,ex:L});
+}
+async function setExclId(id){
+  const e=E();if(id===e.id)return;if(!await okId(id,e.id))return refresh();
+  const m=new Map([[e.li,setTok(S.ex[e.li],1,id)]]);for(const[,,t]of refsTo(e.id))m.set(t.li,setTok(S.ex[t.li],2,id));
+  let L=mapLines(S.ex,m);const B=L.slice(e.li,e.last+1),i=D.ex.indexOf(e);
+  if((D.ex[i-1]&&D.ex[i-1].id>id)||(D.ex[i+1]&&D.ex[i+1].id<id)){const li=(()=>{let x=S.ex.findIndex(l=>l.k==='EXCLAMATIONS');for(const q of D.ex)if(q!==e&&q.id<id)x=Math.max(x,q.last);return x})();
+    if(li>e.last)L=[...L.slice(0,e.li),...L.slice(e.last+1,li+1),...B,...L.slice(li+1)];else L=[...L.slice(0,li+1),...B,...L.slice(li+1,e.li),...L.slice(e.last+1)]}
+  cur=id;commit({...S,ex:L});
+}
+const selCols=()=>[...new Set([...sel].map(k=>+k.split(',')[1]))].sort((a,b)=>a-b);
+async function addProb(copy){
+  const e=E();let n=1;while(e.probs.some(p=>p.n===n))n++;
+  if(n>LIM.prob)return info('Odzywka ma już 10 wariantów.');
+  let src=null;if(copy){const c=selCols();if(c.length!==1)return info('Zaznacz komórkę w jednym wariancie, który chcesz zduplikować.');src=e.probs[c[0]]}
+  let li=e.probs.length?-1:e.last;for(const p of e.probs)if(p.n<n)li=Math.max(li,p.last);if(li<0)li=e.probs[0].li-1;
+  const L=[...S.ex];fixEol(L,li);L.splice(li+1,0,...(src?S.ex.slice(src.li,src.last+1).map((l,i)=>i?(l.raw.endsWith('\n')?l:mk(l.raw+eol)):setTok(l,1,n)):probLines(n,()=>-1)));commit({...S,ex:L});
+}
+async function delProb(){
+  const e=E(),c=selCols();if(!c.length)return info('Zaznacz komórkę w wariancie, który chcesz usunąć.');
+  const P=c.map(i=>e.probs[i]),left=e.probs.filter(p=>!P.includes(p));
+  if(!await sure(`Usunąć wariant ${P.map(p=>p.n).join(', ')}?`+(left.some((p,i)=>p.n!==i+1)?' Kolejne warianty dostaną niższe numery, bo gra nie obsługuje luk. Zmienią się więc nazwy ich plików dźwiękowych.':''),'Usuń'))return;
+  const m=new Map();left.forEach((p,i)=>{if(p.n!==i+1)m.set(p.li,setTok(S.ex[p.li],1,i+1))});
+  const x=new Set();for(const p of P)for(const i of blockSet(p.li,p.last))x.add(i);
+  sel.clear();commit({...S,ex:without(mapLines(S.ex,m),x)});
+}
+function apply(v){
+  if(!sel.size)return msg('Najpierw zaznacz komórki w tabeli.');
+  if(v>LIM.ref)return info(`Zastępcza odzywka musi mieć ID najwyżej ${LIM.ref}.`);
+  const e=E(),c=[...sel].map(k=>k.split(',').map(Number)).map(([r,c])=>[D.voices[r].id,e.probs[c]]);
+  commit({...S,ex:setCells(c,v)});msg(`Ustawiono komórki: ${c.length}.`);
+}
+async function addVoice(){
+  let id=1;while(D.vi.has(id))id++;
+  const r=await ask(`<h2>Nowy głos</h2><label>ID (0–255) <input type="number" name="id" min="0" max="255" value="${id}"></label><label>Nazwa <input type="text" name="name"></label><label>Wartość na start <select name="val"><option value="-1">nieużywana</option><option value="0">używana</option>${D.voices.map(v=>`<option value="v${v.id}">jak ${v.id} ${esc(v.name)}</option>`).join('')}</select></label><p class="dim">ITEM zostanie dopisany w każdym wariancie każdej odzywki.</p>`,[['ok','Dodaj'],['','Anuluj']]);
+  if(r.v!=='ok')return;const v=int(r.f.id),name=r.f.name.trim();if(!await okVoice(v)||!await okVName(name))return;
+  putVoice(v,name,r.f.val);
+}
+function putVoice(v,name,val){
+  const V=[...S.vo],li=D.voices.length?D.voices[D.voices.length-1].li:V.findIndex(l=>l.k==='VOICES');fixEol(V,li);V.splice(li+1,0,mk(`     ITEM  ${v}  ${name}${eol}`));
+  const L=[...S.ex],order=[...D.voices.map(x=>x.id),v];
+  for(const e of[...D.ex].reverse())for(const p of[...e.probs].reverse()){if(p.by.has(v))continue;const at=after(D,p,v,order);fixEol(L,at);L.splice(at+1,0,item(v,val[0]==='v'?p.by.get(+val.slice(1))?.val??-1:+val))}
+  commit({ex:L,vo:V});msg(`Dodano głos ${v} ${name} do wszystkich odzywek.`);
+}
+async function okVoice(v,self){if(!(v>=0&&v<=LIM.voice)){await info('ID głosu musi być od 0 do 255.');return false}if(v!==self&&D.vi.has(v)){await info(`Głos ${v} już istnieje.`);return false}return true}
+async function okVName(n){if(!/^[A-Za-z0-9_-]+$/.test(n)){await info('Nazwa głosu może mieć tylko litery bez polskich znaków, cyfry, _ i -.');return false}return true}
+async function setVoice(i,id,name){
+  const v=D.voices[i];if(id===v.id&&name===v.name)return;
+  if(!await okVoice(id,v.id)||!await okVName(name))return refresh();
+  const V=mapLines(S.vo,new Map([[v.li,setTok(setTok(S.vo[v.li],1,id),2,name)]]));let L=S.ex;
+  if(id!==v.id){const m=new Map();let clash=0;for(const e of D.ex)for(const p of e.probs){if(p.by.has(id))clash++;for(const t of p.items)if(t.v===v.id)m.set(t.li,setTok(S.ex[t.li],1,id))}
+    if(clash){await info(`ITEM-y o ID ${id} są już w ${clash} wariantach, choć nie ma takiego głosu. Najpierw usuń nadmiarowe w Kontroli.`);return refresh()}L=mapLines(L,m)}
+  commit({ex:L,vo:V});
+}
+async function delVoice(i){
+  const v=D.voices[i];if(!await sure(`Usunąć głos ${v.id} ${v.name} z Voices.txt i ze wszystkich odzywek? Można to cofnąć.`,'Usuń'))return;
+  const x=new Set();for(const e of D.ex)for(const p of e.probs)for(const t of p.items)if(t.v===v.id)x.add(t.li);
+  sel.clear();commit({ex:without(S.ex,x),vo:without(S.vo,new Set([v.li]))});
+}
+async function loadTexts(name,u){
+  const T=parseTexts(decode(u),name);if(!T.list.length)return info('W tym pliku nie ma linii w formacie EX_RA-Mietek-1 "tekst".');
+  txts=T;tab='C';$('main').scrollTop=0;refresh();msg(`Wczytano teksty: ${T.list.length}.`);
+}
+function loadSnd(names){
+  const files=new Map(),voices=new Set(),bad=[];
+  for(const n of names){if(!/\.wav$/i.test(n))continue;const b=n.slice(0,-4),m=/^EX_[A-Za-z0-9]{2}-([A-Za-z0-9_-]+)-\d+$/i.exec(b);files.set(b.toLowerCase(),b);if(m)voices.add(m[1].toLowerCase());else bad.push(n)}
+  snd={files,voices,bad};tab='C';refresh();
+}
+const step=(a,b)=>{if(!a.length)return;b.push(S);S=a.pop();sel.clear();refresh()};
+
+// ---------- zdarzenia ----------
+$('bDir').onclick=async()=>{if(!window.showDirectoryPicker)return info('Ta przeglądarka nie pozwala zapisywać do folderu. Użyj Edge lub Chrome albo „Otwórz pliki…” i „Pobierz”.');if(!await canDrop())return;let h;try{h=await showDirectoryPicker({id:'gameinit',mode:'readwrite'})}catch(e){if(e.name!=='AbortError')info('Nie udało się otworzyć folderu: '+e.message);return}openDir(h)};
+$('bFiles').onclick=async()=>{if(await canDrop())$('fFiles').click()};
+$('fFiles').onchange=async ev=>{const f=[...ev.target.files],g=n=>f.find(x=>x.name.toLowerCase()===n);const a=g('exclamations.txt'),b=g('voices.txt');ev.target.value='';if(!a||!b)return info('Zaznacz naraz oba pliki: Exclamations.txt i Voices.txt.');load(new Uint8Array(await a.arrayBuffer()),new Uint8Array(await b.arrayBuffer()))};
+$('bSnd').onclick=()=>$('fSnd').click();$('fSnd').onchange=ev=>{loadSnd([...ev.target.files].map(f=>f.name));ev.target.value=''};
+$('bTxt').onclick=()=>$('fTxt').click();$('fTxt').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(f)loadTexts(f.name,new Uint8Array(await f.arrayBuffer()))};
+$('bSave').onclick=save;$('bDown').onclick=download;$('bUndo').onclick=()=>step(undo,redo);$('bRedo').onclick=()=>step(redo,undo);
+for(const t of'EVC')$('t'+t).onclick=()=>{tab=t;$('main').scrollTop=0;refresh()};
+$('q').oninput=drawList;$('xAdd').onclick=addExcl;$('xDup').onclick=dupExcl;$('xDel').onclick=delExcl;
+const go=id=>{if(cur!==id){cur=id;sel.clear()}tab='E';$('main').scrollTop=0;refresh()};
+$('list').onclick=ev=>{const b=ev.target.closest('[data-id]');if(b)go(+b.dataset.id)};
+const M=$('main');let drag=false;
+function paint(){for(const td of M.querySelectorAll('td[data-k]'))td.classList.toggle('s',sel.has(td.dataset.k));$('cnt').textContent=sel.size}
+function rect(a,b){const[r1,c1]=a.split(',').map(Number),[r2,c2]=b.split(',').map(Number);for(let r=Math.min(r1,r2);r<=Math.max(r1,r2);r++)for(let c=Math.min(c1,c2);c<=Math.max(c1,c2);c++)sel.add(r+','+c)}
+M.addEventListener('mousedown',ev=>{
+  const t=ev.target.closest('#grid td,#grid th');if(!t||ev.button)return;ev.preventDefault();document.activeElement?.blur();
+  const nr=D.voices.length,nc=E().probs.length,d=t.dataset;if(!nc)return;
+  if(d.k){if(ev.shiftKey&&anchor){sel.clear();rect(anchor,d.k)}else if(ev.ctrlKey){sel.has(d.k)?sel.delete(d.k):sel.add(d.k);anchor=d.k}else{sel.clear();sel.add(d.k);anchor=d.k;drag=true}}
+  else{if(!ev.ctrlKey)sel.clear();if(d.c!==undefined)rect('0,'+d.c,nr-1+','+d.c);else if(d.r!==undefined)rect(d.r+',0',d.r+','+(nc-1));else rect('0,0',nr-1+','+(nc-1))}
+  paint()});
+M.addEventListener('mouseover',ev=>{const t=drag&&ev.target.closest('td[data-k]');if(t){sel.clear();rect(anchor,t.dataset.k);paint()}});
+addEventListener('mouseup',()=>drag=false);
+M.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.set)apply(d.set==='ref'?+$('ref').value:+d.set);
+  else if(b.id==='pAdd')addProb();else if(b.id==='pDup')addProb(true);else if(b.id==='pDel')delProb();
+  else if(b.id==='all'){if(E().probs.length)rect('0,0',D.voices.length-1+','+(E().probs.length-1));paint()}
+  else if(b.id==='vAdd')addVoice();else if(d.vdel)delVoice(+d.vdel);
+  else if(d.plan)setByTexts(+d.plan);
+  else if(d.fix){commit({...S,ex:FIX[d.fix][1]()});msg('Naprawiono. Zmianę można cofnąć.')}
+  else if(d.one)commit({...S,ex:FIX.field[1](D.issues[+d.one])});
+  else if(d.go)go(+d.go);else if('gov'in d){tab='V';refresh()}
+});
+M.addEventListener('change',async ev=>{
+  const t=ev.target,d=t.dataset;
+  if(t.id==='ref')lastRef=+t.value;
+  else if(t.id==='fId')setExclId(int(t.value));
+  else if(t.id==='fName'){const e=E(),n=t.value.trim();if(n===e.name)return;if(!await okName(n))return refresh();if(e.nameLi===undefined){const L=[...S.ex];fixEol(L,e.li);L.splice(e.li+1,0,mk(`     NAME ${n}${eol}`));commit({...S,ex:L})}else commit({...S,ex:mapLines(S.ex,new Map([[e.nameLi,/\S\s+\S/.test(S.ex[e.nameLi].raw)?setTok(S.ex[e.nameLi],1,n):mk(`     NAME ${n}${eol}`)]]))})}
+  else if(d.f){const e=E(),f=e.f[d.f],v=t.checked?1:0;let L;if(f)L=S.ex;else{L=FIX.field[1]({e:e.id,f:d.f})}const li=f?f.li:L.findIndex((l,i)=>i>e.li&&l.k===d.f);commit({...S,ex:mapLines(L,new Map([[li,setTok(L[li],1,v)]]))})}
+  else if(d.vid)setVoice(+d.vid,int(t.value),D.voices[+d.vid].name);
+  else if(d.vname)setVoice(+d.vname,D.voices[+d.vname].id,t.value.trim());
+});
+addEventListener('keydown',ev=>{
+  if($('dlg').open||!S)return;const typing=/^(INPUT|SELECT)$/.test(document.activeElement?.tagName)&&document.activeElement.type!=='checkbox';
+  const k=ev.key.toLowerCase();
+  if(ev.ctrlKey&&k==='s'){ev.preventDefault();document.activeElement?.blur();save()}
+  else if(typing)return;
+  else if(ev.ctrlKey&&k==='z'&&!ev.shiftKey){ev.preventDefault();step(undo,redo)}
+  else if(ev.ctrlKey&&(k==='y'||k==='z')){ev.preventDefault();step(redo,undo)}
+  else if(tab==='E'&&sel.size&&!ev.ctrlKey&&(k==='0'||k==='-')){ev.preventDefault();apply(k==='0'?0:-1)}
+});
+addEventListener('beforeunload',ev=>{if(dirty())ev.preventDefault()});
+refresh();
+</script>
+</body>
+</html>

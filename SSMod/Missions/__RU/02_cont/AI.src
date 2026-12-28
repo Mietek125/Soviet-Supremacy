@@ -1,0 +1,171 @@
+Export southTrackBuilt, southWeaponsResearch, southHealXY;
+Every 0$2 trigger AIEnable do
+begin
+enable;
+
+EngineersInBase(1, AmDep1, AmNorthBaseArea, [32, 23]);
+EngineersInBase(4, AmDep2, AmSouthBaseArea, southHealXY);
+//craneRepair(1, crane, AmNorthBaseArea, craneParkArea);
+CraneRepairBuild(1, AmNorthBaseArea, amDestroyedBuildings);
+HealUnitInBase(1, AmNorthHealArea, AmNorthBaseArea, AmLab1);
+HealSouthBase;
+
+// po utracie skladu ludzie zostaja w bunkrach i zbrojowniach; z wiezyczki wychodza, gdy ta plonie
+LeaveBurningTowers(1);
+LeaveBurningTowers(4);
+EnterBunkerOrBarrack(1, AmNorthBaseArea);
+EnterBunkerOrBarrack(4, AmSouthBaseArea);
+End;
+
+Every 0$1 trigger not IsInUnit(Williams) and IsOk(AmDep1) and GetSide(AmDep1) = 1 do
+ComEnterUnit(Williams, AmDep1);
+
+Every 0$1 trigger not IsInUnit(Phillips) and IsOk(AmDep2) and GetSide(AmDep2) = 4 do
+ComEnterUnit(Phillips, AmDep2);
+
+Every 0$1 do
+begin
+ResAllTechs(1, AmLab1, 1);
+ResAllTechs(4, AmLab2, 1);
+end;
+
+Every 5$0 do
+begin
+ComUpgradeLab(AmLab2, 10);
+ResAllTechs(4, AmLab2, 1);
+end;
+
+
+//SOUTH PRODUCTION (podwozie 2 = srednie kolowe; lekkiego poludniowa baza juz nie robi)
+
+// ciezkie gasienice i podwojne dzialo dopiero, gdy poludniowa fabryka naprawde umie je zrobic
+// (te dwie flagi nigdzie nie byly ustawiane, wiec lepsza produkcja nigdy nie ruszala)
+Every 0$30 trigger IsOk(AmFactory2) and GetSide(AmFactory2) = 4 and not AmericansHeld do
+begin
+enable;
+southTrackBuilt := CanBeConstructed(AmFactory2, us_medium_tracked, engine_combustion, control_manual, us_light_gun) and
+                   CanBeConstructed(AmFactory2, us_heavy_tracked, engine_combustion, control_manual, us_light_gun);
+southWeaponsResearch := CanBeConstructed(AmFactory2, us_medium_tracked, engine_combustion, control_manual, us_double_gun);
+End;
+
+Every 0$1 trigger tick > [12$30, 10$00, 7$00][Difficulty] and FilterAllUnits([[f_side, 4],[f_type, unit_vehicle], [f_driving]]) = 0 and GetSide(AmDep2) = 4 and IsOk(AmDep2) and not AmericansHeld do
+begin
+enable;
+
+if Difficulty = 1 then
+   BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, 2);
+
+if Difficulty = 2 then
+   if southTrackBuilt and southWeaponsResearch then
+      BuildVehicle(4, AmFactory2, 2, [5, 3], 1, 1, [4, 3][Rand(1,2)])
+   else
+       BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, 2);
+
+if Difficulty = 3 then
+   if southTrackBuilt and southWeaponsResearch then
+      BuildVehicle(4, AmFactory2, 3, [5], 1, 1, 4)
+   else
+       BuildVehicle(4, AmFactory2, 3, [3, 4], 1, 1, 2);
+
+End;
+
+//NORTH BASE PRODUCTION
+Every 0$1 trigger tick > [11$00, 8$00, 5$30][Difficulty] and FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_driving]]) = 0 and GetSide(AmDep1) = 1 and IsOk(AmDep1) and not AmericansHeld do
+begin
+enable;
+
+if Difficulty = 1 then
+   BuildVehicle(1, AmFactory1, 4, [5,4,3], 1, 1, [3,2,4][Rand(1, 3)]);
+if Difficulty = 2 then
+   BuildVehicle(1, AmFactory1, 5, [5,4,3], 1, 1, [3,2,4][Rand(1, 3)]);
+if Difficulty = 3 then
+   BuildVehicle(1, AmFactory1, 4, [5,3], 1, 1, [3,2,4][Rand(1, 3)]);
+
+
+End;
+
+
+//Convoys
+Every 0$1 trigger tick > [6$0, 5$30, 5$0][Difficulty] and not AmericansHeld do
+begin
+
+RespawnConvoy(1, 1, [2,3,5][Difficulty], [2,2,3][Difficulty], 2, Rand(UsSoldMinLevel, UsSoldMaxLevel), AmSoldSpawn, EscapeArea);
+wait([6$0, 5$30, 5$0][Difficulty]);
+
+enable;
+
+end;
+
+
+
+//Attacks
+
+// Pojazdy z fabryk. Stan w tagu: 0 = tankowanie i dojazd na parking, 101 = naprawa, 102 = atak.
+// Bez czekania w petli - jeden zablokowany pojazd nie zatrzymuje juz reszty.
+Every 0$1 trigger usMobile do
+var i, alive, enemy;
+begin
+enable;
+
+alive := [];
+
+for i in usMobile do
+    if not IsDead(i) then
+       if GetSide(i) in [1, 4] then
+          alive := Join(alive, i);
+
+usMobile := alive;
+
+if not usMobile then
+   exit;
+
+enemy := FilterUnitsInArea(AmNorthBaseArea, [f_enemy, 1]);
+
+for i in usMobile do
+    begin
+    // bez kierowcy (naprawia, uciekl albo zginal)
+    if not IsDrivenBy(i) then
+       continue;
+
+    if GetTag(i) = 0 then
+       begin
+       if GetFuel(i) < 50 then
+          begin
+          if GetDistUnitXY(i, 33, 23) < 4 then
+             SetFuel(i, 100)
+          else if not HasTask(i) then
+             ComMoveXY(i, 33, 23);
+          end
+       else if IsInArea(i, usParking) then
+          SetTag(i, 101)
+       else if not HasTask(i) then
+          ComMoveToArea(i, usParking);
+       end
+    else if GetTag(i) = 101 then
+       begin
+       // kierowca wysiada, naprawia i sam wraca
+       if GetLives(i) < 650 then
+          begin
+          if not HasTask(IsDrivenBy(i)) then
+             AddComRepairVehicleAndReturn(IsDrivenBy(i));
+          end
+       else
+          SetTag(i, 102);
+       end
+    else if GetTag(i) = 102 then
+       begin
+       if GetLives(i) < 650 then
+          begin
+          ComStop(i);
+          SetTag(i, 0);
+          end
+       else if enemy then
+          begin
+          if not HasTask(i) then
+             ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+          end
+       else
+          AgressiveMove([i], []);
+       end;
+    end;
+End;

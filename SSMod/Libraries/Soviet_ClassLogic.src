@@ -1,0 +1,86 @@
+// Sowiecka Supremacja - logika klas specjalnych (Szejk, Oficer)
+// Kto moze zostac dana klasa, definiuje mapa przez tablice ponizej.
+// SAIL daje wpisanym postaciom tag, a panel Lua (lua/CommPanel/commpanel.lua)
+// pokazuje przycisk zmiany klasy tylko postaciom z tym tagiem.
+//
+//   Szejk:  tablica sheikList,   tag 500 (TAG_SHEIK)
+//   Oficer: tablica officerList, tag 502 (TAG_OFFICER), klasa 31, przycisk CP_Officer (313)
+//
+// Uzycie w mapie (np. w Starting albo zaraz po utworzeniu postaci):
+//    AddSheik(Omar);            RemoveSheik(Omar);
+//    AddOfficer(Yakotich);      RemoveOfficer(Yakotich);
+// albo cala tablica naraz:
+//    sheikList   := [Omar, Abdul];
+//    officerList := [Yakotich, Gaidar];
+//
+// Postaci z innym tagiem (np. 101-112 z makr) nie ruszamy.
+
+Export sheikList, officerList;
+
+// ---------- Szejk ----------
+Export Function AddSheik(un);
+begin
+if not sheikList then
+   sheikList := [];
+
+if not un in sheikList then
+   sheikList := Replace(sheikList, sheikList + 1, un);
+end;
+
+Export Function RemoveSheik(un);
+begin
+if sheikList then
+   sheikList := sheikList diff [un];
+
+if GetTag(un) = 500 then
+   SetTag(un, 0);
+end;
+
+// ---------- Oficer ----------
+Export Function AddOfficer(un);
+begin
+if not officerList then
+   officerList := [];
+
+if not un in officerList then
+   officerList := Replace(officerList, officerList + 1, un);
+end;
+
+Export Function RemoveOfficer(un);
+begin
+if officerList then
+   officerList := officerList diff [un];
+
+if GetTag(un) = 502 then
+   SetTag(un, 0);
+end;
+
+// ---------- Nadawanie i zdejmowanie tagow ----------
+Every 0$1 do
+var i;
+begin
+enable;
+
+if not sheikList then
+   sheikList := [];
+
+if not officerList then
+   officerList := [];
+
+for i in sheikList do
+    if IsLive(i) and GetTag(i) = 0 then
+       SetTag(i, 500);
+
+for i in officerList do
+    if IsLive(i) and GetTag(i) = 0 then
+       SetTag(i, 502);
+
+for i in FilterAllUnits([[f_type, unit_human]]) do
+    begin
+    if GetTag(i) = 500 and not i in sheikList then
+       SetTag(i, 0);
+
+    if GetTag(i) = 502 and not i in officerList then
+       SetTag(i, 0);
+    end;
+end;

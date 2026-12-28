@@ -225,6 +225,5 @@ P RU_SiberExt_2d_2.gma
 P RU_SiberExt_3d_2.gma
 P RU_SiberExt_4d_2.gma
 P RU_SiberExt_5d_2.gma
-P testStucuk.gma
 END_OF_BUILDINGS_EFECTS
 END_OF_GAMEINIT

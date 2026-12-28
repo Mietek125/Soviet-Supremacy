@@ -1,8 +1,8 @@
 Export Function InitAction;
 Begin
 
-     RevealFogArea(3, RevealRiverArea);
-     CenterOnXY(158, 39);
+     CenterNowOnUnits(Yakotich);
+     CenterOnUnits(Yakotich);
      InGameOn;
 
      Say(Yakotich, 'DYak-02-01');
@@ -10,7 +10,17 @@ Begin
      Say(Maxim, 'DMax-02-03');
      ChangeMissionObjectives('Ob1');
 
+     RevealFogArea(3, RevealRiverArea);
      InGameOff;
+
+     Soviet_HintsSync;
+     Wait(0$0.2);
+
+     If LoadVariable('HintyON', 1) then
+        AdditionalQuestsQuery(1);
+
+
+     SaveForQuickRestart;
 
      repeat
       wait(0$1);
@@ -75,18 +85,17 @@ begin
 
      SetRestrict(b_depot, 3, true);
 
-     Wait(15$0);
+     Wait([10$0,12$0,15$0][Difficulty]);
 
      DialogueOn;
      InGameOn;
-     Spawn(Tatiana, TatianaSpawn);
+     PlaceUnitArea(Tatiana, TatianaSpawn, True);
 
-     SayRadioNoFace(Tatiana, 'DTat-07-01');
+     SSayRadioNoFace(Tatiana, 'DTat-07-01');
      Say(Yakotich, 'DYak-07-02');
-     SayRadioNoFace(Tatiana, 'DTat-07-03');
+     SSayRadioNoFace(Tatiana, 'DTat-07-03');
      Say(Yakotich, 'DYak-07-04b');
      ChangeMissionObjectives('ObTat');
-
      DialogueOff;
      InGameOff;
 
@@ -97,7 +106,13 @@ begin
      TatianaMad := True;
      repeat
      ComMoveUnit(Tatiana, Yakotich);
-     until See(3, Tatiana);
+     Wait(0$1);
+     until See(3, Tatiana) or IsDead(Tatiana);
+
+     // nie doszla - bez rozmowy i bez zmiany strony
+     if IsDead(Tatiana) then
+        exit;
+
      CenterOnUnits(Tatiana);
      DialogueOn;
      Say(Tatiana, 'DTat-07-04a');
@@ -106,7 +121,7 @@ begin
      Say(Tatiana, 'DTat-07-06');
      Say(Yakotich, 'DYak-07-07');
      Say(Tatiana, 'DTat-07-08');
-     Say(Tatiana, 'DYak-07-09');
+     Say(Yakotich, 'DYak-07-09');
      ChangeMissionObjectives('Ob4');
      CanDismantleGun := True;
      DialogueOff;
@@ -124,11 +139,111 @@ begin
      Say(Tatiana, 'DTat-07-06');
      Say(Yakotich, 'DYak-07-07');
      Say(Tatiana, 'DTat-07-08');
-     Say(Tatiana, 'DYak-07-09');
+     Say(Yakotich, 'DYak-07-09');
      ChangeMissionObjectives('Ob4');
      CanDismantleGun := True;
      DialogueOff;
      SetSide(Tatiana, 3);
+     GiveAchiev('SS_02_TATIANA'); // znaleziona, zanim sama przyszla (TatianaMad)
 end;
+
+Every 0$1 Trigger AmericansHeld and FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_type, unit_human]]) = 0 do
+begin
+
+     InGameOn;
+     CenterOnUnits(Yakotich);
+     Say(Yakotich, 'DYak-10-01');
+     SSayEX(Kurin, 'DKurin-10-02', 0, 1, 1, 1);
+     SSayEX(Mike, 'DMike-10-03', 0, 0, 1, 1);
+     SSayEX(Kurin, 'DKurin-10-04', 0, 1, 1, 1);
+     SSayEX(Grishko, 'DGrishko-10-05', 0, 1, 1, 1);
+     SSayEX(Kurin, 'DKurin-10-06', 0, 1, 1, 1);
+     Wait(0$2);
+     SSayEX(Grishko, 'DGrishko-10-07', 0, 1, 1, 1);
+     SSayEX(Kurin, 'DKurin-10-08', 0, 1, 1, 1);
+     SSayEX(Grishko, 'DGrishko-10-09', 0, 1, 1, 1);
+     SSayEX(Kurin, 'DKurin-10-10', 0, 1, 1, 1);
+     Say(Yakotich, 'DYak-10-11');
+     Wait(0$5);
+     SSayEX(Kurin, 'DKurin-10-12', 0, 1, 1, 1);
+     SSayEX(Burlak, 'DBurlak-10-13', 0, 0, 1, 1);
+     SSayEX(Kurin, 'DKurin-10-14', 0, 1, 1, 1);
+     SayEffect('DGunSound-10-15');
+     Say(Mietek, 'DMietek-10-16');
+     SSayEX(Platonov, 'DPlat-10-17', 0, 1, 1, 1);
+     Say(Yakotich, 'DYak-10-18');
+     SSayEX(Platonov, 'DPlat-10-19', 0, 1, 1, 1);
+     Say(Yakotich, 'DYak-10-20');
+     SSayEX(Platonov, 'DPlat-10-21', 0, 1, 1, 1);
+     Say(Yakotich, 'DYak-10-22');
+     Say(Mietek, 'DMietek-10-23');
+     Say(Tatiana, 'DTat-10-24');
+     Say(Maxim, 'DMax-10-25');
+     Say(Yakotich, 'DYak-10-26');
+
+     EndOfMission := True;
+end;
+
+
+Every 0$1 Trigger EndOfMission do
+var unit;
+begin
+
+     // acziwy liczone przez cala misje (flagi: Events.src)
+     If not AchBuildingLost then
+        GiveAchiev('SS_02_BUILDINGS');
+
+     If not AchVehicleBuilt then
+        GiveAchiev('SS_02_NOVEHICLES');
+
+     If ConvoyEscapedMembers = 0 then
+        GiveAchiev('SS_02_CONVOY');
+
+     If GetSide(Tatiana) = 3 and not TatianaMad then
+          AddMedal('TatianaMedal', 1)
+     else
+     begin
+         AddMedal('TatianaMedal',-1);
+         SaveVariable(TatianaMad, MissionPrefix & 'TatianaMad');
+     end;
+
+     If ConvoyEscapedMembers = 0 then
+     begin
+        AddMedal('AmericansMedal',1);
+        for unit in FilterAllUnits([[f_side, 3]]) do
+        AddExperience_NoLimit(unit,1,500);
+     end
+     else if
+        ConvoyEscapedMembers <= [5,3,2][Difficulty] then
+         AddMedal('AmericansMedal',2)
+     else
+         AddMedal('AmericansMedal',-1);
+
+     If GunBuilt and CargoBuilt and BunkerBuilt then
+        AddMedal('SideQuestsMedal',1)
+     else
+         AddMedal('SideQuestsMedal',-1);
+
+     GiveMedals('Medals');
+
+     RewardPeople(FilterAllUnits([[f_side, 3], [f_nation, 3], [f_type, unit_human]]));
+
+     SaveCharacters(Yakotich, MissionPrefix & 'Yakotich');
+     SaveCharacters(Mietek, MissionPrefix & 'Mietek');
+     SaveCharacters(Maxim, MissionPrefix & 'Maxim');
+     SaveCharacters(Kostyliev, MissionPrefix & 'Kostyliev');
+     SaveCharacters(Smirnovsky, MissionPrefix & 'Smirnovsky');
+     SaveCharacters(Tatiana, MissionPrefix & 'Tatiana');
+
+     SaveCharacters(FilterAllUnits([[f_side, 3], [f_nation, 3], [f_type, unit_human]]) diff [Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky, Tatiana], MissionPrefix & 'YakotichTeam');
+
+     YouWin;
+
+end;
+
+
+
+
+
 
 

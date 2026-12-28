@@ -1,7 +1,7 @@
 --[[
 This file is used by the 2nd LUA Instance for the Command Panel Buttons as well as logic for commands they activate.
 --]]
-	 
+
 function canChangeProfession(HUMAN,BUILDING,NEWCLASS)
 --[[
 HUMAN
@@ -17,6 +17,22 @@ BUILDING
    BUILDINGTYPE
 --]]
 
+	-- POPRAWKA (Claude): nie pozwalamy przebrac sie w klase, ktora postac juz ma
+	-- (dotyczy glownie Sapera = 30, ktory jako klasa > 21 przechodzil bez sprawdzania).
+	if (HUMAN ~= nil) and (HUMAN.CLASS == NEWCLASS) then
+		return RESULT_FALSE;
+	end;
+
+	-- POPRAWKA (Claude): Oficer tylko dla postaci z tagiem 502 (tablica officerList w SAIL).
+	if (class_officer ~= nil) and (NEWCLASS == class_officer) and not canBeOfficer(HUMAN) then
+		return RESULT_FALSE;
+	end;
+
+	-- POPRAWKA (Claude): Szejk tylko dla Arabow (NATION 2).
+	if (NEWCLASS == class_noble) and not canBeSheikNation(HUMAN) then
+		return RESULT_FALSE;
+	end;
+
 	if NEWCLASS > 21 then -- Non Altar Units
 		return RESULT_TRUE;
 	end;
@@ -24,10 +40,10 @@ BUILDING
 	if BUILDING.BUILDINGTYPE == 0 then -- No Building
 		return RESULT_FALSE;
 	end;
-	
+
 	if NEWCLASS ~= HUMAN.CLASS then
 		if isInArray(HUMAN.CLASSTYPE,{clt_soldier,clt_engineer,clt_mechanic,clt_scientist,clt_noble}) then
-		
+
 			local sc = SPECIAL_CLASSES[NEWCLASS];
 			if (sc ~= nil) then
 				if (BUILDING.NATION ~= sc.NAT) or not GET_TECH(sc.TECH,BUILDING.SIDE).researched then
@@ -36,9 +52,9 @@ BUILDING
 			elseif not isInArray(NEWCLASS,{class_soldier,class_engineer,class_mechanic,class_scientist,class_noble}) then
 				return RESULT_FALSE;
 			end;
-			
+
 		elseif HUMAN.CLASSTYPE == clt_apeman then
-		
+
 			if NEWCLASS == class_soldier then
 				if HUMAN.CLASS == class_apeman_soldier then
 					return RESULT_FALSE;
@@ -50,12 +66,12 @@ BUILDING
 				end;
 				NEWCLASS = class_apeman_engineer;
 			end;
-			
+
 			if not isInArray(NEWCLASS,class_apes) then
 				return RESULT_FALSE;
 			else
 				local sca = SPECIAL_APE_CLASSES[NEWCLASS];
-			
+
 				if (sca ~= nil) then
 					if (isInArray(BUILDING.NATION,sca.NAT) or not GET_TECH(sca.TECH,BUILDING.SIDE).researched) then
 						return RESULT_FALSE;
@@ -65,7 +81,7 @@ BUILDING
 		else
 			return RESULT_FALSE;
 		end;
-	
+
 		if isInArray(NEWCLASS,{class_soldier,class_sniper,class_mortarer,class_bazooker,class_apeman_soldier,class_apeman_kamikaze,class_noble}) then
 			if not isInArray(BUILDING.KIND,{bud_armoury,bud_barracks}) then
 				return RESULT_FALSE;
@@ -83,7 +99,7 @@ BUILDING
 				return RESULT_FALSE;
 			end;
 		end;
-		
+
 		return NEWCLASS;
 	end;
 
@@ -108,13 +124,320 @@ function canChangeProfessions(HUMAN,BUILDING,MAXCLASS) -- Only Called by Vanilla
 	return RESULT_TRUE;
 end;
 
+-- POPRAWKA (Claude): ukrycie przycisku. Ujemne ID to sposob z commpanel.lua SoS
+-- (tak chowane byly przyciski ulepszenia labu), STATE = HIDDEN dla pewnosci.
+BUTTON_SPECIALCLASSSWITCH = 309; -- POPRAWKA (Claude): "SpecialClassSwitch" w CommButtons.dat (komenda LUA_CUSTOM)
+BUTTON_LAPSER_OFF = 311; -- "LapserOff" w CommButtons.dat (wylacz pole spowalniacza, SAIL 104)
+BUTTON_LAPSER_ON  = 312; -- "LapserOn" w CommButtons.dat (wlacz pole spowalniacza, SAIL 105)
+BUTTON_ACCEL_OFF  = 315; -- "AccelOff" w CommButtons.dat (wylacz pole przyspieszacza, SAIL 109)
+BUTTON_ACCEL_ON   = 316; -- "AccelOn" w CommButtons.dat (wlacz pole przyspieszacza, SAIL 110)
+
+-- Budynek zaznaczony "z zewnatrz" i nikogo w nim nie ma.
+-- POPRAWKA (Claude): czy ktorakolwiek klasa specjalna (snajper, mozdzierz, bazooka,
+-- saper, szejk, oficer) jest dostepna dla postaci w budynku. Jesli nie, przycisk
+-- podstrony klas specjalnych (309) jest ukrywany.
+function canUseSpecialClass(H, STATE)
+    if (H == nil) or ((H.ACTIVITY ~= nil) and (H.ACTIVITY == act_change_class)) then
+        return false;
+    end;
+
+    local SIDE = getStateSide(STATE);
+
+    -- klasy oryginalne: ta sama logika co przy zwyklej zmianie klasy
+    for _, CLS in ipairs({class_sniper, class_mortarer, class_bazooker}) do
+        if (H.CLASS ~= CLS) then
+            local R = canChangeProfession(H, STATE.CURUNIT, CLS);
+            if (R ~= nil) and (R ~= RESULT_FALSE) and (R ~= RESULT_IGNORE) then
+                return true;
+            end;
+        end;
+    end;
+
+    -- Saper: tech 42
+    if (H.CLASS ~= class_sapper) and isTechResearched(SPECIAL_MOD_CLASS_TECH[class_sapper], SIDE) then
+        return true;
+    end;
+
+    -- Szejk: NATION 2 + tag 500
+    if (H.CLASS ~= class_noble) and canBeSheikNation(H) then
+        return true;
+    end;
+
+    -- Oficer: tag 502
+    if (class_officer ~= nil) and (H.CLASS ~= class_officer) and canBeOfficer(H) then
+        return true;
+    end;
+
+    return false;
+end;
+
+function anySpecialClassAvailable(STATE)
+    -- zaznaczona konkretna postac w budynku
+    if (STATE.CURHUMAN ~= nil) then
+        return canUseSpecialClass(STATE.CURHUMAN, STATE);
+    end;
+
+    -- zaznaczony sam budynek: wystarczy, ze ktokolwiek w srodku moze
+    local U = STATE.CURUNIT;
+    if (U ~= nil) and (U.INSIDE ~= nil) and (U.INSIDECOUNT ~= nil) then
+        for u = 1, U.INSIDECOUNT do
+            if canUseSpecialClass(U.INSIDE[u], STATE) then
+                return true;
+            end;
+        end;
+    end;
+
+    return false;
+end;
+
+function isEmptyBuilding(STATE)
+    local U = STATE.CURUNIT;
+    if (U == nil) or U.ISINSIDE or (not U.ISBUILDING) then
+        return false;
+    end;
+
+    return (U.INSIDECOUNT ~= nil) and (U.INSIDECOUNT <= 0);
+end;
+
+-- POPRAWKA (Claude): w Szejka moze sie zmienic tylko Arab (NATION 2).
+-- Plci (SEX) panel Lua nie dostaje od silnika, dlatego uzywamy tagu z SAIL.
+SHEIK_NATION = 2;
+
+-- Kto jest szejkiem, definiuje mapa w SAIL (Libraries/Soviet_ClassLogic.src,
+-- tablica sheikList / AddSheik): wpisane postacie dostaja tag 500 (TAG_SHEIK).
+-- Jesli silnik nie poda ID postaci, sprawdzamy tylko nacje.
+function canBeSheikNation(HUMAN)
+    if (HUMAN == nil) or (HUMAN.NATION ~= SHEIK_NATION) then
+        return false;
+    end;
+
+    if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= TAG_SHEIK) then
+        return false;
+    end;
+
+    return true;
+end;
+
+-- POPRAWKA (Claude): klasa Oficera (people.txt CLASS 31, przycisk CP_Officer = 313).
+class_officer     = 31;  -- "Officer" (CLASS 31) w people.txt
+BUTTON_CP_OFFICER = 313; -- "CP_Officer" w CommButtons.dat (komenda PROF_CUSTOM, klasa 31)
+
+-- Oficerem moze zostac tylko postac z tagiem 502 (tablica officerList w SAIL).
+function canBeOfficer(HUMAN)
+    if (HUMAN == nil) then
+        return false;
+    end;
+
+    if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= TAG_OFFICER) then
+        return false;
+    end;
+
+    return true;
+end;
+
+function isAlreadyClassOrChanging(STATE, CLASS)
+    local H = STATE.CURHUMAN;
+    if (H == nil) then
+        return false;
+    end;
+
+    return (H.CLASS == CLASS) or ((H.ACTIVITY ~= nil) and (H.ACTIVITY == act_change_class));
+end;
+
+-- Przycisk "UpgradeRocketExt" (CommButtons.dat, SAIL 111): widoczny tylko, gdy amerykanska fabryka ma
+-- dobudowke rakietowa i nic nie buduje. Stoi wtedy w miejscu przycisku wstrzymania / wznowienia
+-- (srodek panelu), bo dolny rzad panelu fabryki zaslaniaja listy podzespolow pojazdu.
+BUTTON_UPGRADE_ROCKETEXT = 320;
+
+-- Znacznik budynku bez przycisku, bo dobudowka ma juz drugi poziom. Nadaje go Soviet_WeaponsLogic.src (SetTag).
+TAG_ROCKETEXT_LEVEL2 = 511;
+
+-- Numer budynku drugiego poziomu (buildings.txt). Zaznaczona dobudowke panel rozpoznaje po nim sam, bez skryptu misji.
+BUILDING_ROCKETEXT_LEVEL2 = 105;
+
+-- Misje kampanii chowaja nowe rzeczy przez Soviet_HideNewContent (Soviet_Functions.src). ToLua nie siega do tego
+-- pliku (osobne Lua panelu), wiec znakiem jest technologia 900 zbadana przez neutralna strone 0.
+TECH_NEW_CONTENT_HIDDEN = 900;
+
+function isNewContentHidden()
+    local T = GET_TECH(TECH_NEW_CONTENT_HIDDEN, 0);
+    return (T ~= nil) and T.researched;
+end;
+
+function canUpgradeRocketExt(STATE)
+    if isNewContentHidden() then
+        return false;
+    end;
+    local U = STATE.CURUNIT;
+    if (U == nil) or (U.NATION ~= nation_am) or (U.ACTIVITY ~= act_none) then
+        return false;
+    end;
+    if (U.ID ~= nil) and (GET_TAG(U.ID) == TAG_ROCKETEXT_LEVEL2) then
+        return false;
+    end;
+    if (U.KIND == bud_ext_rocket) then
+        return U.BUILDINGID ~= BUILDING_ROCKETEXT_LEVEL2;
+    end;
+    if (U.KIND ~= bud_factory) or (type(U.EXTENSIONS) ~= 'table') then
+        return false;
+    end;
+    for _, E in pairs(U.EXTENSIONS) do
+        if (type(E) == 'table') and (E.ID == bud_ext_rocket) then
+            return true;
+        end;
+    end;
+    return false;
+end;
+
+-- Ulepszenie elektrowni syberytowej USA (rodzaj 28) do drugiego poziomu: przycisk UpgradeSibPower (SAIL 115). Zwykly UpgradeBuilding
+-- gra pokazuje tylko przy bezczynnym budynku, a elektrownia pracuje bez przerwy.
+BUTTON_UPGRADE_SIBPOWER = 329;
+BUILDING_SIBPOWER_LEVEL2 = 102; -- numer budynku drugiego poziomu (buildings.txt)
+
+function isSibPowerButtonHidden(STATE)
+    local U = STATE.CURUNIT;
+    return isNewContentHidden() or (U == nil) or (U.NATION ~= nation_am) or (U.BUILDINGID == BUILDING_SIBPOWER_LEVEL2)
+        or not isInArray(U.ACTIVITY, {act_none, act_make_power, act_suspend, act_stand_by});
+end;
+
+-- Nowe moduly laboratorium: biologiczne USA (rodzaj 13, budynek 106) i chemiczne (rodzaj 53: USA 103, Arabowie 107, Rosjanie 108).
+-- Exe nie zna rodzaju 53, wiec w miejscu przycisku rozbudowy (198, 199) sami wstawiamy wejscie do badan chemicznych.
+-- Biologiczne USA ma rodzaj 13 jak arabskie, wiec wejscie do badan (188, 189) daje samo exe.
+BUTTON_CHEMRESEARCH  = 321; -- otwiera strone IG_ChemResearch (grupa technologii 8)
+BUTTON_LABBIOUS      = 322;
+BUTTON_LABCHEMICAL   = 323; -- wspolny dla wszystkich nacji
+BUTTON_FE_ADVANCEDRU = 324; -- rosyjska rozbudowa zaawansowana (budynek 109), w kampanii schowana
+BUTTON_LR_CHEM1      = 332;
+BUTTON_LR_CHEM2      = 333;
+BUTTON_LR_CHEM3      = 334;
+TECH_CHEM1           = 157;
+TECH_CHEM2           = 158;
+KIND_LAB_CHEMICAL    = 53;
+NEW_LAB_BUTTONS      = { [BUTTON_LABBIOUS] = 13, [BUTTON_LABCHEMICAL] = KIND_LAB_CHEMICAL };
+
+-- Laboratorium bada albo stoi wstrzymane: exe zamienia wtedy 198 i 199 na wstrzymanie, wznowienie i anulowanie.
+function isLabBusy(U)
+    return (U.ACTIVITY == act_research) or (U.ACTIVITY == act_stand_by);
+end;
+
+-- Zamiana przyciskow laboratorium chemicznego: wejscie do badan i kolejny stopien rozwiniecia (1 -> 2 -> 3).
+function getChemButton(STATE, BUTTONID)
+    local U = STATE.CURUNIT;
+    if (U == nil) then
+        return BUTTONID;
+    end;
+    if (BUTTONID == BUTTON_UPGRADELAB1) or (BUTTONID == BUTTON_UPGRADELAB2) then
+        local KIND = U.KIND1;
+        if (BUTTONID == BUTTON_UPGRADELAB2) then
+            KIND = U.KIND2;
+        end;
+        -- rodzaj 6: laboratorium bez modulow, rodzaj 7: jeden modul, druga polowke mozna dopiero rozbudowac
+        if (KIND == KIND_LAB_CHEMICAL) and not isLabBusy(U)
+           and (((BUTTONID == BUTTON_UPGRADELAB1) and (U.KIND ~= 6)) or ((BUTTONID == BUTTON_UPGRADELAB2) and (U.KIND == 8))) then
+            return BUTTON_CHEMRESEARCH;
+        end;
+    elseif (BUTTONID == BUTTON_LR_CHEM1) then
+        local SIDE = getStateSide(STATE);
+        if isTechResearched(TECH_CHEM2, SIDE) then
+            return BUTTON_LR_CHEM3;
+        elseif isTechResearched(TECH_CHEM1, SIDE) then
+            return BUTTON_LR_CHEM2;
+        end;
+    end;
+    return BUTTONID;
+end;
+
+-- Czy przycisk ma zniknac: nowe moduly w kampanii i przycisk modulu juz postawionego.
+function isNewLabButton(STATE, BUTTONID)
+    local NEWKIND = NEW_LAB_BUTTONS[BUTTONID];
+    if ((NEWKIND ~= nil) or (BUTTONID == BUTTON_CHEMRESEARCH)) and isNewContentHidden() then
+        return true;
+    end;
+    local U = STATE.CURUNIT;
+    return (U ~= nil) and (NEWKIND ~= nil) and (U.KIND ~= 6) and (U.KIND1 == NEWKIND);
+end;
+
+-- Usuwa przycisk ze strony tak, jak gra oznacza puste pole. Potrzebne przy przyciskach, ktorym exe
+-- po Lua liczy stan od nowa (np. UpgradeLab1 i 2, komendy 182 i 183), bo hideButton na nie nie dziala.
+BUTTON_EMPTY = -99999;
+
+function removeButton(BUT)
+    BUT.STATE = BUTTONSTATE_HIDDEN;
+    BUT.ID    = BUTTON_EMPTY;
+end;
+
+function hideButton(BUT)
+    BUT.STATE = BUTTONSTATE_HIDDEN;
+    BUT.ID    = -BUT.ID;
+end;
+
+-- Podstrony technologii (techgrupy) w laboratorium: przycisk -> technologie,
+-- osobno dla nacji budynku (1 = USA, 2 = Arabowie, 3 = Rosjanie).
+-- Lista odpowiada stronom IG_*Research w CommButtons.dat i NATIONS w technologies.txt.
+-- Po dodaniu technologii do podstrony trzeba ja dopisac takze tutaj!
+TECHGROUP_BUTTONS = {
+    [245] = { [1] = {1,2},                  [2] = {1,2,11},               [3] = {1,2,11} },                  -- LabApeTech
+    [246] = { [1] = {82,83,84,85,86,91},     [2] = {82,83,84,85,87,91},     [3] = {82,83,84,85,86,87,91,100} }, -- LabNonCombatTech
+    [264] = { [1] = {35,45,46,47},          [2] = {35,45,46,47},          [3] = {46,47,107,108} },                   -- LabEngineTech
+    [271] = { [1] = {34,39,98,162},         [2] = {34,39,41,88},           [3] = {34,39,162} },              -- LabGunTech
+    [272] = { [1] = {40,92,71},             [2] = {40},                   [3] = {40,44,71} },                -- LabRocketTech
+    [287] = { [1] = {10,12,14,99} },                                                                         -- LabLaserTech
+    [307] = { [2] = {42,43,102} },                                                                           -- LabExplosiveTech
+    [321] = { [1] = {156,157,158,159},      [2] = {157,158,159,163},      [3] = {157,158,159} },             -- ChemResearch
+};
+
+-- Czy strona zbadala juz wszystko, co moze zbadac na danej podstronie.
+-- Technologie zablokowane na mapie (enabled = false) sa pomijane. Technologia, ktorej
+-- brakuje tylko wymagan, jest dostepna, wiec przycisk pozostaje aktywny.
+function isTechGroupResearched(STATE, BUTTONID)
+    local GROUP = TECHGROUP_BUTTONS[BUTTONID];
+    if (GROUP == nil) or (STATE.CURUNIT == nil) then
+        return false;
+    end;
+
+    local TECHS = GROUP[STATE.CURUNIT.NATION];
+    local SIDE  = getStateSide(STATE);
+    if (TECHS == nil) or (SIDE == nil) then
+        return false;
+    end;
+
+    local ANY = false;
+    for _, ID in ipairs(TECHS) do
+        local T = GET_TECH(ID, SIDE);
+        if (T ~= nil) then
+            if T.researched then
+                ANY = true;
+            elseif T.enabled then
+                return false;
+            end;
+        end;
+    end;
+
+    return ANY;
+end;
+
+-- Przyciski, ktore biezaca strona panelu ma wpisane na stale (ID -> true).
+PAGE_BUTTONS = {};
+
+function collectPageButtons(BUTTONS)
+    PAGE_BUTTONS = {};
+    for b=1,9 do
+        for h=1,2 do
+            PAGE_BUTTONS[BUTTONS[b][h].ID] = true;
+        end;
+    end;
+end;
+
 function getButtons(BUTTONS,STATE,PAGEID)
     local BUT,BUT_OR,BUT_ID;
+
+    collectPageButtons(BUTTONS);
+
 
     for b=1,9 do
         for h=1,2 do
             BUT = BUTTONS[b][h];
-            
+
             if BUT.ID >= 0 then            
                 BUT_OR = BUTTON_OVERRIDES[BUT.COMMAND];
                 if BUT_OR ~= nil then
@@ -124,15 +447,108 @@ function getButtons(BUTTONS,STATE,PAGEID)
                         BUT           = BUTTONS[b][h];
                     end;
                 end;
-            
+
+                -- Spowalniacz czasu Lua (bron 96): przy wylaczonym polu (aktywny atak 2)
+                -- zamiast LapserOff pokazujemy LapserOn. Przelacza SAIL (Soviet_LapserToggle).
+                if (BUT.ID == BUTTON_LAPSER_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
+                    BUTTONS[b][h] = GET_BUTTON(BUTTON_LAPSER_ON);
+                    BUT           = BUTTONS[b][h];
+                end;
+
+                -- Przyspieszacz czasu Lua (bron 97): tak samo, AccelOff -> AccelOn przy ataku 2.
+                if (BUT.ID == BUTTON_ACCEL_OFF) and (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.ACTIVEATTACK == 2) then
+                    BUTTONS[b][h] = GET_BUTTON(BUTTON_ACCEL_ON);
+                    BUT           = BUTTONS[b][h];
+                end;
+
+                BUT_ID = getChemButton(STATE, BUT.ID);
+                if BUT_ID ~= BUT.ID then
+                    BUTTONS[b][h] = GET_BUTTON(BUT_ID);
+                    BUT           = BUTTONS[b][h];
+                end;
+
                 if BUT.ID >= 0 then
                     -- Handle State HERE!
-                end;            
+
+                    -- POPRAWKA (Claude): przyciski CP_Sapper (288) i CP_Sheikh (305) sa
+                    -- wpisane na stale w strony CommButtons.dat (komenda PROF_CUSTOM),
+                    -- wiec BUTTON_OVERRIDES ich nie dotyka. Ukrywamy je tutaj, gdy
+                    -- postac nie moze zmienic klasy (juz jest ta klasa, brak tagu/techu).
+                    -- Ukrywamy TYLKO gdy postac juz jest ta klasa albo wlasnie sie przebiera.
+                    -- Technologie (TECHREQ 42) dla przyciskow ze stron sprawdza sama gra.
+                    if (BUT.ID == BUTTON_CP_SAPPER) and isAlreadyClassOrChanging(STATE, class_sapper) then
+                        hideButton(BUT);
+                    elseif (BUT.ID == BUTTON_CP_SHEIK) and (isAlreadyClassOrChanging(STATE, class_noble) or not canBeSheikNation(STATE.CURHUMAN)) then
+                        hideButton(BUT);
+                    elseif (BUTTON_CP_OFFICER ~= nil) and (BUT.ID == BUTTON_CP_OFFICER) and (isAlreadyClassOrChanging(STATE, class_officer) or not canBeOfficer(STATE.CURHUMAN)) then
+                        hideButton(BUT);
+                    elseif (BUT.ID == BUTTON_SPECIALCLASSSWITCH) and (isEmptyBuilding(STATE) or not anySpecialClassAvailable(STATE)) then
+                        -- POPRAWKA (Claude): przycisk podstrony klas specjalnych
+                        -- (snajper/mozdzierz/bazooka/szejk/saper) chowamy w pustym budynku.
+                        hideButton(BUT);
+                    elseif ((BUT.ID == BUTTON_UPGRADE_SIBPOWER) and isSibPowerButtonHidden(STATE)) or isNewLabButton(STATE, BUT.ID) or ((BUT.ID == BUTTON_FE_ADVANCEDRU) and isNewContentHidden()) then
+                        removeButton(BUT);
+                    elseif (BUT.STATE == BUTTONSTATE_NORMAL) and isTechGroupResearched(STATE, BUT.ID) then
+                        -- Cala podstrona zbadana: wyglad i blokada jak przy zbadanej technologii.
+                        BUT.STATE = BUTTONSTATE_INVENTED;
+                    elseif (BUT.ID == BUTTON_ATTACKGROUND) and (BUT.STATE == BUTTONSTATE_DISABLED)
+                       and (STATE.CURHUMAN ~= nil) and (STATE.CURHUMAN.CLASS == class_bazooker)
+                       and (STATE.CURUNIT ~= nil) and not STATE.CURUNIT.ISINSIDE then
+                        -- Bazooker z bronia Lua (typ strzalu 32): exe wlacza AttackGround tylko
+                        -- dla typow 4, 6, 7, 15, 16, 17 i 21, a ATTACKGROUND bazooka ma w people.txt.
+                        BUT.STATE = BUTTONSTATE_NORMAL;
+                    end;
+                end;      
+
+                if BUT.ID == 5 then
+                  LUA_TO_DEBUGLOG('Hello');
+                end;      
             end;
         end;
     end;
 
     return RESULT_TRUE_MIXED, BUTTONS;
+end;
+
+function wrappedDump(o, OFFSET, DONE) --more or less a better table serializer for debugging
+    local DONE = DONE or {};
+    local typ = type(o);
+    if (typ == 'table')  then
+        if(DONE[o]) then
+            return tostring(o);
+        end;
+        DONE[o] = true;
+        local padding = '\n' .. string.rep("  ", OFFSET);
+        local s = '{ ';
+        for k, v in pairs(o) do
+        
+            s = s .. padding .. '[' .. wrappedDump(k,OFFSET,DONE) .. '] = ';
+            if( isInArray(k,{"inList","parent"}) )then --no matter HOW you look at this, you will not want this getting dumped any time soon
+                s = s .. tostring(o) .. ",";
+            else
+                s = s .. wrappedDump(v,OFFSET+1,DONE) .. ",";
+            end;
+        end;
+        padding = '\n' .. string.rep("  ", OFFSET-1);
+        return s .. padding .. '}';
+    elseif (typ == "string") then
+        return string.format("%q", o);
+    else
+        return tostring(o);
+    end;
+end;
+
+function dump(...)
+    local res = '';
+    for i=1,select('#',...) do
+        res = res .. wrappedDump(select(i,...), 0) .. "\n";
+    end;
+    return res;
+end;
+
+function DEBUGLOG(...)
+    return LUA_TO_DEBUGLOG(dump(...));
+    --return LUA_TO_DEBUGLOG(serializeTable({...}));
 end;
 
 -- [Result Types] --
@@ -397,9 +813,10 @@ BUTTON_HOLDFIRE             = 241;
 BUTTON_ATTACK2              = 242; -- Not Used
 BUTTON_SWITCH_AMMO          = 263;
 BUTTON_COLLECT_CRATES       = 264;
-BUTTON_CP_SHEIK             = 265;
+BUTTON_CP_SHEIK             = 305; -- POPRAWKA (Claude): w Interface/CommButtons.dat CP_Sheikh ma ID 305 (265 to LR_StaticCrane)
 BUTTON_LR_COMP4             = 275;
 BUTTON_LR_COMP5             = 276;
+BUTTON_CP_SAPPER            = 288;
 
 -- [[BUTTON COMMANDS]] --
 COMMAND_ICONGROUPCANCEL      = 0;
@@ -647,18 +1064,127 @@ COMMAND_LUA_CUSTOM           = 241; -- Custom LUA (Runs lua when button pressed)
 COMMAND_RESEARCH_CUSTOM      = 242; -- Custom Research
 COMMAND_HOLDFIRE             = 243;
 COMMAND_CP_SHEIK             = 244;
+COMMAND_CP_SAPPER			 = 245;
 
 
 TAG_SHEIK = 500;
+TAG_SAPPER = 501;
+TAG_OFFICER = 502; -- POPRAWKA (Claude): nadawany przez SAIL (Soviet_ClassLogic.src, officerList)
 
 -- [[OVERRIDES]] --
 
 function getCP(STATE,CLASS)
-	return canChangeProfession(STATE.CURHUMAN,STATE.CURUNIT) == RESULT_TRUE;
+	-- POPRAWKA (Claude): wczesniej CLASS nie byl przekazywany dalej, przez co
+	-- canChangeProfession porownywal nil > 21 i wywalal blad Lua.
+	if (STATE.CURHUMAN == nil) or (CLASS == nil) then
+		return false;
+	end;
+
+	-- canChangeProfession zwraca numer klasy albo RESULT_TRUE, gdy zmiana jest mozliwa
+	local R = canChangeProfession(STATE.CURHUMAN,STATE.CURUNIT,CLASS);
+	return (R ~= nil) and (R ~= RESULT_FALSE) and (R ~= RESULT_IGNORE);
+end;
+
+-- POPRAWKA (Claude): sprawdza, czy aktualnie wybrany czlowiek naprawde siedzi
+-- w tym budynku. Gdy budynek jest pusty, CURHUMAN moze wskazywac na kogos
+-- spoza budynku i przyciski Szejka/Sapera pojawialy sie bez powodu.
+function isCurHumanInside(STATE)
+	if (STATE.CURHUMAN == nil) then
+		return false;
+	end;
+
+	-- Zaznaczony czlowiek siedzacy w budynku - na pewno jest w srodku.
+	if STATE.CURUNIT.ISINSIDE then
+		return true;
+	end;
+
+	if (STATE.CURUNIT.INSIDECOUNT == nil) then
+		return true;
+	end;
+
+	if (STATE.CURUNIT.INSIDECOUNT <= 0) then
+		return false;
+	end;
+
+	if (STATE.CURUNIT.INSIDE == nil) then
+		return true;
+	end;
+
+	for u = 1, STATE.CURUNIT.INSIDECOUNT do
+		local H = STATE.CURUNIT.INSIDE[u];
+		if (H ~= nil) then
+			if (H.ID == nil) or (H.ID == STATE.CURHUMAN.ID) then
+				return true;
+			end;
+		end;
+	end;
+
+	return false;
+end;
+
+-- POPRAWKA (Claude): technologie wymagane dla klas specjalnych moda.
+-- Sa tez zapisane jako TECHREQ przy przyciskach w CommButtons.dat
+-- (CP_Sapper = 42), ale gdy Lua podmienia przycisk,
+-- gra sama tego nie sprawdza, wiec robimy to tutaj.
+-- Szejk nie ma technologii - decyduje tylko NATION 2 + tag 500 (Soviet_ClassLogic.src).
+SPECIAL_MOD_CLASS_TECH = {};
+SPECIAL_MOD_CLASS_TECH[30] = 42;  -- Saper (class_sapper)
+
+SPECIAL_MOD_CLASS_TAG = {};
+SPECIAL_MOD_CLASS_TAG[11] = 500;  -- TAG_SHEIK
+SPECIAL_MOD_CLASS_TAG[30] = 501;  -- TAG_SAPPER
+
+function isTechResearched(TECH, SIDE)
+	if (TECH == nil) or (TECH <= 0) then
+		return true;
+	end;
+
+	if (SIDE == nil) then
+		return false;
+	end;
+
+	local T = GET_TECH(TECH, SIDE);
+	return (T ~= nil) and T.researched;
+end;
+
+-- Wspolne warunki dla klas specjalnych (Szejk, Saper):
+--  * postac ma odpowiedni tag (jesli znamy jej ID),
+--  * postac NIE jest juz ta klasa i wlasnie sie nie przebiera,
+--  * technologia (jesli klasa ja ma) jest zbadana przez strone budynku.
+function canBecomeSpecialModClass(HUMAN, SIDE, NEWCLASS)
+	if (HUMAN == nil) then
+		return false;
+	end;
+
+	if (HUMAN.CLASS == NEWCLASS) then
+		return false;
+	end;
+
+	if (HUMAN.ACTIVITY ~= nil) and (HUMAN.ACTIVITY == act_change_class) then
+		return false;
+	end;
+
+	if (HUMAN.ID ~= nil) and (GET_TAG(HUMAN.ID) ~= SPECIAL_MOD_CLASS_TAG[NEWCLASS]) then
+		return false;
+	end;
+
+	return isTechResearched(SPECIAL_MOD_CLASS_TECH[NEWCLASS], SIDE);
+end;
+
+function getStateSide(STATE)
+	if (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.SIDE ~= nil) then
+		return STATE.CURUNIT.SIDE;
+	end;
+
+	return STATE.SIDE;
 end;
 
 function canChangeToSheik(STATE)
-	return (STATE.CURHUMAN ~= nil) and (STATE.CURHUMAN.CLASS ~= class_noble) and (GET_TAG(STATE.CURHUMAN.ID) == TAG_SHEIK) and STATE.CURHUMAN.ACTIVITY ~= act_change_class;
+	return isCurHumanInside(STATE) and canBeSheikNation(STATE.CURHUMAN) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_noble);
+end;
+
+function canChangeToSapper(STATE)
+	return isCurHumanInside(STATE) and canBecomeSpecialModClass(STATE.CURHUMAN, getStateSide(STATE), class_sapper);
 end;
 
 BUTTON_OVERRIDES = {};
@@ -667,33 +1193,55 @@ BUTTON_OVERRIDES[COMMAND_PLACEEXP] = {
 										if (STATE.CURUNIT.ISHUMAN and not STATE.CURUNIT.ISINSIDE) and (STATE.CURHUMAN.CHARGE > 0) then
 											return BUTTON_FIREEXP;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-BUTTON_OVERRIDES[COMMAND_LR_COMP1] = {
-                                                    func=function (STATE, BUTTONID)
-                                local UL = GET_UPGRADE_LEVEL(27,STATE.SIDE);
-                                                            if (UL == 4) then
-                                                                    return BUTTON_LR_COMP4;
-                                                            elseif (UL == 5) then
-                                                                    return BUTTON_LR_COMP5;
-                                                            end;
+-- POPRAWKA (Claude): ulepszenia komputerowe 4 i 5 (technologie 96 i 97,
+-- przyciski LR_Comp4 = 275 i LR_Comp5 = 276 w CommButtons.dat).
+-- Wczesniej sprawdzany byl poziom ulepszenia 27 (GET_UPGRADE_LEVEL), ktory nie
+-- ma nic wspolnego z tymi technologiami, a override dzialal tylko dla Comp1.
+TECH_COMP3 = 59;
+TECH_COMP4 = 96;
+TECH_COMP5 = 97;
 
-                                                            return BUTTONID;
-									end;
-                                    };
-									
+function compUpgradeButton(STATE, BUTTONID)
+	local SIDE = STATE.SIDE;
+	if (STATE.CURUNIT ~= nil) and (STATE.CURUNIT.SIDE ~= nil) then
+		SIDE = STATE.CURUNIT.SIDE;
+	end;
+
+	local T4 = GET_TECH(TECH_COMP4, SIDE);
+	if (T4 ~= nil) and T4.researched then
+		return BUTTON_LR_COMP5; -- lvl4 zbadany -> pokazujemy lvl5 (po zbadaniu zostaje jako zbadany)
+	end;
+
+	local T3 = GET_TECH(TECH_COMP3, SIDE);
+	if (T3 ~= nil) and T3.researched then
+		return BUTTON_LR_COMP4; -- lvl3 zbadany -> pokazujemy lvl4
+	end;
+
+	return BUTTONID; -- lvl1-3 obsluguje gra tak jak w oryginale
+end;
+
+BUTTON_OVERRIDES[COMMAND_LR_COMP1] = {func=compUpgradeButton};
+BUTTON_OVERRIDES[COMMAND_LR_COMP2] = {func=compUpgradeButton};
+BUTTON_OVERRIDES[COMMAND_LR_COMP3] = {func=compUpgradeButton};
+
 BUTTON_OVERRIDES[COMMAND_ACTIONRESUME] = {
 									func=function (STATE,BUTTONID)
+										if canUpgradeRocketExt(STATE) then
+											return BUTTON_UPGRADE_ROCKETEXT;
+										end;
+
 										if (STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and (STATE.CURUNIT.ACTIVITY ~= act_stand_by) then
 											return BUTTON_ACTIONPAUSE;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_REPLACEWEAPON] = {
 									func=function (STATE,BUTTONID)
 										if (STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) then
@@ -703,25 +1251,33 @@ BUTTON_OVERRIDES[COMMAND_REPLACEWEAPON] = {
 												return BUTTON_PLACEWEAPON2;
 											end;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER] = {
 									func=function (STATE,BUTTONID)
 										if ((STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and isInArray(STATE.CURUNIT.KIND,{bud_armoury, bud_barracks})) then
+											if (STATE.CURHUMAN ~= nil) and STATE.CURHUMAN.ACTIVITY == act_change_class then
+												return BUTTONID;
+											end;
+
+											-- POPRAWKA (Claude): Szejk i Saper sprawdzani dla KAZDEJ nacji
+											-- (wczesniej tylko w budynkach arabskich).
+											-- Podmieniamy tylko wtedy, gdy strona nie ma juz wlasnego przycisku tej klasy.
+											-- Inaczej szejk/saper byl na stronie dwa razy, a mozdzierz/snajper znikal.
+											if not PAGE_BUTTONS[BUTTON_CP_SHEIK] and canChangeToSheik(STATE) then
+												return BUTTON_CP_SHEIK;
+											elseif not PAGE_BUTTONS[BUTTON_CP_SAPPER] and canChangeToSapper(STATE) then
+												return BUTTON_CP_SAPPER;
+											end;
+
 											if (STATE.CURUNIT.NATION == nation_am) then
 												return BUTTON_CP_AMERICANSNIPER;
 											elseif (STATE.CURUNIT.NATION == nation_ar) then
-												if (STATE.CURHUMAN ~= nil) and STATE.CURHUMAN.ACTIVITY == act_change_class then
-													return BUTTONID;
-												end;
-												
 												if (STATE.CURHUMAN ~= nil) and isInArray(STATE.CURHUMAN.CLASS, class_apes) and getCP(STATE, class_apeman_kamikaze) and not getCP(STATE, class_mortarer) then
 													return BUTTON_CP_KAMIKAZE;
-												elseif canChangeToSheik(STATE) then
-													return BUTTON_CP_SHEIK;
 												else
 													return BUTTON_CP_ARABMORTAR;
 												end;
@@ -729,15 +1285,15 @@ BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER] = {
 												return BUTTON_CP_RUSSIANBAZOOKA;
 											end;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_CP_RUSSIANBAZOOKA] = {
 									func=BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER].func
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_CP_ARABIANMORTARER] = {
 									func=BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER].func
 									};
@@ -745,45 +1301,45 @@ BUTTON_OVERRIDES[COMMAND_CP_ARABIANMORTARER] = {
 BUTTON_OVERRIDES[COMMAND_CP_KAMIKAZE] = {
 									func=BUTTON_OVERRIDES[COMMAND_CP_AMERICANSNIPER].func
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_SPACESHIFTING] = {
 									func=function (STATE,BUTTONID)
 										if ((STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and isInArray(STATE.CURUNIT.KIND,{bud_armoury, bud_barracks, bud_breast}) and (STATE.CURUNIT.INSIDECOUNT > 0)) then
 											local hasBazooka, hasSniper = false, false;
-											
+
 											for u = 1, STATE.CURUNIT.INSIDECOUNT do
 												hasSniper  = hasSniper or (STATE.CURUNIT.INSIDE[u].CLASS == class_sniper);
 												hasBazooka = hasBazooka or (STATE.CURUNIT.INSIDE[u].CLASS == class_bazooker);
 											end;
-											
+
 											if hasSniper and not hasBazooka then
 												return BUTTON_SLEEPON;
 											end;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-									
+
 BUTTON_OVERRIDES[COMMAND_FIREEXP] = {
 									func=function (STATE,BUTTONID)
 										if ((STATE.CURUNIT.ISBUILDING or STATE.CURUNIT.ISINSIDE) and isInArray(STATE.CURUNIT.KIND,{bud_armoury, bud_barracks, bud_breast}) and (STATE.CURUNIT.INSIDECOUNT > 0)) then
 											local hasBazooka = false;
-											
+
 											for u = 1, STATE.CURUNIT.INSIDECOUNT do
 												hasBazooka = hasBazooka or (STATE.CURUNIT.INSIDE[u].CLASS == class_bazooker);
 											end;
-											
+
 											if hasBazooka then
 												return BUTTON_TIMEON;
 											end;
 										end;
-										
+
 										return BUTTONID;
 									end;
 									};
-									
-			
+
+
 
 -- [Nations] --
 nation_nature = 0;
@@ -951,10 +1507,11 @@ class_phororhacos			= 18;
 class_frog				= 19;
 class_fish				= 20;
 class_prakun				= 21;
+class_sapper				= 30; -- POPRAWKA (Claude): brakowalo tej stalej (Saper = CLASS 30 w people.txt), przez co byla nil
 
 class_animal                            = {class_baggie,class_tiger,class_phororhacos,class_frog,class_fish,class_prakun};
 class_apes                              = {class_apeman,class_apeman_soldier,class_apeman_engineer,class_apeman_kamikaze};
-                                        
+
 clt_soldier=1;
 clt_engineer=2;
 clt_mechanic=3;
@@ -1084,8 +1641,4 @@ function vardump(o, level)
     else
         return tostring(o);
     end;
-end;
-
-function dd(var)
-    LUA_TO_DEBUGLOG(dump(var)); 
 end;

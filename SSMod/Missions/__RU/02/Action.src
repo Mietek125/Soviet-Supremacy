@@ -1,20 +1,25 @@
 Export Function InitAction;
-var tmp, veh;
+var tmp, i;
 Begin;
 
       RevealFogArea(3, MapRevealed);
-      SetSpecResearch(Lab, 999, false);
+      SetSpecResearch(RuLab, 999, false);
       SetSpecResearch(Workshop, 999, false);
+      CenterOnXY(100,2);
+
+      // stan przelacznika podpowiedzi, zanim scenka wstrzyma inne watki
+      Soviet_HintsSync;
+      Wait(0$0.2);
 
       InGameOn;
       Wait(0$2);
-      SayEX(Kurin,'DKurin-01-01', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-01', 0, 1, 1, 1);
       Wait(0$2);
       Say(Yakotich, 'DYak-01-02');
-      SayEX(Kurin,'DKurin-01-03', 0, 1, 1, 1);
-      SayEX(Kurin,'DKurin-01-04', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-03', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-04', 0, 1, 1, 1);
       Say(Yakotich, 'DYak-01-05');
-      SayEX(Kurin,'DKurin-01-06', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-06', 0, 1, 1, 1);
       Say(Yakotich, 'DYak-01-07');
 
       ComExitBuilding(Mietek);
@@ -44,7 +49,7 @@ Begin;
       tmp := FilterAllUnits([[F_type, unit_human], [f_side, 3]]) diff [Yakotich, Mietek, Maxim];
 
       ComExitBuilding(tmp);
-      ComCancel([Lab, Workshop]);
+      ComCancel([RuLab, Workshop]);
       AddComMoveToArea(tmp, Gathering);
       AddComTurnUnit(tmp, Yakotich);
 
@@ -60,7 +65,7 @@ Begin;
                        '1',
                        5,
                        5,
-                       [sel_change_class, Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky, sel_changeable, sel_change_class] ^
+                       [sel_change_class, Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky, sel_change_class] ^
                        [sel_not_hired, sel_not_changeable, sel_dont_change_class] ^
                        [sel_changeable, sel_change_class] ^ OtherTeam,
                        [[class_engineer, 1], [class_scientistic, 1], [class_mechanic, 0], [class_soldier, 0]]
@@ -74,13 +79,19 @@ Begin;
       ComMoveXY(Maxim, 67, 19);
       ComEnterUnit(OtherTeam diff YakotichTeam, RuDepot);
 
-      ComEnterUnit([Mietek, Yakotich, Kostyliev], Tanks);
+      // kazdy do osobnego pojazdu (pojazdow jest 0-3, reszta idzie pieszo)
+      tmp := [Mietek, Yakotich, Kostyliev];
+
+      for i = 1 to Count(tmp) do
+          if i <= Count(Tanks) then
+             ComEnterUnit(tmp[i], Tanks[i]);
+
       AddComMoveXY([Mietek, Yakotich, Kostyliev], 67, 19);
 
       Wait(0$3);
 
       SaveCharacters(YakotichTeam diff [Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky], MissionPrefix & 'YakotichTeam');
-      SaveCharacters(OtherTeam diff [YakotichTeam, Yakotich, Mietek, Maxim, Kostyliev, Smirnovsky], MissionPrefix & 'OtherTeam');
+      SaveCharacters(OtherTeam diff YakotichTeam, MissionPrefix & 'OtherTeam');
 
       ChangeMap(1, '%_cont');
                         

@@ -1,6 +1,8 @@
 Every 1 trigger IsSelected(Kvantovy) or GetLives(Kvantovy) < 1000 do
 begin
 KvantovyExp([1,2,3,4]);
+FoundSecret(1);
+GiveAchiev('SS_03_KVANTOVY');
 Wait(0$05);
 Say(Kvantovy,'DKvantovy-Secret-01');
 TeleportUnit(Kvantovy,231,232,300,True);
@@ -30,6 +32,17 @@ begin
   end;
 end;
 
+Export Function SibQuery(q);
+var dec, q1;
+begin
+  dec = SelectiveQuery('SibMineQuery', q);
+  case dec of
+   1:begin
+     exit;
+     end;
+  end;
+end;
+
 Every 1 Trigger not BeenInMine and IsInArea(Yakotich, DontGoArea) do
 var x, y;
 begin
@@ -37,9 +50,100 @@ begin
      enable;
      x = GetX(Yakotich);
      y = GetY(Yakotich);
+
+     DialogueOn;
+
+     Say(Yakotich, 'DYak-border');
+
+     DialogueOff;
+     InGameOn;
+
      ComMoveXY(Yakotich, x+2, y+10);
+     Wait(0$3);
+
+     InGameOff;
+
 
 end;
+
+Every 0$1 Trigger CutsceneOn do
+begin
+     enable;
+
+     SetLives(FilterAllUnits([[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
+
+     if not CutsceneOn then
+     disable;
+
+end;
+
+Every 0$1 Trigger CutsceneOnDepot do
+begin
+     enable;
+
+     SetLives(FilterAllUnits([[f_side, 3], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]), 1000);
+
+     if not CutsceneOnDepot then
+     disable;
+
+end;
+
+Export Function GetSiberiteAmount(side);
+var i, bases;
+begin
+result := 0;
+
+bases := FilterAllUnits([[f_side, side], [f_or, [f_btype, b_depot], [f_btype, b_warehouse]]]);
+
+if not bases then
+   exit;
+
+for i in bases do
+    result := result + GetResourceType(GetBase(i), mat_siberit);
+End;
+
+Every 0$01 trigger OvsyenkoRecovered do
+var siberite;
+begin
+enable;
+
+     siberite := GetSiberiteAmount(3);
+
+     if siberite < 0 then
+        siberite := 0;
+
+     display_strings := ['#SibGathered', siberite, SibNeededToWin];
+
+     if siberite >= SibNeededToWin then
+     begin
+          // najpierw wylaczenie, bo w czasie dialogu wyzwalacz odpalalby sie co sekunde od nowa
+          disable;
+          display_strings := '';
+          Say(Mietek,'DMietek-Mine-03');
+          SiberiteGathered := True;
+     end;
+
+End;
+
+Every 0$1 Trigger OvsyenkoRecovered and GetSiberiteAmount(3) >= 100 and FilterAllUnits([[f_side, 3], [f_btype, b_siberite_mine]]) >= 1 do
+begin
+     DialogueOn;
+     Say(Mietek,'DMietek-Mine-01');
+     Say(Mietek,'DMietek-Mine-02');
+
+     if LoadVariable('HintyON', 1) then
+        SibQuery(1);
+
+     CenterOnUnits(FilterAllUnits([[f_side, 3], [f_btype, b_siberite_mine]]));
+     DialogueOff;
+end;
+
+
+
+
+
+
+
 
 
 

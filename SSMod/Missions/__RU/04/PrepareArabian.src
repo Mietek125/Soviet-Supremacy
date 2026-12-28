@@ -1,0 +1,95 @@
+Export Function InitFirstAttack;
+var i, j, weapons, veh, sold;
+begin
+
+     weapons := [ar_flame_thrower, ar_gun, ar_mortar, ar_gatling_gun];
+
+     Uc_Side := 2;
+
+     for i = 1 to 5 do
+     begin
+          PrepareVehicle(rand(ar_medium_trike, ar_half_tracked), engine_combustion, control_remote, weapons[Rand(1, weapons)], 100);
+          veh := CreateVehicle;
+          SetDir(veh, 4);
+          PlaceUnitArea(veh, FirstAttackArea, False);
+          HeikeNewVehicle(veh); // podlaczenie do wiezy Heike i od razu do fali ataku
+     end;
+end;
+
+Export Function InitBergkampAttack;
+var i, j, weapons, veh, sold, mech, sci, eng, mortar;
+begin
+
+     Uc_Side := 8;
+     Uc_Nation := 2;
+
+     Bergkamp := NewCharacter('Bergkamp');
+
+     for i = 1 to 5 do
+     begin
+          PrepareVehicle(rand(ar_medium_trike, ar_half_tracked), engine_combustion, control_manual, ar_gun, 100);
+          veh := CreateVehicle;
+          SetDir(veh, 4);
+          PlaceUnitArea(veh, BergkampAttack, False);
+          PrepareMechanic(false, 6);
+          mech := CreateHuman;
+          PlaceHumanInUnit(mech, veh);
+     end;
+     for i = 1 to 7 do
+     begin
+          PrepareSoldier(false, 5);
+          sold := CreateHuman;
+          PlaceUnitArea(sold, BergkampAttack, False);
+     end;
+     for i = 1 to 6 do
+     begin
+          PrepareHuman(false, class_mortar,5);
+          mortar := CreateHuman;
+          PlaceUnitArea(mortar, BergkampAttack, False);
+     end;
+     for i = 1 to 3 do
+     begin
+          PrepareScientist(false, 5);
+          sci := CreateHuman;
+          PlaceUnitArea(sci, BergkampAttack, False);
+     end;
+     for i = 1 to 6 do
+     begin
+          PrepareEngineer(false, 5);
+          eng := CreateHuman;
+          PlaceUnitArea(eng, BergkampAttack, False);
+     end;
+
+     // miejsca wiezyczek i bunkrow Bieriezowa (stojace + planowane z Side7Buildings) - po ataku
+     // Rolf odbudowuje je rosyjskim dzwigiem (BergkampAI.src, BergkampTurretSpots)
+     BergkampTurretSpots := [];
+
+     for i in FilterUnitsInArea(BerezovBaseArea, [[f_side, 7], [f_type, unit_building], [f_or, [f_btype, b_turret], [f_btype, b_bunker]]]) do
+         BergkampTurretSpots := Join(BergkampTurretSpots, [GetBType(i), GetX(i), GetY(i), GetDir(i)]);
+
+     for i in Side7Buildings do
+         if i[1] = b_turret then
+            BergkampTurretSpots := Join(BergkampTurretSpots, i);
+
+     BergkampTeam := FilterAllUnits([f_side, 8]);
+     SetImmortal(8, True); // od razu, zanim ruszy cutscenka (Functions.src)
+     BergkampClasses := UnitClasses(UnitFilter(BergkampTeam, [f_type, unit_human])); // do respawnu (BergkampAI.src)
+
+     // Rolf strzela tylko do budynkow (wiezyczek): kazda zywa jednostka na mapie (ludzie, pojazdy, komora)
+     // dostaje DoNotAttack; 30 s po cutscence NormalAttack (BergkampAI.src, BergkampSpared)
+     BergkampSpared := [];
+
+     for i in FilterAllUnits([[f_not, [f_side, 8]], [f_not, [f_type, unit_building]]]) do
+         if not IsDead(i) then
+            begin
+            DoNotAttack(8, i);
+            BergkampSpared := Join(BergkampSpared, i);
+            end;
+
+     // bez czekania: od razu do srodka bazy, po drodze niszcza wiezyczki
+     // inzynierowie i naukowcy nie atakuja - czekaja na miejscu, az baza bedzie przejeta (BergkampAI.src, InitBergkampAI)
+     eng := UnitFilter(BergkampTeam, [f_or, [f_class, class_engineer], [f_class, class_scientistic]]);
+     ComHold(eng);
+     ComAgressiveMove(BergkampTeam diff eng, GetX(BerezovBase), GetY(BerezovBase));
+
+end;

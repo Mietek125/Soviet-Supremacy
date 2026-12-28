@@ -1,5 +1,5 @@
 Export Function InitAmerican;
-var i,j,k,l;
+var i,j,k,l,m;
 begin
 
      Uc_Side = 4;
@@ -20,7 +20,7 @@ begin
      Hc_Importance = 0;
      Hc_Attr = [10, 10];
 
-     for i = 1 to [3,5,7][Difficulty] do
+     for i = 1 to [5,7,7][Difficulty] do
      begin
           PrepareSoldier(rand(1,2),[2,3,4][Difficulty]);
           AmS = CreateHuman;
@@ -28,7 +28,7 @@ begin
           PlaceUnitArea(AmS,NewcomersArea,False);
      end;
 
-    for j = 1 to [0,1,2][Difficulty] do
+    for j = 1 to [1,2,2][Difficulty] do
     begin
          PrepareScientist(rand(1,2),[2,3,4][Difficulty]);
          AmSc = CreateHuman;
@@ -39,6 +39,18 @@ begin
 
     If Difficulty = 3 then
     Begin
+
+         for m = 1 to 3 do
+         begin
+              PrepareVehicle(us_light_wheeled, engine_combustion, control_manual, rand(us_machine_gun, us_light_gun), 50);
+              AmVeh = CreateVehicle;
+              PrepareMechanic(rand(1,2),3);
+              AmM = CreateHuman;
+              Americans := Americans ^ AmVeh ^ AmM;
+              PlaceUnitArea(AmVeh,NewcomersArea,False);
+              PlaceHumanInUnit(AmM,AmVeh);
+         end;
+
          for k = 1 to 4 do
          begin
               PrepareSoldier(rand(1,2),5);

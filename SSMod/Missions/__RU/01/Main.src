@@ -2,6 +2,7 @@ Starting
 begin
 
      ResetFog;
+     InitGlobalVariables; 
      Init;
 
      AnimateTrees(true);
@@ -21,7 +22,7 @@ Export Maxim, Zlatogorsky, Rybakov, Karpov;
 Export Stefan;
 Export Kurin;
 
-Export AmS,AmSc,AmS2,AmSc2;
+Export AmS,AmSc,AmS2,AmSc2,AmM,AmVeh, AmVeh2;
 Export AmCommander;
 Export Americans,Americans2;
 
@@ -36,10 +37,17 @@ American_Attack, End_Of_The_Mission;
 
 Export Timer_Start;
 
+// acziwy: ile pojazdow zbudowano; czy zginal juz ktos z oddzialu szturmowego Amerykanow
+Export AchVehicles, AchAmLost;
+
+Export CaveApes, CaveApesGiven, CaveApeGuest, CaveApeTime, CaveApesDone;
+
 Export Function Init;
 Begin
 
 SetBName(RuDepot, 'OutpostG1');
+SetSecretsTotal(1);
+SetMissionAchievs(1); // acziwy: tabela w lua/soviet_achiev.lua
 
 MissionPrefix := '01_';
 //Debug := True;
@@ -61,7 +69,17 @@ End_Of_The_Mission := False;
 
 Timer_Start := False;
 
-Timer := [10$0, 9$0, 8$0][Difficulty];
+AchVehicles := 0;
+AchAmLost := False;
+
+// malpy pod jaskinia (cel dodatkowy, Events.src)
+CaveApes := FilterAllUnits([[f_side, 0], [f_class, class_apeman], [f_distxy, 25, 36, 10]]);
+CaveApesGiven := False;
+CaveApeGuest := 0;
+CaveApeTime := 0;
+CaveApesDone := False;
+
+Timer := [15$0, 12$0, 10$0][Difficulty];
 Timer2 := [3$0, 2$30, 2$00][Difficulty];
 MaximTime := 2$0;
 
@@ -77,3 +95,9 @@ begin
      TurnFogOff();
      FogOff(3);
 end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;

@@ -1,0 +1,66 @@
+Every 0$2 do
+begin
+
+     Say(Yakotich,'DYak-01-01');
+
+     ComExitBuilding(Yakotich);
+     ComMoveXY(Yakotich, 187, 120);
+     AddComTurnUnit(Yakotich, Mietek);
+
+end;
+
+Every 0$1 Trigger GetDistUnits(Yakotich, Mietek) < 10 do
+begin
+          
+     Say(Mietek,'DMietek-01-02');
+     Say(Yakotich,'DYak-01-03');
+
+     ComTurnUnit([Mietek,Kostyliev,Smirnovsky], Yakotich);
+
+     Say(Mietek,'DMietek-01-04');
+     Say(Kostyliev,'DBog-01-05');
+     Say(Smirnovsky,'DVlad-01-06');
+     Say(Yakotich,'DYak-01-07');
+     Say(Mietek,'DMietek-01-08');
+
+     ComTurnUnit(Kostyliev, Smirnovsky);
+     ComTurnUnit(Smirnovsky, Kostyliev);
+
+     ComMoveXY(Mietek,190,118);
+     ComMoveXY(Yakotich,191,118);
+
+     Wait(0$2);
+
+     AddComMoveXY(Mietek, 180, 108);
+     AddComMoveXY(Yakotich,181,105);
+     AddComTurnUnit(Mietek,Yakotich);
+     AddComTurnUnit(Yakotich,Mietek);
+
+     Say(Mietek, 'DMietek-01-09');
+     Say(Yakotich, 'DYak-01-10');
+     Say(Mietek, 'DMietek-01-11');
+     Say(Yakotich, 'DYak-01-12');
+     Say(Yakotich, 'DYak-01-13');
+     Say(Yakotich, 'DYak-01-14');
+     Say(Mietek, 'DMietek-01-15');
+     Say(Yakotich, 'DYak-01-16');
+     Say(Yakotich, 'DYak-01-17');
+     Say(Yakotich, 'DYak-01-18');
+     Say(Mietek, 'DMietek-01-19');
+     Say(Yakotich, 'DYak-01-20');
+     Say(Mietek, 'DMietek-01-21');
+     Say(Yakotich, 'DYak-01-22');
+     Say(Yakotich, 'DYak-01-23');
+     Say(Yakotich, 'DYak-01-24');
+     
+
+     ChangeMap(1, '%_cont');
+
+end;
+
+
+
+
+
+
+

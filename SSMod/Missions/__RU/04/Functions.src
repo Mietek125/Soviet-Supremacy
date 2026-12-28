@@ -1,0 +1,1190 @@
+Every 1 trigger IsSelected(Janusz) or GetLives(Janusz) < 1000 do
+begin
+JanuszExp([1,2,3,4]);
+FoundSecret(1);
+GiveAchiev('SS_04_JANUSZ');
+Wait(0$05);
+Say(Janusz,'DJanusz-Secret-01');
+TeleportUnit(Janusz,145,70,500,True);
+Wait(0$05);
+RemoveUnit(Janusz);
+SaveVariable(1,'SafeJanusz');
+SaveCharacters(Janusz,'Janusz');
+End;
+
+Export Function JanuszExp(q);
+var dec, q1;
+begin
+  dec = SelectiveQuery('JanuszQuery', q);
+  case dec of
+   1:begin
+     AddExperience_NoLimit(Yakotich,1,2000);
+     end;
+   2:begin
+     AddExperience_NoLimit(Yakotich,2,2000);
+     end;
+   3:begin
+     AddExperience_NoLimit(Yakotich,3,2000);
+     end;
+    4:begin
+     AddExperience_NoLimit(Yakotich,4,2000);
+     end;
+  end;
+end;
+
+Every 1 trigger IsSelected(Jakes) or GetLives(Jakes) < 1000 do
+begin
+JakesExp([1,2,3,4]);
+FoundSecret(2);
+GiveAchiev('SS_04_JAKES');
+Wait(0$05);
+Say(Jakes,'DJakes-Secret-01');
+TeleportUnit(Jakes,140,70,500,True);
+Wait(0$05);
+RemoveUnit(Jakes);
+SaveVariable(1,'SafeJakes');
+SaveCharacters(Jakes,'Jakes');
+End;
+
+Export Function JakesExp(q);
+var dec, q1;
+begin
+  dec = SelectiveQuery('JakesQuery', q);
+  case dec of
+   1:begin
+     AddExperience_NoLimit(Yakotich,1,2500);
+     end;
+   2:begin
+     AddExperience_NoLimit(Yakotich,2,2500);
+     end;
+   3:begin
+     AddExperience_NoLimit(Yakotich,3,2500);
+     end;
+    4:begin
+     AddExperience_NoLimit(Yakotich,4,2500);
+     end;
+  end;
+end;
+
+Export Function AdditionalQuestsQuery(q);
+var dec, q1;
+begin
+     dec = SelectiveQuery('AdditionalQuestsQuery', q);
+     case dec of
+          1:begin
+          exit;
+          end;
+     end;
+end;
+
+Every 0$01 trigger StartEnded do
+var crates, oil, i;
+begin
+enable;
+
+     GameTime := GameTime + 0$1;
+
+     if not BukovConvoysActive or ResourcesExtraDone or YakotichEscaped then
+        begin
+        display_strings := ['#SkrTime', Gametime];
+        exit;
+        end;
+
+     crates := GetResourceType(GetBase(SouthLenin), mat_cans);
+     oil := GetResourceType(GetBase(SouthLenin), mat_oil);
+
+     display_strings := ['#SkrTime', Gametime] ^ ['#LeninResourcesBarrels', oil, BarrelsToTransport] ^ ['#LeninResourcesCrates', crates, CansToTransport];
+
+     if crates >= CansToGather and not CratesGathered and not YakotichEscaped then
+        begin
+        DialogueOn;
+        Say(Mietek,'DMietek-Crates-01');
+        CratesGathered := True;
+        DialogueOff;
+        end;
+
+     if oil >= OilToGather and not OilGathered and not YakotichEscaped then
+        begin
+        DialogueOn;
+        Say(Mietek,'DMietek-Barrels-01');
+        OilGathered := True;
+        DialogueOff;
+        end;
+
+     if crates >= CansToTransport and not CratesGatheredExtra and not YakotichEscaped then
+        CratesGatheredExtra := True;
+
+     if oil >= BarrelsToTransport and not OilGatheredExtra and not YakotichEscaped then
+        OilGatheredExtra := True;
+
+     // cel zalezny od trudnosci - zaliczany tylko raz
+     if CratesGathered and OilGathered and not ResourcesObjDone then
+        begin
+        ResourcesObjDone := True;
+
+        if Difficulty = 1 then
+           ChangeMissionObjectives('Ob3aOut') else
+        if Difficulty = 2 then
+           ChangeMissionObjectives('Ob3bOut') else
+        if Difficulty = 3 then
+           ChangeMissionObjectives('Ob3cOut');
+        end;
+
+     // cel dodatkowy - doswiadczenie dawane tylko raz; po przejeciu Lenina (YakotichEscaped) juz nie do zrobienia,
+     // razem z acziwem SS_04_RESOURCES (Achievs.src czeka na ResourcesExtraDone)
+     if OilGatheredExtra and CratesGatheredExtra and not YakotichEscaped then
+        begin
+        ResourcesExtraDone := True;
+        display_strings := ['#SkrTime', Gametime];
+        // AddExperience_NoLimit przyjmuje jedna jednostke, nie liste
+        for i in FilterAllUnits([[f_side, 3], [f_type, unit_human]]) do
+            AddExperience_NoLimit(i, 2, 1500);
+        ChangeMissionObjectives('Ob3Out');
+        end;
+End;
+
+// poludniowy Lenin nasz - niezrobiony cel dodatkowy za surowce znika z listy
+Every 0$1 trigger YakotichEscaped and BukovConvoysActive and not ResourcesExtraDone do
+     ChangeMissionObjectives('Ob3Del');
+
+// konwoje Bukowa: kazda ciezarowka dostaje nowy kurs dopiero, gdy skonczy poprzedni
+Every 0$2 trigger not BukovEscaped and FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+var i;
+begin
+enable;
+
+     for i in FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay], [f_ok]]) do
+         if not HasTask(i) then
+            begin
+            ComTransport(i, BukovBase, mat_cans);
+            AddComMoveXY(i, 98, 166);
+            AddComUnload(i);
+            AddComTransport(i, BukovBase, mat_oil);
+            AddComMoveXY(i, 98, 166);
+            AddComUnload(i);
+            end;
+End;
+
+// konwoje Bieriezowa
+Every 0$2 trigger not BerezovEscaped and FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+var i;
+begin
+enable;
+
+     for i in FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay], [f_ok]]) do
+         if not HasTask(i) then
+            begin
+            ComTransport(i, BerezovBase, mat_cans);
+            AddComMoveXY(i, 66, 99);
+            AddComUnload(i);
+            AddComTransport(i, BerezovBase, mat_oil);
+            AddComMoveXY(i, 66, 99);
+            AddComUnload(i);
+            end;
+End;
+
+// po ucieczce Bukowa jego komora jedzie do fabryki polnocnego Lenina na rozbiorke,
+// a kierowca dolacza do obslugi polnocnego Lenina.
+// Rozkaz rozbiorki ponawiany co 0$3, dopoki komora istnieje.
+Export BukovCargoList;
+
+Every 0$1 trigger BukovEscaped do
+var i;
+begin
+     BukovCargoList := FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_or, [f_weapon, ru_big_cargo_bay], [f_weapon, ru_cargo_bay]]]);
+
+     for i in BukovCargoList do
+         begin
+         SetSide(i, 6);
+
+         if IsDrivenBy(i) then
+            begin
+            SetSide(IsDrivenBy(i), 6);
+            LeninJoin(IsDrivenBy(i));
+            ComStop(IsDrivenBy(i));
+            end;
+         end;
+End;
+
+// Inzynierowie Kotowskiego (strona 4) zbieraja skrzynki lezace na terenie bazy, dopoki nie zacznie sie ucieczka
+// (28$0, Action.src). 20 s wczesniej wracaja juz tylko do skladu.
+Every 0$3 trigger StartEnded and GameTime < 28$0 do
+var i, k, cr;
+begin
+enable;
+
+if GetSide(BukovBase) <> 4 then
+   exit;
+
+cr := [];
+
+if GameTime < 27$40 and not ActiveEnemies(FilterUnitsInArea(BukovBaseArea, [f_enemy, 4])) then
+   cr := GetListOfCratesInArea(BukovBaseArea); // [x, y, x, y, ...]
+
+k := 1;
+
+for i in FilterAllUnits([[f_side, 4], [f_type, unit_human], [f_class, class_engineer], [f_ok]]) diff Bukov do
+    begin
+    if HasTask(i) then
+       continue;
+
+    if cr then
+       begin
+       // kazdy inzynier inna skrzynka
+       if k * 2 > Count(cr) then
+          k := 1;
+
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComCollect(i, cr[k * 2 - 1], cr[k * 2]);
+
+       k := k + 1;
+       end
+    else if not IsInUnit(i) then
+       ComEnterUnit(i, BukovBase);
+    end;
+End;
+
+Every 0$3 trigger BukovCargoList do
+var i, driver, alive;
+begin
+enable;
+
+alive := [];
+
+for i in BukovCargoList do
+    if IsOk(i) then
+       alive := alive ^ i;
+
+BukovCargoList := alive;
+
+for i in alive do
+    begin
+    driver := IsDrivenBy(i);
+
+    if not driver or HasTask(driver) or not IsOk(ruFac1) then
+       continue;
+
+    // od razu rozkaz rozbiorki w fabryce polnocnego Lenina (sam do niej dojezdza)
+    ComRecycle(driver, ruFac1);
+    end;
+End;
+
+// po ucieczce Bieriezowa jego komora przechodzi do polnocnego Lenina i zbiera tam skrzynie
+Every 0$1 trigger BerezovEscaped do
+var i;
+begin
+
+     for i in FilterAllUnits([[f_side, 7], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
+         begin
+         SetSide(i, 6);
+         ComMoveXY(i, 69, 99);
+         LeninJoin(i);
+         end;
+End;
+
+Every 0$1 Trigger FilterAllUnits([[[f_not, [f_side, 3]], [f_type, unit_vehicle]]]) do
+var veh, i;
+begin
+       veh := FilterAllUnits([[[f_not, [f_side, 3]], [f_type, unit_vehicle]]]);
+       SetFuel(veh, 99);
+       Wait(0$20); // co 20 s wystarczy (bylo co sekunde)
+       enable;
+End;
+
+
+// --------------------------------------------------------------------
+// Niesmiertelnosc na czas cutscenek (wzor: misja 03, CutsceneOn).
+// ImmortalSides = strony, ktorych ludzie i pojazdy (razem z kierowcami) co tick dostaja 1000 HP.
+// Start (Main.src): [5, 7, 8]. W cutscence wystarczy SetImmortal(strona, True) / SetImmortal(strona, False).
+//   7 i 8 - do konca cutscenki ucieczki Bieriezowa (Action.src, BerezovEscaped)
+//   5     - do przejecia Kujbyszewa i dialogu (OmarAI.src, OmarAIActive); potem tylko Omar z mastodontem
+// --------------------------------------------------------------------
+// uwaga: "on" jest w SAIL slowem zarezerwowanym (On Event...) - parametr nazywa sie immortal
+// Nietykalnosc ustawia silnik (SetInvulnrability - flaga na jednostce), wiec dziala tez w cutscenkach,
+// gdy wyzwalacze stoja. Wyzwalacz ponizej dokleja ja tylko nowym jednostkom tych stron.
+Export Function ImmortalUnits(side);
+begin
+     result := FilterAllUnits([[f_side, side], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]);
+End;
+
+Export Function SetImmortal(side, immortal);
+var i;
+begin
+     if immortal then
+        begin
+        if not (side in ImmortalSides) then
+           ImmortalSides := Join(ImmortalSides, side);
+        end
+     else
+        ImmortalSides := ImmortalSides diff [side];
+
+     for i in ImmortalUnits(side) do
+         SetInvulnrability(i, immortal);
+End;
+
+Every 0$1 trigger ImmortalSides do
+var s, i;
+begin
+     enable;
+
+     for s in ImmortalSides do
+         for i in ImmortalUnits(s) do
+             begin
+             SetInvulnrability(i, True);
+
+             if GetLives(i) < 1000 then
+                SetLives(i, 1000);
+             end;
+End;
+
+// --------------------------------------------------------------------
+// Sojusznicy (Bukow 4, Lenin 6, Bieriezow 7) maja priorytet ataku na wszystkie arabskie pojazdy
+// (Schulz 1, Heike 2, Omar 5, Bergkamp 8), zeby dobijali je do konca i nie zostawiali wrakow w korkach.
+// Co 0$2, bo pojazdy powstaja w wielu miejscach (fabryki, CreateVehicle w skryptach).
+// --------------------------------------------------------------------
+// Priorytet dostaja tylko nowe pojazdy (PrioritySeen) - ustawia sie go raz na jednostke.
+Export PrioritySeen;
+
+Every 0$2 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]) do
+var veh, s, fresh, i;
+begin
+enable;
+
+if not PrioritySeen then
+   PrioritySeen := [];
+
+veh := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
+fresh := veh diff PrioritySeen;
+PrioritySeen := veh;
+
+if fresh then
+   for s in [4, 6, 7] do
+       for i in fresh do
+           PriorityAttack(s, i);
+End;
+
+// Silnik pomija w automatycznym celowaniu obiekty <= 250 HP (wraki), wiec PriorityAttack ich nie rusza.
+// Dlatego co 0$2: kazdy widoczny czerwony pojazd Arabow (< 300 HP) dostaje do 3 strzelcow (pojazdy, zolnierze
+// na zewnatrz, wiezyczki do 8 hexow). Strzelec zostaje przydzielony (FinishPairs), az wrak zniknie albo minie
+// 0$20 - AI Lenina (LeninDefendVehicle, zolnierze) nie zmienia mu w tym czasie celu.
+// (bez f_ok w filtrze wrakow: jednostki na czerwonym nie sa f_ok i dlatego dobijanie nie dzialalo)
+Export FinishPairs, FinishUnits; // [[strzelec, wrak, czas], ...] i sami strzelcy
+
+Every 0$2 do
+var wrecks, allies, w, near, u, k, p, keep;
+begin
+enable;
+
+if not FinishPairs then
+   begin
+   FinishPairs := [];
+   FinishUnits := [];
+   end;
+
+wrecks := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]],
+                          [f_or, [f_see, 4], [f_see, 6], [f_see, 7]]]);
+
+if not wrecks and not FinishPairs then
+   exit;
+
+// stare przydzialy
+keep := [];
+
+for p in FinishPairs do
+    begin
+    if not IsOk(p[1]) then
+       continue;
+
+    // (odleglosc osobno: "and" nie jest skracane, a wrak moze juz nie istniec)
+    k := False;
+
+    if p[2] in wrecks and GameTime < p[3] + 0$20 then
+       k := GetDistUnits(p[1], p[2]) <= 15;
+
+    if k then
+       begin
+       if not HasTask(p[1]) then
+          ComAttackUnit(p[1], p[2]);
+
+       keep := Join(keep, p);
+       end
+    // wrak zniszczony albo za daleko - budynek nie moze trzymac starego rozkazu
+    else if GetType(p[1]) = unit_building then
+       ComStop(p[1]);
+    end;
+
+FinishPairs := keep;
+FinishUnits := [];
+
+for p in FinishPairs do
+    FinishUnits := Join(FinishUnits, p[1]);
+
+if not wrecks then
+   exit;
+
+allies := FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_vehicle],
+                          [f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]], [f_not, [f_weapon, ru_crane]]])
+          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_human], [f_class, class_soldier], [f_not, [f_inside]]])
+          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_turret], [f_btype, b_bunker]], [f_not, [f_bweapon, 0]]]);
+
+allies := allies diff FinishUnits;
+
+if not BukovEscaped then
+   allies := allies diff BukovTank;
+
+if not GaydarEscaped then
+   allies := allies diff GaydarTank;
+
+if not BerezovEscaped then
+   allies := allies diff BerezovTank;
+
+for w in wrecks do
+    begin
+    k := 0;
+
+    for p in FinishPairs do
+        if p[2] = w then
+           k := k + 1;
+
+    near := UnitFilter(allies, [[f_dist, w, 12], [f_or, [f_not, [f_type, unit_building]], [f_dist, w, 8]]]);
+
+    while k < 3 and near do
+          begin
+          u := NearestUnitToUnit(near, w);
+          ComAttackUnit(u, w);
+          FinishPairs := Join(FinishPairs, [u, w, GameTime]);
+          FinishUnits := Join(FinishUnits, u);
+          near := near diff u;
+          allies := allies diff u;
+          k := k + 1;
+          end;
+    end;
+End;
+
+// --------------------------------------------------------------------
+// Dowodcy (Bieriezow, Bukow, Gajdar) po ucieczce: jesli dojechali czolgiem pod parking
+// (albo utkneli obok zajetego hexa), wysiadaja, zmieniaja strone na rozowa (6) razem z czolgiem.
+// Bukow i Gajdar ida do Centrum Operacyjnego, Bieriezow staje przed rozowym skladem (68,95, obrot na 68,98).
+// Gdy stoja bez rozkazu daleko od parkingu - trasa ponawiana.
+// [dowodca, flaga ucieczki, x, y parkingu, czolg]
+// --------------------------------------------------------------------
+Export CommandersDone;
+
+Every 0$2 trigger BerezovEscaped or BukovEscaped or GaydarEscaped do
+var c, list, u, veh, done;
+begin
+enable;
+
+if not CommandersDone then
+   CommandersDone := [];
+
+list := [[IvanBerezov, BerezovEscaped, 79, 114, BerezovTank], [Bukov, BukovEscaped, 82, 114, BukovTank], [Gaydar, GaydarEscaped, 85, 114, GaydarTank]];
+
+for c in list do
+    begin
+    u := c[1];
+
+    if not c[2] or not IsOk(u) or u in CommandersDone then
+       continue;
+
+    veh := IsInUnit(u);
+
+    // juz pieszo: Bieriezow przed sklad, reszta do Centrum Operacyjnego
+    if not veh then
+       begin
+       if HasTask(u) then
+          continue;
+
+       if GetSide(u) <> 6 then
+          SetSide(u, 6);
+
+       if IsOk(c[5]) and GetSide(c[5]) <> 6 then
+          SetSide(c[5], 6);
+
+       if u = IvanBerezov then
+          begin
+          if GetDistUnitXY(u, 68, 95) > 1 then
+             begin
+             ComMoveXY(u, 68, 95);
+             AddComTurnXY(u, 68, 98);
+             end
+          else
+             begin
+             ComTurnXY(u, 68, 98);
+             CommandersDone := CommandersDone ^ u;
+             end;
+          end
+       else
+          ComEnterUnit(u, MorozovBase);
+
+       continue;
+       end;
+
+    if GetType(veh) = unit_building then
+       begin
+       // juz w Centrum Operacyjnym
+       if veh = MorozovBase then
+          begin
+          if GetSide(u) <> 6 then
+             SetSide(u, 6);
+
+          CommandersDone := CommandersDone ^ u;
+          end;
+
+       continue;
+       end;
+
+    if GetDistUnitXY(veh, c[3], c[4]) <= 4 then
+       begin
+       if not HasTask(u) or GetDistUnitXY(veh, c[3], c[4]) <= 1 then
+          ComExitVehicle(u);
+       end
+    else if not HasTask(u) then
+       ComMoveXY(u, c[3], c[4]);
+    end;
+End;
+
+
+// --------------------------------------------------------------------
+// Respawn strat (Bergkamp, Omar)
+// --------------------------------------------------------------------
+// lista klas ludzi (z powtorzeniami), np. [class_soldier, class_soldier, class_engineer]
+Export Function UnitClasses(units);
+var i;
+begin
+     result := [];
+
+     for i in units do
+         if GetType(i) = unit_human then
+            result := Join(result, GetClass(i));
+End;
+
+// dla kazdej klasy z listy classes: ilu brakuje wsrod zywych ludzi strony side - tylu nowych
+// (max ilosc naraz) pojawia sie w strefie area. Zwraca liste nowych ludzi.
+Export Function RespawnLost(side, nation, classes, area, skill, limit, exclude);
+var alive, done, c, k, need, un, n;
+begin
+     result := [];
+     alive := FilterAllUnits([[f_side, side], [f_type, unit_human]]) diff exclude;
+     done := [];
+     n := 0;
+
+     for c in classes do
+         begin
+         if c in done then
+            continue;
+
+         done := Join(done, c);
+         need := 0;
+
+         for k in classes do
+             if k = c then
+                need := need + 1;
+
+         need := need - Count(UnitFilter(alive, [f_class, c]));
+
+         while need > 0 and n < limit do
+               begin
+               uc_side := side;
+               uc_nation := nation;
+               InitHc;
+               PrepareHuman(Rand(1, 2), c, skill);
+               un := CreateHuman;
+               PlaceUnitArea(un, area, False);
+               result := Join(result, un);
+               need := need - 1;
+               n := n + 1;
+               end;
+         end;
+End;
+
+// --------------------------------------------------------------------
+// Arabowie (Schulz 1, Heike 2, Omar 5, Bergkamp 8)
+// --------------------------------------------------------------------
+// wieze/bunkry bez broni: minute po zbudowaniu bron stawiana skryptem (np. Bergkamp nie ma arabskiej fabryki).
+// Rosyjskie wiezyczki (b_turret) Lenina i Bieriezowa (strony 6, 7) tez - gdy fabryka nie zdazy w 1$30.
+Export ArTowerSeen;
+
+Every 0$5 do
+var b, k, found, keep, ws;
+begin
+     enable;
+
+     if not ArTowerSeen then
+        ArTowerSeen := [];
+
+     ws := [ar_gun, ar_rocket_launcher, ar_gun, ar_mortar];
+     keep := [];
+
+     for b in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_or, [f_btype, b_bunker], [f_btype, b_turret]]])
+            ^ FilterAllUnits([[f_or, [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_btype, b_turret]])
+            ^ FilterAllUnits([[f_side, 6], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_btype, b_bunker], [f_distxy, 46, 74, 1]]) do
+         begin
+         found := 0;
+
+         for k in ArTowerSeen do
+             if k[1] = b then
+                found := k;
+
+         if not found then
+            keep := Join(keep, [b, GameTime])
+         else if GetNation(b) = 2 and GameTime > found[2] + 1$0 then
+            PlaceWeaponTurret(b, ws[Rand(1, 4)])
+         else if GetNation(b) <> 2 and GameTime > found[2] + 1$30 then
+            begin
+            // reczny gatling przy elektrowniach Lenina
+            if GetSide(b) = 6 and GetBType(b) = b_bunker then
+               PlaceWeaponTurret(b, ru_gatling_gun)
+            // latwy poziom po przejeciu pd. Lenina: Bieriezow stawia ciezkie dziala (LeninAI.src)
+            else if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
+               PlaceWeaponTurret(b, ru_heavy_gun)
+            else
+               PlaceWeaponTurret(b, [ru_gun, ru_heavy_gun, ru_rocket_launcher][Rand(1, 3)]);
+            end
+         else
+            keep := Join(keep, found);
+         end;
+
+     ArTowerSeen := keep;
+End;
+
+// zbrojownie Arabow rozbudowywane do koszar (gdy sa surowce)
+Every 0$10 do
+var b, depot;
+begin
+     enable;
+
+     for b in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_ok], [f_not, [f_constructed]], [f_btype, b_armoury]]) do
+         begin
+         if BuildingStatus(b) <> bs_idle then
+            continue;
+
+         case GetSide(b) of
+              1: depot := YakotichBase;
+              2: depot := HeikeBase;
+              5: depot := BukovBase;
+              8: depot := BerezovBase;
+              end;
+
+         if IsOk(depot) and GetSide(depot) = GetSide(b) then
+            if CanBeBuiltOnlyResources(depot, b_barracks) then
+               ComUpgrade(b);
+         end;
+End;
+
+// puste bunkry/okopy: zolnierz z koszar/zbrojowni wychodzi i obsadza (po jednym na bunkier,
+// ponowny przydzial do tego samego bunkra najwczesniej po 0$20). Zwraca wyslanych zolnierzy.
+Export Function ManEmptyBunkers(sol, buildings);
+var b, i, free, cand;
+begin
+     result := [];
+
+     for b in UnitFilter(buildings, [[f_ok], [f_empty], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]]]) do
+         begin
+         if GetTag(b) and GameTime < GetTag(b) + 0$20 then
+            continue;
+
+         cand := [];
+
+         for i in UnitFilter(sol diff result, [[f_inside], [f_not, [f_hastask]]]) do
+             if GetType(IsInUnit(i)) = unit_building and GetBType(IsInUnit(i)) in [b_armoury, b_barracks] then
+                cand := Join(cand, i);
+
+         if not cand then
+            exit;
+
+         i := NearestUnitToUnit(cand, b);
+         ComExitBuilding(i);
+         AddComEnterUnit(i, b);
+         SetTag(b, GameTime);
+         result := Join(result, i);
+         end;
+End;
+
+// ile zdalnych pojazdow strona moze jeszcze podlaczyc: suma (umiejetnosc mechaniczna - podlaczone)
+// mechanikow siedzacych w wiezach kontrolnych
+Export Function FreeLinks(side);
+var b, m, k;
+begin
+     result := 0;
+
+     for b in FilterAllUnits([[f_side, side], [f_ok], [f_or, [f_btype, b_control_tower], [f_weapon, ar_control_tower]]]) do
+         for m in UnitsInside(b) do
+             begin
+             k := GetSkill(m, 3) - UnitsLinked(m);
+
+             if k > 0 then
+                result := result + k;
+             end;
+End;
+
+// Prawdziwi przeciwnicy z listy: ludzie na zewnatrz i pojazdy, ktorymi ktos kieruje (kierowca, wieza, komputer).
+// Puste pojazdy porzucone przy bazie nie moga wstrzymywac budowy i produkcji (tak stala baza Schulza).
+Export Function ActiveEnemies(units);
+var i;
+begin
+     result := [];
+
+     for i in units do
+         begin
+         if GetType(i) = unit_building or IsInUnit(i) then
+            continue;
+
+         if GetType(i) = unit_vehicle then
+            begin
+            if GetControl(i) = control_manual then
+               if not IsDrivenBy(i) then
+                  continue;
+
+            if GetControl(i) = control_remote then
+               if not IsControledBy(i) then
+                  continue;
+            end;
+
+         result := Join(result, i);
+         end;
+End;
+
+// Czy AI moze wydac jednostce nowy rozkaz: gdy nic nie robi - zawsze, w trakcie zadania najwyzej
+// co ok. 0$9 (ten sam rozkaz ponawiany co 2 s to za kazdym razem nowe szukanie drogi = lagi).
+Export Function MayOrder(un);
+begin
+     result := not HasTask(un) or GameTime mod 0$9 < 0$3;
+End;
+
+// --------------------------------------------------------------------
+// Piechota Arabow (Schulz, Heike, Omar, Bergkamp):
+// - wrog przy bazie: kto stoi na zewnatrz, atakuje najblizszego,
+// - mozdzierzysci ida do zbrojowni/koszar (z bunkra tez sie przenosza, jesli jest miejsce),
+// - zolnierze najpierw do pustych bunkrow/okopow (rowniez wychodzac ze zbrojowni), potem do zbrojowni,
+// - bez miejsca czekaja przy punkcie waitXY.
+// Bunkier dostaje kolejnego chetnego najwczesniej po 0$20 (tag = czas przydzialu).
+// --------------------------------------------------------------------
+Export Function ArInfantry(sol, buildings, enemy, waitXY);
+var i, cur, bunkers, arm, b;
+begin
+     bunkers := UnitFilter(buildings, [[f_ok], [f_empty], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]]]);
+     arm := UnitFilter(buildings, [[f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+     for b in bunkers do
+         if GetTag(b) and GameTime < GetTag(b) + 0$20 then
+            bunkers := bunkers diff b;
+
+     for i in sol do
+         begin
+         cur := IsInUnit(i);
+
+         // smycz: piechota nie goni wroga daleko od bazy (np. po pominietej cutscence Bergkampa
+         // gonili gracza przez pol mapy) - dalej niz 25 od punktu czekania wraca do bazy
+         if not cur and GetDistUnitXY(i, waitXY[1], waitXY[2]) > 25 then
+            begin
+            if MayOrder(i) then
+               ComMoveXY(i, waitXY[1], waitXY[2]);
+            continue;
+            end;
+
+         if enemy and not cur then
+            begin
+            if MayOrder(i) then
+               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+            continue;
+            end;
+
+         if HasTask(i) then
+            continue;
+
+         if cur then
+            if GetType(cur) <> unit_building then
+               continue;
+
+         if GetClass(i) = class_mortar then
+            begin
+            if cur then
+               if GetBType(cur) in [b_armoury, b_barracks] then
+                  continue;
+
+            if arm then
+               begin
+               b := NearestUnitToUnit(arm, i);
+
+               if cur then
+                  ComExitBuilding(i);
+
+               AddComEnterUnit(i, b);
+               arm := arm diff b;
+               end
+            else if not cur and GetDistUnitXY(i, waitXY[1], waitXY[2]) > 6 then
+               ComMoveXY(i, waitXY[1], waitXY[2]);
+
+            continue;
+            end;
+
+         // zolnierz
+         if cur then
+            if GetBType(cur) in [b_bunker, b_breastwork] then
+               continue;
+
+         if bunkers then
+            begin
+            b := NearestUnitToUnit(bunkers, i);
+
+            if cur then
+               ComExitBuilding(i);
+
+            AddComEnterUnit(i, b);
+            SetTag(b, GameTime);
+            bunkers := bunkers diff b;
+            continue;
+            end;
+
+         if cur then
+            continue;
+
+         if arm then
+            begin
+            b := NearestUnitToUnit(arm, i);
+            ComEnterUnit(i, b);
+            arm := arm diff b;
+            end
+         else if GetDistUnitXY(i, waitXY[1], waitXY[2]) > 6 then
+            ComMoveXY(i, waitXY[1], waitXY[2]);
+         end;
+End;
+
+
+// Czy jednostka (albo pojazd/budynek, w ktorym siedzi) jest w strefie.
+// Bezpieczne dla 0 i martwych jednostek - SAIL liczy wszystkie warunki "and" naraz,
+// wiec w wyzwalaczu nie mozna polegac na IsOk przed IsInArea.
+Export Function UnitOrVehicleInArea(un, area);
+begin
+     result := False;
+
+     if not un then
+        exit;
+
+     if not IsOk(un) then
+        exit;
+
+     if IsInUnit(un) then
+        result := IsInArea(IsInUnit(un), area)
+     else
+        result := IsInArea(un, area);
+End;
+
+
+// Jednostki gracza w strefie, ktore naprawde moga z niej wyjechac: ludzie na zewnatrz i pojazdy
+// z kierowca / sterowane. Budynki, ludzie w srodku i puste pojazdy sie nie licza.
+Export Function PlayerMovable(area);
+var i;
+begin
+     result := [];
+
+     for i in FilterUnitsInArea(area, [[f_side, 3], [f_ok], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) do
+         begin
+         if GetType(i) = unit_human then
+            begin
+            if IsInUnit(i) then
+               continue;
+            end
+         else if GetControl(i) = control_manual then
+            begin
+            if not IsDrivenBy(i) then
+               continue;
+            end
+         else if GetControl(i) = control_remote then
+            if not IsControledBy(i) then
+               continue;
+
+         result := Join(result, i);
+         end;
+End;
+
+
+// --------------------------------------------------------------------
+// Cel DontGoFar (do Ob7): jednostki gracza, ktore weszly do DontGoArea (poza Jaszinem i Sewim
+// oraz ich pojazdami), sa zawracane do poludniowego Lenina. InGameOn na 3 s, potem gracz znow steruje.
+// Nastepne zawrocenie najwczesniej po 0$15 (jednostka, ktora nie moze wyjechac, nie zabiera gry w petli).
+// Puste pojazdy i budynki sie nie licza; w czasie ataku na Zinowjewa i odwrotu do Lenina wylaczone,
+// zeby InGameOff nie przerwal tamtych scen.
+// --------------------------------------------------------------------
+Export Function DontGoUnits(area);
+var i, excl;
+begin
+     result := [];
+     excl := [];
+
+     if Yashin then
+        excl := Join(excl, Yashin);
+
+     if Sevi then
+        excl := Join(excl, Sevi);
+
+     // ludzie w pojazdach/budynkach - jedzie caly pojazd (albo zostaja w budynku)
+     for i in PlayerMovable(area) do
+         begin
+         if i in excl then
+            continue;
+
+         // pojazd z Jaszinem albo Sewim w srodku
+         if GetType(i) = unit_vehicle then
+            if Count(UnitsInside(i) diff excl) < Count(UnitsInside(i)) then
+               continue;
+
+         result := Join(result, i);
+         end;
+End;
+
+Export DontGoPause;
+
+Every 0$1 trigger StartEnded and not CounterStrikeStarted and not BotsHold and not BerezovClearing
+          and (BerezovEscaped or GameTime < 25$0) and GameTime >= DontGoPause and DontGoUnits(DontGoArea) do
+var un;
+begin
+     enable;
+
+     un := DontGoUnits(DontGoArea);
+     DontGoPause := GameTime + 0$18; // 3 s przejecia sterowania + 15 s przerwy
+
+     InGameOn;
+     CenterOnUnits(un[1]);
+
+     ComMoveToArea(un, SouthLeninArea);
+
+     Wait(0$3);
+     InGameOff;
+End;
+
+// DontGoArea2: po odwrocie do Lenina (YakotichEscaped) do kontrataku (Ob7) nie wolno przekroczyc tej strefy;
+// zawracani sa pod sklad poludniowego Lenina. Zasady jak wyzej (Jaszin, Sewi i ich pojazd moga przejechac).
+Every 0$1 trigger YakotichEscaped and not CounterStrikeStarted and not BotsHold
+          and GameTime >= DontGoPause and DontGoUnits(DontGoArea2) do
+var un;
+begin
+     enable;
+
+     un := DontGoUnits(DontGoArea2);
+     DontGoPause := GameTime + 0$18;
+
+     InGameOn;
+     CenterOnUnits(un[1]);
+
+     ComMoveXY(un, 99, 165); // przed skladem poludniowego Lenina
+
+     Wait(0$3);
+     InGameOff;
+End;
+
+
+// --------------------------------------------------------------------
+// Arabowie ze zdalnymi pojazdami (Schulz 1, Heike 2, Omar 5): pojazd na czerwonym (<250 HP)
+// odlacza sie od mechanika w wiezy kontrolnej, zeby zwolnic miejsce dla sprawnych (wzor: SoS, Macro).
+// --------------------------------------------------------------------
+Every 0$1 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5]], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 250]]]) do
+var i;
+begin
+     enable;
+
+     for i in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5]], [f_type, unit_vehicle], [f_control, control_remote], [f_not, [f_lives, 250]]]) do
+         if IsControledBy(i) then
+            ComUnlink(i);
+End;
+
+
+// --------------------------------------------------------------------
+// BotsHold (Main.src): od EscapeStarted do YakotichEscaped boty nie atakuja - jednostki z fal
+// wracaja na punkt zbiorki (HeikeHoldNow / OmarHoldNow / BergkampHoldNow w plikach AI).
+// --------------------------------------------------------------------
+// HoldForce = True tylko w BotsHoldNow (poczatek sceny - przerywa ataki); poza tym rozkaz dostaja
+// jednostki bez zadania, zeby ta sama droga nie byla liczona co sekunde
+Export HoldForce;
+
+Export Function HoldUnits(units, xy);
+var i;
+begin
+     for i in units do
+         if IsOk(i) and not IsInUnit(i) then
+            if (HoldForce or not HasTask(i)) and GetDistUnitXY(i, xy[1], xy[2]) > 6 then
+               ComMoveXY(i, xy[1], xy[2]);
+End;
+
+Export Function BotsHoldNow;
+begin
+     HoldForce := True;
+     HeikeHoldNow;
+     OmarHoldNow;
+     BergkampHoldNow;
+     HoldForce := False;
+End;
+
+
+// --------------------------------------------------------------------
+// Naukowcy AI (Omar, Schulz, Bergkamp): do labu z najmniejsza obsada; czekajacy w skladzie/zbrojowni
+// wychodza, gdy jest wolny lab; gdy jeden lab ma o 2+ naukowcow wiecej niz drugi - jeden przechodzi
+// (po jednym na wywolanie w danym ticku). Zwraca True, gdy naukowiec jest w labie albo do niego idzie.
+// --------------------------------------------------------------------
+Export SciMoveTick;
+
+Export Function SciLeastLab(labs, skip);
+var b;
+begin
+     result := 0;
+
+     for b in UnitFilter(labs, [[f_ok], [f_not, [f_full]]]) do
+         if b <> skip and (not result or Count(UnitsInside(b)) < Count(UnitsInside(result))) then
+            result := b;
+End;
+
+Export Function SciAssign(un, labs);
+var cur, best;
+begin
+     result := False;
+     cur := IsInUnit(un);
+
+     if cur then
+        if GetType(cur) = unit_vehicle then
+           exit;
+
+     if cur in labs then
+        begin
+        result := True;
+        best := SciLeastLab(labs, cur);
+
+        if best and SciMoveTick <> tick and Count(UnitsInside(cur)) - Count(UnitsInside(best)) >= 2 then
+           begin
+           SciMoveTick := tick;
+           ComExitBuilding(un);
+           AddComEnterUnit(un, best);
+           end;
+
+        exit;
+        end;
+
+     best := SciLeastLab(labs, 0);
+
+     if best then
+        begin
+        if cur then
+           ComExitBuilding(un);
+
+        AddComEnterUnit(un, best);
+        result := True;
+        exit;
+        end;
+
+     // brak wolnego labu - zostaje tam, gdzie czeka
+     if cur then
+        result := True;
+End;
+
+
+// --------------------------------------------------------------------
+// Rozowi spoza Lenina dolaczaja do obslugi polnocnego Lenina (LeninJoin):
+//  - zolnierze z bunkrow na poludniu (SouthB1-3): 3 minuty po przyjsciu Omara (wyzwalacz w OmarAI.src)
+//  - resztki ze wszystkich innych posterunkow: 5 minut po naszym odwrocie (YakotichEscaped)
+// --------------------------------------------------------------------
+Export LeninGathering;
+
+// Marsz przez pol mapy w etapach: ze wschodu najpierw w okolice poludniowego Lenina (102,155), potem na wzgorze.
+Export Function LeninGatherMove(un);
+begin
+     if GetX(un) > 120 and GetY(un) > 130 then
+        ComMoveXY(un, 102, 155)
+     else
+        ComMoveXY(un, 70, 101);
+End;
+
+// tylko dopisuje do listy (i wyprowadza z budynkow) - rozkazy marszu wydaje wyzwalacz ponizej, po 4 naraz
+Export Function LeninGather(units);
+var i, v;
+begin
+     if not LeninGathering then
+        LeninGathering := [];
+
+     for i in units do
+         begin
+         if IsDead(i) or GetSide(i) <> 6 then
+            continue;
+
+         // odwozi czolg do rozbiorki, dolaczy pozniej (HeikeAI.src)
+         if i = GaydarTankman then
+            continue;
+
+         v := IsInUnit(i);
+
+         if v then
+            if GetType(v) <> unit_vehicle then
+               v := 0;
+
+         if v then
+            LeninGathering := LeninGathering union v
+         else if IsInUnit(i) then
+            ComExitBuilding(i);
+
+         LeninGathering := Join(LeninGathering, i);
+         end;
+End;
+
+// do druzyny Lenina (LeninJoin) dopiero po dojsciu na wzgorze - inaczej AI Lenina co 2 s
+// wydawalo im rozkazy przez pol mapy (dlugie szukanie drogi = lagi ok. 50 minuty)
+Every 0$5 trigger LeninGathering do
+var i, keep, in_area, n;
+begin
+     enable;
+
+     keep := [];
+     n := 0;
+
+     for i in LeninGathering do
+         begin
+         if IsDead(i) or GetSide(i) <> 6 then
+            continue;
+
+         in_area := IsInArea(i, NorthLeninArea);
+
+         if not in_area and IsInUnit(i) then
+            in_area := IsInArea(IsInUnit(i), NorthLeninArea);
+
+         if in_area then
+            LeninJoin(i)
+         else
+            begin
+            keep := Join(keep, i);
+
+            // najwyzej 4 jednostki na raz szukaja drogi
+            if n < 4 and not HasTask(i) and not IsInUnit(i) then
+               begin
+               n := n + 1;
+               LeninGatherMove(i);
+               end;
+            end;
+         end;
+
+     LeninGathering := keep;
+End;
+
+Every 0$1 trigger YakotichEscaped do
+var units;
+begin
+     Wait(5$0);
+
+     units := FilterAllUnits([[f_side, 6], [f_type, unit_human], [f_not, [f_inarea, NorthLeninArea]]])
+              diff [Gaydar, Morozov, Platonov, Popov, Bukov, Pompa, Mielnik, Petrov, Konajev, Radenko, Yashin, Sevi, IvanBerezov];
+
+     LeninGather(units);
+End;
+
+
+// --------------------------------------------------------------------
+// Rozowi (polnocny Lenin) dostaja technologie zbadane przez Bieriezowa (strona 7), m.in. komputerowe
+// --------------------------------------------------------------------
+Every 0$5 trigger StartEnded do
+var i;
+begin
+     enable;
+
+     for i = 1 to 120 do
+         if GetTech(i, 7) = state_researched and GetTech(i, 6) <> state_researched then
+            SetTech(i, 6, state_researched);
+End;

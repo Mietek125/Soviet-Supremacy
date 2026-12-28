@@ -1,1 +1,13 @@
 include('soviet_tech');
+include('soviet_settings');
+include('soviet_timer');
+include('soviet_officers');
+include('soviet_officers_ui');
+include('soviet_production');
+include('soviet_markers');
+include('soviet_windows');
+include('soviet_lights');
+include('soviet_campmap');
+include('soviet_dialogs');
+include('soviet_achiev');
+include('soviet_music');

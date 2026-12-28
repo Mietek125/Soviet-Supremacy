@@ -1,13 +1,15 @@
 Every 1 trigger IsSelected(Pezet) or GetLives(Pezet) < 1000 do
 begin
 PezetExp([1,2,3,4]);
+FoundSecret(1);
+GiveAchiev('SS_01_PEZET');
 Wait(0$05);
 Say(Pezet,'DPezet-Secret-01');
 TeleportUnit(Pezet,153,108,150,True);
 Wait(0$05);
 RemoveUnit(Pezet);
 SaveVariable(1,'SafePezet');
-SaveCharacters(Pezet,'Pezet');
+SaveCharacters(Pezet,'Pezet');   
 End;
 
 Export Function PezetExp(q);
@@ -38,9 +40,11 @@ Begin
   case dec of
    1:begin
      SaveVariable(1,'HintyON');
+     ToLua('SS_SETTING_SET("hints", true);'); // ten sam przelacznik co w opcjach
      end;
    2:begin
-     exit;
+     SaveVariable(0,'HintyON');
+     ToLua('SS_SETTING_SET("hints", false);');
      end;
   end;
 end;
@@ -67,7 +71,13 @@ begin
      result := FilterUnitsInArea(area, [f_side, side]);
 end;
 
+   {
+Every 0$1 do
+begin
 
+     if Difficulty = 1 do
+     Hc_agressivity
+   }
 
 
 

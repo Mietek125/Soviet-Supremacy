@@ -1,0 +1,179 @@
+
+On BuildingCaptured(building, old_side, human) Do
+begin
+
+     // old_side = strona przed przejeciem (GetSide(building) zwraca juz nowa strone)
+     if GetSide(human) <> 3 then
+        exit;
+
+     if old_side in [4, 6, 9] then
+        YouLost('AllyCapturedBuildings');
+
+     if old_side = 7 and not BerezovEscaped then
+        YouLost('AllyCapturedBuildings');
+
+end;
+
+On VehicleCaptured(new_vehicle, old_vehicle, original_side, human) Do
+begin
+
+     // czolgi dowodcow sojusznikow - nie wolno ich przejmowac
+     if GetSide(human) = 3 and old_vehicle in [BerezovTank, BukovTank, GaydarTank] then
+        YouLost('AllyCapturedVehicles');
+
+end;
+
+
+On VehicleConstructed(veh, fac) do
+Begin
+Soviet_VehicleConstructed(veh, fac); // waypoint fabryki (Soviet_WeaponsLogic)
+AchVehicleConstructed(veh); // acziw: bez ciezkich dzial (Achievs.src)
+// konwoje Bukowa i Bieriezowa obsluguja wyzwalacze w Functions.src
+
+     // pojazdy z fabryki polnocnego Lenina dolaczaja do jego obrony
+     if GetSide(veh) = 6 and fac = ruFac1 then
+        LeninJoin(veh);
+
+     // pojazdy Bergkampa (komputerowe) trafiaja do puli atakujacych
+     if GetSide(veh) = 8 then
+        BergkampNewVehicle(veh);
+
+     // zdalne pojazdy Heike: podlaczenie do wiezy, a gdy w 0$15 sie nie uda - usuniecie (HeikeAI.src)
+     if GetSide(veh) = 2 then
+        HeikeNewVehicle(veh);
+
+     // cele dodatkowe gracza (Action.src): dzwigi, ciezkie dziala, pojazd komputerowy
+     if GetSide(veh) = 3 and StartEnded then
+        begin
+        if GetWeapon(veh) = ru_crane then
+           CranesCount := CranesCount + 1;
+
+        if GetWeapon(veh) = ru_heavy_gun then
+           HeavyGunCount := HeavyGunCount + 1;
+
+        if Ob6Given and GetControl(veh) = control_computer then
+           ComputerVehicleBuilt := True;
+        end;
+End;
+
+On BuildingComplete(b) do
+var RuWeapons, ArWeapons;
+begin
+
+     RuWeapons := [ru_gun, ru_heavy_gun, ru_rocket_launcher];
+     ArWeapons := [ar_gun, ar_mortar, ar_rocket_launcher, ar_flame_thrower];
+
+     // bronie dostaja tylko budynki komputerowych stron (gracz stawia swoje sam)
+     if GetSide(b) <> 3 and GetBType(b) in [b_turret, b_bunker] then
+        begin
+        if GetNation(b) = 2 then
+           AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)])
+        else if GetSide(b) = 6 and LeninGatlingSpot(GetX(b), GetY(b)) then
+           AddComPlaceWeapon(b, ru_gatling_gun)
+        else if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
+           AddComPlaceWeapon(b, ru_heavy_gun) // latwy poziom, Bieriezow po przejeciu pd. Lenina: tylko ciezkie dziala (LeninAI.src)
+        else
+           AddComPlaceWeapon(b, RuWeapons[Rand(1, RuWeapons)]);
+        end;
+
+     if GetSide(b) = 7 and not BerezovEscaped and Side7Buildings then
+        Side7Buildings := BuildListWithout(Side7Buildings, b);
+
+end;
+               
+On UnitGoesToRed(un) do
+begin
+if GetSide(un) = 8 and GetControl(un) = control_computer and not SeenComputer then
+   begin
+   SeenComputer := true;
+   DialogSeenComputer(un);
+   end;
+if GetSide(un) = 8 and GetClass(un) = 15 and not SeenApe then
+   begin
+   SeenApe := True;
+   DialogSeenApe(un);
+   end;
+End;
+
+// see computer
+Export Function DialogSeenComputer(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Mietek, 'DMietek-05-01');
+     Say(Smirnovsky, 'DVlad-05-02');
+     Say(Yakotich, 'DYak-05-03');
+     SayRadio(Platonov, 'DPlat-05-04');
+     DialogueOff;
+End;
+
+// see ape
+Export Function DialogSeenApe(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Kostyliev, 'DBog-Ape-01');
+     Say(Yakotich, 'DYak-Ape-02');
+     Say(Yakotich, 'DYak-Ape-03');
+     SayRadio(Popov, 'DPop-Ape-04');
+     SayRadio(Popov, 'DPop-Ape-05');
+     SayRadio(Popov, 'DPop-Ape-06');
+     SayRadio(Popov, 'DPop-Ape-07');
+     DialogueOff;
+End;
+
+
+On UnitDestroyed(un) do
+begin
+
+     if un = Gaydar or un = Yashin or un = Sevi or un = Popov or un = Morozov or un = Bukov or un = Pompa or un = Radenko or un = IvanBerezov then
+     YouLost('OfficerDead');
+
+     if un = Yakotich then
+        YouLost('YakDead');
+
+     if un = Mietek then
+        YouLost('MietekDead');
+
+     // nazwani ludzie Jakoticza (wracaja w nastepnych misjach); zwykli zolnierze licza sie tylko do medalu
+     if un in [Kostyliev, Smirnovsky, Maxim, Tatiana, Dragunov] then
+        YouLost('TeamDead');
+
+     // glowne sklady (cel DefendDepots); bez skladow Zinowjewa, Kamieniewa i Kujbyszewa misji nie da sie wygrac
+     if un in [NorthLenin, SouthLenin, MorozovBase, YakotichBase, BukovBase, BerezovBase] then
+        YouLost('DepotDead');
+
+     // LossesMedal: polegli ludzie gracza (bez malp)
+     if GetSide(un) = 3 and GetType(un) = unit_human and GetClass(un) <> class_apeman_soldier then
+        PlayerLosses := PlayerLosses + 1;
+
+end;
+
+Every 0$1 trigger StartEnded and not CranesBuilt and CranesCount >= 3 do
+begin
+     CranesBuilt := True;
+     ChangeMissionObjectives('Ob2a');
+End;
+
+Every 0$1 trigger StartEnded and not HeavyGunBuilt and HeavyGunCount >= 5 do
+begin
+     HeavyGunBuilt := True;
+     ChangeMissionObjectives('Ob2b');
+End;
+
+// dzwig stacjonarny = budynek gracza z bronia ru_static_crane
+Every 0$1 trigger Ob6Given and not StaticCraneBuilt
+          and FilterAllUnits([[f_side, 3], [f_type, unit_building], [f_bweapon, ru_static_crane]]) do
+begin
+     StaticCraneBuilt := True;
+     ChangeMissionObjectives('Ob6bOut');
+End;
+
+// wiezyczka komputerowa (b_turret z bronia) - stawiana teraz albo juz stojaca
+Every 0$1 trigger Ob6Given and not ComputerTurretBuilt
+          and FilterAllUnits([[f_side, 3], [f_btype, b_turret], [f_not, [f_bweapon, 0]]]) do
+     ComputerTurretBuilt := True;
+
+Every 0$1 trigger Ob6Given and ComputerTurretBuilt and ComputerVehicleBuilt do
+     ChangeMissionObjectives('Ob6aOut');
+

@@ -15,10 +15,8 @@ Begin
      Kostyliev := PrepareUnit('Kostyliev', (not debug), prevMissionPrefix);
 
      OtherTeam := CreateCharacterSet(PrevMissionPrefix & 'OtherSurvivors');
-
-     SetClass(Smirnovsky, 4);
-     SetCLass(Kostyliev, 3);
-     SetClass([Mietek, Yakotich, Maxim], 1);
+     RegisterCharacterSet(OtherTeam, PrevMissionPrefix & 'OtherSurvivors');
+     ResetClassUnits([Yakotich, Mietek, Maxim, Smirnovsky, Kostyliev] ^ OtherTeam);
 
      //SetClass(OtherTeam, 1);
 
@@ -26,16 +24,17 @@ Begin
      PlaceHumanInUnit(Mietek, Armoury);
      PlaceHumanInUnit(Maxim, Armoury);
      PlaceHumanInUnit(Kostyliev, Workshop);
-     PlaceHumanInUnit(Smirnovsky, Lab);
+     PlaceHumanInUnit(Smirnovsky, RuLab);
 
      for i in OtherTeam do
      begin
+          tmp := [];
+
           case GetClass(i) of
           class_soldier: tmp := FilterAllUnits([[f_side, 3], [f_not, [f_full]], [f_btype, b_breastwork]]) ^ FilterAllUnits([[f_side, 3], [f_not, [f_full]], [f_btype, b_armoury]]);
           class_scientistic: tmp := FilterAllUnits([[f_side, 3], [f_not, [f_full]], [f_btype, b_lab]]);
           class_mechanic: tmp := FilterAllUnits([[f_side, 3], [f_not, [f_full]], [f_btype, b_workshop]]);
-          class_engineer: PlaceUnitXYR(i, 92, 27, 3, false);
-     end;
+     end; // inzynier: tmp puste -> PlaceUnitXYR nizej
 
      if tmp then
      begin
@@ -51,6 +50,8 @@ Begin
      if VehicleCount > 3 then
      VehicleCount = 3;
 
+     Tanks := [];
+
      for i = 1 to VehicleCount do
      begin
      uc_nation = nation_russian;
@@ -59,9 +60,10 @@ Begin
      vc_engine = engine_combustion;
      vc_fuel_battery = 90;
      vc_weapon = ru_heavy_machine_gun;
-     Tanks = CreateVehicle;
-     SetDir(Tanks, 2);
-     PlaceUnitArea(Tanks, VehArea, False);
+     tmp := CreateVehicle;
+     SetDir(tmp, 2);
+     PlaceUnitArea(tmp, VehArea, False);
+     Tanks := Join(Tanks, tmp);
      end;
 
 end;

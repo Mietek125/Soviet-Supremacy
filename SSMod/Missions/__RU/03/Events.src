@@ -1,7 +1,7 @@
 On Contact(side1, side2) do
 begin
 
-     if GetSide(side1) = 3 and GetSide(side2) = 6 then
+     if side1 = 3 and side2 = 6 then
      begin
 
      CenterOnUnits(Mietek);
@@ -12,9 +12,175 @@ begin
 
 end;
 
-{on BuildingComplete(un) do
+On BuildingComplete(b) do
 begin
 
- if GetSide(un) = 6 then b_list := b_list diff b_list[1];
+     if GetSide(b) = 3 and GetBType(b) = b_siberite_power then
+        SibPowerComplete := True;
+
+     if GetSide(b) = 6 then
+        Side6Buildings := BuildListWithout(Side6Buildings, b);
+
+     if GetSide(b) = 6 and GetBType(b) = b_lab then
+        ComEnterUnit([Tatiana,Smirnovsky], b);
+
+     if GetSide(b) = 6 and GetBType(b) = b_workshop then
+        ComEnterUnit(Kostyliev, b);
+
+     if GetSide(b) = 6 and GetBType(b) = b_armoury then
+        ComEnterUnit(Maxim, b);
+end;
+
+// przejecie laboratorium Amerykanow (tylko raz)
+Every 0$1 Trigger GetSide(usLab) = 3 do
+begin
+
+     DialogueOn;
+     Say(Mietek, 'DMietek-Lab-02');
+     Say(Mietek, 'DMietek-Lab-03');
+     ChangeMissionObjectives('ObLab2');
+     DialogueOff;
 
 end;
+
+
+On VehicleConstructed(veh, f) do
+begin
+Soviet_VehicleConstructed(veh, f); // waypoint fabryki (Soviet_WeaponsLogic)
+AchVehicleConstructed(veh); // acziw: tylko silnik syberytowy (Achievs.src)
+AmAI_NewVehicle(veh); // zdalne pojazdy strony 1: podlaczenie do wiezy (AmericanAI.src)
+
+     if GetSide(veh) = 3 and GetWeapon(veh) = ru_rocket_launcher and not FirstRocket then
+     begin
+
+     Wait(0$3);
+
+     FirstRocket := True;
+     CenterOnUnits(veh);
+     DialogueOn;
+     Say(Tatiana, 'DTat-04-01');
+     Say(Smirnovsky, 'DVlad-04-02');
+     Say(Smirnovsky, 'DVlad-04-03');
+     Say(Yakotich, 'DYak-04-04');
+     DialogueOff;
+     RocketLaunchersConstructed := RocketLaunchersConstructed +1 end else
+     if GetSide(veh) = 3 and GetWeapon(veh) = ru_rocket_launcher and FirstRocket then
+     RocketLaunchersConstructed := RocketLaunchersConstructed +1;
+
+     if GetSide(veh) = 3 and GetEngine(veh) = engine_siberite then
+     SibEngineConstructed := True;
+
+end;
+
+
+Every 0$1 Trigger RocketLaunchersConstructed >= 3 do
+ChangeMissionObjectives('ObRocket');
+
+Every 0$1 Trigger SibPowerComplete and SibEngineConstructed do
+ChangeMissionObjectives('ObSibTech');
+
+On UnitDestroyed(un) do
+begin
+
+     if un = Ovsyenko and GetSide(un) = 3 and OvsyenkoRecovered then
+     begin
+
+          Wait(0$2);
+
+          CenterOnXY(125,120);
+          DialogueOn;
+          Say(Mietek, 'DMietek-Ovsyenko-01');
+          Say(Yakotich, 'DYak-Ovsyenko-02');
+
+           OvsyenkoDestroyed := True;
+           SetRestrict(b_depot, 3, True);
+
+     end;
+
+     if un = Yakotich then
+     YouLost('YakDead');
+
+     if un = Mietek then
+     YouLost('MietekDead');
+
+     // smierc zwyklych zolnierzy (druzyna i ludzie Dimitrija) nie konczy misji
+     if un in FilterAllUnits([[f_side, 3], [f_not, [f_nation, 0]], [f_type, unit_human]]) diff ([Yakotich, Mietek, Cholgovsky, Plotkov, Kula] ^ YakotichTeam) then
+     Begin
+     YouLost('TeamDead');
+     end;
+
+     if un = Ovsyenko and not OvsyenkoRecovered then
+     YouLost('OvsyenkoDead');
+
+     if un = Voroshilov then
+     YouLost('DepotDead');
+
+end;
+
+Every 0$1 Trigger See(3, usLab) do
+begin
+
+     DialogueOn;
+     Say(Yakotich, 'DYak-Lab-01');
+     ChangeMissionObjectives('ObLab');
+     DialogueOff;
+
+end;
+
+Every 0$1 Trigger See(3, usCt) do
+begin
+
+     DialogueOn;
+     Say(Mietek, 'DMietek-Remote-03');
+     Say(Yakotich, 'DYak-Remote-04');
+     DialogueOff;
+
+End;
+
+On UnitGoesToRed(un) do
+begin
+if GetSide(un) = 1 and GetControl(un) = control_remote and not seenRemote then
+   begin
+   seenRemote := true;
+   DialogSeenRemote(un);
+   end;
+End;
+
+// pierwsza zauwazona malpa Amerykanow (strona 1 lub 4) - dialog (na razie tekst jak przy zdalnym sterowaniu)
+// liczy sie tylko malpa poza budynkami (f_not f_inside)
+Every 0$1 trigger not SeenApe and FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_not, [f_inside]], [f_or, [f_class, class_apeman], [f_class, class_apeman_soldier], [f_class, class_apeman_engineer]]]) do
+var i;
+begin
+enable;
+
+for i in FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_ok], [f_not, [f_inside]], [f_or, [f_class, class_apeman], [f_class, class_apeman_soldier], [f_class, class_apeman_engineer]]]) do
+    if See(3, i) then
+       begin
+       SeenApe := true;
+       DialogSeenApe(i);
+       disable;
+       exit;
+       end;
+End;
+
+Export Function DialogSeenApe(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Kostyliev, 'DBog-Ape-01');
+     Say(Yakotich, 'DYak-Ape-02');
+     Say(Maxim, 'DMax-Ape-03');
+     DialogueOff;
+End;
+
+// see computer
+Export Function DialogSeenRemote(un);
+begin
+     CenterOnUnits(un);
+     DialogueOn;
+     Say(Mietek, 'DMietek-Remote-01');
+     Say(Yakotich, 'DYak-Remote-02');
+     DialogueOff;
+End;
+
+

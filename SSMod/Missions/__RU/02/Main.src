@@ -1,7 +1,9 @@
 Starting
 begin
      ResetFog;
+     InitGlobalVariables; // od razu, zeby stale z Soviet_GlobalVars byly gotowe juz w tym bloku
      Init;
+     Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 
      AnimateTrees(true);
 
@@ -29,7 +31,7 @@ SetBName(RuDepot, 'OutpostG1');
 
 MissionPrefix := '02_';
 PrevMissionPrefix := '01_';
-VehicleCount := LoadVariable('01_VehiclesCount', 0);
+VehicleCount := Count(LoadVariable('01_VehiclesCount', 0)); // Count: starsze zapisy trzymaja liste pojazdow
 //Debug := True;
 
 end;
@@ -45,3 +47,9 @@ begin
      FogOff(3);
 
 end;
+
+// okna fabularne (Libraries/Soviet_Interface.src)
+On CustomCommand(p1, p2, p3, p4, p5, p6) do
+begin
+Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
+End;
