@@ -62,6 +62,7 @@ SS_ACHIEVS = {
 	{ ID = 'SS_04_BLITZKRIEG', CAT = 1, MISSION = 4, NAME = 15676, DESC = 15677 },
 	{ ID = 'SS_04_VEHICLES', CAT = 1, MISSION = 4, NAME = 15678, DESC = 15679 },
 	{ ID = 'SS_04_NOLOSSES', CAT = 1, MISSION = 4, NAME = 15680, DESC = 15681 },
+	{ ID = 'SS_04_NOHEAVYGUNS', CAT = 1, MISSION = 4, NAME = 15692, DESC = 15693 },
 
 	-- sekrety: bez MISSION, wiec nie ma ich na liscie acziwow w misji
 	{ ID = 'SS_01_PEZET', CAT = 2, NAME = 15682, DESC = 15683, HIDDEN = true },
