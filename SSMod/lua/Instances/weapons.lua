@@ -2506,6 +2506,8 @@ end;
  i start impulsow biegnacych miedzy szynami. Po utracie celu wszystko gasnie, a impulsy wracaja do rezonatora.
  Silnik pamieta przerwane ladowanie, dopoki WEAPON_LOADED nie spadnie do 0 (7 s), i tyle trwa rozladowywanie;
  gdy cel wroci wczesniej, ladowanie idzie dalej, a lampka dogania je do strzalu.
+ Wlasny wybuch w miejscu trafienia (pociski 37-56, skrypty/wybuch.py) rysuje doIdle strzelca, klatka po klatce;
+ gdy strzelec zginie w trakcie, wybuch sie urywa.
  Efekty to pociski 12-36 z custom_projectiles.txt (tryb 14), promien to CUSTOMLASER 5 (Efects/lasers/lasseg_5.gma).
  Grafiki i dzwiek robi Vehicles/BLENDER/lanca-plazmowa/skrypty/lanca.py, model: model.py i spakuj.py;
  Dzwiek broni (plasmalance.wav) to samo ladowanie, ucinane przy strzale i po utracie celu. Strzal to osobny plik
@@ -2519,6 +2521,11 @@ SETTING_LANCE_PULSE      = 36; -- ID impulsu
 SETTING_LANCE_HEIGHT     = 58; -- wysokosc rezonatora nad ziemia w pikselach ekranu (zeby impuls lecial wzdluz szyn)
 SETTING_LANCE_BREAK      = 8;  -- po tylu tickach przerwy wyciszyc ladowanie
 
+SETTING_LANCE_BOOM       = 37; -- ID pierwszej klatki wybuchu
+SETTING_LANCE_BOOMS      = 20; -- liczba klatek wybuchu
+SETTING_LANCE_BOOM_TICKS = 2;  -- ile tickow trwa klatka (razem ok. 1,1 s)
+
+LANCE_BOOM   = {}; -- ID -> {X, Y, START = tick trafienia}
 LANCE_SOUND  = {}; -- ID -> ile tickow trwa przerwa w ladowaniu (nil = dzwiek nie gra)
 LANCE_CHARGE = {}; -- ID -> {LEVEL = to, co widac (0-1), TOP = LEVEL z chwili utraty celu}
 
@@ -2526,6 +2533,7 @@ Weap_PlasmaLance = BasicWeapon.make();
 
 function Weap_PlasmaLance:doIdle()
 	UNIT.SHOOTING_PHASE = 0;
+	self:drawBoom();
 
 	local pause = LANCE_SOUND[UNIT.ID];
 	if pause ~= nil then
@@ -2591,6 +2599,26 @@ end;
 -- dokladnie 1 tick i stoi w punkcie startu; cel musi tylko lezec gdzie indziej.
 function Weap_PlasmaLance:drawPicture(ID, SECOND)
 	OW_DRAW_ATTACK_EX(15,UNIT.XS,UNIT.YS,6,ID,0,14,-1,0,SECOND);
+end;
+
+-- Biezaca klatka wybuchu na jeden tick. Cel pocisku to dowolny sasiedni heks (byle inny niz start).
+function Weap_PlasmaLance:drawBoom()
+	local boom = LANCE_BOOM[UNIT.ID];
+	if boom == nil then
+		return;
+	end;
+
+	local frame = math.floor((OW_GET_TICK()-boom.START)/SETTING_LANCE_BOOM_TICKS);
+	if (frame < 0) or (frame >= SETTING_LANCE_BOOMS) then
+		LANCE_BOOM[UNIT.ID] = nil;
+		return;
+	end;
+
+	local hx = boom.X+1;
+	if not OW_VALID_HEX(hx,boom.Y) then
+		hx = boom.X-1;
+	end;
+	OW_DRAW_ATTACK_EX(15,hx,boom.Y,6,SETTING_LANCE_BOOM+frame,0,14,-1,0,false,boom.X,boom.Y);
 end;
 
 function Weap_PlasmaLance:drawCharge(LEVEL, BACK)
@@ -2670,7 +2698,15 @@ function Weap_PlasmaLance:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 		OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
 	end;
 
-	OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
+	if UNIT == nil then
+		OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
+		return;
+	end;
+
+	-- z gry tylko dzwiek: animacja rusza od ostatniej, prawie pustej klatki (lapser.gma ma ich 16)
+	OW_DRAW_EXPLOSION(X,Y,6,EXPLOSION_TIME_BAZOOKA_IMPACT,1,16);
+	LANCE_BOOM[UNIT.ID] = {X = X, Y = Y, START = OW_GET_TICK()};
+	self:drawBoom();
 end;
 
 ---------------------------

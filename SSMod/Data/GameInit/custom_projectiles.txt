@@ -72,5 +72,45 @@ GAMEINIT
     NAME "missiles\plasma_fly16"
     ID 36
     NAME "missiles\plasma_pulse"
+    ID 37
+    NAME "missiles\plasma_boom1"
+    ID 38
+    NAME "missiles\plasma_boom2"
+    ID 39
+    NAME "missiles\plasma_boom3"
+    ID 40
+    NAME "missiles\plasma_boom4"
+    ID 41
+    NAME "missiles\plasma_boom5"
+    ID 42
+    NAME "missiles\plasma_boom6"
+    ID 43
+    NAME "missiles\plasma_boom7"
+    ID 44
+    NAME "missiles\plasma_boom8"
+    ID 45
+    NAME "missiles\plasma_boom9"
+    ID 46
+    NAME "missiles\plasma_boom10"
+    ID 47
+    NAME "missiles\plasma_boom11"
+    ID 48
+    NAME "missiles\plasma_boom12"
+    ID 49
+    NAME "missiles\plasma_boom13"
+    ID 50
+    NAME "missiles\plasma_boom14"
+    ID 51
+    NAME "missiles\plasma_boom15"
+    ID 52
+    NAME "missiles\plasma_boom16"
+    ID 53
+    NAME "missiles\plasma_boom17"
+    ID 54
+    NAME "missiles\plasma_boom18"
+    ID 55
+    NAME "missiles\plasma_boom19"
+    ID 56
+    NAME "missiles\plasma_boom20"
   END_OF_CUSTOM_PROJECTILES
 END_OF_GAMEINIT
