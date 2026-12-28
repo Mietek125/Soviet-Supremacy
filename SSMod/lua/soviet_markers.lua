@@ -1,4 +1,384 @@
 --[[
+	Znaczniki na mapie: punkt zbiorki fabryki, numery grup, miny i zasiegi.
+
+	Czesci pliku (kolejnosc ma znaczenie):
+	  1. waypoint
+	  2. groups
+	  3. mines
+	  4. ranges
+]]--
+
+-- ######################################################################
+-- 1. waypoint
+-- ######################################################################
+
+--[[
+	Sowiecka Supremacja - waypoint fabryki (issue #28)
+	Przeniesione z Sand of Siberia (lua/sos_waypoint.lua + fragment lua/sos_ingame.lua, autor: Serpent).
+
+	Przycisk "GoToParking" (IT_TARGETABLESAIL 256, CommButtons.dat) -> SAIL
+	Soviet_SetFactoryWaypoint (Libraries/Soviet_WeaponsLogic.src), ktory przez ToLua wola
+	resetFactoryWaypoint() / setFactoryWaypointXY(SIDE, ID, X, Y).
+	Gdy gracz zaznaczy fabryke, nad punktem zbiorki rysuje sie znacznik
+	Interface/SGUI/waypoint/FactoryWaypoint<SIDE>.png.
+]]--
+
+FACTORY_WAYPOINTS = {};
+FACTORY_ACTIVE_WAYPOINT = {
+	ID = 0,
+	UNIT_ID = 0,
+	X = 0,
+	Y = 0
+};
+
+SS_SELECTED_UNIT = nil;
+
+function displayFactoryWaypointXY(SIDE, UNIT_ID, X, Y)
+	if FACTORY_ACTIVE_WAYPOINT.X ~= X or FACTORY_ACTIVE_WAYPOINT.Y ~= Y then
+		clearFactoryWaypoint();
+
+		local hex = OW_HEXTOSCREEN(X, Y);
+
+		gamewindow.overlay.waypoint = getElementEX(
+			gamewindow.overlay,
+			anchorNone,
+			XYWH(hex.X - 15, hex.Y - 12, 30, 24),
+			true,
+			{
+				texture = 'SGUI/waypoint/FactoryWaypoint' .. SIDE .. '.png'
+			}
+		);
+
+		FACTORY_ACTIVE_WAYPOINT = {
+			ID = gamewindow.overlay.waypoint.ID,
+			UNIT_ID = UNIT_ID,
+			X = X,
+			Y = Y
+		};
+	end;
+end;
+
+function clearFactoryWaypoint()
+	if FACTORY_ACTIVE_WAYPOINT.ID > 0 then
+		sgui_delete(FACTORY_ACTIVE_WAYPOINT.ID);
+
+		FACTORY_ACTIVE_WAYPOINT = {
+			ID = 0,
+			UNIT_ID = 0,
+			X = 0,
+			Y = 0
+		};
+	end;
+end;
+
+function setFactoryWaypointXY(SIDE, ID, X, Y)
+	ID = tonumber(ID);
+
+	FACTORY_WAYPOINTS[ID] = {
+		tonumber(SIDE),
+		ID,
+		tonumber(X),
+		tonumber(Y)
+	};
+end;
+
+function resetFactoryWaypoint()
+	FACTORY_WAYPOINTS = {};
+end;
+
+-- zapamietanie zaznaczonej jednostki (panel informacyjny)
+SS_OLD_FROMOW_INFOPANEL_UPDATE = FROMOW_INFOPANEL_UPDATE;
+
+function FROMOW_INFOPANEL_UPDATE(DATA)
+	if SS_OLD_FROMOW_INFOPANEL_UPDATE ~= nil then
+		SS_OLD_FROMOW_INFOPANEL_UPDATE(DATA);
+	end;
+
+	SS_SELECTED_UNIT = DATA;
+end;
+
+-- co klatke: pokaz/ukryj znacznik waypointu zaznaczonej fabryki
+function ssWaypointOnTick(FRAMETIME)
+	if SS_OLD_GAMEWINDOW_ONTICK ~= nil then
+		SS_OLD_GAMEWINDOW_ONTICK(FRAMETIME);
+	end;
+
+	if not getVisible(game) then
+		return;
+	end;
+
+	if SS_SELECTED_UNIT == nil then
+		clearFactoryWaypoint();
+		return;
+	end;
+
+	local selectedUnitID = tonumber(SS_SELECTED_UNIT.ID) or 0;
+	local unitKindID = tonumber(SS_SELECTED_UNIT.KIND);
+	local unitSide = tonumber(SS_SELECTED_UNIT.SIDE);
+	local side = getvalue(OWV_MYSIDE);
+
+	-- KIND 3 = fabryka
+	if selectedUnitID > 0 and unitKindID == 3 and FACTORY_WAYPOINTS[selectedUnitID] ~= nil
+		and (side == 9 or side == unitSide)
+		and (FACTORY_ACTIVE_WAYPOINT.UNIT_ID == 0 or FACTORY_ACTIVE_WAYPOINT.UNIT_ID == selectedUnitID) then
+		local point = FACTORY_WAYPOINTS[selectedUnitID];
+		displayFactoryWaypointXY(point[1], point[2], point[3], point[4]);
+	else
+		clearFactoryWaypoint();
+	end;
+end;
+
+if (gamewindow ~= nil) and (gamewindow.overlay ~= nil) then
+	SS_OLD_GAMEWINDOW_ONTICK = gamewindow.overlay.onTick;
+	gamewindow.overlay.onTick = ssWaypointOnTick;
+end;
+
+-- ######################################################################
+-- 2. groups
+-- ######################################################################
+
+--[[
+	Sowiecka Supremacja - grupy 1-9 z numerkami nad jednostkami (issue #28)
+	Przeniesione z Sand of Siberia (fragment lua/sos_ingame.lua, autor: Serpent).
+
+	Silnik wola FROMOW_GROUPFORMED po utworzeniu grupy (Ctrl+1..9),
+	a LFC_GET_UNITPANEL_ICONS przy rysowaniu jednostki - zwracamy numer ikony grupy
+	(14 + numer grupy; 24 = jednostka w kilku grupach).
+	Po wczytaniu mapy SAIL (Soviet_MapStart) czysci te tablice.
+]]--
+
+LFC_UNITS_GROUPS = {{}, {}, {}, {}, {}, {}, {}, {}, {}, {}};
+LFC_UNITS_CUSTOM_ICON = {};
+
+function FROMOW_GROUPFORMED(GROUPID, COUNT, ARRAY)
+	LFC_UNITS_GROUPS[GROUPID + 1] = ARRAY;
+end;
+
+function LFC_GET_UNITPANEL_ICONS_CALLBACK(UNIT, LICON, RICON)
+	if (#LFC_UNITS_CUSTOM_ICON == 0 and #LFC_UNITS_GROUPS == 0) then
+		return LICON, RICON;
+	end;
+
+	local ID = tonumber(UNIT.ID);
+	local customIcon = -1;
+	local groupIcon = -1;
+
+	for i = 1, #LFC_UNITS_GROUPS do
+		if LFC_UNITS_GROUPS[i] ~= nil then
+			for j = 1, #LFC_UNITS_GROUPS[i] do
+				if (ID == LFC_UNITS_GROUPS[i][j]) then
+					if groupIcon > -1 then
+						groupIcon = 24; -- w kilku grupach
+						break;
+					end;
+
+					groupIcon = i + 13;
+				end;
+			end;
+		end;
+	end;
+
+	for i = 1, #LFC_UNITS_CUSTOM_ICON do
+		if (ID == LFC_UNITS_CUSTOM_ICON[i][1]) then
+			customIcon = LFC_UNITS_CUSTOM_ICON[i][2];
+			break;
+		end;
+	end;
+
+	return LICON, RICON, customIcon, groupIcon;
+end;
+
+OW_LFC_ADD(LFC_GET_UNITPANEL_ICONS, LFC_GET_UNITPANEL_ICONS_CALLBACK, nil);
+
+-- ######################################################################
+-- 3. mines
+-- ######################################################################
+
+--[[
+	Sowiecka Supremacja - kolorowe znaczki min
+
+	Silnik (OwarOGL_SGUI.exe) rysuje kazda mine jednym z dwoch znaczkow
+	(Misc/loga/logo_mina, logo_mina_remote), bez wzgledu na rodzaj miny.
+	Ten plik dorysowuje nad mina kolorowa animacje jej rodzaju, przykrywajac
+	czerwony znaczek silnika (ten sam ksztalt i punkt zaczepienia).
+
+	Liste min prowadzi SAIL (Libraries/Soviet_WeaponsLogic.src, Soviet_SyncMineMarkers)
+	i przekazuje ja przez ToLua('setMineMarkers({...})').
+	Wpis: {X, Y, RODZAJ, STRONA, {strony, ktore wykryly mine}}
+
+	Klatki: Interface/SGUI/Mines/<rodzaj>_00..15.png (25x29, punkt zaczepienia 12,16),
+	przerobione z Misc/loga/logo_mina_<rodzaj>.gma.
+]]--
+
+SS_MINE_TYPES = {
+	[1] = 'auto',        -- mina postawiona przez pojazd-miner (fioletowa)
+	[2] = 'pollution',   -- mina skazajaca 231 (zielona)
+	[3] = 'slowness',    -- mina spowalniajaca 232 (zolta)
+	[4] = 'sophorific',  -- mina usypiajaca 233 (niebieska)
+	[5] = 'teleport'     -- mina teleportujaca 230 (turkusowa)
+};
+
+SS_MINE_FRAMES     = 16;
+SS_MINE_FRAME_TIME = 0.06;  -- sekundy na klatke
+SS_MINE_W          = 25;
+SS_MINE_H          = 29;
+SS_MINE_ANCHOR_X   = 12;
+SS_MINE_ANCHOR_Y   = 16;
+SS_MINE_DX         = 0;     -- korekta polozenia, gdyby znaczek nie pokrywal sie ze znaczkiem silnika
+SS_MINE_DY         = 0;
+
+SS_MINE_MARKERS = {};       -- klucz 'x_y' -> {X, Y, T, SIDE, REV, EL}
+SS_MINE_FRAME   = 0;
+SS_MINE_TIME    = 0;
+
+function mineMarkerTexture(T, FRAME)
+	return 'SGUI/Mines/' .. SS_MINE_TYPES[T] .. '_' .. string.format('%02d', FRAME) .. '.png';
+end;
+
+function mineMarkerVisible(M)
+	local side = getvalue(OWV_MYSIDE);
+
+	if side == 9 or M.SIDE == 0 or side == M.SIDE then
+		return true;
+	end;
+
+	for _, s in ipairs(M.REV) do
+		if s == side then
+			return true;
+		end;
+	end;
+
+	return false;
+end;
+
+function deleteMineMarker(KEY)
+	local m = SS_MINE_MARKERS[KEY];
+
+	if m ~= nil and m.EL ~= nil then
+		sgui_delete(m.EL.ID);
+	end;
+
+	SS_MINE_MARKERS[KEY] = nil;
+end;
+
+function updateMineMarker(M)
+	if not mineMarkerVisible(M) then
+		if M.EL ~= nil then
+			setVisible(M.EL, false);
+		end;
+
+		return;
+	end;
+
+	if M.EL == nil then
+		local hex = OW_HEXTOSCREEN(M.X, M.Y);
+
+		M.EL = getElementEX(
+			gamewindow.overlay,
+			anchorNone,
+			XYWH(hex.X - SS_MINE_ANCHOR_X + SS_MINE_DX, hex.Y - SS_MINE_ANCHOR_Y + SS_MINE_DY, SS_MINE_W, SS_MINE_H),
+			true,
+			{
+				nomouseevent = true,
+				texture = mineMarkerTexture(M.T, SS_MINE_FRAME)
+			}
+		);
+	else
+		setVisible(M.EL, true);
+	end;
+end;
+
+-- wolane z SAIL: pelna lista min, ktore maja kolorowy znaczek
+function setMineMarkers(LIST)
+	if gamewindow == nil or gamewindow.overlay == nil then
+		return;
+	end;
+
+	local seen = {};
+
+	for _, v in ipairs(LIST) do
+		local x, y, t = tonumber(v[1]), tonumber(v[2]), tonumber(v[3]);
+
+		if SS_MINE_TYPES[t] ~= nil then
+			local key = x .. '_' .. y;
+			local m = SS_MINE_MARKERS[key];
+
+			seen[key] = true;
+
+			if m ~= nil and m.T ~= t then
+				deleteMineMarker(key);
+				m = nil;
+			end;
+
+			if m == nil then
+				m = {X = x, Y = y, T = t};
+				SS_MINE_MARKERS[key] = m;
+			end;
+
+			m.SIDE = tonumber(v[4]) or 0;
+			m.REV = v[5] or {};
+		end;
+	end;
+
+	for key, _ in pairs(SS_MINE_MARKERS) do
+		if not seen[key] then
+			deleteMineMarker(key);
+		end;
+	end;
+
+	for _, m in pairs(SS_MINE_MARKERS) do
+		updateMineMarker(m);
+	end;
+end;
+
+function clearMineMarkers()
+	for key, _ in pairs(SS_MINE_MARKERS) do
+		deleteMineMarker(key);
+	end;
+end;
+
+-- co klatke: animacja znaczkow
+function ssMinesOnTick(FRAMETIME)
+	if SS_OLD_MINES_ONTICK ~= nil then
+		SS_OLD_MINES_ONTICK(FRAMETIME);
+	end;
+
+	if next(SS_MINE_MARKERS) == nil then
+		return;
+	end;
+
+	local dt = tonumber(FRAMETIME) or 0;
+
+	if dt > 1 then
+		dt = dt / 1000; -- na wypadek, gdyby silnik podawal milisekundy
+	end;
+
+	SS_MINE_TIME = SS_MINE_TIME + dt;
+
+	if SS_MINE_TIME < SS_MINE_FRAME_TIME then
+		return;
+	end;
+
+	SS_MINE_TIME = 0;
+	SS_MINE_FRAME = (SS_MINE_FRAME + 1) % SS_MINE_FRAMES;
+
+	for _, m in pairs(SS_MINE_MARKERS) do
+		if m.EL ~= nil and getVisible(m.EL) then
+			setTexture(m.EL, mineMarkerTexture(m.T, SS_MINE_FRAME));
+		end;
+	end;
+end;
+
+if (gamewindow ~= nil) and (gamewindow.overlay ~= nil) then
+	SS_OLD_MINES_ONTICK = gamewindow.overlay.onTick;
+	gamewindow.overlay.onTick = ssMinesOnTick;
+end;
+
+-- ######################################################################
+-- 4. ranges
+-- ######################################################################
+
+--[[
 	Sowiecka Supremacja - rysowanie zasiegow na mapie
 
 	1. Zasieg skladu i magazynu przy stawianiu budynku: pierscien idzie za kursorem,

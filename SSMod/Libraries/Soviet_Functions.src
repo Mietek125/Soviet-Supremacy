@@ -934,7 +934,7 @@ result := tmp;
 End;
 
 // ===================================================================
-// Licznik sekretow misji (Lua: lua/soviet_secrets.lua; mozna go wylaczyc w opcjach "Dodatki moda")
+// Licznik sekretow misji (Lua: lua/soviet_timer.lua; mozna go wylaczyc w opcjach "Dodatki moda")
 // Uzycie w skrypcie misji:
 //   SetSecretsTotal(3);    raz, na starcie misji: ile sekretow ma mapa (0 = bez licznika)
 //   FoundSecret(1);        gdy gracz znajdzie sekret nr 1; zwraca true, gdy to nowy sekret

@@ -18,11 +18,11 @@
 //  - atak w ziemie bazookera z bronia Lua (259)
 //  - bomba biologiczna (ar_bio_bomb): skazenie po zniszczeniu / kamikaze
 //  - wykrywanie min radarem USA (CommPanelCommand p1 = 103)
-//  - kolorowe znaczki min wg rodzaju (Lua: lua/soviet_mines.lua, zdarzenia MinePlaced / MineDetonated)
+//  - kolorowe znaczki min wg rodzaju (Lua: lua/soviet_markers.lua, zdarzenia MinePlaced / MineDetonated)
 //  - przelacznik spowalniacza czasu Lua (CommPanelCommand p1 = 104 / 105, bron 96, atak 1 <-> 2)
 //  - przelacznik przyspieszacza czasu Lua (CommPanelCommand p1 = 109 / 110, bron 97, atak 1 <-> 2)
 //  - staly wybor pocisku bazookera (CommPanelCommand p1 = 106 / 107 / 108, atak 1 / 2 / 3)
-//  - pozycje skladow, magazynow, bunkrow i wiezyczek do rysowania zasiegow (Lua: lua/soviet_ranges.lua)
+//  - pozycje skladow, magazynow, bunkrow i wiezyczek do rysowania zasiegow (Lua: lua/soviet_markers.lua)
 //  - reset grup 1-9 po wczytaniu mapy (Lua: lua/ss_groups.lua)
 //
 // PODPIECIE W MAPIE:
@@ -210,7 +210,7 @@ ToLua('displayDifficulty(' & Difficulty & ');');
 End;
 
 // ===================================================================
-// Zasiegi skladu, magazynu i broni wiezyczek (Lua: lua/soviet_ranges.lua)
+// Zasiegi skladu, magazynu i broni wiezyczek (Lua: lua/soviet_markers.lua)
 // ===================================================================
 // Lua nie zna pozycji budynkow, wiec co sekunde dostaje pozycje skladow, magazynow,
 // bunkrow i wiezyczek gracza i sojusznikow oraz stan technologii 1-200 (1 = zbadana), po 50 w jednym tekscie.
@@ -1473,7 +1473,7 @@ if event = 7103 then
 End;
 
 // ===================================================================
-// Kolorowe znaczki min (Lua: lua/soviet_mines.lua)
+// Kolorowe znaczki min (Lua: lua/soviet_markers.lua)
 // ===================================================================
 // Silnik rysuje kazda mine tym samym znaczkiem. Lua dorysowuje nad mina
 // kolorowa animacje rodzaju (Interface/SGUI/Mines). Tu jest lista min:
@@ -1609,7 +1609,7 @@ End;
 // Tak samo rakieta z syberytem (bron 8) wymaga technologii 155 (zbadana technologia 25 i drugi poziom).
 // Strona ma ja, gdy zbadala technologie 71 i ma choc jedna gotowa dobudowke drugiego poziomu.
 // Gra podaje numer budynku (105) tylko w zdarzeniu UpgradeStarted, GetBType daje 18 na obu poziomach.
-// Dobudowki postawione od razu na mapie wykrywa Lua (lua/soviet_rocketext.lua, komenda 186 w On CustomCommand misji).
+// Dobudowki postawione od razu na mapie wykrywa Lua (lua/soviet_tech.lua, komenda 186 w On CustomCommand misji).
 // W misji bez Soviet_InterfaceCustomCommand trzeba je zglosic w skrypcie: Soviet_RocketExtLevel2(budynek);
 Export Function Soviet_RocketExtLevel2(building);
 var i;

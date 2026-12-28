@@ -542,7 +542,7 @@ function panel(){
   const h=t=>d.append(el('h2',{textContent:t}));
   if(!o){
     h('Cały ekran');
-    d.append(num('Jasność mapy',P,'bright',.5,1.6,.01),check('Ramki',P,'frames'),el('p',{textContent:'Ramki rysuje teraz gra (soviet_loading.lua), więc na obrazku mają być wyłączone. Gdzie się pojawią, pokazuje opcja „Teksty gry”.',style:'color:var(--dim)'}));
+    d.append(num('Jasność mapy',P,'bright',.5,1.6,.01),check('Ramki',P,'frames'),el('p',{textContent:'Ramki rysuje teraz gra (soviet_campmap.lua), więc na obrazku mają być wyłączone. Gdzie się pojawią, pokazuje opcja „Teksty gry”.',style:'color:var(--dim)'}));
     if(!P.fogs.length)d.append(el('p',{textContent:'Widać całą mapę. Narysuj „Widoczny obszar”, żeby zasłonić resztę czernią jak na obecnych ekranach.'}));
   }else if(sel.o==='markers'){
     const b=o.label;h(TYPES[o.type].name);

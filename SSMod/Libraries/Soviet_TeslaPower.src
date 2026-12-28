@@ -392,7 +392,7 @@ for i in charging do
 End;
 
 // ===== Migoczace swiatlo przy wiazce =====
-// Wysyla do lua/soviet_tesla.lua pelna liste ladowan widocznych dla gracza (pusta tez, wtedy swiatla gasna)
+// Wysyla do lua/soviet_lights.lua pelna liste ladowan widocznych dla gracza (pusta tez, wtedy swiatla gasna)
 Function TeslaUpdateLights(charging);
 var i, s;
 begin

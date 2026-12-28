@@ -3,5 +3,5 @@
 ]]--
 
 include('soviet_init');
-include('classic_init');
-include('sos_init');
+include('classic_credits');
+include('sos_credits');

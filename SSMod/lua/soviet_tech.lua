@@ -1,3 +1,16 @@
+--[[
+	Technologie i budynki: ikony badan i rozbudow, symbole broni w fabryce, dobudowki rakietowe.
+
+	Czesci pliku (kolejnosc ma znaczenie):
+	  1. tech
+	  2. facticons
+	  3. rocketext
+]]--
+
+-- ######################################################################
+-- 1. tech
+-- ######################################################################
+
 -- lua
 IT_LR_Artillery = 80;
 IT_LR_RadMat = 81;
@@ -312,4 +325,66 @@ function BudLab2IT(KIND)
     end;
 
     return SOVIET_OLD_BudLab2IT(KIND);
+end;
+
+-- ######################################################################
+-- 2. facticons
+-- ######################################################################
+
+--[[
+	Sowiecka Supremacja - male symbole broni w alternatywnym interfejsie fabryki.
+
+	Gra bierze symbol z numeru typu ataku (drugie pole ANIM w vehicles.txt):
+	SGUI/vehComponents/weapons/icons/<numer>.png. Bronie obslugiwane przez Lua
+	maja typ 32, stawiacz min 0, a mozdzierz dopisek ladunku (6+27) i takich
+	obrazkow nie ma, wiec zamiast symbolu bylo widac N/A.
+	Tu jest symbol dla kazdej takiej broni, wedlug jej SYMBOL z vehicles.txt.
+
+	Zdjecia samych czesci (weapons/<ID>.png, chassis/<ID>.png) robi
+	Vehicles/BLENDER/_inne/obrazki-fabryki/obrazki.py.
+]]--
+
+SS_WEAPON_ICONS = {
+	['w-u-rocket']      = '4',   -- wyrzutnie rakiet, symbol jak w oryginale
+	['w-a-rocket']      = '4',
+	['w-r-rlaunch']     = '4',
+	['w-r-rocket']      = '7',   -- dlugie rakiety
+	['w-u-longrocket']  = '7',
+	['w-r-lapser']      = '18',  -- spowalniacz i przyspieszacz czasu
+	['w-a-sibflame']    = '10',  -- miotacz cieklego syberytu
+	['n-r-crane']       = '14',  -- dzwigi
+	['w-u-art']         = '2',   -- dziala
+	['w-u-SiberiteGun'] = '2',
+	['w-a-mortar']      = '6',   -- mozdzierz
+	['n-a-mine']        = '13',  -- stawiacz min
+};
+
+if altFact and altFact.getWeaponIcon and not SS_OLD_getWeaponIcon then
+	SS_OLD_getWeaponIcon = altFact.getWeaponIcon;
+
+	function altFact.getWeaponIcon(DATA)
+		return SS_WEAPON_ICONS[DATA.SYMBOL] or SS_OLD_getWeaponIcon(DATA);
+	end;
+end;
+
+-- ######################################################################
+-- 3. rocketext
+-- ######################################################################
+
+--[[
+	Sowiecka Supremacja - wykrywanie amerykanskich dobudowek rakietowych drugiego poziomu (budynek 105).
+	SAIL (Soviet_WeaponsLogic.src) zna tylko rodzaj budynku, taki sam na obu poziomach, wiec podaje tu numery
+	jednostek, a Lua odsyla te, ktore sa budynkiem 105. Dziala dla dobudowek postawionych od razu na mapie.
+]]--
+
+SS_ROCKETEXT_LEVEL2 = 105;
+SS_ROCKETEXT_CMD    = 186; -- Soviet_InterfaceCustomCommand (Soviet_Interface.src)
+
+function ssRocketExtCheck(list)
+	for _, id in ipairs(list) do
+		local info = OW_GET_UNIT_INFO(id);
+		if (info ~= nil) and (info.BUILDINGID == SS_ROCKETEXT_LEVEL2) then
+			OW_CUSTOM_COMMAND(SS_ROCKETEXT_CMD, id, 0, 0, 0);
+		end;
+	end;
 end;

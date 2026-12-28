@@ -1,5 +1,5 @@
 // Sowiecka Supremacja - okna fabularne i swiatla (pierwowzor: RHM, autor: Gelwe)
-// Lua: soviet_windows, soviet_caption, soviet_documents, soviet_journal, soviet_garage, soviet_lights.
+// Lua: soviet_windows, soviet_lights.
 // Stan trzyma SAIL i co sekunde wysyla go do Lua, wiec po wczytaniu zapisu wszystko wraca samo.
 //
 // Wymaga biblioteki Soviet_Functions (PrepareVehicle).
@@ -17,7 +17,7 @@
 //      ShowCaption(15580, 6, 30);            // miejsce (numer tekstu) i "Godzina 06:30"
 //      ShowCaptionText(15580, 15581);        // dwa teksty, drugi moze byc 0
 //
-// ===== Dokumenty (tabela SS_DOCUMENTS w lua/soviet_documents.lua) =====
+// ===== Dokumenty (tabela SS_DOCUMENTS w lua/soviet_windows.lua) =====
 //      ShowDocuments([1, 2], Mietek);        // pokazuje, zatrzymuje gre i dopisuje do dziennika;
 //                                            // Mietek = czyja twarz na legitymacji (albo 0)
 //      ShowDocumentsAndWait([1, 2], 0);      // to samo, ale skrypt czeka na zamkniecie
@@ -396,7 +396,7 @@ ssLightsPower := [percent];
 SendLightsToLua;
 End;
 
-// ---------- Kwestie bez twarzy (dwa portrety na pasie filmu, lua/soviet_say.lua) ----------
+// ---------- Kwestie bez twarzy (dwa portrety na pasie filmu, lua/soviet_dialogs.lua) ----------
 // Uzywac zamiast SayEX, SayNoFace, ForceSayNoFace i SayRadioNoFace: te same argumenty.
 // Gra nie mowi Lua, ze kwestia jest bez twarzy, wiec bez tego portret by sie pokazal.
 Export Function SSayEX(unit, dialog, face, name, static, forced);
