@@ -2104,10 +2104,10 @@ SETTING_CRYO_SLOW_COOLDOWN = 35;  -- co ile tickow odnawiac je na tym samym heks
 -- chemicznych skraca go, 105 / 70 / 35 / 18 = 3 / 2 / 1 / 0,5 s.
 SETTING_CRYO_FREEZE_HITS     = 6;   -- po ilu trafieniach zamarza (seria to 20 strzalow, w sam cel trafia srednio 8)
 SETTING_CRYO_FREEZE_BREAK    = 90;  -- po takiej przerwie w trafieniach (ticki) liczy sie od nowa; przeladowanie trwa 60
-SETTING_CRYO_THAW_PERCENT    = 100; -- tajanie (spowolnienie, topniejacy lod) w % czasu bezruchu, wiec tez skracaja je technologie
+SETTING_CRYO_THAW_PERCENT    = 100; -- spowolnienie po odmrozeniu w % czasu bezruchu, wiec tez skracaja je technologie
 SETTING_CRYO_FREEZE_IMMUNE   = 175; -- ile tickow po odtajaniu nie mozna zamrozic ponownie
-SETTING_CRYO_ICE             = 58;  -- ID obrazka lodu: 58 = zamrozony, 59-63 = topniejacy
-SETTING_CRYO_ICE_MELT        = 5;   -- liczba obrazkow topnienia
+SETTING_CRYO_ICE             = 58;  -- ID pierwszego obrazka lodu: 58 = pelny, 59-63 = coraz mniejszy
+SETTING_CRYO_ICE_COUNT       = 6;   -- liczba obrazkow; rozkladaja sie rowno na czas bezruchu i lod znika, gdy postac rusza
 
 -- Platki sniegu wokol spowolnionych
 SETTING_CRYO_SNOW            = 64;  -- ID pierwszej garsci platkow
@@ -2206,7 +2206,7 @@ end;
 
 -- Liczy trafienia i zamraza. Wlascicielem ataku jest ofiara: silnik wola potem SpecWeap_CryoFreeze co tick
 -- z ofiara w UNIT i przepisuje do niej zmienione pola (czynnosc, fazy). Jej ID idzie tez w DAMAGE[1],
--- a czas tajania w DAMAGE[2].
+-- czas spowolnienia po odmrozeniu w DAMAGE[2], a czas bezruchu w DAMAGE[3].
 function Weap_CryoFlame:chill(ID, SIDE, X, Y)
 	local tick   = OW_GET_TICK();
 	local immune = CRYO_IMMUNE[ID];
@@ -2236,7 +2236,7 @@ function Weap_CryoFlame:chill(ID, SIDE, X, Y)
 	CRYO_HITS[ID]   = nil;
 	CRYO_IMMUNE[ID] = tick+total+SETTING_CRYO_FREEZE_IMMUNE;
 	cryoSnow(ID,X,Y,freeze+2); -- snieg pada tez przez cale zamrozenie, potem przedluza go tajanie
-	OW_REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON(total,SPECWEAPON_CRYO_FREEZE,X,Y,0,0,{[1]=ID,[2]=thaw,[3]=0},ID);
+	OW_REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON(total,SPECWEAPON_CRYO_FREEZE,X,Y,0,0,{[1]=ID,[2]=thaw,[3]=freeze},ID);
 end;
 
 --[[
@@ -2332,17 +2332,18 @@ function SpecWeap_CryoFreeze:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
 
 	if TIME >= thaw then
 		self:hold();
-		self:drawIce(SETTING_CRYO_ICE);
+
+		local frozen = DAMAGE[3]-1-(TIME-thaw); -- ile tickow juz stoi
+
+		self:drawIce(SETTING_CRYO_ICE+math.max(0,math.min(SETTING_CRYO_ICE_COUNT-1,math.floor(frozen*SETTING_CRYO_ICE_COUNT/DAMAGE[3]))));
 	else
 		self:release();
 
-		local gone = thaw-1-TIME; -- ile tickow juz taje
+		local gone = thaw-1-TIME; -- ile tickow po odmrozeniu
 
 		if math.mod(gone,35) == 0 then
 			cryoSlow(UNIT.XS,UNIT.YS,math.min(35,TIME+1),UNIT.ID);
 		end;
-
-		self:drawIce(SETTING_CRYO_ICE+1+math.min(SETTING_CRYO_ICE_MELT-1,math.floor(gone*SETTING_CRYO_ICE_MELT/thaw)));
 	end;
 
 	OW_SET_SPECIAL_ATTACK_TIME(math.max(0,TIME));
