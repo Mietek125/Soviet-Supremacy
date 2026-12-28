@@ -2518,7 +2518,7 @@ SETTING_LANCE_CORES      = 8;  -- liczba stopni jasnosci
 SETTING_LANCE_FLY        = 20; -- ID pierwszej klatki "much"
 SETTING_LANCE_FLIES      = 16; -- liczba klatek petli
 SETTING_LANCE_PULSE      = 36; -- ID impulsu
-SETTING_LANCE_HEIGHT     = 58; -- wysokosc rezonatora nad ziemia w pikselach ekranu (zeby impuls lecial wzdluz szyn)
+SETTING_LANCE_HEIGHT     = 64; -- wysokosc rezonatora nad ziemia w pikselach ekranu (zeby impuls lecial wzdluz szyn)
 SETTING_LANCE_BREAK      = 8;  -- po tylu tickach przerwy wyciszyc ladowanie
 
 SETTING_LANCE_BOOM       = 37; -- ID pierwszej klatki wybuchu
@@ -2656,7 +2656,7 @@ function Weap_PlasmaLance:drawCharge(LEVEL, BACK)
 	end;
 end;
 
--- Impuls leci w kierunku broni (BACK = od wylotu z powrotem). Cel jest ok. 11 albo 6 heksow dalej i podniesiony
+-- Impuls leci w kierunku broni (BACK = od wylotu z powrotem). Cel jest ok. 14 albo 7 heksow dalej i podniesiony
 -- o wysokosc rezonatora; widac tylko poczatek drogi, dlugosc szyn.
 function Weap_PlasmaLance:drawPulse(BACK)
 	local angle = math.rad(60-10*UNIT.WEAPON_DIR);
@@ -2665,8 +2665,8 @@ function Weap_PlasmaLance:drawPulse(BACK)
 	end;
 
 	for i = 2,1,-1 do
-		local dx = math.cos(angle)*160*i;
-		local dy = -math.sin(angle)*119*i-SETTING_LANCE_HEIGHT;
+		local dx = math.cos(angle)*200*i;
+		local dy = -math.sin(angle)*149*i-SETTING_LANCE_HEIGHT;
 		local hy = math.floor(dy/18+0.5);
 		local hx = math.floor((dx+14*hy)/28+0.5);
 
