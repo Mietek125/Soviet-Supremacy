@@ -228,7 +228,7 @@ Miny arabskiego pojazdu mają znaczek fioletowy, a zwykłe miny czerwony, jak w 
 
 | Badanie | Nacja | Co daje |
 |---|---|---|
-| Automatyka | Amerykanie | rozbudowę fabryki dla zaawansowanych technologii |
+| Automatyka | Amerykanie, Rosjanie | rozbudowę fabryki dla zaawansowanych technologii |
 | Działa długolufowe | Amerykanie, Rosjanie | artylerię albo „Dewastatora” |
 | Superciężkie podwozie | Rosjanie | superciężkie podwozie gąsienicowe |
 | Wzmocniona konstrukcja nośna | Arabowie | ciężki poduszkowiec |

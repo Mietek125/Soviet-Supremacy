@@ -1091,7 +1091,7 @@ GAMEINIT
 
       TECHNOLOGY  160 
       NAME "Automation"
-      NATIONS 1 0 0
+      NATIONS 1 0 1
       REQUIRES 1 27
       LAB  12 
       TIME 250

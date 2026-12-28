@@ -1960,5 +1960,6 @@ GAMEINIT
       KIND 44
       ICON 3FE_Advanced
       IDENT r-advancedext
+      TECHNOLOGY 160
    END_OF_BUILDINGS
 END_OF_GAMEINIT

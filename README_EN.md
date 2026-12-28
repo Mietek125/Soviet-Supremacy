@@ -228,7 +228,7 @@ Mines from the Arab vehicle have a purple marker, and regular mines a red one, a
 
 | Research | Nation | What it gives |
 |---|---|---|
-| Automation | Americans | the advanced technology factory extension |
+| Automation | Americans, Russians | the advanced technology factory extension |
 | Long-barreled cannons | Americans, Russians | artillery or the 'Devastator' |
 | Superheavy chassis | Russians | the superheavy tracked chassis |
 | Reinforced support structure | Arabs | the heavy hovercraft |
