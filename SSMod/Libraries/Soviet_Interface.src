@@ -48,12 +48,14 @@
 //      lamp := AddLamp(20, 30, 24, 30);      // lampa na heksie 20,30 swieci w strone 24,30
 //      glow := AddEonGlow(40, 40);           // zielona poswiata
 //      glow := AddGlow(40, 40, 255, 120, 40, 200);   // kolor RGB, szerokosc w pikselach
+//      glow := AddUnitGlow(un, 90, 255, 140, 120);   // poswiata na jednostce, idzie razem z nia
+//      glow := AddSoftGlow(40, 40, 90, 255, 110, 30);   // lagodna poswiata budynku; 30 = wysokosc
 //      GlowBurst(glow);  RemoveLight(lamp);  SetLightsPower(50);
 
 Export ssJournalNotes, ssJournalPeople, ssJournalDocs;
 Export ssDocSerial, ssDocList, ssDocUnit;
 Export ssGarageSerial, ssGarageBudget, ssGarageItems, ssGarageBought, ssGarageOpen, ssGarageNation;
-Export ssLights, ssLightLast, ssLightsPower;
+Export ssLights, ssLightLast, ssLightsPower, ssUnitGlow;
 Export ssInterfaceTest;
 Export ssInvisOn, ssInvisUnits, ssFogDisabled;
 
@@ -327,18 +329,27 @@ End;
 
 // ---------- Swiatla ----------
 Export Function SendLightsToLua;
-var i, j, s, power;
+var i, j, s, power, data;
 begin
 s := '';
 
 for i in ssLights do
     begin
-    s := s & '{';
+    data := i;
 
-    for j in i do
-        s := s & j & ',';
+    // poswiata na jednostce: numer jednostki zamieniany na jej heks
+    if i[2] = 3 then
+       data := [i[1], 3, GetX(i[3]), GetY(i[3]), i[4], i[5], i[6], i[7]];
 
-    s := s & '},';
+    if data[2] <> 3 or data[3] >= 0 then
+       begin
+       s := s & '{';
+
+       for j in data do
+           s := s & j & ',';
+
+       s := s & '},';
+       end;
     end;
 
 power := 100;
@@ -372,6 +383,19 @@ begin
 result := AddGlow(x, y, 60, 255, 110, 170);
 End;
 
+// swieci na jednostce i idzie razem z nia; znika, gdy jednostki nie ma na mapie
+Export Function AddUnitGlow(un, red, green, blue, width);
+begin
+ssUnitGlow := true;
+result := AddLight([3, un, red, green, blue, width]);
+End;
+
+// lagodna, powoli falujaca poswiata budynku w dowolnym kolorze; height = wysokosc nad heksem w pikselach
+Export Function AddSoftGlow(x, y, red, green, blue, height);
+begin
+result := AddLight([4, x, y, red, green, blue, height]);
+End;
+
 Export Function RemoveLight(id);
 var i, tmp;
 begin
@@ -382,6 +406,12 @@ for i in ssLights do
        tmp := tmp ^ [i];
 
 ssLights := tmp;
+ssUnitGlow := false;
+
+for i in ssLights do
+    if i[2] = 3 then
+       ssUnitGlow := true;
+
 SendLightsToLua;
 End;
 
@@ -621,6 +651,13 @@ if ssDocList then
 
 if ssGarageOpen then
    SendGarageToLua;
+End;
+
+// poswiata na jednostce musi nadazac za jej ruchem
+Every 0$0.1 Trigger ssUnitGlow do
+begin
+enable;
+SendLightsToLua;
 End;
 
 // ---------- Testy z konsoli: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty] ----------

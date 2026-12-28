@@ -1,0 +1,1 @@
+-- Pusty plik: zaslania map.lua z oryginalnej misji 01_cont (Patch1.owp), ktory wlaczalby cudze acziwy.

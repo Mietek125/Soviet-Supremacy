@@ -1,0 +1,40 @@
+Export Function InitRussian;
+Begin
+
+     Uc_Nation:= 3;
+     Uc_Side := 3;
+
+     Yakotich := PrepareUnit('Yakotich', false, '');
+
+     Uc_Side := 6;
+
+     Mietek := PrepareUnit('Mietek', false, '');
+     Smirnovsky := PrepareUnit('Smirnovsky', false, '');
+     Kostyliev := PrepareUnit('Kostyliev', false, '');
+     Sidorov := PrepareUnit('Sidorov', false, '');
+     Choroszczanow := PrepareUnit('Choroszczanow', false, '');
+     Volkovich := PrepareUnit('Volkovich', false, '');
+
+     PlaceUnitInBunker(Sidorov, b3);
+     PlaceUnitInBunker(Volkovich, b1);
+
+     PlaceUnitXY(Choroszczanow,88,23,False);
+
+     PlaceUnitArea(Mietek, CivSpawn, False);
+     PlaceUnitArea(Smirnovsky, CivSpawn, False);
+     PlaceUnitArea(Kostyliev, CivSpawn, False);
+
+     ComTurnXY([Mietek, Smirnovsky, Kostyliev], 93, 12);
+
+     Zlatogorsky := PrepareUnit('Zlatogorsky', false, '');
+     Rybakov := PrepareUnit('Rybakov', false, '');
+     Karpov := PrepareUnit('Karpov', false, '');
+     Maxim := PrepareUnit('Maxim', false, '');
+
+     Kurin := PrepareUnit('Kurin', false, '');
+
+     Uc_Side := 5;
+
+     Stefan := PrepareUnit('Stefan', false, '');
+
+end;

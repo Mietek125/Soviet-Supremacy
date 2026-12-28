@@ -50,6 +50,10 @@ SS_LOADING_FRAME_POS = {
 	[2] = { Top = XYWH(27, 29, 413, 92), Brief = XYWH(47, 572, 223, 177) },
 };
 
+-- obrazy z podstawowej gry, ktore maja wlasne ramki narysowane w innym miejscu (nazwa malymi literami):
+-- przy nich ramek z Lua nie ma. Ru01 = oryginalny ekran, scenka wejscia do EONa
+SS_LOADING_OWN_FRAMES = { ru01 = true };
+
 local BASE_W = 1024;
 local BASE_H = 768;
 
@@ -145,7 +149,7 @@ function ssLoading.layout()
 
 	local pos = Loading_SidePos[ssLoading.side] or Loading_SidePos[2];
 	local frames = SS_LOADING_FRAME_POS[ssLoading.side];
-	local show = SS_LOADING_FRAMES and frames ~= nil and not getvalue(OWV_MULTIPLAYER);
+	local show = SS_LOADING_FRAMES and not ssLoading.ownFrames and frames ~= nil and not getvalue(OWV_MULTIPLAYER);
 	local top, brief;
 
 	ssLoading.createFrames();
@@ -241,6 +245,8 @@ function FROMOW_SETLOADINGTEXT(Side, Name, Coord, Brief)
 end;
 
 function FROMOW_SETLOADIMAGE(filename)
+	local name = string.match(string.gsub(tostring(filename), '\\', '/'), '([^/]+)$') or '';
+	ssLoading.ownFrames = SS_LOADING_OWN_FRAMES[string.lower((string.gsub(name, '%.%w+$', '')))] == true;
 	ssLoading.layout();
 	SS_LOADING_OLD_IMAGE(ssLoading.pickImage(filename));
 end;

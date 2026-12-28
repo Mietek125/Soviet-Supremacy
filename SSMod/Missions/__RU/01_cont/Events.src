@@ -1,0 +1,235 @@
+
+Every 0$1 Trigger Researched (3, 47) do
+Begin
+
+     DialogueOn;
+     Say(Smirnovsky, 'DVlad-04-04');
+     Say(Yakotich, 'DYak-04-05');
+     Say(Smirnovsky, 'DVlad-04-06');
+     Say(Yakotich,'DYak-04-07');
+     Say(Smirnovsky,'DVlad-04-08');
+     Say(Kostyliev, 'DBog-04-09');
+     DialogueOff;
+
+end;
+
+Every 0$1 Trigger FilterAllUnits([[f_class, class_phororhacos], [f_see, 3]]) do
+var tmp;
+begin
+
+     tmp := FilterAllUnits([[f_class, class_phororhacos], [f_see, 3]]);
+     CenterOnUnits(tmp[1]);
+     Say(Yakotich,'DYak-Bird-01');
+end;
+
+Every 0$1 trigger FilterAllUnits([[f_type, unit_vehicle], [f_side, 3]]) do
+begin
+
+     InGameOn;
+     CenterOnUnits(RuDepot);
+     Wait(0$3);
+     DialogueOn;
+     Say(Kostyliev,'DBog-04-10');
+     Say(Yakotich,'DYak-04-11');
+     ChangeMissionObjectives('VehOut');
+     DialogueOff;
+     InGameOff;
+     Vehicle_Constructed = True;
+     
+end;
+
+Every 0$1 Trigger Researched(3, 46) and Researched(3, 47) and Researched(3, 48) and Researched(3, 82) do
+Begin
+
+     ChangeMissionObjectives('ResearchOut');
+     All_Techs_Done = True;
+
+end;
+
+Every 0$1 Trigger StefanSpawn1 and SeeXY(3, 88, 102) and IsDead(Stefan) do
+Begin
+
+     DialogueOn;
+     CenterOnXY(88, 102);
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
+     DialogueOff;
+
+end;
+
+Every 0$1 Trigger StefanSpawn2 and SeeXY(3, 135, 88) and IsDead(Stefan) do
+Begin
+
+     DialogueOn;
+     CenterOnXY(135, 88);
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
+     DialogueOff;
+
+end;
+
+Every 0$1 Trigger StefanSpawn3 and SeeXY(3, 26, 38) and IsDead(Stefan) do
+Begin
+
+     DialogueOn;
+     CenterOnXY(26, 38);
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
+     DialogueOff;
+
+end;
+
+Every 0$1 Trigger StefanSpawn4 and SeeXY(3, 60, 88) and IsDead(Stefan) do
+Begin
+
+     DialogueOn;
+     CenterOnXY(60, 88);
+     Say(Yakotich, 'DYak-05-05b');
+     Say(Mietek, 'DMietek-05-06b');
+     DialogueOff;
+
+end;
+
+// dopiero po wystawieniu Stefana na mape (wczesniej wyzwalacz odpalal sie na starcie misji)
+Every 0$1 Trigger (StefanSpawn1 or StefanSpawn2 or StefanSpawn3 or StefanSpawn4) and IsDead(Stefan) do
+Begin
+
+Create_ColdMeat(Stefan,getX(Stefan), GetY(Stefan), 1);
+
+end;
+
+Every 0$1 Trigger IsDead(RuDepot) do
+YouLost('DepotDead');
+
+On UnitDestroyed(un) do
+begin
+     if un in FilterAllUnits([[f_side, 3], [f_not, [f_nation, 0]], [f_type, unit_human]]) diff [Yakotich, Mietek] then
+     Begin
+     YouLost('TeamDead');
+     end;
+
+     if un = Yakotich then
+     YouLost('YakDead');
+
+     if un = Mietek then
+     YouLost('MietekDead');
+
+     // acziw: dowodca Amerykanow ma zginac jako pierwszy z calego szturmu
+     if un = AmCommander then
+        begin
+        if not AchAmLost then
+           GiveAchiev('SS_01_COMMANDER');
+        end
+     else if GetSide(un) = 4 then
+        AchAmLost := True;
+
+end;
+
+Export Function CaveApesLeft;
+var i;
+begin
+     result := 0;
+
+     for i in CaveApes do
+         if not IsDead(i) and GetSide(i) = 0 then
+            result := result + 1;
+End;
+
+// jedna malpa spod jaskini idzie do bazy; rusza 30 s po wejsciu Jakoticza do bazy, dochodzi po ok. minucie
+Every 0$1 Trigger WasInBase do
+var i, alive;
+Begin
+
+     Wait(0$30);
+
+     alive := [];
+
+     for i in CaveApes do
+         if not IsDead(i) and GetSide(i) = 0 then
+            alive := Join(alive, i);
+
+     // ktos wybil je wczesniej - celu nie ma
+     If not alive then
+        begin
+        CaveApesDone := True;
+        exit;
+        end;
+
+     CaveApeGuest := NearestUnitToUnit(alive, RuDepot);
+     CaveApeTime := tick;
+
+end;
+
+Every 0$1 Trigger CaveApeGuest and not CaveApesGiven do
+var go;
+Begin
+
+     // dialog, gdy malpa dojdzie do bazy, zginie po drodze albo utknie na 2 minuty
+     go := tick > CaveApeTime + 2$0;
+
+     if not go then
+        if IsDead(CaveApeGuest) then
+           go := True
+        else if GetSide(CaveApeGuest) <> 0 or GetDistUnitXY(CaveApeGuest, 87, 20) <= 6 then
+           go := True;
+
+     if not go then
+        begin
+        if not HasTask(CaveApeGuest) then
+           ComMoveXY(CaveApeGuest, 87, 20);
+
+        enable;
+        exit;
+        end;
+
+     // wszystkie wybite, zanim doszlo do rozmowy - celu nie ma
+     If not CaveApesLeft then
+        begin
+        CaveApesDone := True;
+        exit;
+        end;
+
+     DialogueOn;
+
+     if not IsDead(CaveApeGuest) then
+        if GetDistUnitXY(CaveApeGuest, 87, 20) <= 10 then
+           CenterOnUnits(CaveApeGuest);
+
+     Say(Kostyliev, 'DBog-Apes-01');
+     Say(Yakotich, 'DYak-Apes-02');
+     Say(Mietek, 'DMietek-Apes-03');
+     Say(Yakotich, 'DYak-Apes-04');
+     DialogueOff;
+
+     ChangeMissionObjectives('ObApes');
+     CaveApesGiven := True;
+
+end;
+
+Every 0$1 Trigger CaveApesGiven and not CaveApesLeft do
+Begin
+
+     DialogueOn;
+     Say(Kostyliev, 'DBog-Apes-05');
+     Say(Yakotich, 'DYak-Apes-06');
+     DialogueOff;
+
+     ChangeMissionObjectives('ObApesOut');
+     CaveApesDone := True;
+
+end;
+
+// Waypoint fabryki (biblioteka Soviet_WeaponsLogic)
+On VehicleConstructed(vehicle, factory) do
+begin
+Soviet_VehicleConstructed(vehicle, factory);
+
+// acziw: 5 zbudowanych pojazdow (zniszczone tez sie licza)
+if GetSide(vehicle) = 3 then
+   begin
+   AchVehicles := AchVehicles + 1;
+
+   if AchVehicles >= 5 then
+      GiveAchiev('SS_01_VEHICLES');
+   end;
+End;

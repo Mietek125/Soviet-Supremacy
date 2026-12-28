@@ -1,40 +1,120 @@
-Export Function InitRussian;
-Begin
+Export Function PrepareRussian;
+var i, un, commanders;
+begin
 
-     Uc_Nation:= 3;
      Uc_Side := 3;
+     Uc_Nation := 3;
 
+     Watchers := [[off1, 4], [off2, 4]];
+     ComHold([off1, off2]);
+
+     // dowodztwo obok magazynu (postacie ze Start.txt) w mundurach oficerow
+     commanders := [PrepareUnit('Morozov', false, ''), PrepareUnit('Yashin', false, '')];
+     SetClass(commanders, class_officer);
+
+     for i := 1 to commanders do
+     begin
+          SetDir(commanders[i], 2);
+          PlaceUnitXY(commanders[i], 164, 34 + 2 * i, false); // heksy obszaru officerArea
+          ComHold(commanders[i]);
+          Watchers := Watchers ^ [[commanders[i], 2]];
+     end;
+
+     // Jakoticz (postac ze Start.txt, wlasny portret) zajmuje w pierwszej grupie miejsce jednego zolnierza
      Yakotich := PrepareUnit('Yakotich', false, '');
+     Group1 := Insert(PrepareGroup(3), 2, Yakotich); // drugi, bo to miejsce w szyku jest najblizej EONa
+     Group2 := PrepareGroup(4);
+     Group3 := PrepareGroup(4);
 
-     Uc_Side := 6;
+     // Kazda grupa czeka na wprost swojego miejsca w szyku, zeby grupy sie nie krzyzowaly.
+     // Kolejnosc: 4 zolnierzy, 2 technikow, sanitariusz; heksy z obszarow firstLineArea, secondLineArea, thirdLineArea
+     PlaceGroup(Group1, [[167, 50], [167, 46], [169, 50], [168, 48], [165, 46], [166, 48], [163, 46]]);
+     PlaceGroup(Group2, [[168, 52], [170, 52], [169, 54], [171, 54], [166, 52], [167, 54], [164, 48]]);
+     PlaceGroup(Group3, [[170, 56], [172, 56], [171, 58], [173, 58], [168, 56], [169, 58], [165, 50]]);
 
-     Mietek := PrepareUnit('Mietek', false, '');
-     Smirnovsky := PrepareUnit('Smirnovsky', false, '');
-     Kostyliev := PrepareUnit('Kostyliev', false, '');
-     Sidorov := PrepareUnit('Sidorov', false, '');
-     Choroszczanow := PrepareUnit('Choroszczanow', false, '');
-     Volkovich := PrepareUnit('Volkovich', false, '');
+     // bron w bunkrach
+     for i in FilterAllUnits([[f_side, 3], [f_btype, b_bunker]]) do
+          PlaceWeaponTurret(i, [ru_heavy_machine_gun, ru_gatling_gun, ru_gun][Rand(1, 3)]);
 
-     PlaceUnitInBunker(Sidorov, b3);
-     PlaceUnitInBunker(Volkovich, b1);
+     // zaloga fortyfikacji, odwrocona przodem na zewnatrz
+     for i in FilterAllUnits([[f_side, 3], [f_or, [f_btype, b_breastwork], [f_btype, b_bunker]]]) do
+          PrepareSolBun(1, i);
 
-     PlaceUnitXY(Choroszczanow,88,23,False);
+     // ludzie w koszarach, zbrojowniach i skladach, zeby swiecilo sie w oknach
+     for i in FilterAllUnits([[f_side, 3], [f_or, [f_btype, b_barracks], [f_btype, b_armoury]]]) do
+          PlaceCrew(i, 4);
 
-     PlaceUnitArea(Mietek, CivSpawn, False);
-     PlaceUnitArea(Smirnovsky, CivSpawn, False);
-     PlaceUnitArea(Kostyliev, CivSpawn, False);
+     for i in FilterAllUnits([[f_side, 3], [f_or, [f_btype, b_depot], [f_btype, b_warehouse]]]) do
+          PlaceCrew(i, 1);
 
-     ComTurnXY([Mietek, Smirnovsky, Kostyliev], 93, 12);
+     // trzech naukowcow w rzedzie obok EONa patrzy na grupy
+     for i in [[178, 43], [179, 45], [180, 47]] do
+     begin
+          InitHc_All;
+          PrepareHuman(false, class_scientistic, 1);
+          un := CreateHuman;
+          SetDir(un, 4);
+          PlaceUnitXY(un, i[1], i[2], false);
+          ComHold(un);
+          Watchers := Watchers ^ [[un, 4]];
+     end;
 
-     Zlatogorsky := PrepareUnit('Zlatogorsky', false, '');
-     Rybakov := PrepareUnit('Rybakov', false, '');
-     Karpov := PrepareUnit('Karpov', false, '');
-     Maxim := PrepareUnit('Maxim', false, '');
+end;
 
-     Kurin := PrepareUnit('Kurin', false, '');
+// oficerowie i naukowcy caly czas patrza przed siebie, a nie rozgladaja sie; Watchers: [[jednostka, kierunek], ...]
+Every 0$0.3 Trigger Watchers do
+var i;
+begin
 
-     Uc_Side := 5;
+     enable;
 
-     Stefan := PrepareUnit('Stefan', false, '');
+     for i in Watchers do
+          if GetDir(i[1]) <> i[2] then
+             ComTurnXY(i[1], ShiftX(GetX(i[1]), i[2], 1), ShiftY(GetY(i[1]), i[2], 1));
+
+end;
+
+Function PlaceGroup(group, hexes);
+var i;
+begin
+
+     for i := 1 to group do
+     begin
+          PlaceUnitXY(group[i], hexes[i][1], hexes[i][2], false);
+          ComHold(group[i]);
+     end;
+
+end;
+
+Function PlaceCrew(building, count);
+var i;
+begin
+
+     for i := 1 to count do
+     begin
+          InitHc_All;
+          PrepareHuman(false, class_soldier, 1);
+          PlaceHumanInUnit(CreateHuman, building);
+     end;
+
+end;
+
+// zolnierze (zawsze na poczatku listy), dwoch technikow i sanitariusz
+Function PrepareGroup(soldiers);
+var i, class, classes;
+begin
+
+     result := [];
+     classes := [class_mechanic, class_mechanic, class_scientistic];
+
+     for i := 1 to soldiers do
+          classes := [class_soldier] ^ classes;
+
+     for class in classes do
+     begin
+          InitHc_All;
+          PrepareHuman(false, class, 1);
+          result := result ^ [CreateHuman];
+     end;
 
 end;

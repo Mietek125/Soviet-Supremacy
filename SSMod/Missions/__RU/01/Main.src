@@ -1,99 +1,55 @@
+// Misja 01, mapa pierwsza: wejscie Jakoticza do EONa.
+// Dalej gra przechodzi do 01_cont (ladowanie Jakoticza i posterunek G-1).
+// Mapa: Winter Wonderland z Sand of Siberia (Serpent).
+// Dialogi i oficerowie: oryginalna misja Ru01 (off1 = Ludwik Botwinow, off2 = Pawel Szyski).
 Starting
 begin
 
      ResetFog;
-     InitGlobalVariables; 
+     InitGlobalVariables;
      Init;
 
      AnimateTrees(true);
-
      Randomize;
-     RandomizeAll;
 
-     InitRussian;
-     InitAction;
-
-     DebugMode;
+     PrepareRussian;
+     PreparePatrols;
+     Action;
 
 end;
 
-Export Yakotich, Mietek, Smirnovsky, Kostyliev, Sidorov, Choroszczanow, Volkovich;
-Export Maxim, Zlatogorsky, Rybakov, Karpov;
-Export Stefan;
-Export Kurin;
+Export Yakotich;
+Export Group1, Group2, Group3;
+Export FormOrders, MapChanged, Watchers;
 
-Export AmS,AmSc,AmS2,AmSc2,AmM,AmVeh, AmVeh2;
-Export AmCommander;
-Export Americans,Americans2;
-
-Export MaximTime, Timer, Timer2;
-
-Export Debug;
-
-Export MissionPrefix;
-Export CaveCheck, HillCheck, RoadCheck, WasInBase, Vehicle_Constructed, All_Techs_Done,
-Recon_Done, Maxim_Coming, Stefan_Rescued, StefanSpawn1, StefanSpawn2, StefanSpawn3, StefanSpawn4,
-American_Attack, End_Of_The_Mission;
-
-Export Timer_Start;
-
-// acziwy: ile pojazdow zbudowano; czy zginal juz ktos z oddzialu szturmowego Amerykanow
-Export AchVehicles, AchAmLost;
-
-Export CaveApes, CaveApesGiven, CaveApeGuest, CaveApeTime, CaveApesDone;
-
-Export Function Init;
-Begin
-
-SetBName(RuDepot, 'OutpostG1');
-SetSecretsTotal(1);
-SetMissionAchievs(1); // acziwy: tabela w lua/soviet_achiev.lua
-
-MissionPrefix := '01_';
-//Debug := True;
-CaveCheck := False;
-HillCheck := False;
-RoadCheck := False;
-WasInBase := False;
-Vehicle_Constructed := False;
-All_Techs_Done := False;
-Recon_Done := False;
-Maxim_Coming := False;
-Stefan_Rescued := False;
-StefanSpawn1 := False;
-StefanSpawn2 := False;
-StefanSpawn3 := False;
-StefanSpawn4 := False;
-American_Attack := False;
-End_Of_The_Mission := False;
-
-Timer_Start := False;
-
-AchVehicles := 0;
-AchAmLost := False;
-
-// malpy pod jaskinia (cel dodatkowy, Events.src)
-CaveApes := FilterAllUnits([[f_side, 0], [f_class, class_apeman], [f_distxy, 25, 36, 10]]);
-CaveApesGiven := False;
-CaveApeGuest := 0;
-CaveApeTime := 0;
-CaveApesDone := False;
-
-Timer := [15$0, 12$0, 10$0][Difficulty];
-Timer2 := [3$0, 2$30, 2$00][Difficulty];
-MaximTime := 2$0;
-
-end;
-
-Export Function DebugMode;
-var i;
+Function Init;
 begin
-     if not debug then
-     exit;
 
-     Difficulty := 3;
-     TurnFogOff();
-     FogOff(3);
+     Game_Speed := 5;
+     Music_Class := 5;
+
+     FogOff(true);
+     SetWeather(2, 250, 300); // snieg
+
+     FormOrders := [];
+     MapChanged := False;
+
+     CenterNowOnXY(153, 20);
+
+end;
+
+// przejscie do wlasciwej misji; wolane po wejsciu do EONa, po pominieciu scenki albo awaryjnie
+Export Function GoToMission;
+begin
+
+     if MapChanged then
+        exit;
+
+     MapChanged := True;
+     SetWeather(0, 0, 0);
+     InGameOff;
+     ChangeMap(1, '%_cont');
+
 end;
 
 // okna fabularne (Libraries/Soviet_Interface.src)

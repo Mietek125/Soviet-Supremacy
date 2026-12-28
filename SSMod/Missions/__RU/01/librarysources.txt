@@ -1,6 +1,5 @@
 SOURCE_CODES
   ENABLED Soviet_Functions
-  ENABLED Soviet_HintSystem
   ENABLED Soviet_GlobalVars
   ENABLED Soviet_WeaponsLogic
   ENABLED Soviet_Interface

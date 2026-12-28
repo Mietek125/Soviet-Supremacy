@@ -19,6 +19,8 @@
 	  lampa := AddLamp(x, y, dokadX, dokadY);     latarnia ze snopem w strone drugiego heksu
 	  p := AddEonGlow(x, y);                      zielona poswiata
 	  p := AddGlow(x, y, 255, 120, 40, 200);      kolor RGB i szerokosc w pikselach
+	  p := AddUnitGlow(jednostka, 90, 255, 140, 120);  poswiata, ktora idzie razem z jednostka
+	  p := AddSoftGlow(x, y, 90, 255, 110, 30);        lagodna poswiata budynku, na ziemi i na nim; ostatnie = wysokosc
 	  GlowBurst(p);                               rozblysk poswiaty (2 s)
 	  RemoveLight(numer);  SetLightsPower(50);    moc wszystkich swiatel w procentach
 
@@ -40,6 +42,11 @@ SS_LIGHTS = {
 	GLOW_POWER = 0.35, GLOW_RATIO = 0.6,       -- wysokosc poswiaty = szerokosc * RATIO
 	SHIMMER_SPEED = 0.9, SHIMMER_DEPTH = 0.15,
 	BURST_TIME = 2, BURST_GAIN = 1.5,
+	UNIT_POOL = 0.6, UNIT_BODY = 0.5,          -- poswiata na jednostce: na ziemi i na postaci
+	SOFT_GROUND = 230, SOFT_GROUND_POWER = 0.22,   -- lagodna poswiata budynku: szerokosc i moc na ziemi
+	SOFT_BODY = 110,   SOFT_BODY_POWER = 0.32,     -- i na samym budynku
+	SOFT_SPEED = 1.2,  SOFT_DEPTH = 0.12,          -- powolne falowanie: jedna fala ok. 5 s, jasnosc spada najwyzej o 12%
+	UNIT_RISE = 16, UNIT_FOLLOW = 7,           -- wysokosc nad heksem i szybkosc doganiania jednostki
 	REFRESH = 0.04                              -- co ile sekund odswiezac jasnosc
 };
 
@@ -98,6 +105,17 @@ function ssLights.build(item)
 		ssLights.put(item.beam, at.X, at.Y - L.BEAM_RISE, L.BEAM_SIZE, L.BEAM_SIZE);
 		ssLights.put(item.halo, at.X, at.Y, L.HALO_SIZE, L.HALO_SIZE);
 		ssLights.put(item.bulb, at.X, at.Y - L.POLE_H, L.BULB_SIZE, L.BULB_SIZE);
+	elseif d[2] == 3 then
+		item.pool = ssLights.layer('SGUI/Lights/glowpool.png');
+		item.body = ssLights.layer('SGUI/Lights/lightglow.png');
+		item.elements = { item.pool, item.body };
+		item.cx, item.cy = at.X, at.Y;
+	elseif d[2] == 4 then
+		item.pool = ssLights.layer('SGUI/Lights/glowpool.png');
+		item.body = ssLights.layer('SGUI/Lights/lightglow.png');
+		item.elements = { item.pool, item.body };
+		ssLights.put(item.pool, at.X, at.Y, L.SOFT_GROUND, math.floor(L.SOFT_GROUND * L.GLOW_RATIO));
+		ssLights.put(item.body, at.X, at.Y - d[8], L.SOFT_BODY, L.SOFT_BODY);
 	else
 		item.pool = ssLights.layer('SGUI/Lights/glowpool.png');
 		item.elements = { item.pool };
@@ -128,6 +146,8 @@ end;
 -- wolane z SAIL co sekunde: moc w procentach i pelna lista swiatel
 --   lampa    {numer, 1, x, y, dokadX, dokadY}
 --   poswiata {numer, 2, x, y, r, g, b, szerokosc}
+--   lagodna poswiata budynku {numer, 4, x, y, r, g, b, wysokosc}
+--   poswiata na jednostce {numer, 3, x, y, r, g, b, szerokosc}, x i y zmieniaja sie w ruchu
 function ssLights_Sync(power, list)
 	if gamewindow == nil or gamewindow.overlay == nil then
 		return;
@@ -141,6 +161,11 @@ function ssLights_Sync(power, list)
 		local id = d[1];
 		local key = table.concat(d, ',');
 
+		-- ruch jednostki nie tworzy swiatla od nowa
+		if d[2] == 3 then
+			key = table.concat({ d[1], d[2], d[5], d[6], d[7], d[8] }, ',');
+		end;
+
 		seen[id] = true;
 
 		if ssLights.items[id] ~= nil and ssLights.items[id].key ~= key then
@@ -149,6 +174,8 @@ function ssLights_Sync(power, list)
 
 		if ssLights.items[id] == nil then
 			ssLights.items[id] = { data = d, key = key, phase = id * 1.7, burst = 0 };
+		else
+			ssLights.items[id].data = d;
 		end;
 	end;
 
@@ -163,6 +190,22 @@ function ssLights_Burst(id)
 	if ssLights.items[id] ~= nil then
 		ssLights.items[id].burst = SS_LIGHTS.BURST_TIME;
 	end;
+end;
+
+-- poswiata na jednostce plynnie dogania heks, na ktorym jednostka stoi
+function ssLights.follow(item, dt)
+	local L, d = SS_LIGHTS, item.data;
+	local at = OW_HEXTOSCREEN(d[3], d[4]);
+
+	if at ~= nil then
+		local k = math.min(1, dt * L.UNIT_FOLLOW);
+
+		item.cx = item.cx + (at.X - item.cx) * k;
+		item.cy = item.cy + (at.Y - item.cy) * k;
+	end;
+
+	ssLights.put(item.pool, item.cx, item.cy, d[8], math.floor(d[8] * L.GLOW_RATIO));
+	ssLights.put(item.body, item.cx, item.cy - L.UNIT_RISE, math.floor(d[8] * 0.6), math.floor(d[8] * 0.6));
 end;
 
 function ssLights.paint(e, power, r, g, b)
@@ -204,12 +247,25 @@ function ssLights.tick(frametime)
 				ssLights.paint(item.beam, L.BEAM_POWER * p, 255, 255, 255);   -- kolor snopa jest w obrazku
 				ssLights.paint(item.halo, L.HALO_POWER * p, L.LAMP[1], L.LAMP[2], L.LAMP[3]);
 				ssLights.paint(item.bulb, L.BULB_POWER * p, L.LAMP[1], L.LAMP[2], L.LAMP[3]);
+			elseif d[2] == 4 then
+				local wave = (math.sin(ssLights.clock * L.SOFT_SPEED + item.phase) + 1) / 2;
+				local p = ssLights.power * (1 - L.SOFT_DEPTH * wave);
+
+				ssLights.paint(item.pool, L.SOFT_GROUND_POWER * p, d[5], d[6], d[7]);
+				ssLights.paint(item.body, L.SOFT_BODY_POWER * p, d[5], d[6], d[7]);
 			else
 				local wave = (math.sin(ssLights.clock * L.SHIMMER_SPEED + item.phase) + 1) / 2;
 				local p = ssLights.power * (1 - L.SHIMMER_DEPTH * wave) * (1 + L.BURST_GAIN * item.burst / L.BURST_TIME);
 
 				item.burst = math.max(0, item.burst - dt);
-				ssLights.paint(item.pool, L.GLOW_POWER * p, d[5], d[6], d[7]);
+
+				if d[2] == 3 then
+					ssLights.follow(item, dt);
+					ssLights.paint(item.pool, L.UNIT_POOL * p, d[5], d[6], d[7]);
+					ssLights.paint(item.body, L.UNIT_BODY * p, d[5], d[6], d[7]);
+				else
+					ssLights.paint(item.pool, L.GLOW_POWER * p, d[5], d[6], d[7]);
+				end;
 			end;
 		end;
 	end;

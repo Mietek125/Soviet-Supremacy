@@ -1,0 +1,57 @@
+// Patrole za linia fortyfikacji, z dala od grup przy EONie (tylko klimat, nikt tu nie walczy).
+// Trasa to lista punktow [x, y], chodza nia w kolko.
+// Wpis patrolu: [jednostka, trasa, numer ostatniego punktu, przesuniecie y].
+Export Patrols;
+Export Function PreparePatrols;
+var east, eastBack, north;
+begin
+
+     Patrols := [];
+
+     // na zewnatrz fortyfikacji, tam i z powrotem: strona wschodnia i poludniowa, potem polnocna za koszarami
+     east := [[189, 40], [196, 60], [194, 68], [187, 70], [181, 78], [187, 70], [194, 68], [196, 60]];
+     eastBack := [[181, 78], [187, 70], [194, 68], [196, 60], [189, 40], [196, 60], [194, 68], [187, 70]];
+     north := [[137, 30], [145, 16], [163, 15], [145, 16]];
+
+     AddFootPatrol(east, 1);
+     AddFootPatrol(eastBack, 1);
+     AddFootPatrol(north, 2);
+
+end;
+
+// dwoch zolnierzy obok siebie
+Function AddFootPatrol(route, start);
+var i, un;
+begin
+
+     for i := 0 to 1 do
+     begin
+          InitHc_All;
+          PrepareHuman(sex_male, class_soldier, 1);
+          un := CreateHuman;
+          PlaceUnitXYR(un, route[start][1], route[start][2], 1, false);
+          Patrols := Patrols ^ [[un, route, start, i]];
+     end;
+
+end;
+
+// kto doszedl do punktu, idzie do nastepnego
+Every 0$1 Trigger Patrols do
+var i, p, another;
+begin
+
+     enable;
+
+     for i := 1 to Patrols do
+     begin
+          p := Patrols[i];
+
+          if not HasTask(p[1]) then
+          begin
+               another := p[3] mod (p[2] + 0) + 1;
+               ComMoveXY(p[1], p[2][another][1], p[2][another][2] + p[4]);
+               Patrols := Replace(Patrols, i, [p[1], p[2], another, p[4]]);
+          end;
+     end;
+
+end;
