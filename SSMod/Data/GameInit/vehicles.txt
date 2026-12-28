@@ -1964,6 +1964,8 @@ GAMEINIT
         ROTATE_TYPE Free_gyro
         SIGHT 10
         WEIGHT  3  3 
+        DENY_CHASSIS 23 24
+        DENY_CHASSIS_HINT 6889
         ATTACK
           MINMAX_RANGE  4  14 
           FREQUENCY  105  245
