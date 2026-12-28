@@ -1,4 +1,4 @@
-//Status: 60% done
+//Status: 85% done
 //Authors: Mietek & Rahol
 //Note: "Jak mia³em ciê¿ki okres, pomaga³aœ w niedoli - jedn¹ rêk¹ wali³aœ mi konia, drug¹ lepi³aœ pierogi" ~Diho
 
@@ -140,8 +140,6 @@ Side8Buildings := [[b_armoury, 68,48, 1],
                   [b_bunker, 82, 62, 0],
                   [b_breastwork, 93, 32, 3]];
 
-// rozbudowy: miejsca wg geometrii fabryki z mapy (fabryka kierunek 5 -> sloty: 345,244 k5 / 341,243 k0 /
-// 337,240 k1 / 341,236 k3 / 344,240 k4); kierunek rozbudowy musi pasowac do slotu
 Side5Buildings := [[b_workshop, 341, 240, 5],
                   [b_ext_rocket, 337, 240, 1],
                   [b_ext_gun, 341, 243, 0],
@@ -169,7 +167,6 @@ Side6Buildings := [[b_armoury, 67, 111, 5],
 Side1Buildings := [[b_workshop, 175, 241, 5],
                   [b_lab, 153, 241, 0],
                   [b_oil_power, 148, 235, 3],
-                  // rozbudowy poprawione do slotow fabryki 175,241 k5 (stare miejsca nie pasowaly)
                   [b_ext_rocket, 179, 245, 5],
                   [b_ext_radio, 175, 244, 0],
                   [b_ext_gun, 171, 241, 1],

@@ -25,7 +25,7 @@ begin
 
      ResetClassUnits([Yakotich, Mietek, Maxim, Smirnovsky, Kostyliev, Tatiana, Dragunov] ^ YakotichTeam);
     //  SetClass([Smirnovsky, Tatiana, Dragunov],  4);
-    // SetCLass(Kostyliev, 3);
+    //  SetCLass(Kostyliev, 3);
     //  SetClass([Mietek, Yakotich, Maxim], 1);
 
 

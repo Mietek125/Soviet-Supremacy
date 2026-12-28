@@ -27,6 +27,7 @@ end;
 On VehicleConstructed(veh, fac) do
 Begin
 Soviet_VehicleConstructed(veh, fac); // waypoint fabryki (Soviet_WeaponsLogic)
+AchVehicleConstructed(veh); // acziw: bez ciezkich dzial (Achievs.src)
 // konwoje Bukowa i Bieriezowa obsluguja wyzwalacze w Functions.src
 
      // pojazdy z fabryki polnocnego Lenina dolaczaja do jego obrony

@@ -6,9 +6,10 @@
 //   SS_04_BLITZKRIEG  wszystkie 3 bazy w 15 minut od poczatku kontrataku
 //   SS_04_VEHICLES    50 pojazdow wroga zniszczonych przez gracza
 //   SS_04_NOLOSSES    zaden czlowiek gracza nie zginal
+//   SS_04_NOHEAVYGUNS misja bez zbudowania ciezkiego dziala (pojazd ani wiezyczka)
 //   SS_04_JANUSZ, SS_04_JAKES  sekrety (przyznaje Functions.src)
 // ===================================================================
-Export AchEnemyVehicles, AchBlitzTime;
+Export AchEnemyVehicles, AchBlitzTime, AchHeavyGunBuilt;
 
 Export Function InitAchievs;
 begin
@@ -16,6 +17,27 @@ SetMissionAchievs(4);
 
 AchEnemyVehicles := 0;
 AchBlitzTime := 0$0;
+AchHeavyGunBuilt := False;
+End;
+
+// ciezkie dziala: USA 6, Rosja 46, Arabowie 85 (vehicles.txt)
+Function AchIsHeavyGun(weapon);
+begin
+result := weapon in [us_heavy_gun, ru_heavy_gun, 85];
+End;
+
+// wolane z On VehicleConstructed (Events.src); liczy sie tylko to, co gracz zbudowal sam,
+// a nie dziala przejete lub dostane razem z baza Lenina
+Export Function AchVehicleConstructed(veh);
+begin
+if GetSide(veh) = 3 and AchIsHeavyGun(GetWeapon(veh)) then
+   AchHeavyGunBuilt := True;
+End;
+
+On WeaponPlaced(building, factory) do
+begin
+if GetSide(building) = 3 and AchIsHeavyGun(GetBWeapon(building)) then
+   AchHeavyGunBuilt := True;
 End;
 
 On UnitDestroyed_Extra(un, killerSide, killerUnit) do
@@ -58,4 +80,7 @@ if AchBlitzTime <= 15$0 then
 
 if PlayerLosses = 0 then
    GiveAchiev('SS_04_NOLOSSES');
+
+if not AchHeavyGunBuilt then
+   GiveAchiev('SS_04_NOHEAVYGUNS');
 End;

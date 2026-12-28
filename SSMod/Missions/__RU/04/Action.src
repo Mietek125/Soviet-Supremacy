@@ -179,6 +179,8 @@ begin
 
      ChangeMissionObjectives('Ob2');
 
+     SaveForQuickRestart;
+
 end;
 
 Every 0$1 Trigger FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
