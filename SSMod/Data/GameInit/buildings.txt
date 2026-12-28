@@ -1672,7 +1672,7 @@ GAMEINIT
       ENTRANCES 0
       ICON 3FE_Radar
       IDENT r-radarext
-      TECHNOLOGY 89
+      TECHNOLOGY 94
     BUILDING  97 
       NAME "E(Am. advanced ext)C(Am. advanced ext)"
       NATION 1

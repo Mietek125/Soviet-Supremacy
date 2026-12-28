@@ -921,7 +921,7 @@ GAMEINIT
           MINMAX_RANGE  1  10 
           FREQUENCY  1  30 
           DAMAGE 100 100 65
-          EFF 10 10 65
+          EFF 10 10 6
           ANIM  1  2  3 
         END_OF_ATTACK
         PRODUCED_IN 17 
@@ -1303,6 +1303,7 @@ GAMEINIT
         SIGHT 9
         WEIGHT  3  3 
         DENY_CHASSIS 34
+        DENY_CHASSIS_HINT 25052
         ATTACK
           MINMAX_RANGE  1  1 
           FREQUENCY  60  20 
@@ -1760,6 +1761,7 @@ GAMEINIT
         SIGHT 9
         WEIGHT 3  3
         DENY_CHASSIS 34
+        DENY_CHASSIS_HINT 25052
         PRODUCED_IN 19
         CARGO_SIZE 20
         TECHNOLOGY 83
@@ -1846,7 +1848,9 @@ GAMEINIT
         ROTATE_TYPE Bulldozer
 		MODIFY_CHASSIS 1
         SIGHT 6
-        WEIGHT 4  4
+        WEIGHT 2  4
+        DENY_CHASSIS 21 22 23 24 34
+        DENY_CHASSIS_HINT 6886
         ATTACK
           MINMAX_RANGE 1  1
           FREQUENCY 75  15

@@ -511,6 +511,7 @@ GAMEINIT
       REQUIRES 1 34
       LAB  10
       TIME 450
+      HINT 25038
 
       TECHNOLOGY  81
       NAME "Radiation materials"
@@ -518,6 +519,7 @@ GAMEINIT
       REQUIRES 2 26 72
       LAB  13
       TIME 450
+      HINT 7501
 
       TECHNOLOGY  82
       NAME "Basic tools"
@@ -525,6 +527,7 @@ GAMEINIT
       REQUIRES 0
       LAB  9
       TIME 40
+      HINT 6905
 
       TECHNOLOGY  83
       NAME "Cargo"
@@ -532,6 +535,7 @@ GAMEINIT
       REQUIRES 1 82
       LAB  9
       TIME 50
+      HINT 6907
 
       TECHNOLOGY  84
       NAME "Track"
@@ -539,6 +543,7 @@ GAMEINIT
       REQUIRES 1 82
       LAB  9
       TIME 50
+      HINT 6909
 
       TECHNOLOGY  85
       NAME "Crane"
@@ -546,6 +551,7 @@ GAMEINIT
       REQUIRES 1 82
       LAB  9
       TIME 60
+      HINT 6911
 
       TECHNOLOGY  86
       NAME "Bulldozer"
@@ -553,6 +559,7 @@ GAMEINIT
       REQUIRES 1 82
       LAB  9
       TIME 60
+      HINT 6913
 
       TECHNOLOGY  87
       NAME "Hovercraft"
@@ -560,6 +567,7 @@ GAMEINIT
       REQUIRES 1 82
       LAB  9
       TIME 50
+      HINT 6915
 
       TECHNOLOGY  88
       NAME "Multi-Barrels guides"
@@ -567,6 +575,7 @@ GAMEINIT
       REQUIRES 1 41
       LAB  10
       TIME 75
+      HINT 25036
 
       TECHNOLOGY  90
       NAME "Manual Bunker"
@@ -574,6 +583,7 @@ GAMEINIT
       REQUIRES 1 48
       LAB  9
       TIME 75
+      HINT 10000
 
       TECHNOLOGY  91
       NAME "Static Crane"
@@ -581,6 +591,7 @@ GAMEINIT
       REQUIRES 1 85
       LAB  9
       TIME 100
+      HINT 25039
 
       TECHNOLOGY  92
       NAME "Calliope Rocketry"
@@ -588,6 +599,7 @@ GAMEINIT
       REQUIRES 1 40
       LAB  10
       TIME 110
+      HINT 25040
 
       TECHNOLOGY  93
       NAME "Siberite Gun"
@@ -595,6 +607,7 @@ GAMEINIT
       REQUIRES 2 34 22
       LAB  11
       TIME 140
+      HINT 25041
 
       TECHNOLOGY  94
       NAME "Russian Radar"
@@ -602,6 +615,7 @@ GAMEINIT
       REQUIRES 2 27 58
       LAB  12
       TIME 130
+      HINT 6895
 
       TECHNOLOGY  95
       NAME "Remote-Controlled Turrets"
@@ -609,6 +623,7 @@ GAMEINIT
       REQUIRES 2 90 15
       LAB  15
       TIME 180
+      HINT 6897
 
       TECHNOLOGY  96
       NAME "Computer upgrade 4"
@@ -616,6 +631,7 @@ GAMEINIT
       REQUIRES 1 59
       LAB  12
       TIME 500
+      HINT 6929
 
       TECHNOLOGY  97
       NAME "Computer upgrade 5"
@@ -623,6 +639,7 @@ GAMEINIT
       REQUIRES 1 96
       LAB  12
       TIME 750
+      HINT 6931
 
       TECHNOLOGY  98
       NAME "Salvo Gun"
@@ -630,6 +647,7 @@ GAMEINIT
       REQUIRES 1 34
       LAB  11
       TIME 150
+      HINT 25042
 
       TECHNOLOGY  99
       NAME "Ion Laser"
@@ -637,6 +655,7 @@ GAMEINIT
       REQUIRES 1 10
       LAB  15
       TIME 75
+      HINT 25043
 
       TECHNOLOGY  100
       NAME "Minesweeper"
@@ -644,6 +663,7 @@ GAMEINIT
       REQUIRES 2 84 86
       LAB  9
       TIME 90
+      HINT 25044
 	  
 	  TECHNOLOGY  101 
       NAME "Mine detector"
@@ -651,6 +671,7 @@ GAMEINIT
       REQUIRES 1 6 
       LAB  15 
       TIME 80
+      HINT 6944
 	  
 	  TECHNOLOGY  102 
       NAME "Miner"
@@ -658,6 +679,7 @@ GAMEINIT
       REQUIRES 2 42 18 
       LAB  11
       TIME 100
+      HINT 25045
 	  
 	  TECHNOLOGY  103
       NAME "Power optimizer"
@@ -665,6 +687,7 @@ GAMEINIT
       REQUIRES 1 35 
       LAB  9 
       TIME 90 
+      HINT 25046
 	  
 	  TECHNOLOGY  104
       NAME "Reinforced pumps"
@@ -672,6 +695,7 @@ GAMEINIT
       REQUIRES 0 
       LAB  9 
       TIME 105
+      HINT 25047
 
       TECHNOLOGY  105 
       NAME "Siberite ore processing"
@@ -679,6 +703,7 @@ GAMEINIT
       REQUIRES 1 20 
       LAB  9 
       TIME 140
+      HINT 25048
 	  
       TECHNOLOGY  106 
       NAME "'Devastator' Gun"
@@ -686,6 +711,7 @@ GAMEINIT
       REQUIRES 1 34 
       LAB  11 
       TIME 175	  
+      HINT 25049
 
       TECHNOLOGY  107 
       NAME "Tesla power"
@@ -693,6 +719,7 @@ GAMEINIT
       REQUIRES 0 
       LAB  9 
       TIME 15
+      HINT 6950
 
       TECHNOLOGY  108 
       NAME "Tesla engine"
@@ -700,6 +727,7 @@ GAMEINIT
       REQUIRES 1 107 
       LAB  9 
       TIME 30
+      HINT 25050
 
       TECHNOLOGY  109 
       NAME "Tesla charge 6"
@@ -1021,12 +1049,14 @@ GAMEINIT
       REQUIRES 0 
       LAB  9 
       TIME 1
+      HINT 25051
       TECHNOLOGY  155 
       NAME "Siberite rocket level 2"
       NATIONS 0 0 0
       REQUIRES 0 
       LAB  9 
       TIME 1
+      HINT 25051
       TECHNOLOGY  156 
       NAME "Cryogenics"
       NATIONS 1 0 0
