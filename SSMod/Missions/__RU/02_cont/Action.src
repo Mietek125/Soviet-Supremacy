@@ -13,6 +13,9 @@ Begin
      RevealFogArea(3, RevealRiverArea);
      InGameOff;
 
+     Soviet_HintsSync;
+     Wait(0$0.2);
+
      If LoadVariable('HintyON', 1) then
         AdditionalQuestsQuery(1);
 

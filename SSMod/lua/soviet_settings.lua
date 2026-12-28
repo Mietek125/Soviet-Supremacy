@@ -216,6 +216,9 @@ SS_SETTING_GROUPS = {
 	{ NAME = 15536, SETTINGS = {   -- Dialogi
 		{ KEY = 'portraits',  NAME = 15537, DESC = 15538, DEFAULT = true, APPLY = 'applyPortraits' },
 	} },
+	{ NAME = 15539, SETTINGS = {   -- Podpowiedzi
+		{ KEY = 'hints',      NAME = 15554, DESC = 15556, DEFAULT = true, APPLY = 'applyHints' },
+	} },
 };
 
 -- plaska lista wszystkich przelacznikow (w kolejnosci kategorii)
@@ -325,6 +328,21 @@ end;
 -- takze w srodku scenki: uklad zmienia sie przy nastepnej klatce
 function ssSettings.applyPortraits()
 	ssSay.enabled = nil;
+end;
+
+-- Podpowiedzi pokazuje SAIL (okna w misjach i Soviet_HintSystem.src), wiec wysylamy mu stan przelacznika.
+-- Komenda 189 zapisuje go w zmiennej HintyON (Libraries/Soviet_Interface.src).
+SS_HINTS_CMD = 189;
+
+function ssSettings.applyHints()
+	OW_CUSTOM_COMMAND(SS_HINTS_CMD, SS_SETTING('hints') and 1 or 0, 0, 0, 0);
+end;
+
+-- SAIL co sekunde podaje swoja kopie; poprawiamy ja, np. po wczytaniu starego zapisu
+function ssHints_Sync(value)
+	if (value ~= 0) ~= SS_SETTING('hints') then
+		ssSettings.applyHints();
+	end;
 end;
 
 -- ---------------------------------------------------------------------

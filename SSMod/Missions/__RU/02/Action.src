@@ -7,6 +7,10 @@ Begin;
       SetSpecResearch(Workshop, 999, false);
       CenterOnXY(100,2);
 
+      // stan przelacznika podpowiedzi, zanim scenka wstrzyma inne watki
+      Soviet_HintsSync;
+      Wait(0$0.2);
+
       InGameOn;
       Wait(0$2);
       SSayEX(Kurin,'DKurin-01-01', 0, 1, 1, 1);

@@ -130,7 +130,10 @@ begin
      DialogueOn;
      Say(Mietek,'DMietek-Mine-01');
      Say(Mietek,'DMietek-Mine-02');
-     SibQuery(1);
+
+     if LoadVariable('HintyON', 1) then
+        SibQuery(1);
+
      CenterOnUnits(FilterAllUnits([[f_side, 3], [f_btype, b_siberite_mine]]));
      DialogueOff;
 end;

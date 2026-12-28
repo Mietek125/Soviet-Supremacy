@@ -28,7 +28,8 @@
 
 	Komendy do SAIL (OW_CUSTOM_COMMAND), 170-176 zajmuja oficerowie:
 	  180 dokumenty zamkniete, 181 pojazd z garazu (pozycja, ile), 182 garaz zatwierdzony,
-	  183 test z konsoli, 184 maxexp, 185 syberytowka, 187 invis, 188 reveal
+	  183 test z konsoli, 184 maxexp, 185 syberytowka, 187 invis, 188 reveal,
+	  189 dodatkowe podpowiedzi (soviet_settings.lua)
 
 	Konsola: invis, reveal [fog], maxexp, syberytowka [wybuch], okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]  (misja musi miec
 	biblioteke Soviet_Interface i Soviet_InterfaceCustomCommand w On CustomCommand).

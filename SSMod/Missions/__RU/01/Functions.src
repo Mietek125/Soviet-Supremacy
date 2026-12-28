@@ -40,9 +40,11 @@ Begin
   case dec of
    1:begin
      SaveVariable(1,'HintyON');
+     ToLua('SS_SETTING_SET("hints", true);'); // ten sam przelacznik co w opcjach
      end;
    2:begin
      SaveVariable(0,'HintyON');
+     ToLua('SS_SETTING_SET("hints", false);');
      end;
   end;
 end;

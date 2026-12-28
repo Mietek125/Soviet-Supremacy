@@ -569,6 +569,17 @@ enable;
 UpdateInvulnerableUnits;
 End;
 
+// ---------- Dodatkowe podpowiedzi ----------
+// Przelacznik 'hints' z "Dodatki moda" (lua/soviet_settings.lua) jest nadrzedny. Misje czytaja jego kopie:
+//      if LoadVariable('HintyON', 1) then ...
+// Soviet_HintsSync wysyla kopie do Lua, a gdy sie rozni, Lua odpowiada komenda 189. Petla nizej robi to
+// co sekunde (takze po wczytaniu zapisu). Podpowiedz na samym poczatku misji: przed scenka
+//      Soviet_HintsSync; Wait(0$0.2);   // w trakcie InGameOn / DialogueOn odpowiedz by nie doszla
+Export Function Soviet_HintsSync;
+begin
+ToLua('ssHints_Sync(' & LoadVariable('HintyON', 1) & ');');
+End;
+
 // ---------- Rozkazy z Lua ----------
 Export Function Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
 begin
@@ -591,6 +602,7 @@ case p2 of
              RevealFogCommand
           else
              RevealCommand;
+     189: SaveVariable(p3, 'HintyON');
      else
           result := false;
      end;
@@ -600,6 +612,7 @@ End;
 Every 0$1 do
 begin
 enable;
+Soviet_HintsSync;
 SendJournalToLua;
 SendLightsToLua;
 
