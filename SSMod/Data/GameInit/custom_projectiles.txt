@@ -112,5 +112,27 @@ GAMEINIT
     NAME "missiles\plasma_boom19"
     ID 56
     NAME "missiles\plasma_boom20"
+    ID 57
+    NAME "missiles\cryo_flame"
+    ID 58
+    NAME "missiles\cryo_ice1"
+    ID 59
+    NAME "missiles\cryo_ice2"
+    ID 60
+    NAME "missiles\cryo_ice3"
+    ID 61
+    NAME "missiles\cryo_ice4"
+    ID 62
+    NAME "missiles\cryo_ice5"
+    ID 63
+    NAME "missiles\cryo_ice6"
+    ID 64
+    NAME "missiles\cryo_snow1"
+    ID 65
+    NAME "missiles\cryo_snow2"
+    ID 66
+    NAME "missiles\cryo_snow3"
+    ID 67
+    NAME "missiles\cryo_snow4"
   END_OF_CUSTOM_PROJECTILES
 END_OF_GAMEINIT

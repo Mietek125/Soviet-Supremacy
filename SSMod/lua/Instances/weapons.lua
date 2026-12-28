@@ -77,6 +77,7 @@ UPG_CONTAMRANGE=51;
 UPG_CONTAMDURATION=52;
 UPG_CONTAMRANGE=71;
 UPG_CONTAMDURATION=72;
+UPG_CRYOFREEZETIME=120; -- ile tickow trwa zamrozenie zolnierza tej strony (rozwiniecia chemiczne skracaja)
 UPG_SIBGUNCONTAMSTRENGTH=109; -- sila radiacji dziala syberytowego (syb 2: 120%)
 
 AA_SABRE = 1;
@@ -2087,6 +2088,309 @@ end;
 
 
 --[[
+ Miotacz kriogeniczny (bron 107, USA): strumien lodu liczony jak ogien zwyklego miotacza,
+ ale nie pali drzew i trawy, a trafione istoty zywe (ludzie i malpy, nie pojazdy) spowalnia.
+ Spowolnienie to wbudowany atak specjalny 31 (Suppression): przez podany czas wszyscy piesi
+ w promieniu 3 heksow od miejsca trafienia maja polowe szybkosci (Umikroutils Unit_can_process_tick).
+ Dziala tez na wlasnych. Zalogi w pojazdach i budynkach go nie czuja.
+--]]
+SETTING_CRYO_SLOW_DURATION = 105; -- ile tickow trwa spowolnienie (35 = 1 sekunda)
+SETTING_CRYO_SLOW_COOLDOWN = 35;  -- co ile tickow odnawiac je na tym samym heksie
+
+-- Zamrazanie: po SETTING_CRYO_FREEZE_HITS trafieniach z rzedu istota staje w bezruchu, potem taje, a potem
+-- przez chwile nie da sie jej zamrozic drugi raz. To wlasny efekt (SpecWeap_CryoFreeze, WeaponList[212]),
+-- a nie spowalniacz czasu: bez jego iskier i bez odpornosci z jego technologii.
+-- Czas bezruchu w tickach to UPGRADE 120 (upgrades.txt) strony zamrazanego: kazde rozwiniecie technologii
+-- chemicznych skraca go, 105 / 70 / 35 / 18 = 3 / 2 / 1 / 0,5 s.
+SETTING_CRYO_FREEZE_HITS     = 6;   -- po ilu trafieniach zamarza (seria to 20 strzalow, w sam cel trafia srednio 8)
+SETTING_CRYO_FREEZE_BREAK    = 90;  -- po takiej przerwie w trafieniach (ticki) liczy sie od nowa; przeladowanie trwa 60
+SETTING_CRYO_THAW_PERCENT    = 100; -- tajanie (spowolnienie, topniejacy lod) w % czasu bezruchu, wiec tez skracaja je technologie
+SETTING_CRYO_FREEZE_IMMUNE   = 175; -- ile tickow po odtajaniu nie mozna zamrozic ponownie
+SETTING_CRYO_ICE             = 58;  -- ID obrazka lodu: 58 = zamrozony, 59-63 = topniejacy
+SETTING_CRYO_ICE_MELT        = 5;   -- liczba obrazkow topnienia
+
+-- Platki sniegu wokol spowolnionych
+SETTING_CRYO_SNOW            = 64;  -- ID pierwszej garsci platkow
+SETTING_CRYO_SNOWS           = 4;   -- liczba roznych garsci
+SETTING_CRYO_SNOW_EVERY      = 8;   -- co ile tickow leci nowa garsc (wiecej = rzadszy snieg)
+SETTING_CRYO_SNOW_TIME       = 48;  -- ile tickow leci garsc (klatki sa policzone na te liczbe)
+
+SPECWEAPON_CRYO_FREEZE = 212;
+SPECWEAPON_CRYO_SNOW   = 213;
+CRYO_SLOW_RANGE        = 3;       -- zasieg wbudowanego ataku 31, stala w silniku
+CRYO_SNOW              = {};      -- ID -> {STOP = do kiedy pada, LAST = ostatni tick, w ktorym efekt dzialal}
+CRYO_HOLD              = 1000;    -- mnoznik faz wstrzymanej czynnosci
+CRYO_STAND             = 1000000; -- PHASE_COUNT wstrzymanego stania
+CRYO_HITS              = {};      -- ID -> {COUNT, LAST = tick ostatniego trafienia}
+CRYO_IMMUNE            = {};      -- ID -> do ktorego ticku nie mozna zamrozic
+
+WEAPONTYPE_SUPPRESSION = 31;
+CRYO_SLOW_LAST         = {}; -- 'x:y' -> tick ostatniego spowolnienia
+
+-- Spowolnienie wokol heksa i snieg na wszystkich, ktorych objelo. Wlascicielem efektu jest spowolniona istota,
+-- wiec snieg idzie za nia. OW_GET_UNITS_WITHIN_RANGE pomija UNIT, stad ID do dopisania.
+function cryoSnow(ID, X, Y, DURATION)
+	local U = OW_GET_UNIT(ID);
+
+	if (U == nil) or (U.TYP ~= TYPE_HUMAN) or (U.INSIDE_UNIT ~= nil) then
+		return;
+	end;
+
+	local tick = OW_GET_TICK();
+	local snow = CRYO_SNOW[ID];
+
+	-- efekt juz dziala: tylko przedluz (LAST sprzed chwili, a nie z innej misji)
+	if (snow ~= nil) and (snow.LAST <= tick) and (tick-snow.LAST <= 2) then
+		snow.STOP = math.max(snow.STOP,tick+DURATION);
+		return;
+	end;
+
+	CRYO_SNOW[ID] = {STOP = tick+DURATION, LAST = tick};
+	OW_REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON(DURATION,SPECWEAPON_CRYO_SNOW,X,Y,0,0,{[1]=ID,[2]=0,[3]=0},ID);
+end;
+
+function cryoSlow(X, Y, DURATION, ID)
+	OW_REGISTER_SPECIAL_ATTACK(DURATION,WEAPONTYPE_SUPPRESSION,X,Y,0,0);
+
+	if ID ~= nil then
+		cryoSnow(ID,X,Y,DURATION);
+	end;
+
+	local units = OW_GET_UNITS_WITHIN_RANGE(CRYO_SLOW_RANGE,X,Y);
+	for i = 1,units.COUNT do
+		cryoSnow(units.UNITS[i].ID,X,Y,DURATION);
+	end;
+end;
+
+Weap_CryoFlame              = BasicWeapon.make();
+Weap_CryoFlame.doShoot      = Weap_Flame.doShoot;
+Weap_CryoFlame.doFireWeapon = Weap_Flame.doFireWeapon;
+Weap_CryoFlame.variation    = Weap_Flame.variation;
+
+function Weap_CryoFlame:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	-- rozrzut na sasiednie heksy jak w Weap_Flame.doAttack
+	if TIME <= 2 then
+		self.variation[0] = 6;
+	else
+		self.variation[0] = DIRECTION;
+	end;
+
+	local DIR   = self.variation[math.random(10)];
+	local HX,HY = X+dxh[DIR],Y+dyh[DIR];
+
+	if not OW_VALID_HEX(HX,HY) then
+		return;
+	end;
+
+	local hex = OW_GET_HEX(HX,HY);
+
+	if (hex.UNIT == nil) or (UNIT.ID == hex.UNIT.ID) then
+		return;
+	end;
+
+	OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
+
+	if hex.UNIT.TYP == TYPE_HUMAN then
+		self:chill(hex.UNIT.ID,hex.UNIT.SIDE,HX,HY);
+
+		local key  = HX..':'..HY;
+		local tick = OW_GET_TICK();
+		local last = CRYO_SLOW_LAST[key];
+
+		if (last == nil) or (tick < last) or (tick - last >= SETTING_CRYO_SLOW_COOLDOWN) then
+			CRYO_SLOW_LAST[key] = tick;
+			cryoSlow(HX,HY,SETTING_CRYO_SLOW_DURATION);
+		end;
+	end;
+end;
+
+-- Liczy trafienia i zamraza. Wlascicielem ataku jest ofiara: silnik wola potem SpecWeap_CryoFreeze co tick
+-- z ofiara w UNIT i przepisuje do niej zmienione pola (czynnosc, fazy). Jej ID idzie tez w DAMAGE[1],
+-- a czas tajania w DAMAGE[2].
+function Weap_CryoFlame:chill(ID, SIDE, X, Y)
+	local tick   = OW_GET_TICK();
+	local immune = CRYO_IMMUNE[ID];
+	local freeze = OW_GET_UPGRADE_VALUE(UPG_CRYOFREEZETIME,SIDE);
+	local thaw   = math.max(1,math.floor(freeze*SETTING_CRYO_THAW_PERCENT/100));
+	local total  = freeze+thaw;
+
+	-- drugi warunek: liczba z poprzedniej misji albo sprzed wczytania zapisu
+	if (immune ~= nil) and (tick < immune) and (immune-tick <= 1000) then
+		return;
+	end;
+
+	local hits = CRYO_HITS[ID];
+
+	if (hits == nil) or (tick < hits.LAST) or (tick-hits.LAST > SETTING_CRYO_FREEZE_BREAK) then
+		hits = {COUNT = 0, LAST = tick};
+		CRYO_HITS[ID] = hits;
+	end;
+
+	hits.COUNT = hits.COUNT+1;
+	hits.LAST  = tick;
+
+	if hits.COUNT < SETTING_CRYO_FREEZE_HITS then
+		return;
+	end;
+
+	CRYO_HITS[ID]   = nil;
+	CRYO_IMMUNE[ID] = tick+total+SETTING_CRYO_FREEZE_IMMUNE;
+	cryoSnow(ID,X,Y,freeze+2); -- snieg pada tez przez cale zamrozenie, potem przedluza go tajanie
+	OW_REGISTER_SPECIAL_ATTACK_EX_LUAWEAPON(total,SPECWEAPON_CRYO_FREEZE,X,Y,0,0,{[1]=ID,[2]=thaw,[3]=0},ID);
+end;
+
+--[[
+ Zamrozona istota (ludzie, malpy, zwierzeta; nie zalogi pojazdow i budynkow). Dziala co tick, juz po ruchu jednostek:
+  - czynnosc w toku (krok, obrot, leczenie...) dostaje fazy pomnozone przez CRYO_HOLD, wiec silnik nie zdazy jej
+    ruszyc ani skonczyc, a jednostka zostaje w tej samej pozie i miejscu;
+  - stojaca jednostka dostaje czekanie (54), przy ktorym silnik nie pozwala strzelac; zwierzeta nie maja dla niego
+    klatek, wiec zwykle czekanie (9);
+  - karabiny i ciosy silnik puszcza przy kazdej czynnosci, ale tylko w fazie strzalu 1, 5, 9..., wiec stoi ona na -4.
+ Rozkazy zostaja w kolejce i ruszaja po odmrozeniu. Stan siedzi w samych fazach, wiec przezywa zapis gry.
+--]]
+CRYO_NO_HOLD = {[16]=true,[17]=true,[21]=true,[22]=true,[45]=true,[46]=true,[51]=true}; -- wejscia, wyjscia, teleport
+CRYO_ANIMALS = {[13]=true,[14]=true,[18]=true,[19]=true,[20]=true,[21]=true};           -- klasy zwierzat
+
+SpecWeap_CryoFreeze = SpecialWeapon.make();
+
+function SpecWeap_CryoFreeze:hold()
+	local act   = UNIT.ACTIVITY;
+	local count = UNIT.PHASE_COUNT;
+
+	if CRYO_NO_HOLD[act] then
+		return;
+	end;
+
+	if count >= CRYO_STAND then
+		UNIT.PHASE = 1;
+	elseif count >= CRYO_HOLD then
+		UNIT.PHASE = math.max(1,math.floor(UNIT.PHASE/CRYO_HOLD)*CRYO_HOLD);
+	elseif (act == ACT_NONE) or (act == ACT_WAIT) or (act == ACT_ANIMATE) or (act == 32) or (act == 62) then
+		if CRYO_ANIMALS[UNIT.CLASS] then
+			UNIT.ACTIVITY = ACT_WAIT;
+		else
+			UNIT.ACTIVITY = 54;
+		end;
+		UNIT.PHASE        = 1;
+		UNIT.PHASE_COUNT  = CRYO_STAND;
+		UNIT.NEW_ACTIVITY = true;
+	else
+		count = math.max(1,count);
+		UNIT.PHASE       = math.max(1,math.min(UNIT.PHASE,count-1)*CRYO_HOLD);
+		UNIT.PHASE_COUNT = count*CRYO_HOLD;
+	end;
+
+	UNIT.SHOOTING_PHASE = -4;
+end;
+
+function SpecWeap_CryoFreeze:release()
+	local count = UNIT.PHASE_COUNT;
+
+	if (count == nil) or (count < CRYO_HOLD) then
+		return;
+	end;
+
+	if count >= CRYO_STAND then
+		UNIT.ACTIVITY     = ACT_NONE;
+		UNIT.PHASE        = 1;
+		UNIT.PHASE_COUNT  = 1;
+		UNIT.NEW_ACTIVITY = true;
+	else
+		UNIT.PHASE       = math.max(1,math.floor(UNIT.PHASE/CRYO_HOLD));
+		UNIT.PHASE_COUNT = math.floor(count/CRYO_HOLD);
+	end;
+
+	UNIT.SHOOTING_PHASE = 0;
+end;
+
+-- Obrazek na jeden tick, jak wybuch lancy (Weap_PlasmaLance:drawBoom)
+function SpecWeap_CryoFreeze:drawIce(ID)
+	local hx = UNIT.XS+1;
+	if not OW_VALID_HEX(hx,UNIT.YS) then
+		hx = UNIT.XS-1;
+	end;
+	OW_DRAW_ATTACK_EX(15,hx,UNIT.YS,6,ID,0,14,-1,0,false,UNIT.XS,UNIT.YS);
+end;
+
+function SpecWeap_CryoFreeze:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	-- ofiara zniknela albo jej ID ma juz ktos inny
+	if (UNIT == nil) or (UNIT.ID == nil) or (UNIT.ID ~= DAMAGE[1]) or (UNIT.TYP ~= TYPE_HUMAN) then
+		OW_SET_SPECIAL_ATTACK_TIME(0);
+		return;
+	end;
+
+	-- ciezko ranny musi moc upasc, a w pojezdzie i budynku lod nie dziala
+	if (UNIT.HEALTH <= 250) or (UNIT.INSIDE_UNIT ~= nil) then
+		self:release();
+		OW_SET_SPECIAL_ATTACK_TIME(0);
+		return;
+	end;
+
+	TIME = TIME-1;
+
+	local thaw = DAMAGE[2];
+
+	if TIME >= thaw then
+		self:hold();
+		self:drawIce(SETTING_CRYO_ICE);
+	else
+		self:release();
+
+		local gone = thaw-1-TIME; -- ile tickow juz taje
+
+		if math.mod(gone,35) == 0 then
+			cryoSlow(UNIT.XS,UNIT.YS,math.min(35,TIME+1),UNIT.ID);
+		end;
+
+		self:drawIce(SETTING_CRYO_ICE+1+math.min(SETTING_CRYO_ICE_MELT-1,math.floor(gone*SETTING_CRYO_ICE_MELT/thaw)));
+	end;
+
+	OW_SET_SPECIAL_ATTACK_TIME(math.max(0,TIME));
+end;
+
+-- Snieg wokol spowolnionej istoty. Przyciemnic samej postaci sie nie da: palety ludzi nie sa dostepne z Lua.
+SpecWeap_CryoSnow = SpecialWeapon.make();
+
+function SpecWeap_CryoSnow:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	local tick = OW_GET_TICK();
+	local snow = nil;
+
+	if (UNIT ~= nil) and (UNIT.ID ~= nil) and (UNIT.ID == DAMAGE[1]) and (UNIT.HEALTH > 250) and (UNIT.INSIDE_UNIT == nil) then
+		snow = CRYO_SNOW[UNIT.ID];
+
+		-- po wczytaniu zapisu tabeli nie ma, zostaje czas zapisany w ataku
+		if (snow == nil) or (snow.LAST > tick) or (tick-snow.LAST > 2) then
+			snow = {STOP = tick+TIME-1};
+			CRYO_SNOW[UNIT.ID] = snow;
+		end;
+		snow.LAST = tick;
+	end;
+
+	if (snow == nil) or (tick >= snow.STOP) then
+		CRYO_SNOW[DAMAGE[1]] = nil;
+		OW_SET_SPECIAL_ATTACK_TIME(0);
+		return;
+	end;
+
+	if math.mod(tick+UNIT.ID,SETTING_CRYO_SNOW_EVERY) == 0 then
+		local hx  = UNIT.XS+1;
+		local nr  = math.mod(math.floor((tick+UNIT.ID)/SETTING_CRYO_SNOW_EVERY),SETTING_CRYO_SNOWS);
+		if not OW_VALID_HEX(hx,UNIT.YS) then
+			hx = UNIT.XS-1;
+		end;
+		OW_DRAW_ATTACK_EX(SETTING_CRYO_SNOW_TIME,hx,UNIT.YS,6,SETTING_CRYO_SNOW+nr,0,14,-1,0,false,UNIT.XS,UNIT.YS);
+	end;
+
+	OW_SET_SPECIAL_ATTACK_TIME(snow.STOP-tick);
+end;
+
+function Weap_CryoFlame:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
+	-- 57 = missiles\cryo_flame w custom_projectiles.txt, tryb 14 = wlasny strumien miotacza
+	OW_DRAW_ATTACK_EX(math.floor((TIME*5)/4), X, Y, DIRECTION, 57, 0, 14, 0, 0, false, STARTX, STARTY);
+end;
+
+
+--[[
  NOWA TESTOWA ARTA
 --]]
 Weap_Artillery              = BasicWeapon.make();
@@ -2768,7 +3072,10 @@ WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (
 WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 97, atak 2)
 WeaponList[209] = Weap_LongRocket;       -- wyrzutnie dlugich rakiet: USA (bron 106) i Rosja (bron 47)
 WeaponList[210] = Weap_PlasmaLance;      -- lanca plazmowa (bron 98)
+WeaponList[211] = Weap_CryoFlame;        -- miotacz kriogeniczny (bron 107)
 
+WeaponList[212] = SpecWeap_CryoFreeze;   -- zamrozona istota (nie bron: atak specjalny miotacza kriogenicznego)
+WeaponList[213] = SpecWeap_CryoSnow;     -- snieg wokol spowolnionej istoty (jw.)
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;
 WeaponList[232] = SpecWeap_TimeMine;

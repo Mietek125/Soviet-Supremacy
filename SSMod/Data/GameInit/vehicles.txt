@@ -2162,6 +2162,32 @@ GAMEINIT
         END_OF_ATTACK
         PRODUCED_IN 18
         TECHNOLOGY 154
+      WEAPON_TYPE  107
+        NAME "E(Cryogenic thrower)C(Cryogenic thrower)"
+        NATION American
+        SYMBOL w-u-cryo
+        OIL 30
+        SIBERIUM 0
+        CANS 40
+        TIME 75
+        SOUND_NAME cryo
+        SOUND_TYPE 0
+        SEL_XY 0 0
+        ROTATE_TYPE Limited
+        SIGHT 10
+        WEIGHT  2  3
+        ATTACK
+          MINMAX_RANGE  2  13
+          FREQUENCY  40  60
+          DAMAGE 50 20 25
+          EFF 80 30 40
+          ANIM  1  32  3
+          ATTACKGROUND
+          LUA_ID 211
+          LUA_WEAPONRANGETYPE 1
+        END_OF_ATTACK
+        PRODUCED_IN 50
+        TECHNOLOGY 156
 	END_OF_WEAPONS
   END_OF_VEHICLES
 END_OF_GAMEINIT

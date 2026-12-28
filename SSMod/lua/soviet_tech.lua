@@ -357,6 +357,7 @@ SS_WEAPON_ICONS = {
 	['w-u-longrocket']  = '7',
 	['w-r-lapser']      = '18',  -- spowalniacz i przyspieszacz czasu
 	['w-a-sibflame']    = '10',  -- miotacz cieklego syberytu
+	['w-u-cryo']        = '10',  -- miotacz kriogeniczny
 	['n-r-crane']       = '14',  -- dzwigi
 	['w-u-art']         = '2',   -- dziala
 	['w-u-SiberiteGun'] = '2',
