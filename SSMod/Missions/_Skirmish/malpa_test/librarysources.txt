@@ -1,0 +1,4 @@
+SOURCE_CODES
+  ENABLED Soviet_GlobalVars
+  ENABLED Soviet_Functions
+END_OF_SOURCE_CODES

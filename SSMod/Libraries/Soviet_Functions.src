@@ -875,6 +875,46 @@ else
    end;
 End;
 
+// --- Malpa w czapce ---
+// Ustawia hc_* i uc_nation dla malpy, potem CreateHuman i PlaceUnitXY jak zwykle.
+// hat: 1 = bordowa czapka z daszkiem, 2 = uszanka, 0 = zwykla malpa.
+// Twarze z Gallery/SSMalpy.xgl (1-4 czapka, 5-8 uszanka). Gra wybiera cialo na mapie
+// po nacji, a nie po czapce, wiec model z czapka jest przypisany do nacji: American = czapka,
+// Russian = uszanka (bloki NATION klas 12, 15, 16, 17 w people.txt).
+//
+//    uc_side := 3;
+//    PrepareApemanHat(class_apeman_soldier, 1);
+//    un := CreateHuman;
+//    PlaceUnitXY(un, 50, 50, false);
+//    hc_gallery := ''; uc_nation := 3; // przed tworzeniem zwyklych ludzi
+Export ssApeFace;
+
+Export function PrepareApemanHat(class, hat);
+begin
+hc_sex := sex_male;
+hc_class := class;
+hc_skills := [rand(0, 3), rand(0, 3), 0, 0];
+hc_attr := [10, 12];
+hc_name := '';
+hc_gallery := '';
+hc_face_number := 0;
+uc_nation := 0;
+
+if not hat in [1, 2] then
+   exit;
+
+ssApeFace := (ssApeFace + 1) mod 4;
+hc_gallery := 'SSMalpy';
+hc_face_number := ssApeFace + 1 + (hat - 1) * 4;
+// bez imienia malpa z nacja dostalaby ludzkie
+hc_name := ['Ugo', 'Bongo', 'Czita', 'Kiki'][ssApeFace + 1];
+
+if hat = 1 then
+   uc_nation := 1
+else
+   uc_nation := 3;
+End;
+
 // --- Reset klasy postaci do klasy z Start.txt kampanii (campaigns/Ru/Start.txt) ---
 // PrepareNewCharacter(ident) wpisuje do zmiennych hc_* parametry postaci z danych
 // nowej gry (Start.txt), bez tworzenia jednostki. Odczytujemy z tego hc_class.

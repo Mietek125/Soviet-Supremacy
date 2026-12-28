@@ -4,31 +4,24 @@ begin
 InGameOn;
 
 Init;
-Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
-
-// misja szpiegowska: Rosjanie (strony 3 i 6) nie moga zbadac ani zbudowac Dewastatora
-SetTech(162, 3, state_disabled);
-SetTech(162, 6, state_disabled);
-// rosyjska rozbudowa zaawansowana (rodzaj 44), wymagana do Dewastatora
-SetRestrict(44, 3, false);
-SetRestrict(44, 6, false);
-
-//InitRussian;
-//InitBackground;
+InitRussian;
 
 end;
 
-Export Yakotich, Mietek, Ailyn, Xavier;
+Export Yakotich, Mietek, Ailyn, Xavier, Maxim;
 
 Export Debug;
 
 Export MissionPrefix, PrevMissionPrefix;
+Export IsMercenary;
 
 Export Function Init;
 begin
 PrevMissionPrefix := '_04';
 MissionPrefix := '_05';
 debug := True;
+
+IsMercenary := False;
 
 end;
 

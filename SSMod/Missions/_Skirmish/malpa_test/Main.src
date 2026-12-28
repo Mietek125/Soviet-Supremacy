@@ -1,0 +1,90 @@
+// Pokaz: malpy w czapkach i strzelajaca milicja. Misja testowa, do usuniecia po sprawdzeniu.
+export Apes, MilRu, MilUs;
+
+starting
+begin
+  Randomize;
+  InitGlobalVariables;
+  your_side := 1;
+  SetAttitude(1, 2, att_enemy, true);
+  SetAttitude(1, 3, att_friend, true);
+  SetAttitude(2, 3, att_neutral, true);
+  Apes := [];
+  MilRu := [];
+  MilUs := [];
+  PrepareApes;
+  PrepareMilitiaTest;
+  CenterNowOnXY(24, 24);
+end;
+
+// kolumny: zolnierz, inzynier, kamikadze, dzika
+// wiersze: 1 bez czapki, 2 caly model z czapka, 3 caly model z uszanka,
+//          4 i 5 zwykle cialo, a czapka/uszanka tylko z portretu (sama glowa)
+export function PrepareApes;
+var i, j, un, cl;
+begin
+  cl := [class_apeman_soldier, class_apeman_engineer, class_apeman_kamikaze, class_apeman];
+  for j := 1 to 5 do
+    for i := 1 to 4 do
+    begin
+      uc_side := 3;
+      if j <= 3 then
+        PrepareApemanHat(cl[i], j - 1)
+      else
+      begin
+        PrepareApemanHat(cl[i], j - 3);
+        uc_nation := 0;
+      end;
+      un := CreateHuman;
+      PlaceUnitXY(un, 16 + i * 3 + j, 16 + j * 3, false);
+      SetDir(un, 3);
+      Apes := Apes ^ un;
+    end;
+  hc_gallery := '';
+  hc_name := '';
+end;
+
+export function PrepareMilitiaTest;
+var i, un;
+begin
+  for i := 1 to 4 do
+  begin
+    uc_side := 1;
+    uc_nation := nation_russian;
+    PrepareMilitia((i mod 2) + 1, 1);
+    un := CreateHuman;
+    PlaceUnitXY(un, 30 + i * 2, 38, false);
+    MilRu := MilRu ^ un;
+    hc_gallery := '';
+    uc_side := 2;
+    uc_nation := nation_american;
+    PrepareMilitia((i mod 2) + 1, 1);
+    un := CreateHuman;
+    PlaceUnitXY(un, 33 + i * 2, 44, false);
+    MilUs := MilUs ^ un;
+  end;
+  hc_gallery := '';
+end;
+
+// przez pierwsze 40 sekund nikt nie ginie (ogladanie celowania), potem widac upadek
+every 0$1 do
+var i;
+begin
+  if tick < 0$40 then
+    enable;
+  for i in MilRu ^ MilUs do
+    SetLives(i, 1000);
+end;
+
+// co kilka sekund malpy ida kawalek tam i z powrotem
+every 0$6 do
+var i, d;
+begin
+  enable;
+  d := ((tick div 0$6) mod 2) * 8;
+  for i := 1 to 4 do
+    begin
+    ComMoveXY(Apes[i * 4 + 1], 24 + i + d, 14 + i * 3);
+    ComMoveXY(Apes[i * 4 + 2], 26 + i + d, 14 + i * 3);
+    end;
+end;

@@ -1,7 +1,9 @@
 Every 10 do
 begin
 
-     ComMoveXY(Mietek, 246,198);
+     CenterOnUnits(Mietek);
+
+     ComMoveXY(Mietek, 246,199);
      AddComTurnUnit(Mietek, Xavier);
      ComMoveXY(Ailyn, 247,197);
      AddComTurnUnit(Ailyn, Mietek);
@@ -9,5 +11,70 @@ begin
      AddComTurnUnit(Xavier, Mietek);
 
      Say(Mietek,'DMietek-02-01');
+     Say(Xavier,'DRaul-02-02');
+
+     CenterOnUnits(Mietek);
+
+     Say(Mietek,'DMietek-02-03');
+     Say(Xavier,'DRaul-02-04');
+     Say(Xavier,'DRaul-02-05');
+     Say(Ailyn,'DAilyn-02-06');
+     Say(Mietek,'DMietek-02-07');
+     Say(Mietek,'DMietek-02-08');
+
+     Wait(0$2);
+
+     SayRadio(Maxim,'DMax-02-09');
+     Say(Mietek,'DMietek-02-10');
+     SayRadio(Maxim,'DMax-02-11');
+
+     RevealFogArea(3,RevelationArea);
+
+     CenterNowOnXY(171,171);
+
+     SayRadio(Maxim,'DMax-02-12');
+
+     CenterNowOnXY(54,41);
+
+     SayRadio(Maxim,'DMax-02-13');
+
+     CenterNowOnXY(210,121);
+
+     SayRadio(Maxim,'DMax-02-14');
+     SayRadio(Maxim,'DMax-02-15');
+
+     CenterOnUnits(Mietek);
+
+     SayRadio(Maxim,'DMax-02-16');
+     SayRadio(Maxim,'DMax-02-17');
+     Say(Mietek,'DMietek-02-18');
+     Say(Mietek,'DMietek-02-19');
+     Say(Mietek,'DMietek-02-20');
+     Say(Mietek,'DMietek-02-21');
+     Say(Mietek,'DMietek-02-22');
+     Say(Mietek,'DMietek-02-23');
+     Say(Xavier,'DRaul-02-24');
+
+     ComMoveToArea(Xavier,RemoveRaul);
+
+     Say(Ailyn,'DAilyn-02-25');
+
+     ComMoveToArea(Ailyn, RemoveAilyn);
+
+     Wait(0$5);
+
+     Say(Mietek,'DMietek-02-26');
+     Say(Mietek,'DMietek-02-27');
+
+     ChangeMissionObjectives('Ob1');
+
+     InGameOff;
+
+end;
+
+Every 0$1 Trigger IsInArea(Mietek, ConvoyNotice) do
+begin
+
+ComMoveXY(Mietek, 210, 185);
 
 end;

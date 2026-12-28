@@ -1,0 +1,42 @@
+Every 1 Trigger not IsMercenary and IsInArea(Mietek, DontEnterMietek) do
+var x, y;
+begin
+
+     enable;
+     x = GetX(Yakotich);
+     y = GetY(Yakotich);
+
+     DialogueOn;
+
+     CenterNowOnUnits(Mietek);
+
+     Say(Mietek, 'DMietek-TooFar-01');
+
+     DialogueOff;
+     InGameOn;
+
+     ComMoveXY(Mietek, x-2, y+10);
+     Wait(0$3);
+
+     InGameOff;
+
+
+end;
+
+Every 1 Trigger not IsMercenary and See(2, Mietek) do
+var cwel;
+begin
+
+cwel := GetDistUnits(NearestUnitToUnit(FilterAllUnits([[f_side, 2], [f_type, unit_human]]), Mietek), Mietek);
+
+CenterNowOnUnits(Mietek);
+DialogueOn;
+
+SayNoName(cwel, 'DMerc-FindYou-01');
+Say(Mietek, 'DMietek-FindYou-02');
+SayNoName(cwel, 'DMerc-FindYou-03');
+
+YouLost('Alarm');
+
+end;
+
