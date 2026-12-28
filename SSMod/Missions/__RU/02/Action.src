@@ -9,13 +9,13 @@ Begin;
 
       InGameOn;
       Wait(0$2);
-      SayEX(Kurin,'DKurin-01-01', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-01', 0, 1, 1, 1);
       Wait(0$2);
       Say(Yakotich, 'DYak-01-02');
-      SayEX(Kurin,'DKurin-01-03', 0, 1, 1, 1);
-      SayEX(Kurin,'DKurin-01-04', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-03', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-04', 0, 1, 1, 1);
       Say(Yakotich, 'DYak-01-05');
-      SayEX(Kurin,'DKurin-01-06', 0, 1, 1, 1);
+      SSayEX(Kurin,'DKurin-01-06', 0, 1, 1, 1);
       Say(Yakotich, 'DYak-01-07');
 
       ComExitBuilding(Mietek);

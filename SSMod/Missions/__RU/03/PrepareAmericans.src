@@ -149,7 +149,7 @@ begin
           Say(Yakotich, 'DYak-02-20');
           CenterOnXY(169, 217);
 
-          SayEX(Platonov,'DPlat-02-21', 0, 1, 1, 0);
+          SSayEX(Platonov,'DPlat-02-21', 0, 1, 1, 0);
 
           RemoveSeeing(127, 123, 3);
           SetLives(Ovsyenko, 1000);
@@ -157,8 +157,8 @@ begin
           AddComFree(FilterAllUnits([[f_side, 6], [f_type, unit_human]]));
           SetSide([Ovsyenko, b1, b2, b3, oil, sib, OilPower1, OilPower2], 4);
 
-          SayEX(Platonov,'DPlat-02-22', 0, 1, 1, 0);
-          SayEX(Platonov,'DPlat-02-23', 0, 1, 1, 0);
+          SSayEX(Platonov,'DPlat-02-22', 0, 1, 1, 0);
+          SSayEX(Platonov,'DPlat-02-23', 0, 1, 1, 0);
           Say(Yakotich, 'DYak-02-24');
           Say(Mietek, 'DMietek-02-25');
           ComTurnUnit(Dimitri, Mietek);

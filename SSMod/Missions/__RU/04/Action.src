@@ -345,10 +345,10 @@ begin
      DialogueOn;
      InGameOn;
 
-     SayRadioNoFace(Pompa, 'DPompa-06-01');
+     SSayRadioNoFace(Pompa, 'DPompa-06-01');
      SayRadio(Platonov, 'Dplat-06-02');
-     SayRadioNoFace(Pompa, 'DPompa-06-03');
-     SayRadioNoFace(Pompa, 'DPompa-06-04');
+     SSayRadioNoFace(Pompa, 'DPompa-06-03');
+     SSayRadioNoFace(Pompa, 'DPompa-06-04');
      SayRadio(Platonov, 'DPlat-06-05');
      SayRadio(Bukov, 'DBukov-06-06');
 
@@ -674,12 +674,12 @@ begin
 
      CreateYashin; // postacie musza istniec, zeby mowily (PrepareRussian.src)
 
-     SayRadioNoName(Yashin, 'DYas-11-01');
+     SSayRadioNoFace(Yashin, 'DYas-11-01');
      SayRadio(Morozov, 'DMor-11-02');
-     SayRadioNoName(Yashin, 'DYas-11-03');
-     SayRadioNoName(Yashin, 'DYas-11-04');
+     SSayRadioNoFace(Yashin, 'DYas-11-03');
+     SSayRadioNoFace(Yashin, 'DYas-11-04');
      SayRadio(Morozov, 'DMor-11-05');
-     SayRadioNoName(Yashin, 'DYas-11-06');
+     SSayRadioNoFace(Yashin, 'DYas-11-06');
 
 end;
 

@@ -396,6 +396,40 @@ ssLightsPower := [percent];
 SendLightsToLua;
 End;
 
+// ---------- Kwestie bez twarzy (dwa portrety na pasie filmu, lua/soviet_say.lua) ----------
+// Uzywac zamiast SayEX, SayNoFace, ForceSayNoFace i SayRadioNoFace: te same argumenty.
+// Gra nie mowi Lua, ze kwestia jest bez twarzy, wiec bez tego portret by sie pokazal.
+Export Function SSayEX(unit, dialog, face, name, static, forced);
+begin
+if not face then
+   ToLua('ssSay.noFace(' & unit & ');');
+
+SayEX(unit, dialog, face, name, static, forced);
+End;
+
+Export Function SSayNoFace(unit, dialog);
+begin
+ToLua('ssSay.noFace(' & unit & ');');
+SayNoFace(unit, dialog);
+End;
+
+Export Function SForceSayNoFace(unit, dialog);
+begin
+ToLua('ssSay.noFace(' & unit & ');');
+ForceSayNoFace(unit, dialog);
+End;
+
+Export Function SSayRadioNoFace(unit, dialog);
+begin
+ToLua('ssSay.noFace(' & unit & ');');
+SayRadioNoFace(unit, dialog);
+End;
+
+Export Function SSayRadioNoFaceNoName(unit, dialog);
+begin
+SSayEX(unit, dialog, false, false, true, false);
+End;
+
 // ---------- Komenda konsoli: maxexp ----------
 // Kazdy czlowiek strony dostaje w kazdej umiejetnosci tyle exp, ile zostalo mu z limitu misji
 // (nadwyzke obcina silnik w AddExperience). Postac bez limitu, takze w misji o numerze 0, dochodzi do 10.

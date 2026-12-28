@@ -16,11 +16,17 @@
 	osobie, dlatego milczacy dostaje nieruchoma twarz swojej jednostki (OW_GET_UNIT_TEXTURE).
 	Gdy jednostki juz nie ma, jego portret znika.
 
-	Kwestie bez twarzy (SayRadioNoFace, SayEX z HasFace = false): gra maluje wtedy same
-	zaklocenia, ale nie mowi o tym Lua. Rozpoznajemy to po kolorach tekstury (ssSay.probe):
-	zaklocenia to rzadkie szare punkty na czarnym tle, twarz jest kolorowa. Kto mowi bez twarzy,
-	jest pomijany (ssSay.check): nie dostaje portretu ani w trakcie kwestii, ani po niej, i nie
-	zajmuje niczyjego miejsca. Gdy nie da sie rozpoznac, portret jest jak zwykle.
+	Kwestie bez twarzy: gra nie mowi Lua, ze kwestia jest bez twarzy, wiec mowi to SAIL. W skryptach
+	zamiast SayEX, SayNoFace, ForceSayNoFace i SayRadioNoFace uzywamy funkcji z tymi samymi
+	argumentami z Libraries/Soviet_Interface.src: SSayEX, SSayNoFace, SForceSayNoFace,
+	SSayRadioNoFace, SSayRadioNoFaceNoName. Wolaja one ssSay.noFace(jednostka) tuz przed kwestia.
+	Taki mowiacy jest pomijany: nie dostaje portretu ani w trakcie kwestii, ani po niej, i nie
+	zajmuje niczyjego miejsca.
+
+	Wygladzanie: tekstura mowiacego ma w grze filtr GL_NEAREST, wiec powiekszona ma widoczne
+	piksele (twarze milczacych sa filtrowane liniowo). Przerysowujemy ja co klatke do bufora
+	z filtrem liniowym (ssSay.smoothFace) i pokazujemy bufor nad zwyklym portretem. Bufor jest
+	przezroczysty: gdyby karta go nie narysowala, widac zwykly portret.
 
 	Zmiana mowiacego: gra maluje nowa twarz w teksturze ok. dwoch klatek wczesniej, niz mowi Lua,
 	kto to (FROMOW_XICHT_UPDATE idzie przez kolejke). Dlatego juz przy FROMOW_XICHT_SAY, ktore
@@ -59,7 +65,9 @@ ssSay = {
 	silence = 0,         -- s od konca ostatniej kwestii
 	serial = 0,
 	last = 0,            -- strona ostatnio mowiacego: 1 lewa, 2 prawa, 0 nikt
-	line = nil,          -- biezaca kwestia: side, old (poprzedni stan strony), face (nil = nie wiadomo), tries
+	hidden = {},         -- numery jednostek, ktorych nastepna kwestia jest bez twarzy (z SAIL)
+	mute = nil,          -- tekst biezacej kwestii bez twarzy
+	muted = false,
 	slots = { {}, {} }   -- key, unit, serial
 };
 
@@ -78,7 +86,6 @@ end;
 
 function ssSay.resetSlots()
 	ssSay.slots = { {}, {} };
-	ssSay.line = nil;
 	ssSay.last = 0;
 	ssSay.serial = 0;
 end;
@@ -123,9 +130,35 @@ function ssSay.assign(data)
 	end;
 
 	ssSay.serial = ssSay.serial + 1;
-	ssSay.line = { side = side, old = s[side], face = nil, tries = 0 };
 	s[side] = { key = key, unit = data.UNITID or 0, serial = ssSay.serial };
 	ssSay.last = side;
+end;
+
+-- z SAIL (Soviet_Interface.src), tuz przed kwestia bez twarzy
+function ssSay.noFace(unit)
+	ssSay.hidden[unit] = true;
+end;
+
+-- czy ta kwestia jest bez twarzy; gra moze podac te sama kwestie drugi raz
+function ssSay.isMute(data)
+	local unit = data.UNITID or 0;
+
+	if ssSay.hidden[unit] then
+		ssSay.hidden[unit] = nil;
+		ssSay.mute = unit .. (data.TEXT or '');
+	elseif ssSay.mute ~= unit .. (data.TEXT or '') then
+		ssSay.mute = nil;
+	end;
+
+	return ssSay.mute ~= nil;
+end;
+
+function ssSay.speak(data)
+	if ssSay.muted then
+		ssSay.last = 0;
+	else
+		ssSay.assign(data);
+	end;
 end;
 
 function ssSay.update(data)
@@ -134,10 +167,13 @@ function ssSay.update(data)
 
 	if data ~= nil then
 		ssSay.silence = 0;
+		ssSay.muted = ssSay.isMute(data);
 
 		if ssSay.film then
-			ssSay.assign(data);
+			ssSay.speak(data);
 		end;
+	else
+		ssSay.mute = nil;
 	end;
 
 	ssSay.drawFaces();
@@ -157,6 +193,7 @@ function ssSay.build()
 	end;
 
 	ssSay.faces = {};
+	ssSay.smooth = {};
 
 	for side = 1, 2 do
 		ssSay.faces[side] = getElementEX(game, anchorLT, XYWH(0, 0, 80, 100), false, {
@@ -165,12 +202,17 @@ function ssSay.build()
 			subtexture = SS_SAY_LAYOUT.MIRROR[side],
 			nomouseevent = true
 		});
+		ssSay.smooth[side] = getElementEX(game, anchorLT, XYWH(0, 0, 80, 100), false, {
+			colour1 = WHITE(),
+			subtexture = SS_SAY_LAYOUT.MIRROR[side],
+			nomouseevent = true
+		});
 	end;
 end;
 
 -- aw, ah: rozmiar calej tekstury; w, h: czesc zajeta przez twarz
-function ssSay.setFace(side, tex, aw, ah, w, h)
-	local face = ssSay.faces[side];
+function ssSay.setFace(side, tex, aw, ah, w, h, face)
+	face = face or ssSay.faces[side];
 
 	if SS_SAY_LAYOUT.MIRROR[side] then
 		setTextureFromID(face, tex, aw, ah, aw, ah);
@@ -194,120 +236,69 @@ function ssSay.unitFace(unit)
 	return nil;
 end;
 
--- czy w teksturze mowiacego jest twarz: rysuje ja do bufora 80x100 i bierze 64 piksele
--- true = twarz, false = same zaklocenia, nil = nie wiadomo (np. bufor nie dziala)
-function ssSay.probe(data)
+-- wygladzona twarz mowiacego; false = nie da sie, zostaje zwykla
+function ssSay.smoothFace(side, data)
 	-- OGL_VER_30 w grze bywa puste mimo nowej karty, wiec odrzucamy tylko znana stara wersje
 	local v = (type(OGL_VERSION) == 'table') and OGL_VERSION[1] or 0;
 
-	if fboclass == nil or v == 1 or v == 2 then
-		ssSay.note('brak FBO ' .. tostring(fboclass ~= nil) .. ' ' .. tostring(v));
-		return nil;
+	if ssSay.noSmooth or fboclass == nil or v == 1 or v == 2 then
+		return false;
 	end;
 
 	if ssSay.fbo == nil then
-		ssSay.fbo = fboclass.make(80, 100, false, false, 0, false, 0);
+		ssSay.noSmooth = true;   -- gdyby cos ponizej padlo, wiecej nie probujemy
+		-- przezroczysty, z filtrem liniowym
+		local fbo = fboclass.make(80, 100, true, true, 0, false, 0);
+
+		if fbo.ID == nil or fbo.ID == 0 or fbo.ID == '' then
+			return false;
+		end;
+
+		fbo:setClearColour(0, 0, 0, 0, true);
 		-- widoczny element w ukrytym rodzicu, tak jak robi to podglad skali w opcjach gry
-		ssSay.probeBox = getElementEX(nil, anchorLT, XYWH(0, 0, 0, 0), false, {});
-		ssSay.probeEl = getElementEX(ssSay.probeBox, anchorLT, XYWH(0, 0, 80, 100), true, {
+		ssSay.sourceBox = getElementEX(nil, anchorLT, XYWH(0, 0, 0, 0), false, {});
+		ssSay.source = getElementEX(ssSay.sourceBox, anchorLT, XYWH(0, 0, 80, 100), true, {
 			colour1 = WHITE(),
 			texture_blend = false,
 			nomouseevent = true
 		});
+		ssSay.fbo = fbo;
+		ssSay.noSmooth = false;
 	end;
 
-	setTextureFromID(ssSay.probeEl, data.TEXID, data.TEX_AW, data.TEX_AH, data.TEX_W, data.TEX_H);
+	setTextureFromID(ssSay.source, data.TEXID, data.TEX_AW, data.TEX_AH, data.TEX_W, data.TEX_H);
 
 	ssSay.fbo:doBegin();
 		OGL_BEGIN();
 			OGL_GLENABLE(GL_BLEND);
 				OGL_QUAD_BEGIN2D(80, 100);
-					SGUI_DRAWELEMENT(ssSay.probeEl.ID);
+					SGUI_DRAWELEMENT(ssSay.source.ID);
 				OGL_QUAD_END2D();
 			OGL_GLDISABLE(GL_BLEND);
 		OGL_END();
 	ssSay.fbo:doEnd();
 
-	local coloured, grey, black = 0, 0, 0;
-
-	for i = 0, 7 do
-		for j = 0, 7 do
-			local r, g, b = ssSay.fbo:getPixel(5 + i * 10, 6 + j * 12);
-
-			-- skladowe 0..1; w zakloceniach roznia sie najwyzej o ok. 0.09
-			if math.max(r, g, b) - math.min(r, g, b) > 0.13 then
-				coloured = coloured + 1;
-			elseif math.max(r, g, b) > 0.15 then
-				grey = grey + 1;
-			else
-				black = black + 1;
-			end;
-		end;
-	end;
-
-	ssSay.note(coloured .. '/' .. grey .. '/' .. black);
-
-	if coloured >= 6 then
-		return true;
-	elseif coloured <= 2 and grey >= 1 and black >= 32 then
-		return false;
-	end;
-
-	-- sama czern to nie zaklocenia, tylko nieudany odczyt
-	return nil;
-end;
-
--- TYMCZASOWE: pierwsze wyniki rozpoznawania do gs.ini, sekcja SSMOD (sayProbe), do usuniecia po sprawdzeniu w grze
-ssSay.notes = {};
-
-function ssSay.note(text)
-	if #ssSay.notes < 30 then
-		table.insert(ssSay.notes, text);
-		pcall(OW_GSETTING_WRITE, SS_SETTINGS_SECTION, 'sayProbe', table.concat(ssSay.notes, ' '));
-	end;
-end;
-
--- kto mowi bez twarzy, tego pomijamy
-function ssSay.check()
-	local line, data = ssSay.line, ssSay.data;
-
-	if line == nil or data == nil or not ssSay.live or (data.TEXID or 0) <= 0
-		or line.face ~= nil or line.tries >= 5 then
-		return;
-	end;
-
-	line.tries = line.tries + 1;
-
-	local ok, face = pcall(ssSay.probe, data);
-
-	if not ok then
-		ssSay.note('blad ' .. string.sub(tostring(face), -60));
-		return;
-	end;
-
-	line.face = face;
-
-	if face == false then
-		-- strona wraca do poprzedniej osoby, chyba ze to ta sama
-		if line.old.key == ssSay.slots[line.side].key then
-			ssSay.slots[line.side] = {};
-		else
-			ssSay.slots[line.side] = line.old;
-		end;
-
-		ssSay.last = 0;
-	end;
+	ssSay.setFace(side, ssSay.fbo:getTextureID(), 80, 100, 80, 100, ssSay.smooth[side]);
+	return true;
 end;
 
 function ssSay.drawFace(side)
 	local L, slot, face, data = SS_SAY_LAYOUT, ssSay.slots[side], ssSay.faces[side], ssSay.data;
 	local speaks = (data ~= nil) and (ssSay.last == side);
-	local shown = false;
+	local shown, smooth = false, false;
 
 	if slot.key ~= nil and ssSay.silence < L.HIDE then
 		if speaks and ssSay.live and (data.TEXID or 0) > 0 then
 			ssSay.setFace(side, data.TEXID, data.TEX_AW, data.TEX_AH, data.TEX_W, data.TEX_H);
 			shown = true;
+
+			local ok, done = pcall(ssSay.smoothFace, side, data);
+
+			if ok then
+				smooth = done;
+			else
+				ssSay.noSmooth = true;
+			end;
 		else
 			-- co klatke od nowa: gra kasuje te teksture razem z jednostka
 			local tex = ssSay.unitFace(slot.unit);
@@ -327,15 +318,16 @@ function ssSay.drawFace(side)
 		end;
 
 		setColour1(face, RGB(c, c, c));
+		setColour1(ssSay.smooth[side], RGB(c, c, c));
 	end;
 
 	setVisible(face, shown);
+	setVisible(ssSay.smooth[side], smooth);
 end;
 
 -- od razu, bez czekania na nastepna klatke
 function ssSay.drawFaces()
 	if ssSay.film then
-		ssSay.check();
 		ssSay.drawFace(1);
 		ssSay.drawFace(2);
 	end;
@@ -393,6 +385,8 @@ function ssSay.enter()
 	-- pas filmu nie moze zaslonic portretow ani tekstu
 	sgui_bringtofront(ssSay.faces[1].ID);
 	sgui_bringtofront(ssSay.faces[2].ID);
+	sgui_bringtofront(ssSay.smooth[1].ID);
+	sgui_bringtofront(ssSay.smooth[2].ID);
 	sgui_bringtofront(say.ID);
 
 	ssSay.resetSlots();
@@ -400,7 +394,7 @@ function ssSay.enter()
 	ssSay.film = true;
 
 	if ssSay.data ~= nil then
-		ssSay.assign(ssSay.data);
+		ssSay.speak(ssSay.data);
 	end;
 end;
 
@@ -413,6 +407,8 @@ function ssSay.leave()
 
 	setVisible(ssSay.faces[1], false);
 	setVisible(ssSay.faces[2], false);
+	setVisible(ssSay.smooth[1], false);
+	setVisible(ssSay.smooth[2], false);
 	setXY(x, old.x, old.y);
 	setXY(say, old.sayX, old.sayY);
 	sgui_set(say.ID, PROP_FONT_NAME, Tahoma_13);
@@ -454,8 +450,12 @@ function ssSay.place()
 	-- bardzo dlugi tekst: wyzej, zeby nie uciekl za dol ekranu
 	textY = math.min(textY, ScrHeight - L.BOTTOM - textH);
 
+	local right = ScrWidth - left - w;
+
 	setXYWHV(ssSay.faces[1], math.floor(left), y, w, h);
-	setXYWHV(ssSay.faces[2], math.floor(ScrWidth - left - w), y, w, h);
+	setXYWHV(ssSay.smooth[1], math.floor(left), y, w, h);
+	setXYWHV(ssSay.faces[2], math.floor(right), y, w, h);
+	setXYWHV(ssSay.smooth[2], math.floor(right), y, w, h);
 	setXY(say, math.floor((ScrWidth - textW) / 2), math.floor(textY));
 end;
 
@@ -531,5 +531,5 @@ if SS_SAY_OLD_FILMS == nil then
 	end;
 end;
 
-ssWin.onLeave(function() ssSay.data = nil; end);
+ssWin.onLeave(function() ssSay.data = nil; ssSay.hidden = {}; ssSay.mute = nil; ssSay.muted = false; end);
 regTickCallback('ssSay.tick(%frametime)');

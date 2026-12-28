@@ -17,8 +17,8 @@ Begin
      Say(Yakotich,'DYak-01-02');
      Say(Yakotich,'DYak-01-03');
      Wait(0$2);
-     SayEX(Mietek, 'DMietek-01-04', 0, 0, 1, True);
-     SayEX(Mietek, 'DMietek-01-05', 0, 0, 1, True);
+     SSayEX(Mietek, 'DMietek-01-04', 0, 0, 1, True);
+     SSayEX(Mietek, 'DMietek-01-05', 0, 0, 1, True);
      Say(Yakotich,'DYak-01-06');
      ChangeMissionObjectives('Ob1');
      InGameOff;
@@ -39,7 +39,7 @@ Begin
      Wait(0$03);
      CenterOnXY(90,20);
      RevealFogArea(3,ShowBase);
-     SayEX(Mietek, 'DMietek-02-03', 0, 0, 1, True);
+     SSayEX(Mietek, 'DMietek-02-03', 0, 0, 1, True);
      Say(Yakotich,'DYak-02-04');
      HillCheck = True;
      InGameOff;
@@ -238,9 +238,9 @@ begin
      InGameOn;
      DialogueOn;
      CenterOnUnits(Yakotich);
-     SayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-02');
-     SayEX(Stefan, 'DStefan-05-03b', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-03b', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-04');
      ChangeMissionObjectives('Ob4');
      InGameOff;
@@ -256,9 +256,9 @@ begin
      InGameOn;
      DialogueOn;
      CenterOnUnits(Yakotich);
-     SayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-02');
-     SayEX(Stefan, 'DStefan-05-03c', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-03c', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-04');
      ChangeMissionObjectives('Ob4');
      InGameOff;
@@ -274,9 +274,9 @@ begin
      InGameOn;
      DialogueOn;
      CenterOnUnits(Yakotich);
-     SayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-02');
-     SayEX(Stefan, 'DStefan-05-03a', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-03a', 0, 0, 1, True);
      SayRadio(Yakotich,'DYak-05-04');
      ChangeMissionObjectives('Ob4');
      InGameOff;
@@ -292,9 +292,9 @@ begin
      InGameOn;
      DialogueOn;
      CenterOnUnits(Yakotich);
-     SayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-01', 0, 0, 1, True);
      Say(Yakotich,'DYak-05-02');
-     SayEX(Stefan, 'DStefan-05-03d', 0, 0, 1, True);
+     SSayEX(Stefan, 'DStefan-05-03d', 0, 0, 1, True);
      SayRadio(Yakotich,'DYak-05-04');
      ChangeMissionObjectives('Ob4');
      InGameOff;
@@ -335,9 +335,9 @@ begin
 
      InGameOn;
      DialogueOn;
-     SayEX(Maxim, 'DMax-06-01', 0, 0, 1, True);
+     SSayEX(Maxim, 'DMax-06-01', 0, 0, 1, True);
      Say(Mietek, 'DMietek-06-02');
-     SayRadioNoFace(Maxim, 'DMax-06-03');
+     SSayRadioNoFace(Maxim, 'DMax-06-03');
      Say(Yakotich, 'DYak-06-04');
      ChangeMissionObjectives('Ob5');
      InGameOff;
@@ -411,9 +411,9 @@ begin
      Say(Yakotich, 'DYak-07-03');
      Wait(0$3);
      Say(Yakotich, 'DYak-07-04');
-     SayRadioNoFace(Kurin, 'DKur-07-05');
+     SSayRadioNoFace(Kurin, 'DKur-07-05');
      Say(Yakotich, 'DYak-07-06');
-     SayRadioNoFace(Kurin, 'DKur-07-07');
+     SSayRadioNoFace(Kurin, 'DKur-07-07');
 
 End_Of_The_Mission = True;
 

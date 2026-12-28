@@ -43,8 +43,8 @@ begin
 
      Say(Yakotich, 'DYak-01-02');
      Say(Yakotich, 'DYak-01-03');
-     SayEX(Platonov, 'DPlat-01-04', 0, 1, 1, 0);
-     SayEX(Platonov, 'DPlat-01-05', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-01-04', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-01-05', 0, 1, 1, 0);
 
      ComTurnUnit(Mietek, Yakotich);
      ComTurnUnit(Yakotich, Mietek);
@@ -135,7 +135,7 @@ begin
      DialogueOn;
 
      Say(Yakotich, 'DYak-05-01');
-     SayEX(Platonov, 'DPlat-05-02', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-05-02', 0, 1, 1, 0);
      Say(Dimitri, 'DDim-05-03');
      Say(Yakotich, 'DYak-05-04');
      Say(Yakotich, 'DYak-05-05');
@@ -168,10 +168,10 @@ begin
      Say(Yakotich, 'DYak-06-04');
      SayRadio(Burlak, 'DBurlak-06-05');
      CenterOnUnits(Yakotich);
-     SayEX(Platonov, 'DPlat-06-06', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-06-06', 0, 1, 1, 0);
      Say(Yakotich, 'DYak-06-07');
-     SayEX(Platonov, 'DPlat-06-08', 0, 1, 1, 0);
-     SayEX(Platonov, 'DPlat-06-09', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-06-08', 0, 1, 1, 0);
+     SSayEX(Platonov, 'DPlat-06-09', 0, 1, 1, 0);
      Say(Yakotich, 'DYak-06-10');
      Say(Yakotich, 'DYak-06-11');
      Say(Dimitri, 'DDim-06-12');

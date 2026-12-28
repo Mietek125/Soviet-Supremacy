@@ -451,8 +451,8 @@ else
    disable;
    InGameOn;
    DialogueOn;
-   SayEX(Kurin, 'DKurin-09-01', 0, 1, 1, 1);
-   SayEX(Kurin, 'DKurin-09-02', 0, 1, 1, 1);
+   SSayEX(Kurin, 'DKurin-09-01', 0, 1, 1, 1);
+   SSayEX(Kurin, 'DKurin-09-02', 0, 1, 1, 1);
    Say(Yakotich, 'DYak-09-03');
    ChangeMissionObjectives('Ob5');
    AmericansHeld := True;
