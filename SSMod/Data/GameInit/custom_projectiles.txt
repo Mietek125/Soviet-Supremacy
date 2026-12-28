@@ -22,5 +22,55 @@ GAMEINIT
 	NAME "missiles\liquid_siberite"		
     ID 11
     NAME "missiles\w-8head"
+    ID 12
+    NAME "missiles\plasma_core1"
+    ID 13
+    NAME "missiles\plasma_core2"
+    ID 14
+    NAME "missiles\plasma_core3"
+    ID 15
+    NAME "missiles\plasma_core4"
+    ID 16
+    NAME "missiles\plasma_core5"
+    ID 17
+    NAME "missiles\plasma_core6"
+    ID 18
+    NAME "missiles\plasma_core7"
+    ID 19
+    NAME "missiles\plasma_core8"
+    ID 20
+    NAME "missiles\plasma_fly1"
+    ID 21
+    NAME "missiles\plasma_fly2"
+    ID 22
+    NAME "missiles\plasma_fly3"
+    ID 23
+    NAME "missiles\plasma_fly4"
+    ID 24
+    NAME "missiles\plasma_fly5"
+    ID 25
+    NAME "missiles\plasma_fly6"
+    ID 26
+    NAME "missiles\plasma_fly7"
+    ID 27
+    NAME "missiles\plasma_fly8"
+    ID 28
+    NAME "missiles\plasma_fly9"
+    ID 29
+    NAME "missiles\plasma_fly10"
+    ID 30
+    NAME "missiles\plasma_fly11"
+    ID 31
+    NAME "missiles\plasma_fly12"
+    ID 32
+    NAME "missiles\plasma_fly13"
+    ID 33
+    NAME "missiles\plasma_fly14"
+    ID 34
+    NAME "missiles\plasma_fly15"
+    ID 35
+    NAME "missiles\plasma_fly16"
+    ID 36
+    NAME "missiles\plasma_pulse"
   END_OF_CUSTOM_PROJECTILES
 END_OF_GAMEINIT

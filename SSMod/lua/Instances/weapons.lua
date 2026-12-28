@@ -2498,6 +2498,181 @@ function Weap_TimeAccelLuaOff:doProcessActivity()
 	return false;
 end;
 
+--[[
+ Lanca plazmowa (bron 98 w vehicles.txt, LUA_ID 210): laduje strzal, strzela raz, przeladowuje sie.
+ FREQUENCY 105 245 = 3 s ladowania i 7 s przeladowania (35 tickow = 1 s). Przez czas ladowania silnik
+ wola doShoot co tick, a SHOOTING_TICK maleje do 0; strzal pada dopiero w ostatnim ticku.
+ Rezonator (kula z tylu broni) to drugi wylot w klatkach .gmz: tam rysowana jest lampka, krazace "muchy"
+ i start impulsow biegnacych miedzy szynami. Po utracie celu wszystko gasnie, a impulsy wracaja do rezonatora.
+ Silnik pamieta przerwane ladowanie, dopoki WEAPON_LOADED nie spadnie do 0 (7 s), i tyle trwa rozladowywanie;
+ gdy cel wroci wczesniej, ladowanie idzie dalej, a lampka dogania je do strzalu.
+ Efekty to pociski 12-36 z custom_projectiles.txt (tryb 14), promien to CUSTOMLASER 5 (Efects/lasers/lasseg_5.gma).
+ Grafiki i dzwiek robi Vehicles/BLENDER/lanca-plazmowa/skrypty/lanca.py, model: model.py i spakuj.py;
+ Dzwiek broni (plasmalance.wav) to samo ladowanie, ucinane przy strzale i po utracie celu. Strzal to osobny plik
+ Sound/Effects/Buildings/Select/EON.wav, puszczany przez SPECSOUND_EONSELECT, ktorego gra sama nie uzywa.
+--]]
+SETTING_LANCE_CORE       = 12; -- ID najslabszej lampki
+SETTING_LANCE_CORES      = 8;  -- liczba stopni jasnosci
+SETTING_LANCE_FLY        = 20; -- ID pierwszej klatki "much"
+SETTING_LANCE_FLIES      = 16; -- liczba klatek petli
+SETTING_LANCE_PULSE      = 36; -- ID impulsu
+SETTING_LANCE_HEIGHT     = 58; -- wysokosc rezonatora nad ziemia w pikselach ekranu (zeby impuls lecial wzdluz szyn)
+SETTING_LANCE_BREAK      = 8;  -- po tylu tickach przerwy wyciszyc ladowanie
+
+LANCE_SOUND  = {}; -- ID -> ile tickow trwa przerwa w ladowaniu (nil = dzwiek nie gra)
+LANCE_CHARGE = {}; -- ID -> {LEVEL = to, co widac (0-1), TOP = LEVEL z chwili utraty celu}
+
+Weap_PlasmaLance = BasicWeapon.make();
+
+function Weap_PlasmaLance:doIdle()
+	UNIT.SHOOTING_PHASE = 0;
+
+	local pause = LANCE_SOUND[UNIT.ID];
+	if pause ~= nil then
+		if pause >= SETTING_LANCE_BREAK then
+			OW_WEAPON_SOUND_STOP();
+			LANCE_SOUND[UNIT.ID] = nil;
+		else
+			LANCE_SOUND[UNIT.ID] = pause + 1;
+		end;
+	end;
+
+	local charge = LANCE_CHARGE[UNIT.ID];
+	if charge == nil then
+		return;
+	end;
+
+	if (UNIT.WEAPON_LOADED <= 0) or (UNIT.SHOOTING_TICK <= 0) then
+		LANCE_CHARGE[UNIT.ID] = nil;
+		return;
+	end;
+
+	local part = math.min(1,UNIT.WEAPON_LOADED/WeaponList:getDefAttack().AIMING_TIME);
+	charge.LEVEL = charge.TOP*part*part;
+	self:drawCharge(charge.LEVEL, true);
+end;
+
+function Weap_PlasmaLance:doShoot(ATTACKTARGET, X, Y)
+	local left = UNIT.SHOOTING_TICK;
+	local full = WeaponList:getDefAttack().FIRING_TIME;
+
+	if left <= 0 then
+		LANCE_SOUND[UNIT.ID]  = nil;
+		LANCE_CHARGE[UNIT.ID] = nil;
+		UNIT.SHOOTING_PHASE   = 1;
+		OW_WEAPON_SOUND_STOP();
+		OW_UNIT_PLAY_SPEC_SOUND(SPECSOUND_EONSELECT);
+		OW_FIRE_WEAPON(X,Y,true);
+		return;
+	end;
+
+	UNIT.SHOOTING_PHASE = 0;
+
+	if left >= full-1 then
+		LANCE_CHARGE[UNIT.ID] = nil;
+	end;
+	if LANCE_SOUND[UNIT.ID] == nil then
+		OW_WEAPON_SOUND();
+	end;
+	LANCE_SOUND[UNIT.ID] = 0;
+
+	local charge = LANCE_CHARGE[UNIT.ID];
+	if charge == nil then
+		charge = {LEVEL = 0, TOP = 0};
+		LANCE_CHARGE[UNIT.ID] = charge;
+	end;
+
+	charge.LEVEL = charge.LEVEL + (1-charge.LEVEL)/(left+1);
+	charge.TOP   = charge.LEVEL;
+	self:drawCharge(charge.LEVEL, false);
+end;
+
+-- Obrazek na jeden tick w rezonatorze (SECOND = true) albo u wylotu. Przy czasie 15 pierwsza z 16 klatek trwa
+-- dokladnie 1 tick i stoi w punkcie startu; cel musi tylko lezec gdzie indziej.
+function Weap_PlasmaLance:drawPicture(ID, SECOND)
+	OW_DRAW_ATTACK_EX(15,UNIT.XS,UNIT.YS,6,ID,0,14,-1,0,SECOND);
+end;
+
+function Weap_PlasmaLance:drawCharge(LEVEL, BACK)
+	if LEVEL < 0.02 then
+		return;
+	end;
+
+	local tick = OW_GET_TICK();
+
+	-- lampka lekko migocze
+	local core = math.floor(LEVEL*SETTING_LANCE_CORES);
+	if (core > 0) and (math.mod(tick,5) == 0) then
+		core = core - 1;
+	end;
+	core = math.min(core,SETTING_LANCE_CORES-1);
+	self:drawPicture(SETTING_LANCE_CORE+core, true);
+
+	-- przy pelniejszym ladunku swieci tez wylot szyn
+	if LEVEL > 0.5 then
+		self:drawPicture(SETTING_LANCE_CORE+math.floor((LEVEL-0.5)*8), false);
+	end;
+
+	-- 2, 4 albo 6 much: ta sama petla przesunieta w czasie
+	local frame = math.floor(tick/2)+UNIT.ID;
+	if BACK then
+		frame = SETTING_LANCE_FLIES*100000-frame;
+	end;
+	for i = 0,math.min(2,math.floor(LEVEL*3)) do
+		self:drawPicture(SETTING_LANCE_FLY+math.mod(frame+i*5,SETTING_LANCE_FLIES), true);
+	end;
+
+	-- impulsy coraz czesciej: co 10 tickow na poczatku, co 3 przy pelnym ladunku
+	if math.mod(tick,10-math.floor(LEVEL*7)) == 0 then
+		self:drawPulse(BACK);
+	end;
+end;
+
+-- Impuls leci w kierunku broni (BACK = od wylotu z powrotem). Cel jest ok. 11 albo 6 heksow dalej i podniesiony
+-- o wysokosc rezonatora; widac tylko poczatek drogi, dlugosc szyn.
+function Weap_PlasmaLance:drawPulse(BACK)
+	local angle = math.rad(60-10*UNIT.WEAPON_DIR);
+	if BACK then
+		angle = angle+math.pi;
+	end;
+
+	for i = 2,1,-1 do
+		local dx = math.cos(angle)*160*i;
+		local dy = -math.sin(angle)*119*i-SETTING_LANCE_HEIGHT;
+		local hy = math.floor(dy/18+0.5);
+		local hx = math.floor((dx+14*hy)/28+0.5);
+
+		if ((hx ~= 0) or (hy ~= 0)) and OW_VALID_HEX(UNIT.XS+hx,UNIT.YS+hy) then
+			OW_DRAW_ATTACK_EX(28*i,UNIT.XS+hx,UNIT.YS+hy,6,SETTING_LANCE_PULSE,0,14,-1,0,not BACK);
+			return;
+		end;
+	end;
+end;
+
+function Weap_PlasmaLance:doFireWeapon(ATTACKTARGET, X, Y, FIRST)
+	local tim = OW_DISTANCE(UNIT.XS,UNIT.YS,X,Y);
+	OW_REGISTER_ATTACK(3+math.floor(tim/3),WEAPONTYPE_LUAWEAPON,X,Y,6);
+end;
+
+function Weap_PlasmaLance:doDrawAttack(TIME, X, Y, DIRECTION, STARTX, STARTY)
+	OW_DRAW_ATTACK(TIME, X, Y, DIRECTION, WEAPONTYPE_LASER);
+end;
+
+function Weap_PlasmaLance:doAttack(TIME, X, Y, DIRECTION, DAMAGE)
+	local hex;
+
+	if not OW_VALID_HEX(X,Y) then
+		return;
+	end;
+
+	hex = OW_GET_HEX(X,Y);
+	if hex.UNIT ~= nil then
+		OW_WEAPON_APPLY_ATTACK_EX(hex.UNIT.ID,DAMAGE,1,1);
+	end;
+
+	OW_DRAW_EXPLOSION(X,Y,DIRECTION,EXPLOSION_CANNON_OR_BAZOOKA_IMPACT,1,0);
+end;
+
 ---------------------------
 --     WEAPON INDEX      --
 ---------------------------
@@ -2556,6 +2731,7 @@ WeaponList[206] = Weap_TimeLapserLuaOff; -- spowalniacz czasu, pole wylaczone (b
 WeaponList[207] = Weap_TimeAccelLua;     -- przyspieszacz czasu, pole wlaczone (bron 97, atak 1)
 WeaponList[208] = Weap_TimeAccelLuaOff;  -- przyspieszacz czasu, pole wylaczone (bron 97, atak 2)
 WeaponList[209] = Weap_LongRocket;       -- wyrzutnie dlugich rakiet: USA (bron 106) i Rosja (bron 47)
+WeaponList[210] = Weap_PlasmaLance;      -- lanca plazmowa (bron 98)
 
 WeaponList[230] = SpecWeap_TepMine;
 WeaponList[231] = SpecWeap_ContaMine;

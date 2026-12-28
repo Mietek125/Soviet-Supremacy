@@ -1129,5 +1129,13 @@ GAMEINIT
       TIME 200
       HINT 25035
 
+      TECHNOLOGY  165 
+      NAME "Plasma lance"
+      NATIONS 0 0 1
+      REQUIRES 1 108
+      LAB  11 
+      TIME 250
+      HINT 25059
+
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT

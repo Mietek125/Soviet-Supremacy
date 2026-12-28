@@ -49,6 +49,7 @@ IT_LR_RSS = 161;
 IT_LR_LongGun = 162;
 IT_LR_SibThrower = 163;
 IT_LR_SuperheavyChassis = 164;
+IT_LR_PlasmaLance = 165;
 
 -- numery ikon musza byc takie same jak w CommButtons.dat (Buttons_Small.png ma te sama kolejnosc co buttons.png)
 SOS_TECH = {
@@ -203,6 +204,10 @@ SOS_TECH = {
     {
         TECH = IT_LR_SuperheavyChassis,
         BUTTON = 196
+    },
+    {
+        TECH = IT_LR_PlasmaLance,
+        BUTTON = 224
     }				
 }
 
@@ -357,6 +362,7 @@ SS_WEAPON_ICONS = {
 	['w-u-SiberiteGun'] = '2',
 	['w-a-mortar']      = '6',   -- mozdzierz
 	['n-a-mine']        = '13',  -- stawiacz min
+	['w-r-plasmalance'] = '8',   -- lanca plazmowa
 };
 
 if altFact and altFact.getWeaponIcon and not SS_OLD_getWeaponIcon then

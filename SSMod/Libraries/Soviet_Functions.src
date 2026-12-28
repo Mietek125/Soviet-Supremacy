@@ -1222,7 +1222,7 @@ End;
 //                              usun wywolanie z misji albo odblokuj to potem przez SetRestrict / SetTech.
 // Rodzaje: 50 rozbudowa kriogeniczna, 53 laboratorium chemiczne. Amerykanskie biologiczne (13) blokuje sam znak 900, bo rodzaj 13 maja tez Arabowie.
 // Technologie: 107 wieza Tesli, 108 silnik Tesli, 109-153 ladunek wiezy, 154 drugi poziom dobudowki rakietowej,
-// 156 kriogenika, 157-159 rozwiniecia chemiczne, 163 miotacz cieklego syberytu, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe, 164 superciezkie podwozie.
+// 156 kriogenika, 157-159 rozwiniecia chemiczne, 163 miotacz cieklego syberytu, 160 automatyka, 161 wzmocniona konstrukcja nosna, 162 dziala dlugolufowe, 164 superciezkie podwozie, 165 lanca plazmowa.
 // ===================================================================
 Export Function Soviet_HideNewContent();
 var i, side;
@@ -1244,6 +1244,7 @@ for side := 1 to 8 do
 
     SetTech(163, side, state_disabled);
     SetTech(164, side, state_disabled);
+    SetTech(165, side, state_disabled);
 
     for i := 160 to 162 do
         SetTech(i, side, state_disabled);

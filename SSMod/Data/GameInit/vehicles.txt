@@ -1950,6 +1950,34 @@ GAMEINIT
           LUA_ID 208
         END_OF_ATTACK
         COMMBUTTONPAGE 93
+      WEAPON_TYPE  98 
+        NAME "E(Plasma lance)C(Plasma lance)"
+        NATION Russian
+        SYMBOL w-r-plasmalance
+        OIL 0
+        SIBERIUM 20
+        CANS 70
+        TIME 125
+        SOUND_NAME plasmalance
+        SOUND_TYPE 0
+        SEL_XY 0 0
+        ROTATE_TYPE Free_gyro
+        SIGHT 10
+        WEIGHT  3  3 
+        ATTACK
+          MINMAX_RANGE  4  14 
+          FREQUENCY  105  245
+          DAMAGE 600 1000 700
+          EFF 60 100 70
+          ANIM  1  32  0 
+          LUA_ID 210
+          LUA_WEAPONRANGETYPE 1
+          LUA_PHASE_END 0
+        END_OF_ATTACK
+        PRODUCED_IN 44
+        PRODUCED_IN_EX 21
+        TECHNOLOGY 165
+        CUSTOMLASER 5
        WEAPON_TYPE  100 
         NAME "E(Artillery)C(Artillery)"
         NATION American
