@@ -323,7 +323,7 @@ Pełna lista jest w [zamkniętych zgłoszeniach](https://github.com/Mietek125/So
 - wprowadzenie [systemu zarządzania oficerami](https://github.com/Mietek125/Soviet-Supremacy/issues/5) do drugiej subkampanii
 - [zdalne sterowanie wieżyczkami](https://github.com/Mietek125/Soviet-Supremacy/issues/9) dla Arabów
 - [rosyjski poduszkowiec](https://github.com/Mietek125/Soviet-Supremacy/issues/15) i [ciężkie podwozie arabskie](https://github.com/Mietek125/Soviet-Supremacy/issues/35)
-- [mina zbliżeniowa](https://github.com/Mietek125/Soviet-Supremacy/issues/17) i [klasa Terrorysty](https://github.com/Mietek125/Soviet-Supremacy/issues/10)
+- [mina zbliżeniowa](https://github.com/Mietek125/Soviet-Supremacy/issues/17)
 - [dalsze prace nad balansem](https://github.com/Mietek125/Soviet-Supremacy/issues/6)
 
 ## Dla twórców misji i modów
