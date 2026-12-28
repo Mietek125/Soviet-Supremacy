@@ -35,6 +35,7 @@ IT_LR_Automation = 160;
 IT_LR_RSS = 161;
 IT_LR_LongGun = 162;
 IT_LR_SibThrower = 163;
+IT_LR_SuperheavyChassis = 164;
 
 -- numery ikon musza byc takie same jak w CommButtons.dat (Buttons_Small.png ma te sama kolejnosc co buttons.png)
 SOS_TECH = {
@@ -185,6 +186,10 @@ SOS_TECH = {
     {
         TECH = IT_LR_LongGun,
         BUTTON = 216
+    },
+    {
+        TECH = IT_LR_SuperheavyChassis,
+        BUTTON = 196
     }				
 }
 

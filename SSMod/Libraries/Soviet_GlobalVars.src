@@ -1,11 +1,11 @@
 Export ru_radar, ru_big_cargo_bay, us_hack, us_artillery, ar_bio_bomb, ar_mortar, ar_crane, ar_miner, ru_flamethrower, ar_heavy_gun,
 ru_static_crane, ru_minesweeper, us_calliope_rocketry, us_long_rocket, us_siberite_gun, us_salvo_gun, us_ion_laser, ru_devastator_gun,
 ar_siberite_thrower, ru_time_lapser_field, ru_time_accelerator;
-Export ar_heavy_hovercraft, ru_minesweeper_chassis;
+Export ar_heavy_hovercraft, ru_minesweeper_chassis, ru_superheavy_chassis;
 Export tech_Artillery, tech_RadMat, tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_Hovercraft, tech_MultiBarrels, tech_ManualBunker,
 tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteRocketLevel2, tech_SiberiteGun, tech_RussianRadar, tech_RemoteControlledTurrets, tech_ComputerUpgrade4, tech_ComputerUpgrade5,
 tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine,
-tech_Cryogenics, tech_ChemUpgrade1, tech_ChemUpgrade2, tech_ChemUpgrade3, tech_LiquidSiberite, tech_Automation, tech_ReinforcedStructure, tech_LongBarreledGuns;
+tech_Cryogenics, tech_ChemUpgrade1, tech_ChemUpgrade2, tech_ChemUpgrade3, tech_LiquidSiberite, tech_Automation, tech_ReinforcedStructure, tech_LongBarreledGuns, tech_SuperheavyChassis;
 Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility, b_Rocket_Ext_2,
 b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_Criogenic_Ext;
 Export class_sapper, class_officer, class_spy, class_militia;
@@ -43,6 +43,7 @@ us_long_rocket                := 106;
 ar_heavy_hovercraft           := 32;
 //ru chassis
 ru_minesweeper_chassis        := 33;
+ru_superheavy_chassis         := 34;
 
 { ===== TECHNOLOGIES ===== }
 //technologies for every nation or almost every nation
@@ -71,6 +72,7 @@ tech_SiberiteOreProcessing    := 105;
 tech_DevastatorGun            := 106;
 tech_TeslaPower               := 107;
 tech_TeslaEngine              := 108;
+tech_SuperheavyChassis        := 164;
 //us technologies
 tech_Artillery                := 80;
 tech_CalliopeRocketry         := 92;

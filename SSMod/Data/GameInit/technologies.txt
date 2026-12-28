@@ -1091,5 +1091,13 @@ GAMEINIT
       TIME 150
       HINT 25027
 
+      TECHNOLOGY  164 
+      NAME "Superheavy chassis"
+      NATIONS 0 0 1
+      REQUIRES 1 84
+      LAB  10 
+      TIME 200
+      HINT 25035
+
   END_OF_TECHNOLOGIES
 END_OF_GAMEINIT
