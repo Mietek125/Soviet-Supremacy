@@ -87,6 +87,9 @@ begin
             end;
 
      // bez czekania: od razu do srodka bazy, po drodze niszcza wiezyczki
-     ComAgressiveMove(BergkampTeam, GetX(BerezovBase), GetY(BerezovBase));
+     // inzynierowie i naukowcy nie atakuja - czekaja na miejscu, az baza bedzie przejeta (BergkampAI.src, InitBergkampAI)
+     eng := UnitFilter(BergkampTeam, [f_or, [f_class, class_engineer], [f_class, class_scientistic]]);
+     ComHold(eng);
+     ComAgressiveMove(BergkampTeam diff eng, GetX(BerezovBase), GetY(BerezovBase));
 
 end;

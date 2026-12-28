@@ -1,23 +1,20 @@
-Export southTrackBuilt, southWeaponsResearch;
+Export southTrackBuilt, southWeaponsResearch, southHealXY;
 Every 0$2 trigger AIEnable do
 begin
 enable;
 
-RepairBuilding(1, AmDep1, AmNorthBaseArea);
-RepairBuilding(4, AmDep2, AmSouthBaseArea);
+EngineersInBase(1, AmDep1, AmNorthBaseArea, [32, 23]);
+EngineersInBase(4, AmDep2, AmSouthBaseArea, southHealXY);
 //craneRepair(1, crane, AmNorthBaseArea, craneParkArea);
 CraneRepairBuild(1, AmNorthBaseArea, amDestroyedBuildings);
 HealUnitInBase(1, AmNorthHealArea, AmNorthBaseArea, AmLab1);
+HealSouthBase;
 
-if IsDying(AmDep1) or GetSide(AmDep1) = 3 then
-   DefendDepot(1, AmDep1)
-else
-    EnterBunkerOrBarrack(1, AmNorthBaseArea);
-
-if IsDying(AmDep2) or GetSide(AmDep2) = 3 then
-   DefendDepot(4, AmDep2)
-else
-    EnterBunkerOrBarrack(4, AmSouthBaseArea);
+// po utracie skladu ludzie zostaja w bunkrach i zbrojowniach; z wiezyczki wychodza, gdy ta plonie
+LeaveBurningTowers(1);
+LeaveBurningTowers(4);
+EnterBunkerOrBarrack(1, AmNorthBaseArea);
+EnterBunkerOrBarrack(4, AmSouthBaseArea);
 End;
 
 Every 0$1 trigger not IsInUnit(Williams) and IsOk(AmDep1) and GetSide(AmDep1) = 1 do
@@ -39,7 +36,7 @@ ResAllTechs(4, AmLab2, 1);
 end;
 
 
-//SOUTH PRODUCTION
+//SOUTH PRODUCTION (podwozie 2 = srednie kolowe; lekkiego poludniowa baza juz nie robi)
 
 // ciezkie gasienice i podwojne dzialo dopiero, gdy poludniowa fabryka naprawde umie je zrobic
 // (te dwie flagi nigdzie nie byly ustawiane, wiec lepsza produkcja nigdy nie ruszala)
@@ -56,13 +53,13 @@ begin
 enable;
 
 if Difficulty = 1 then
-   BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, [2, 1][Rand(1, 2)]);
+   BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, 2);
 
 if Difficulty = 2 then
    if southTrackBuilt and southWeaponsResearch then
       BuildVehicle(4, AmFactory2, 2, [5, 3], 1, 1, [4, 3][Rand(1,2)])
    else
-       BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, [2, 1][Rand(1,2)]);
+       BuildVehicle(4, AmFactory2, 2, [3, 4], 1, 1, 2);
 
 if Difficulty = 3 then
    if southTrackBuilt and southWeaponsResearch then

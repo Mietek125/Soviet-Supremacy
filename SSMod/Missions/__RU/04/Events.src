@@ -68,6 +68,8 @@ begin
         begin
         if GetNation(b) = 2 then
            AddComPlaceWeapon(b, ArWeapons[Rand(1, ArWeapons)])
+        else if GetSide(b) = 6 and LeninGatlingSpot(GetX(b), GetY(b)) then
+           AddComPlaceWeapon(b, ru_gatling_gun)
         else if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
            AddComPlaceWeapon(b, ru_heavy_gun) // latwy poziom, Bieriezow po przejeciu pd. Lenina: tylko ciezkie dziala (LeninAI.src)
         else

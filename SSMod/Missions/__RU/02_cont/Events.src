@@ -132,6 +132,10 @@ begin
            CenterOnUnits(i[1]);
 
         Say(Yakotich, 'DYak-06-01');
+
+        // podpowiedz o nagrodzie za nieprzepuszczenie konwojow (Action.src: ConvoyEscapedMembers = 0)
+        if LoadVariable('HintyON', 1) then
+           i := SelectiveQuery('AmericansHintQuery', 1);
     end;
 end;
 

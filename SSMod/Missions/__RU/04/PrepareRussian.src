@@ -272,6 +272,9 @@ begin
      SetBLevel(FilterAllUnits([[f_side, 3], [f_type, unit_building]]), 10);
      SetBLevel(FilterAllUnits([[f_side, 4], [f_type, unit_building]]) diff BukovBase, 1);
 
+     // glowne magazyny rosyjskie
+     SetBLevel([YakotichBase, NorthLenin, SouthLenin, BerezovBase, BukovBase], 20);
+
 end;
 
 // Jaszin i Sewi powstaja juz przy rozmowie radiowej z Morozowem (50 minuta), na mapie stawiani w 53 minucie.

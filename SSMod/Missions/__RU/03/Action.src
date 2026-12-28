@@ -125,6 +125,8 @@ Every 0$1 Trigger PlayerGotControl do
     Say(Yakotich, 'DYak-03-06');
     ChangeMissionObjectives('Ob3');
 
+    SaveForQuickRestart;
+
 end;
 
 Every 0$1 Trigger GetSide(Ovsyenko) = 3 and PlayerGotControl do

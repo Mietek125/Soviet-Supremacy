@@ -99,6 +99,7 @@ UsSoldMaxLevel := 4;
 AiEnable = 1;
 amDestroyedBuildings = [];
 usMobile := [];
+southHealXY := [ShiftX(GetX(AmDep2), GetDir(AmDep2), 5), ShiftY(GetY(AmDep2), GetDir(AmDep2), 5)];
 
 KurinTime := 30$0;
 end;

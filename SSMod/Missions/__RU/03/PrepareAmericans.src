@@ -103,8 +103,8 @@ Begin
 
           Wait(0$2);
 
-          ComAttackUnit(Sikorsky, NearestUnitToUnit(FilterAllUnits([[f_side, 6], [f_type, unit_human], [f_class, 1]]), Sikorsky));
-          AddComAttackUnit(Sikorsky, Ovsyenko);
+          // Sikorski zostaje przy kopalni (nie goni zolnierzy z bazy Woroszylow), bo od jego ran zalezy dalszy ciag
+          ComAttackUnit(Sikorsky, Ovsyenko);
 
           Say(Yakotich, 'DYak-02-15');
           SayNoName(Sikorsky, 'DSik-02-16');

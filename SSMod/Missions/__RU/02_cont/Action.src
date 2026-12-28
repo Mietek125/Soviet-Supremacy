@@ -2,6 +2,7 @@ Export Function InitAction;
 Begin
 
      CenterNowOnUnits(Yakotich);
+     CenterOnUnits(Yakotich);
      InGameOn;
 
      Say(Yakotich, 'DYak-02-01');

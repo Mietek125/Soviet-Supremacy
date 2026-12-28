@@ -8,8 +8,8 @@ wait(rand(0$1, 0$11));
 tmp := [CratesArea1, CratesArea2, CratesArea3];
 i := tmp[rand(1, Count(tmp))];
 
-if GetListOfCratesInArea(i) < 10 then
-   CreateCratesArea(rand(1, 5), i, true);
+// limit na aree: 300 (jednostek), nowe dopiero po zebraniu lub zniszczeniu poprzednich
+CreateCratesLimit(rand(1, 5), i, 300);
 End;
 
 Every 1$30 do
@@ -29,17 +29,14 @@ begin
 
 enable;
 
-// limit lezacych skrzyn (lista = x, y na zmiane, czyli 20 stosow)
-if GetListOfCratesInArea(LeninCratesSend) < 40 then
-   CreateCratesArea(5, LeninCratesSend, True);
+CreateCratesLimit(5, LeninCratesSend, 300);
 
 end;
 
 Every 2$0 Trigger PompaEscaped do
 begin
 
-     if GetListOfCratesInArea(BukovBaseArea) < 40 then
-        CreateCratesArea(5, BukovBaseArea, True);
+     CreateCratesLimit(5, BukovBaseArea, 300);
      enable;
 
 end;

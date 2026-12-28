@@ -208,8 +208,162 @@ End;
 // except - jednostki, ktorych nie wybieramy na cel (np. sklady)
 // radius - odleglosc, z jakiej punkt trasy uznajemy za osiagniety (np. 8)
 // Rozkaz ruchu wydajemy tylko jednostkom bez zadania, zeby nie przerywac co sekunde.
+Export Function PathTurn(un);
+begin
+// przy wolaniu co sekunde kazda jednostka dostaje rozkaz najwyzej co 3 s - gdy drogi nie ma, zadanie
+// znika od razu i szukanie drogi co sekunde dla calej grupy powodowalo lagi
+result := ((tick div 0$1) + un) mod 3 = 0;
+End;
+
+// Tag (postep trasy) dla jednostki, ktora wchodzi na trase w polowie: punkt najblizszy jednostce jest
+// nastepnym celem. Przy zmianie celu ataku - zeby pojazdy nie wracaly na poczatek trasy.
+Export Function PathTagFrom(un, path);
+var k, d, best;
+begin
+result := 0;
+best := 0;
+
+for k = 1 to Count(path) do
+    begin
+    d := GetDistUnitXY(un, path[k][1], path[k][2]);
+
+    if k = 1 or d < best then
+       begin
+       best := d;
+       result := k - 1;
+       end;
+    end;
+End;
+
+// Odleglosc punktu od trasy (najblizszy odcinek w okolicy jednostki o tagu tag, probki co 1/8 odcinka)
+Export Function PathDistXY(x, y, path, tag);
+var k, j, d, a, b;
+begin
+result := 1000;
+
+for k = tag to tag + 1 do
+    begin
+    if k < 1 or k + 1 > Count(path) then
+       continue;
+
+    a := path[k];
+    b := path[k + 1];
+
+    for j = 0 to 8 do
+        begin
+        d := GetDistXY(x, y, a[1] + (b[1] - a[1]) * j div 8, a[2] + (b[2] - a[2]) * j div 8);
+
+        if d < result then
+           result := d;
+        end;
+    end;
+End;
+
+// Miejsce na naprawe poza droga: wolny hex 5-8 hexow od pojazdu, jak najdalej od trasy, najlepiej
+// przy krzakach/drzewach i nie obok wroga. Zwraca [x, y] (gdy nic nie ma - miejsce pojazdu).
+Export Function OffRoadSpot(un, path);
+var x, y, dx, dy, d, score, best, k, enemy;
+begin
+x := GetX(un);
+y := GetY(un);
+result := [x, y];
+best := 0;
+enemy := FilterAllUnits([[f_enemy, GetSide(un)], [f_dist, un, 18]]);
+
+for dx = -4 to 4 do
+    for dy = -4 to 4 do
+        begin
+        d := GetDistXY(x, y, x + dx * 2, y + dy * 2);
+
+        if d < 5 or d > 8 then
+           continue;
+
+        if not ValidHex(x + dx * 2, y + dy * 2) then
+           continue;
+
+        if HexInfo(x + dx * 2, y + dy * 2) <> 0 or IsEnvironment(x + dx * 2, y + dy * 2) then
+           continue;
+
+        score := 100 + PathDistXY(x + dx * 2, y + dy * 2, path, GetTag(un)) * 3;
+
+        if score > 130 then
+           score := 130;
+
+        for k = 0 to 5 do
+            if ValidHex(ShiftX(x + dx * 2, k, 1), ShiftY(y + dy * 2, k, 1)) then
+               if IsEnvironment(ShiftX(x + dx * 2, k, 1), ShiftY(y + dy * 2, k, 1)) then
+                  score := score + 2;
+
+        if UnitFilter(enemy, [f_distxy, x + dx * 2, y + dy * 2, 10]) then
+           score := score - 60;
+
+        if score > best then
+           begin
+           best := score;
+           result := [x + dx * 2, y + dy * 2];
+           end;
+        end;
+End;
+
+// Naprawa w polu (tylko pojazdy reczne): pojazd ponizej hp zjezdza z drogi w krzaki (OffRoadSpot), kierowca
+// go naprawia, a po naprawie pojazd wraca do ataku od tego samego punktu trasy.
+// list - stan z poprzedniego wywolania [[pojazd, x, y, tick], ...], units - pojazdy atakujace, path - ich trasa.
+// Zwraca nowy stan; pojazdy z listy trzeba wylaczyc z ataku (FieldRepairUnits).
+Export Function FieldRepair(list, units, path, hp);
+var e, i, drv, busy;
+begin
+result := [];
+
+if not list then
+   list := [];
+
+busy := FieldRepairUnits(list);
+
+for i in UnitFilter(units, [[f_control, control_manual], [f_not, [f_lives, hp]]]) do
+    if not (i in busy) and IsDrivenBy(i) then
+       begin
+       e := OffRoadSpot(i, path);
+       ComMoveXY(IsDrivenBy(i), e[1], e[2]);
+       list := Join(list, [i, e[1], e[2], tick]);
+       end;
+
+for e in list do
+    begin
+    if IsDead(e[1]) or GetLives(e[1]) >= 1000 then
+       continue;
+
+    // kierowca wysiadl, zeby naprawiac - pojazd zostaje na liscie najwyzej 2 minuty
+    if tick > e[4] + 2$0 then
+       continue;
+
+    result := Join(result, e);
+    drv := IsDrivenBy(e[1]);
+
+    if not drv then
+       continue;
+
+    if HasTask(drv) or not PathTurn(e[1]) then
+       continue;
+
+    // na miejscu (albo nie da sie tam dojechac) - naprawa
+    if GetDistUnitXY(e[1], e[2], e[3]) <= 2 or tick > e[4] + 0$20 then
+       AddComRepairVehicleAndReturn(drv)
+    else
+       ComMoveXY(drv, e[2], e[3]);
+    end;
+End;
+
+Export Function FieldRepairUnits(list);
+var e;
+begin
+result := [];
+
+for e in list do
+    result := Join(result, e[1]);
+End;
+
 Export Function AttackPathArea(units, path, area, except, radius);
-var i, enemy, near, side, tag, d, targets;
+var i, enemy, near, side, tag, targets;
 begin
 if not units then
    exit;
@@ -230,33 +384,39 @@ for i in units do
     tag := GetTag(i) + 1;
 
     if tag <= Count(path) then
-       begin
-       near := UnitFilter(enemy, [f_dist, i, 8]);
-
-       if near then
+       if GetDistUnitXY(i, path[tag][1], path[tag][2]) <= radius then
           begin
-          if not HasTask(i) then
-             ComAttackUnit(i, NearestUnitToUnit(near, i));
+          SetTag(i, tag);
           continue;
           end;
 
-       d := GetDistUnitXY(i, path[tag][1], path[tag][2]);
+    // jednostka zajeta albo nie jej kolej - bez rozkazu
+    if HasTask(i) or not PathTurn(i) then
+       continue;
 
-       // punkt osiagniety albo jednostka utknela blisko niego
-       if d <= radius or (not HasTask(i) and d <= radius * 2) then
+    // wrog tuz obok - walka
+    near := UnitFilter(enemy, [f_dist, i, 8]);
+
+    if tag <= Count(path) then
+       begin
+       if near then
+          ComAttackUnit(i, NearestUnitToUnit(near, i))
+       // jednostka utknela blisko punktu trasy - punkt zaliczony
+       else if GetDistUnitXY(i, path[tag][1], path[tag][2]) <= radius * 2 then
           SetTag(i, tag)
-       else if not HasTask(i) then
+       else
           ComAgressiveMove(i, path[tag][1], path[tag][2]);
        end
     else
        begin
-       if targets then
-          begin
-          if not HasTask(i) then
-             ComAttackUnit(i, NearestUnitToUnit(targets, i));
-          end
-       else if not area and enemy and not HasTask(i) then
-          ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+       // w strefie nie ma juz celow - atak na najblizszego wroga w okolicy (bez stania w miejscu)
+       if not targets then
+          near := UnitFilter(enemy, [f_dist, i, 25])
+       else
+          near := targets;
+
+       if near then
+          ComAttackUnit(i, NearestUnitToUnit(near, i));
        end;
     end;
 End;
@@ -305,14 +465,14 @@ if step <= Count(path) then
           close := close + 1;
 
        // wrog tuz obok - walcza, ale z grupy nie wychodza
+       if HasTask(i) or not PathTurn(i) then
+          continue;
+
        near := UnitFilter(enemy, [f_dist, i, 8]);
 
        if near then
-          begin
-          if not HasTask(i) then
-             ComAttackUnit(i, NearestUnitToUnit(near, i));
-          end
-       else if not HasTask(i) and GetDistUnitXY(i, p[1], p[2]) > radius then
+          ComAttackUnit(i, NearestUnitToUnit(near, i))
+       else if GetDistUnitXY(i, p[1], p[2]) > radius then
           ComAgressiveMove(i, p[1], p[2]);
        end;
 
@@ -332,8 +492,21 @@ if not targets then
    targets := UnitFilter(enemy, [f_dist, alive[1], 15]);
 
 for i in alive do
-    if targets and not HasTask(i) then
+    if targets and not HasTask(i) and PathTurn(i) then
        ComAttackUnit(i, NearestUnitToUnit(targets, i));
+End;
+
+// Dostawa skrzyn z limitem na strefe. piles - ile skrzyn w stosie (1-5), limit - w jednostkach (1 skrzynia = 10).
+// Ponad limit nic nie przybywa, dopoki lezacych skrzyn ktos nie zbierze albo nie zniszczy.
+Export Function CreateCratesLimit(piles, area, limit);
+begin
+result := False;
+
+if (GetResourceArea(area, mat_cans) + piles) * 10 > limit then
+   exit;
+
+CreateCratesArea(piles, area, True);
+result := True;
 End;
 
 // Lista budowy [[typ, x, y, kierunek], ...] bez pozycji, na ktorej stoi budynek b

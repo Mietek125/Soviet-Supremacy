@@ -2,9 +2,8 @@ Starting
 begin
 
      ResetFog;
-     InitGlobalVariables; // od razu, zeby stale z Soviet_GlobalVars byly gotowe juz w tym bloku
+     InitGlobalVariables; 
      Init;
-     Soviet_HideNewContent; // nowe budynki i badania tylko na mapach testowych
 
      AnimateTrees(true);
 
@@ -41,6 +40,8 @@ Export Timer_Start;
 // acziwy: ile pojazdow zbudowano; czy zginal juz ktos z oddzialu szturmowego Amerykanow
 Export AchVehicles, AchAmLost;
 
+Export CaveApes, CaveApesGiven, CaveApeGuest, CaveApeTime, CaveApesDone;
+
 Export Function Init;
 Begin
 
@@ -71,7 +72,14 @@ Timer_Start := False;
 AchVehicles := 0;
 AchAmLost := False;
 
-Timer := [10$0, 9$0, 8$0][Difficulty];
+// malpy pod jaskinia (cel dodatkowy, Events.src)
+CaveApes := FilterAllUnits([[f_side, 0], [f_class, class_apeman], [f_distxy, 25, 36, 10]]);
+CaveApesGiven := False;
+CaveApeGuest := 0;
+CaveApeTime := 0;
+CaveApesDone := False;
+
+Timer := [15$0, 12$0, 10$0][Difficulty];
 Timer2 := [3$0, 2$30, 2$00][Difficulty];
 MaximTime := 2$0;
 

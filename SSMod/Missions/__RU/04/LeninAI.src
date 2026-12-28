@@ -12,7 +12,7 @@
 Export LeninProfUnits, LeninProfBusy, LeninConverted; // zmiana zawodu (koniec pliku)
 Export LeninParking, LeninMaxVehicles, LeninConstructList, LeninConstructIndex,
        LeninTargets, LeninTargetIndex, LeninAttackers, LeninWaveSize, LeninCommandTanks,
-       LeninWounded, LeninHealTargets;
+       LeninWounded, LeninHealTargets, LeninPosts, LeninPostUnits, LeninDepotsSeen, LeninDepotsTime, LeninLastTarget, LeninRepairing;
 
 // punkt leczenia: przed pierwszym labem polnocnego Lenina (gdy labu brak - przy skladzie)
 // jednostka z najmniejsza iloscia HP z listy (0, gdy lista pusta)
@@ -59,10 +59,70 @@ begin
                 break;
                 end;
          end;
+
+     // wrog przed pozycjami obronnymi pod podjazdem (LeninPosts)
+     result := result union FilterAllUnits([[f_enemy, 6], [f_ok], [f_not, [f_side, 0]], [f_not, [f_type, unit_building]], [f_distxy, 99, 105, 12]]);
 End;
 
+// Pozycje pojazdow komputerowych przed Leninem: u stop podjazdu na wzgorze (ok. 90-96,105), obok drogi.
+// Kazdy pojazd ma wlasne miejsce, wiec nie przepychaja sie pod fabryka.
+Export Function LeninPostsUpdate(units);
+var i, k;
+begin
+     for k = 1 to Count(LeninPosts) do
+         if LeninPostUnits[k] then
+            if not (LeninPostUnits[k] in units) then
+               LeninPostUnits := Replace(LeninPostUnits, k, 0);
+
+     for i in units do
+         if not (i in LeninPostUnits) then
+            for k = 1 to Count(LeninPosts) do
+                if not LeninPostUnits[k] then
+                   begin
+                   LeninPostUnits := Replace(LeninPostUnits, k, i);
+                   break;
+                   end;
+End;
+
+Export Function LeninPostXY(un);
+var k;
+begin
+     result := LeninPosts[1];
+
+     for k = 1 to Count(LeninPosts) do
+         if LeninPostUnits[k] = un then
+            result := LeninPosts[k];
+End;
+
+// pojazd komputerowy: walczy z wrogiem w promieniu 25 od swojej pozycji, potem na nia wraca
+Export Function LeninGuardVehicle(i, enemy);
+var xy, near;
+begin
+     xy := LeninPostXY(i);
+     near := UnitFilter(enemy, [f_distxy, xy[1], xy[2], 25]);
+
+     if near then
+        begin
+        if MayOrder(i) then
+           ComAttackUnit(i, NearestUnitToUnit(near, i));
+        exit;
+        end;
+
+     if HasTask(i) or not PathTurn(i) then
+        exit;
+
+     if GetDistUnitXY(i, xy[1], xy[2]) > 2 then
+        ComMoveXY(i, xy[1], xy[2])
+     // reczny (zapasowy) z zoltym HP naprawia sie na swojej pozycji; komputerowe naprawiaja mechanicy z fabryki
+     else if GetLives(i) < 600 and IsDrivenBy(i) then
+        AddComRepairVehicleAndReturn(IsDrivenBy(i));
+End;
+
+// czolg dowodzenia: stoi w bazie, walczy tylko w ostatecznosci (wrog do 15 hexow od skladu)
 Export Function LeninDefendVehicle(i, enemy);
 begin
+     enemy := UnitFilter(enemy, [f_distxy, GetX(NorthLenin), GetY(NorthLenin), 15]);
+
      if enemy then
         begin
         // zajety dostaje nowy cel najwyzej co ok. 0$9 (MayOrder w Functions.src)
@@ -100,7 +160,13 @@ End;
 Export Function InitLeninAI;
 begin
      LeninParking := [63, 102];
-     LeninMaxVehicles := 6;
+     LeninMaxVehicles := 4; // obrona; w czasie kontrataku dwa razy tyle
+
+     // przed podjazdem, po obu stronach drogi (podjazd: x 90-96, y 105-106); pierwsze 4 wystarcza na obrone
+     LeninPosts := [[97, 102], [98, 109], [97, 99], [99, 112], [101, 101], [102, 109], [101, 98], [103, 112]];
+     LeninPostUnits := [0, 0, 0, 0, 0, 0, 0, 0];
+     LeninRepairing := [];
+     LeninLastTarget := 1;
      LeninWaveSize := [6, 5, 4][Difficulty]; // kontratak: fala rusza, gdy zbierze sie tyle pojazdow
      LeninConstructIndex := 1;
 
@@ -118,7 +184,7 @@ begin
      LeninTargets := [
         [BerezovBaseArea, [[84, 101], [94, 104], [94, 92], [88, 80], [82, 66], [88, 52]]],
         [YakotichBaseArea, [[90, 125], [105, 160], [135, 200], [165, 235]]],
-        [BukovBaseArea, [[105, 160], [160, 195], [230, 215], [295, 228], [328, 236]]]
+        [BukovBaseArea, [[105, 160], [156, 196], [230, 215], [295, 228], [328, 236]]]
      ];
      LeninTargetIndex := 1;
      LeninAttackers := [];
@@ -135,6 +201,12 @@ End;
 // Co wywolanie szukamy od poczatku pierwszego brakujacego budynku, wiec zniszczony budynek jest odbudowywany.
 // Gdy budowa nie ruszy w 0$40 (zle miejsce, brak skrzyn) - miejsce pomijane na 2$0 (LeninBuildSkip).
 Export LeninBuildIndex, LeninBuildTime, LeninBuildList, LeninBuildSkip, LeninBuildSkipTime;
+
+// miejsce na reczny bunkier z gatlingiem przy elektrowniach (Side6Buildings w Main.src)
+Export Function LeninGatlingSpot(x, y);
+begin
+     result := x = 46 and y = 74;
+End;
 
 // typ budynku do postawienia od nowa (rozbudowy stawia sie jako podstawowy budynek)
 Export Function LeninBaseBType(t);
@@ -219,7 +291,7 @@ begin
            result := b;
 
            // bez wolnych zolnierzy zamiast recznego bunkra stawiamy wiezyczke komputerowa
-           if b[1] = b_bunker and not LeninFreeSoldiers then
+           if b[1] = b_bunker and not LeninFreeSoldiers and not LeninGatlingSpot(b[2], b[3]) then
               result := Replace(b, 1, b_turret);
 
            exit;
@@ -315,9 +387,8 @@ fac := ruFac1;
 if GetSide(depot) <> 6 then
    exit;
 
-// sklady wszystkich stron sa nietykalne dla Lenina (zeby przypadkiem nie zniszczyc celu glownego)
+// sklady wszystkich stron sa nietykalne dla Lenina (rozkaz DoNotAttack - wyzwalacz ponizej)
 depots := FilterAllUnits([f_or, [f_btype, b_depot], [f_btype, b_warehouse]]);
-DoNotAttack(6, depots);
 
 enemy := FilterUnitsInArea(NorthLeninArea, [f_enemy, 6]) diff depots;
 labs := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
@@ -520,11 +591,19 @@ if LeninDefenceEnded then
 // czolgi dowodzenia po ucieczce dowodcow: obsadzaja je najlepsi mechanicy, tylko obrona bazy
 LeninCommandTanksUpdate(team);
 
-// pojazdy bojowe i czolgi dowodzenia: obrona bazy (rowniez pod gorka, gdy ktos atakuje budynki), naprawa przy parkingu
+// komputerowe: obrona na pozycjach przed Leninem; czolgi dowodzenia (reczne): w bazie, naprawa przy parkingu.
+// Kto dobija czerwony pojazd (FinishUnits, Functions.src), nie dostaje innych rozkazow
 tmp := LeninThreats(enemy);
+LeninPostsUpdate(veh diff (LeninAttackers union LeninCommandTanks));
 
-for i in veh diff LeninAttackers do
+for i in veh diff (LeninAttackers union FinishUnits) do
     begin
+    if not (i in LeninCommandTanks) then
+       begin
+       LeninGuardVehicle(i, tmp);
+       continue;
+       end;
+
     if GetLives(i) < 600 then
        begin
        if GetDistUnitXY(i, LeninParking[1], LeninParking[2]) > 6 then
@@ -555,7 +634,7 @@ for i in mech do
 
     // naprawa uszkodzonego pojazdu bez kierowcy (np. komory komputerowej) stojacego w bazie
     // pojazdy komputerowe (bez kierowcy) stojace w bazie
-    damaged := UnitFilter(cargo union veh, [[f_control, control_computer], [f_inarea, NorthLeninArea], [f_not, [f_lives, 1000]], [f_not, [f_hastask]]]);
+    damaged := UnitFilter(cargo union veh, [[f_control, control_computer], [f_or, [f_inarea, NorthLeninArea], [f_distxy, 99, 105, 9]], [f_not, [f_lives, 1000]], [f_not, [f_hastask]]]);
 
     if damaged and not enemy and n = 0 then
        begin
@@ -616,7 +695,7 @@ empty := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_not, [f_full
 
 for i in sol do
     begin
-    if IsInUnit(i) then
+    if IsInUnit(i) or i in FinishUnits then
        continue;
 
     if enemy then
@@ -651,6 +730,29 @@ for i in sol do
 
 End;
 
+// Sklady Zinowjewa, Kamieniewa i Kotowskiego (i wszystkie inne) sa nietykalne dla polnocnego Lenina, zeby nie
+// zniszczyl celu glownego. Dziala od startu, takze gdy AI Lenina stoi; rozkaz tylko dla nowych skladow i raz
+// na minute dla wszystkich (wczesniej co 2 s).
+Every 0$5 trigger StartEnded do
+var depots, i;
+begin
+     enable;
+
+     if not LeninDepotsSeen or GameTime > LeninDepotsTime + 1$0 then
+        begin
+        LeninDepotsSeen := [];
+        LeninDepotsTime := GameTime;
+        end;
+
+     depots := FilterAllUnits([f_or, [f_btype, b_depot], [f_btype, b_warehouse]]) union [BerezovBase, YakotichBase, BukovBase];
+
+     for i in depots diff LeninDepotsSeen do
+         if not IsDead(i) then
+            DoNotAttack(6, i);
+
+     LeninDepotsSeen := depots;
+End;
+
 // wybiera pierwszy cel, w ktorym sa jeszcze wrogie budynki
 Export Function LeninCurrentTarget;
 begin
@@ -665,8 +767,8 @@ begin
               exit;
               end;
 
+           // atakujacy zostaja w fali - LeninCounterAttack przestawi ich na nowa trase
            LeninTargetIndex := LeninTargetIndex + 1;
-           LeninAttackers := [];
            end;
 End;
 
@@ -686,7 +788,19 @@ begin
 
      LeninAttackers := alive;
 
-     // sprawne pojazdy (bez czolgow dowodzenia) czekaja na parkingu, az zbierze sie fala (6/5/4 wg poziomu);
+     // cel zdobyty - pojazdy jada dalej od najblizszego punktu nastepnej trasy, bez powrotu do bazy
+     if LeninLastTarget <> LeninTargetIndex then
+        begin
+        LeninLastTarget := LeninTargetIndex;
+
+        for i in LeninAttackers do
+            SetTag(i, PathTagFrom(i, target[2]));
+        end;
+
+     // reczne z zoltym HP naprawiaja sie w krzakach obok drogi (Soviet_Functions), komputerowe walcza dalej
+     LeninRepairing := FieldRepair(LeninRepairing, LeninAttackers, target[2], 600);
+
+     // sprawne pojazdy (bez czolgow dowodzenia) czekaja przed Leninem, az zbierze sie fala (6/5/4 wg poziomu);
      // do tego czasu bronia bazy. Cele po kolei: Zinowjew -> Kamieniew -> Kujbyszew (Kotowski)
      ready := UnitFilter(veh diff LeninAttackers diff LeninCommandTanks, [f_lives, 800]);
 
@@ -699,7 +813,7 @@ begin
         end;
 
      if LeninAttackers then
-        AttackPathArea(LeninAttackers, target[2], target[1], depots, 8);
+        AttackPathArea(LeninAttackers diff (FieldRepairUnits(LeninRepairing) union FinishUnits), target[2], target[1], depots, 8);
 End;
 
 // czolgi dowodzenia Bieriezowa, Bukowa i Gajdara po ucieczce dowodcow

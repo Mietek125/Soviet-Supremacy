@@ -84,7 +84,7 @@ enable;
 
      GameTime := GameTime + 0$1;
 
-     if not BukovConvoysActive or ResourcesExtraDone then
+     if not BukovConvoysActive or ResourcesExtraDone or YakotichEscaped then
         begin
         display_strings := ['#SkrTime', Gametime];
         exit;
@@ -130,8 +130,9 @@ enable;
            ChangeMissionObjectives('Ob3cOut');
         end;
 
-     // cel dodatkowy - doswiadczenie dawane tylko raz
-     if OilGatheredExtra and CratesGatheredExtra then
+     // cel dodatkowy - doswiadczenie dawane tylko raz; po przejeciu Lenina (YakotichEscaped) juz nie do zrobienia,
+     // razem z acziwem SS_04_RESOURCES (Achievs.src czeka na ResourcesExtraDone)
+     if OilGatheredExtra and CratesGatheredExtra and not YakotichEscaped then
         begin
         ResourcesExtraDone := True;
         display_strings := ['#SkrTime', Gametime];
@@ -141,6 +142,10 @@ enable;
         ChangeMissionObjectives('Ob3Out');
         end;
 End;
+
+// poludniowy Lenin nasz - niezrobiony cel dodatkowy za surowce znika z listy
+Every 0$1 trigger YakotichEscaped and BukovConvoysActive and not ResourcesExtraDone do
+     ChangeMissionObjectives('Ob3Del');
 
 // konwoje Bukowa: kazda ciezarowka dostaje nowy kurs dopiero, gdy skonczy poprzedni
 Every 0$2 trigger not BukovEscaped and FilterAllUnits([[f_side, 4], [f_type, unit_vehicle], [f_weapon, ru_big_cargo_bay]]) do
@@ -199,6 +204,46 @@ begin
             ComStop(IsDrivenBy(i));
             end;
          end;
+End;
+
+// Inzynierowie Kotowskiego (strona 4) zbieraja skrzynki lezace na terenie bazy, dopoki nie zacznie sie ucieczka
+// (28$0, Action.src). 20 s wczesniej wracaja juz tylko do skladu.
+Every 0$3 trigger StartEnded and GameTime < 28$0 do
+var i, k, cr;
+begin
+enable;
+
+if GetSide(BukovBase) <> 4 then
+   exit;
+
+cr := [];
+
+if GameTime < 27$40 and not ActiveEnemies(FilterUnitsInArea(BukovBaseArea, [f_enemy, 4])) then
+   cr := GetListOfCratesInArea(BukovBaseArea); // [x, y, x, y, ...]
+
+k := 1;
+
+for i in FilterAllUnits([[f_side, 4], [f_type, unit_human], [f_class, class_engineer], [f_ok]]) diff Bukov do
+    begin
+    if HasTask(i) then
+       continue;
+
+    if cr then
+       begin
+       // kazdy inzynier inna skrzynka
+       if k * 2 > Count(cr) then
+          k := 1;
+
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          ComCollect(i, cr[k * 2 - 1], cr[k * 2]);
+
+       k := k + 1;
+       end
+    else if not IsInUnit(i) then
+       ComEnterUnit(i, BukovBase);
+    end;
 End;
 
 Every 0$3 trigger BukovCargoList do
@@ -299,34 +344,92 @@ End;
 // (Schulz 1, Heike 2, Omar 5, Bergkamp 8), zeby dobijali je do konca i nie zostawiali wrakow w korkach.
 // Co 0$2, bo pojazdy powstaja w wielu miejscach (fabryki, CreateVehicle w skryptach).
 // --------------------------------------------------------------------
+// Priorytet dostaja tylko nowe pojazdy (PrioritySeen) - ustawia sie go raz na jednostke.
+Export PrioritySeen;
+
 Every 0$2 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]) do
-var veh, s;
+var veh, s, fresh, i;
 begin
 enable;
 
-veh := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
+if not PrioritySeen then
+   PrioritySeen := [];
 
-for s in [4, 6, 7] do
-    PriorityAttack(s, veh);
+veh := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle]]);
+fresh := veh diff PrioritySeen;
+PrioritySeen := veh;
+
+if fresh then
+   for s in [4, 6, 7] do
+       for i in fresh do
+           PriorityAttack(s, i);
 End;
 
 // Silnik pomija w automatycznym celowaniu obiekty <= 250 HP (wraki), wiec PriorityAttack ich nie rusza.
-// Dlatego co 0$3: kazdy widoczny arabski wrak (< 300 HP) dostaje jawny ComAttackUnit
-// od 3 najblizszych sojusznikow w promieniu 12 (bez komor/dzwigow i czolgow uciekajacych dowodcow).
-Every 0$3 trigger FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]]]) do
-var wrecks, allies, w, near, u, k;
+// Dlatego co 0$2: kazdy widoczny czerwony pojazd Arabow (< 300 HP) dostaje do 3 strzelcow (pojazdy, zolnierze
+// na zewnatrz, wiezyczki do 8 hexow). Strzelec zostaje przydzielony (FinishPairs), az wrak zniknie albo minie
+// 0$20 - AI Lenina (LeninDefendVehicle, zolnierze) nie zmienia mu w tym czasie celu.
+// (bez f_ok w filtrze wrakow: jednostki na czerwonym nie sa f_ok i dlatego dobijanie nie dzialalo)
+Export FinishPairs, FinishUnits; // [[strzelec, wrak, czas], ...] i sami strzelcy
+
+Every 0$2 do
+var wrecks, allies, w, near, u, k, p, keep;
 begin
 enable;
 
-wrecks := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_ok], [f_not, [f_lives, 300]],
+if not FinishPairs then
+   begin
+   FinishPairs := [];
+   FinishUnits := [];
+   end;
+
+wrecks := FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_type, unit_vehicle], [f_not, [f_lives, 300]],
                           [f_or, [f_see, 4], [f_see, 6], [f_see, 7]]]);
+
+if not wrecks and not FinishPairs then
+   exit;
+
+// stare przydzialy
+keep := [];
+
+for p in FinishPairs do
+    begin
+    if not IsOk(p[1]) then
+       continue;
+
+    // (odleglosc osobno: "and" nie jest skracane, a wrak moze juz nie istniec)
+    k := False;
+
+    if p[2] in wrecks and GameTime < p[3] + 0$20 then
+       k := GetDistUnits(p[1], p[2]) <= 15;
+
+    if k then
+       begin
+       if not HasTask(p[1]) then
+          ComAttackUnit(p[1], p[2]);
+
+       keep := Join(keep, p);
+       end
+    // wrak zniszczony albo za daleko - budynek nie moze trzymac starego rozkazu
+    else if GetType(p[1]) = unit_building then
+       ComStop(p[1]);
+    end;
+
+FinishPairs := keep;
+FinishUnits := [];
+
+for p in FinishPairs do
+    FinishUnits := Join(FinishUnits, p[1]);
 
 if not wrecks then
    exit;
 
 allies := FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_vehicle],
                           [f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]], [f_not, [f_weapon, ru_crane]]])
-          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_human], [f_class, class_soldier], [f_not, [f_inside]]]);
+          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_type, unit_human], [f_class, class_soldier], [f_not, [f_inside]]])
+          ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_turret], [f_btype, b_bunker]], [f_not, [f_bweapon, 0]]]);
+
+allies := allies diff FinishUnits;
 
 if not BukovEscaped then
    allies := allies diff BukovTank;
@@ -339,18 +442,24 @@ if not BerezovEscaped then
 
 for w in wrecks do
     begin
-    near := UnitFilter(allies, [f_dist, w, 12]);
+    k := 0;
 
-    for k = 1 to 3 do
-        begin
-        if not near then
-           break;
+    for p in FinishPairs do
+        if p[2] = w then
+           k := k + 1;
 
-        u := NearestUnitToUnit(near, w);
-        ComAttackUnit(u, w);
-        near := near diff u;
-        allies := allies diff u;
-        end;
+    near := UnitFilter(allies, [[f_dist, w, 12], [f_or, [f_not, [f_type, unit_building]], [f_dist, w, 8]]]);
+
+    while k < 3 and near do
+          begin
+          u := NearestUnitToUnit(near, w);
+          ComAttackUnit(u, w);
+          FinishPairs := Join(FinishPairs, [u, w, GameTime]);
+          FinishUnits := Join(FinishUnits, u);
+          near := near diff u;
+          allies := allies diff u;
+          k := k + 1;
+          end;
     end;
 End;
 
@@ -510,7 +619,8 @@ begin
      keep := [];
 
      for b in FilterAllUnits([[f_or, [f_side, 1], [f_side, 2], [f_side, 5], [f_side, 8]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_or, [f_btype, b_bunker], [f_btype, b_turret]]])
-            ^ FilterAllUnits([[f_or, [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_btype, b_turret]]) do
+            ^ FilterAllUnits([[f_or, [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_btype, b_turret]])
+            ^ FilterAllUnits([[f_side, 6], [f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_btype, b_bunker], [f_distxy, 46, 74, 1]]) do
          begin
          found := 0;
 
@@ -524,8 +634,11 @@ begin
             PlaceWeaponTurret(b, ws[Rand(1, 4)])
          else if GetNation(b) <> 2 and GameTime > found[2] + 1$30 then
             begin
+            // reczny gatling przy elektrowniach Lenina
+            if GetSide(b) = 6 and GetBType(b) = b_bunker then
+               PlaceWeaponTurret(b, ru_gatling_gun)
             // latwy poziom po przejeciu pd. Lenina: Bieriezow stawia ciezkie dziala (LeninAI.src)
-            if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
+            else if GetSide(b) = 6 and LeninHGPhase and Difficulty = 1 then
                PlaceWeaponTurret(b, ru_heavy_gun)
             else
                PlaceWeaponTurret(b, [ru_gun, ru_heavy_gun, ru_rocket_launcher][Rand(1, 3)]);
@@ -605,6 +718,33 @@ begin
              if k > 0 then
                 result := result + k;
              end;
+End;
+
+// Prawdziwi przeciwnicy z listy: ludzie na zewnatrz i pojazdy, ktorymi ktos kieruje (kierowca, wieza, komputer).
+// Puste pojazdy porzucone przy bazie nie moga wstrzymywac budowy i produkcji (tak stala baza Schulza).
+Export Function ActiveEnemies(units);
+var i;
+begin
+     result := [];
+
+     for i in units do
+         begin
+         if GetType(i) = unit_building or IsInUnit(i) then
+            continue;
+
+         if GetType(i) = unit_vehicle then
+            begin
+            if GetControl(i) = control_manual then
+               if not IsDrivenBy(i) then
+                  continue;
+
+            if GetControl(i) = control_remote then
+               if not IsControledBy(i) then
+                  continue;
+            end;
+
+         result := Join(result, i);
+         end;
 End;
 
 // Czy AI moze wydac jednostce nowy rozkaz: gdy nic nie robi - zawsze, w trakcie zadania najwyzej
@@ -769,7 +909,7 @@ End;
 // Puste pojazdy i budynki sie nie licza; w czasie ataku na Zinowjewa i odwrotu do Lenina wylaczone,
 // zeby InGameOff nie przerwal tamtych scen.
 // --------------------------------------------------------------------
-Export Function DontGoUnits;
+Export Function DontGoUnits(area);
 var i, excl;
 begin
      result := [];
@@ -782,7 +922,7 @@ begin
         excl := Join(excl, Sevi);
 
      // ludzie w pojazdach/budynkach - jedzie caly pojazd (albo zostaja w budynku)
-     for i in PlayerMovable(DontGoArea) do
+     for i in PlayerMovable(area) do
          begin
          if i in excl then
             continue;
@@ -799,18 +939,38 @@ End;
 Export DontGoPause;
 
 Every 0$1 trigger StartEnded and not CounterStrikeStarted and not BotsHold and not BerezovClearing
-          and (BerezovEscaped or GameTime < 25$0) and GameTime >= DontGoPause and DontGoUnits do
+          and (BerezovEscaped or GameTime < 25$0) and GameTime >= DontGoPause and DontGoUnits(DontGoArea) do
 var un;
 begin
      enable;
 
-     un := DontGoUnits;
+     un := DontGoUnits(DontGoArea);
      DontGoPause := GameTime + 0$18; // 3 s przejecia sterowania + 15 s przerwy
 
      InGameOn;
      CenterOnUnits(un[1]);
 
      ComMoveToArea(un, SouthLeninArea);
+
+     Wait(0$3);
+     InGameOff;
+End;
+
+// DontGoArea2: po odwrocie do Lenina (YakotichEscaped) do kontrataku (Ob7) nie wolno przekroczyc tej strefy;
+// zawracani sa pod sklad poludniowego Lenina. Zasady jak wyzej (Jaszin, Sewi i ich pojazd moga przejechac).
+Every 0$1 trigger YakotichEscaped and not CounterStrikeStarted and not BotsHold
+          and GameTime >= DontGoPause and DontGoUnits(DontGoArea2) do
+var un;
+begin
+     enable;
+
+     un := DontGoUnits(DontGoArea2);
+     DontGoPause := GameTime + 0$18;
+
+     InGameOn;
+     CenterOnUnits(un[1]);
+
+     ComMoveXY(un, 99, 165); // przed skladem poludniowego Lenina
 
      Wait(0$3);
      InGameOff;
@@ -945,6 +1105,10 @@ begin
      for i in units do
          begin
          if IsDead(i) or GetSide(i) <> 6 then
+            continue;
+
+         // odwozi czolg do rozbiorki, dolaczy pozniej (HeikeAI.src)
+         if i = GaydarTankman then
             continue;
 
          v := IsInUnit(i);

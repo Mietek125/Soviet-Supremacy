@@ -3,7 +3,6 @@
 //Note: "Jak mia³em ciê¿ki okres, pomaga³aœ w niedoli - jedn¹ rêk¹ wali³aœ mi konia, drug¹ lepi³aœ pierogi" ~Diho
 
 Starting
-var b, n;
 begin
 
 ResetFog;
@@ -22,11 +21,7 @@ AnimateTrees(true);
 Randomize;
 RandomizeAll;
 
-for b in FilterUnitsInArea(SouthLeninArea,[[f_type, unit_building]]) do
-    ComLinkToBase(SouthLenin, b);
-
-for n in FilterUnitsInArea(NorthLeninArea,[[f_type, unit_building]]) do
-    ComLinkToBase(NorthLenin, n);
+LinkLeninBases;
 
 ComHold(Janusz);
 ComHold(Jakes);
@@ -67,6 +62,17 @@ OilGathered, CratesGatheredExtra, OilGatheredExtra, OilToGather, CansToGather,
 ResourcesObjDone, ResourcesExtraDone, SeenApe, ComputerTurretBuilt, ComputerVehicleBuilt,
 StaticCraneBuilt, HeavyGunBuilt, CranesBuilt, CranesCount, HeavyGunCount, Ob6Given, PlayerLosses, CounterStrikeStarted, ImmortalSides, LeninHGPhase, LeninDefenceEnded, BotsHold;
 
+
+// osobna funkcja, bo blok Starting nie powinien miec wlasnych zmiennych
+Export Function LinkLeninBases;
+var b;
+begin
+for b in FilterUnitsInArea(SouthLeninArea,[[f_type, unit_building]]) do
+    ComLinkToBase(SouthLenin, b);
+
+for b in FilterUnitsInArea(NorthLeninArea,[[f_type, unit_building]]) do
+    ComLinkToBase(NorthLenin, b);
+end;
 
 Export Function Init;
 begin
@@ -118,6 +124,8 @@ BotsHold := False; // przegrupowanie w Leninie (ucieczka Jakoticza) - boty nie a
 CounterStrikeStarted := False;
 DontGoPause := 0$0;        // Functions.src, cel DontGoFar
 HoldForce := False;        // Functions.src, HoldUnits
+FinishPairs := [];         // Functions.src, dobijanie czerwonych pojazdow
+FinishUnits := [];
 BerezovClearing := False;  // Action.src, wyprowadzanie gracza z bazy Zinowjewa przed atakiem
 BerezovCleared := False;
 PopovTalkWait := False;    // Action.src, rozmowa z Platonowem
@@ -146,14 +154,16 @@ Side5Buildings := [[b_workshop, 341, 240, 5],
                   [b_ext_radio, 345, 244, 5],
                   [b_ext_track, 344, 240, 4],
                   [b_ext_stitch, 341, 236, 3],
-                  [b_armoury, 340,240, 5],
+                  [b_armoury, 340, 247, 5],
                   [b_lab, 325, 241, 3],
                   [b_armoury, 319, 228, 2],
                   [b_bunker, 343, 222, 3],
                   [b_bunker, 328, 222, 3],
+                  [b_bunker, 314, 226, 2],
                   [b_armoury, 322, 221, 3]];
 
-Side6Buildings := [[b_armoury, 67, 111, 5],
+Side6Buildings := [[b_bunker, 46, 74, 3], // reczny gatling przy elektrowniach (LeninGatlingSpot)
+                  [b_armoury, 67, 111, 5],
                   [b_armoury, 55, 85, 2],
                   [b_ext_computer, 56, 101, 0],
                   [b_ext_rocket, 61, 103, 5],

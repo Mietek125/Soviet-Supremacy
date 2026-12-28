@@ -223,8 +223,8 @@ for b in FilterAllUnits([[f_side, 2], [f_ok], [f_or, [f_btype, b_lab], [f_btype,
            if GetTech(i, 2) = state_enabled and TechNationAvailable(i, 2) and CanBeResearched(b, i) then
               AddComResearch(b, i);
 
-// niepodlaczone zdalne pojazdy
-for i in FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_control, control_remote]]) do
+// niepodlaczone zdalne pojazdy (bez czerwonych <250 HP - te celowo odlacza Functions.src)
+for i in FilterAllUnits([[f_side, 2], [f_type, unit_vehicle], [f_control, control_remote], [f_lives, 251]]) do
     if not IsControledBy(i) then
        Connect(i);
 
@@ -261,13 +261,22 @@ else if fac and Count(veh) < HeikeMaxVehicles and HeikeFreeLinks > Count(HeikePe
    if BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
       for j = 1 to Count(HeikeWeapons) do
           begin
+          // lista broni moze sie skrocic (YakotichEscaped) - indeks nie moze wyjsc poza nia
+          if HeikeConstructIndex > Count(HeikeWeapons) then
+             HeikeConstructIndex := 1;
+
           w := HeikeWeapons[HeikeConstructIndex];
           HeikeConstructIndex := HeikeConstructIndex + 1;
 
           if HeikeConstructIndex > Count(HeikeWeapons) then
              HeikeConstructIndex := 1;
 
+          // na wzgorze Lenina kola musza objezdzac przez poludniowego Lenina (ok. 130 hexow zamiast 55),
+          // wiec po upadku posterunku Gajdara tylko polgasienice
           ch := [ar_half_tracked, ar_medium_trike][Rand(1, 2)];
+
+          if not HeikeCheckpointAlive and CanBeConstructed(fac, ar_half_tracked, engine_combustion, control_remote, w) then
+             ch := ar_half_tracked;
 
           if CanBeConstructed(fac, ch, engine_combustion, control_remote, w) then
              begin
@@ -575,7 +584,7 @@ if Count(ready) >= HeikeWaveSize or (HeikeFirstWave and ready) then
    end
 else
    for i in ready do
-       if not HasTask(i) and GetDistUnitXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]) > 6 then
+       if not HasTask(i) and PathTurn(i) and GetDistUnitXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]) > 6 then
           ComMoveXY(i, HeikePathCheckpoint[1][1], HeikePathCheckpoint[1][2]);
 
 // przegrupowanie w Leninie - bez atakow
@@ -686,7 +695,8 @@ begin
 
      for i in GaydarGunTank do
          if not IsDead(i) and GetSide(i) = 6 then
-            result := False;
+            if UnitsInside(i) or IsOk(i) then // pusty sprawny czolg: najpierw wybor zolnierza (GaydarSpareTank), on zdejmuje czolg z listy
+               result := False;
 End;
 
 // RetreatOrdered: ustaw na True tam, gdzie Platonow wydaje nam rozkaz odwrotu do Lenina (DPlat-08-03).
@@ -702,8 +712,22 @@ begin
 End;
 
 Every 0$1 trigger StartEnded and not GaydarEscaped and ((GaydarLostTurrets >= 2 and GaydarGunTankDead) or RetreatOrdered or YakotichEscaped) do
+var crew, b;
 begin                       
      GaydarEscaped := True;
+
+     // ludzie z posterunku od razu ida za Gajdarem i dolaczaja do obslugi polnocnego Lenina (LeninGather, Functions.src)
+     crew := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_human]]);
+
+     for b in FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_type, unit_building], [f_type, unit_vehicle]]]) union [GaydarDepot] do
+         if IsOk(b) and GetSide(b) = 6 then
+            crew := crew union UnitsInside(b);
+
+     // ci, ktorzy uciekli wczesniej (GaydarFlee), sa juz na liscie
+     if LeninGathering then
+        crew := crew diff LeninGathering;
+
+     LeninGather(crew diff [Gaydar, Morozov, Platonov, Popov, Bukov, IvanBerezov]);
 
      if IsDead(Gaydar) then
         exit;
@@ -728,6 +752,240 @@ begin
 End;
 
 
+// --------------------------------------------------------------------
+// Odwrot z posterunku Gajdara po kolei, zanim ucieknie sam Gajdar:
+//  - zolnierz, ktory stracil bunkier, i mechanik bez pojazdu uciekaja od razu,
+//  - inzynierowie uciekaja po stracie 2 bunkrow.
+// Wszyscy dolaczaja do AI polnocnego Lenina (LeninGather, Functions.src).
+// --------------------------------------------------------------------
+Export GaydarCrewReady, GaydarCrew; // [[czlowiek, bunkier albo pojazd], ...]
+Export GaydarSpareTank, GaydarTankman; // czolg po zabitym mechaniku i zolnierz, ktory odwozi go do rozbiorki
+
+Export Function GaydarFlee(units);
+var i, fresh;
+begin
+     fresh := units diff [Gaydar, Morozov, Platonov, Popov, Bukov, IvanBerezov];
+
+     if LeninGathering then
+        fresh := fresh diff LeninGathering;
+
+     if not fresh then
+        exit;
+
+     LeninGather(fresh);
+
+     // ruszaja od razu, bez czekania na kolejke w LeninGathering
+     for i in fresh do
+         if not IsDead(i) then
+            if not IsInUnit(i) then
+               LeninGatherMove(i);
+End;
+
+Every 0$1 trigger StartEnded and not GaydarEscaped do
+var b, i, p, keep, flee;
+begin
+     enable;
+
+     // obsada z poczatku misji
+     if not GaydarCrewReady then
+        begin
+        GaydarCrewReady := True;
+        GaydarCrew := [];
+
+        for b in FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_turret], [f_btype, b_bunker], [f_btype, b_breastwork], [f_type, unit_vehicle]]]) diff GaydarTank do
+            for i in UnitsInside(b) do
+                GaydarCrew := Join(GaydarCrew, [i, b]);
+        end;
+
+     keep := [];
+     flee := [];
+
+     for p in GaydarCrew do
+         begin
+         // odwozi czolg - ma osobny wyzwalacz ponizej
+         if p[1] = GaydarTankman then
+            continue;
+
+         // smiertelnie rannego kierowce (HP do 250) gra najpierw wyrzuca z pojazdu, umiera dopiero obok:
+         // czekamy, az wypadnie, i liczymy go juz jak zabitego
+         if not IsDead(p[2]) and GetType(p[2]) = unit_vehicle and IsInUnit(p[1]) = p[2] and GetLives(p[1]) < 251 then
+            begin
+            keep := Join(keep, p);
+            continue;
+            end;
+
+         if IsDead(p[1]) or GetSide(p[1]) <> 6 or (not IsDead(p[2]) and GetType(p[2]) = unit_vehicle and GetLives(p[1]) < 251) then
+            begin
+            // mechanik zginal, a czolg jest sprawny
+            if IsOk(p[2]) then
+               if GetType(p[2]) = unit_vehicle and GetSide(p[2]) = 6 then
+                  GaydarSpareTank := p[2];
+
+            continue;
+            end;
+
+         if IsDead(p[2]) then
+            flee := flee union p[1]
+         else if GetSide(p[2]) <> 6 or (IsInUnit(p[1]) <> p[2] and (GetType(p[2]) = unit_vehicle or not IsOk(p[2]))) then // gra wyrzuca obsade przy ok. 25% zycia
+            flee := flee union p[1]
+         else
+            keep := Join(keep, p);
+         end;
+
+     GaydarCrew := keep;
+
+     if GaydarLostTurrets >= 2 then
+        flee := flee union FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_human], [f_class, class_engineer]])
+                     union UnitFilter(UnitsInside(GaydarDepot), [[f_side, 6], [f_class, class_engineer]]);
+
+     if flee then
+        GaydarFlee(flee);
+End;
+
+// Mechanik zginal, a czolg zostal: najblizszy zolnierz z bunkra wsiada do niego, jedzie do fabryki
+// polnocnego Lenina (ruFac1), rozbiera go i dopiero wtedy dolacza do AI Lenina (LeninGather go do tej pory pomija).
+Every 0$1 trigger GaydarSpareTank do
+var p, cand, un;
+begin
+     enable;
+
+     if GaydarTankman then
+        if IsDead(GaydarTankman) then
+           GaydarTankman := 0;
+
+     // wybor zolnierza - tylko dopoki posterunek stoi
+     if not GaydarTankman then
+        begin
+        // bez mechanika czolg jest dla odwrotu Gajdara stracony, takze gdy nie ma kto go odwiezc
+        GaydarGunTank := GaydarGunTank diff GaydarSpareTank;
+
+        if GaydarEscaped or not IsOk(GaydarSpareTank) then
+           begin
+           GaydarSpareTank := 0;
+           exit;
+           end;
+
+        if UnitsInside(GaydarSpareTank) or GetSide(GaydarSpareTank) <> 6 or not IsInArea(GaydarSpareTank, NorthCheckpointArea) then
+           begin
+           GaydarSpareTank := 0;
+           exit;
+           end;
+
+        cand := [];
+
+        for p in GaydarCrew do
+            if IsOk(p[1]) and IsOk(p[2]) then
+               if GetClass(p[1]) = class_soldier and GetType(p[2]) = unit_building and IsInUnit(p[1]) = p[2] then
+                  cand := Join(cand, p[1]);
+
+        if not cand then
+           exit;
+
+        GaydarTankman := NearestUnitToUnit(cand, GaydarSpareTank);
+
+        ComExitBuilding(GaydarTankman);
+        AddComEnterUnit(GaydarTankman, GaydarSpareTank);
+        exit;
+        end;
+
+     un := GaydarTankman;
+
+     // rozebrany albo zniszczony - zolnierz idzie do Lenina
+     if IsDead(GaydarSpareTank) then
+        begin
+        GaydarTankman := 0;
+        GaydarSpareTank := 0;
+        LeninGather([un]);
+        exit;
+        end;
+
+     if IsInUnit(un) = GaydarSpareTank then
+        begin
+        if HasTask(GaydarSpareTank) then // zadania kierowcy przechodza na pojazd
+           exit;
+
+        if IsOk(ruFac1) and GetSide(ruFac1) = 6 then
+           ComRecycle(GaydarSpareTank, ruFac1)
+        else
+           begin
+           // nie ma fabryki - czolg z zolnierzem dolacza do Lenina
+           GaydarTankman := 0;
+           GaydarSpareTank := 0;
+           LeninGather([un]);
+           end;
+
+        exit;
+        end;
+
+     // w fabryce - trwa rozbiorka
+     if IsInUnit(un) = ruFac1 then
+        exit;
+
+     // czolg plonie albo ktos go zajal
+     if not IsOk(GaydarSpareTank) or GetSide(GaydarSpareTank) <> 6 or UnitsInside(GaydarSpareTank) then
+        begin
+        GaydarTankman := 0;
+        GaydarSpareTank := 0;
+        LeninGather([un]);
+        exit;
+        end;
+
+     if not HasTask(un) then
+        if IsInUnit(un) then
+           begin
+           ComExitBuilding(un);
+           AddComEnterUnit(un, GaydarSpareTank);
+           end
+        else
+           ComEnterUnit(un, GaydarSpareTank);
+End;
+
+// Dwa polnocne posterunki przy drodze Heike (NorthB1-2 i NorthB3-4, po 3 czolgi): kto straci bunkier
+// albo czolg, wraca pieszo do polnocnego Lenina i dolacza do jego AI, tak jak u Gajdara.
+Export NorthPostsReady, NorthPostsCrew; // [[czlowiek, bunkier albo pojazd], ...]
+
+Every 0$1 trigger StartEnded do
+var b, i, p, keep, flee, posts;
+begin
+     // obsada z poczatku misji
+     if not NorthPostsReady then
+        begin
+        NorthPostsReady := True;
+        NorthPostsCrew := [];
+        posts := [NorthB1, NorthB2, NorthB3, NorthB4]
+                 union FilterAllUnits([[f_side, 6], [f_type, unit_vehicle], [f_or, [f_distxy, 138, 96, 14], [f_distxy, 178, 107, 14]]]);
+
+        for b in posts do
+            for i in UnitsInside(b) do
+                NorthPostsCrew := Join(NorthPostsCrew, [i, b]);
+        end;
+
+     keep := [];
+     flee := [];
+
+     for p in NorthPostsCrew do
+         begin
+         if IsDead(p[1]) or GetSide(p[1]) <> 6 then
+            continue;
+
+         if IsDead(p[2]) then
+            flee := flee union p[1]
+         else if GetSide(p[2]) <> 6 or (IsInUnit(p[1]) <> p[2] and (GetType(p[2]) = unit_vehicle or not IsOk(p[2]))) then
+            flee := flee union p[1]
+         else
+            keep := Join(keep, p);
+         end;
+
+     NorthPostsCrew := keep;
+
+     if flee then
+        GaydarFlee(flee);
+
+     // dopoki ktos jeszcze pilnuje posterunkow
+     if keep then
+        enable;
+End;
+
 // BotsHold: fale Heike czekaja na punkcie zbiorki
 Export Function HeikeHoldNow;
 begin
@@ -743,6 +1001,7 @@ End;
 Every 0$1 trigger YakotichEscaped and HeikeWaveSize do
 begin
      HeikeWeapons := [ar_flame_thrower, ar_mortar];
+     HeikeConstructIndex := 1;
      HeikeWaveSize := HeikeWaveSize + 2;
      HeikeMaxVehicles := HeikeMaxVehicles + 2;
 End;
@@ -756,6 +1015,10 @@ Every 0$2 trigger StartEnded and not GaydarEscaped do
 var eng, damaged, i, b;
 begin
      enable;
+
+     // po stracie 2 bunkrow inzynierowie uciekaja (GaydarFlee)
+     if GaydarLostTurrets >= 2 then
+        exit;
 
      eng := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_human], [f_class, class_engineer]]);
      eng := eng ^ UnitFilter(UnitsInside(GaydarDepot), [f_class, class_engineer]);

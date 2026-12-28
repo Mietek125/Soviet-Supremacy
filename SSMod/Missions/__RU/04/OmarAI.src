@@ -11,20 +11,24 @@
 //     dziala, wyrzutnie rakiet. Rosyjska fabryka Kujbyszewa robi reczne ciezkie kolowe czolgi z dzialem.
 //  4. Cele fal: poludniowy posterunek -> baza gracza (Kamieniew) -> po przejeciu jej przez
 //     Schulza: poludniowa kondygnacja Lenina.
-//  5. Gdy zacznie sie kontratak na Kujbyszewa, Omar ucieka na mastodoncie za mape.
+//  5. Omar z mastodontem jest tylko na czas pierwszego ataku - gdy sklad Kotowskiego przechodzi na strone 5, znika.
 // =====================================================================
 
 Export PompaEscaped, OmarMastodont, OmarAttackForce, OmarSupport, OmarCapturedBase, OmarAIActive,
        OmarBuildQueue, OmarBuildTime, OmarWeapons, OmarConstructIndex, OmarMaxVehicles, OmarMaxTowers,
-       OmarWaveSize, OmarWaveDelay, OmarLastWave, OmarAttackers, OmarTargets, OmarFled, OmarFleeXY,
-       OmarInfantryPath, OmarVehiclePath, OmarTowersLow, OmarExtAdded, OmarFacUpgradeTime,
-       OmarMaxManual, OmarManualList, OmarExpandUntil, OmarBurnList, OmarBurner, OmarBurnTime, OmarBurnScanned, OmarRepairing,
+       OmarWaveSize, OmarWaveDelay, OmarLastWave, OmarAttackers, OmarTargets,
+       OmarVehiclePath, OmarTowersLow, OmarExtAdded, OmarFacUpgradeTime,
+       OmarMaxManual, OmarManualList, OmarExpandUntil, OmarBurnList, OmarBurner, OmarBurnTime, OmarBurnScanned, OmarRepairing, OmarCrates, OmarCratesTime, OmarParkXY,
        OmarClasses, OmarRespawnTime, OmarRecycleList, OmarRecycling, OmarBurnDone;
 
 Export Function InitOmarVars;
 var i;
 begin
      OmarAttackers := [];
+     OmarHGWave := [];
+     OmarHGLeft := [];
+     OmarRemWave := [];
+     OmarRemLeft := [];
      OmarConstructIndex := 1;
      OmarWeapons := [ar_flame_thrower, ar_mortar, ar_gun, ar_rocket_launcher, ar_gun];
      OmarMaxVehicles := [8, 10, 12][Difficulty];
@@ -32,11 +36,10 @@ begin
      OmarWaveSize := [4, 5, 6][Difficulty];
      OmarWaveDelay := [4$0, 3$30, 3$0][Difficulty];
      OmarLastWave := 0;
-     // punkt na mapie, przy wschodniej krawedzi (stary 362,232 lezal poza mapa - ucieczka nie konczyla sie nigdy)
-     OmarFleeXY := [352, 234];
+     // wieze kontrolne stoja za skladem Kotowskiego (sklad 334,241 wejsciem na polnocny zachod)
+     OmarParkXY := [335, 247];
 
-     // atak na Kujbyszewa: piechota przez lasek na wschodzie i zza fabryki, pojazdy od polnocy (omijajac koszary)
-     OmarInfantryPath := [[348, 212], [357, 225], [357, 237], [346, 236]];
+     // atak na Kujbyszewa: pojazdy od polnocy (omijajac koszary)
      OmarVehiclePath := [[338, 212], [342, 220]];
 
      // [typ budynku, lista miejsc [x, y, kierunek]]; gdy budowa nie ruszy w 0$40 - nastepne miejsce.
@@ -63,6 +66,9 @@ begin
      OmarMaxManual := [3, 4, 5][Difficulty];
      OmarManualList := [
         [ru_heavy_wheeled, engine_combustion, control_manual, ru_heavy_gun],
+        // zapasowe, gdy ciezkiego dziala na ciezkim podwoziu nie da sie zbudowac
+        [ru_medium_wheeled, engine_combustion, control_manual, ru_heavy_gun],
+        [ru_heavy_wheeled, engine_combustion, control_manual, ru_gun],
         [ru_medium_wheeled, engine_combustion, control_manual, ru_gun]
      ];
 
@@ -181,27 +187,7 @@ begin
      ComAgressiveMove(OmarAttackForce, 327, 230);
 End;
 
-// Omar jest nietykalny, dopoki nie ucieknie
-// Omar (i mastodont) nietykalny do ucieczki; oddzial szturmowy nietykalny do przejecia Kujbyszewa
-// co tick, na liscie z filtra (kierowcy w pojazdach tez sa strona 5)
-Every 0$1 trigger OmarAIActive and not OmarFled do
-var i;
-begin
-     enable;
-
-     // cala strona 5 jest nietykalna przez ImmortalSides (Functions.src) do OmarAIActive; potem tylko Omar z mastodontem
-     for i in UnitFilter([Omar, OmarMastodont], [[f_side, 5]]) do
-         SetInvulnrability(i, True);
-End;
-
-// ucieczka Omara - koniec nietykalnosci
-Every 0$1 trigger OmarFled do
-var i;
-begin
-     for i in [Omar, OmarMastodont] do
-         if IsOk(i) then
-            SetInvulnrability(i, False);
-End;
+// nietykalnosc Omara i oddzialu szturmowego do przejecia Kujbyszewa: ImmortalSides (Functions.src)
 
 // prowadzenie ataku na Kujbyszewa: wszyscy (poza Omarem) ComAgressiveMove na 327,230,
 // po dojsciu atakuja najblizszego wroga w bazie Bukowa
@@ -252,7 +238,7 @@ End;
 
 // obroncy padli - Kujbyszew przechodzi na Omara
 Every 0$2 trigger OmarAttackForce and not OmarCapturedBase and not (FilterAllUnits([[f_side, 4], [f_type, unit_human]]) diff Bukov) do
-var i;
+var i, base;
 begin
      for i in FilterUnitsInArea(BukovBaseArea, [[f_side, 4], [f_type, unit_building]]) do
          SetSide(i, 5);
@@ -268,7 +254,17 @@ begin
      OmarExpandUntil := GameTime + 8$0;
 
      ComFree(OmarSupport);
-     ComMoveXY(OmarMastodont, 330, 232);
+
+     // Omar byl tylko na czas ataku - znika razem z mastodontem, zeby nie przeszkadzac botowi w bazie
+     if not IsDead(Omar) then
+        RemoveUnit(Omar);
+
+     if not IsDead(OmarMastodont) then
+        RemoveUnit(OmarMastodont);
+
+     // na rozbudowe bazy Omar dostaje 5000 skrzyn
+     base := GetBase(BukovBase);
+     SetResourceType(base, mat_cans, GetResourceType(base, mat_cans) + 5000);
 
      // wszystkie reczne pojazdy z ataku ida na rozbiorke (wypalania juz nie ma - zarosla usuwa skrypt)
      OmarRecycleList := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_control, control_manual],
@@ -288,7 +284,7 @@ begin
      // DialogueOff;
 
      OmarAIActive := True;
-     SetImmortal(5, False); // dalej nietykalny tylko Omar z mastodontem (ponizej)
+     SetImmortal(5, False);
 End;
 
 // --------------------------------------------------------------------
@@ -325,7 +321,7 @@ begin
            q := OmarBuildQueue[k];
 
            if not q[2] or (q[1] = b_workshop and FilterUnitsInArea(BukovBaseArea, [[f_side, 5], [f_nation, 2], [f_or, [f_btype, b_workshop], [f_btype, b_factory]]]))
-              or (q[1] <> b_workshop and FilterAllUnits([[f_side, 5], [f_type, unit_building], [f_distxy, q[2][1][1], q[2][1][2], 1]])) then
+              or (q[1] <> b_workshop and FilterAllUnits([[f_side, 5], [f_type, unit_building], [f_distxy, q[2][1][1], q[2][1][2], 2]])) then
               begin
               OmarBuildQueue := Delete(OmarBuildQueue, k);
               OmarBuildTime := 0;
@@ -350,7 +346,7 @@ End;
 
 Every 0$2 trigger OmarAIActive do
 var team, depot, fac, labs, eng, sci, mech, sol, i, j, b, n, q, w, ch,
-    undone, damaged, empty, enemy, hurt, towers, veh, inside;
+    undone, damaged, empty, enemy, hurt, towers, veh, inside, cr;
 begin
 enable;
 
@@ -368,7 +364,7 @@ if fac then
    fac := fac[1];
 
 labs := OmarLabs;
-enemy := FilterUnitsInArea(BukovBaseArea, [f_enemy, 5]);
+enemy := ActiveEnemies(FilterUnitsInArea(BukovBaseArea, [f_enemy, 5]));
 undone := FilterUnitsInArea(BukovBaseArea, [[f_side, 5], [f_type, unit_building], [f_constructed]]);
 damaged := FilterUnitsInArea(BukovBaseArea, [[f_side, 5], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
 
@@ -438,6 +434,15 @@ if q and not undone and not damaged then   // najpierw naprawa, dopiero potem bu
 if undone then
    OmarBuildTime := 0;
 
+// skrzynie z okolicy bazy, gdy nie ma nic do naprawy i budowy (szukanie w promieniu jest kosztowne - co 0$9)
+if not OmarCratesTime or GameTime > OmarCratesTime + 0$9 then
+   begin
+   OmarCratesTime := GameTime;
+   OmarCrates := GetCratesNearbyXY(GetX(depot), GetY(depot), 20);
+   end;
+
+cr := OmarCrates;
+
 for i in eng do
     begin
     // zajety (np. buduje), ale cos w bazie jest uszkodzone i on jest daleko - rzuca budowe i naprawia
@@ -473,9 +478,22 @@ for i in eng do
        else
           ComComplete(i, undone[1]);
        end
+    else if cr then
+       begin
+       // kazdy inzynier inna skrzynie
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else
+          begin
+          ComCollect(i, cr[1][1], cr[1][2]);
+          cr := Delete(cr, 1);
+          end;
+       end
     else if not IsInUnit(i) then
        ComEnterUnit(i, depot);
     end;
+
+OmarCrates := cr;
 
 // na koncu zadan: ulepszanie budynkow
 if not enemy and not undone and not damaged and not q then
@@ -511,6 +529,50 @@ for i in sci do
 mech := UnitFilter(team, [f_class, class_mechanic]);
 towers := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_weapon, ar_control_tower]]);
 
+// rosyjska fabryka Kujbyszewa (reczne ciezkie czolgi) - niezaleznie od tego, czy stoi juz arabski warsztat
+// i czy sa wieze (wczesniej ciezkie dziala powstawaly tylko przy komplecie wiez i mechanikow w warsztacie)
+if IsOk(BukovFactory) and GetSide(BukovFactory) = 5 then
+   begin
+   inside := Count(UnitsInside(BukovFactory));
+   n := 3;
+
+   if fac then
+      n := Count(UnitsInside(fac));
+
+   for i in UnitFilter(mech, [f_not, [f_hastask]]) do
+       begin
+       if inside >= 3 or n < 3 then
+          break;
+
+       if IsInUnit(i) then
+          begin
+          if IsInUnit(i) in [fac, BukovFactory] or GetType(IsInUnit(i)) = unit_vehicle then
+             continue;
+
+          ComExitBuilding(i);
+          end;
+
+       AddComEnterUnit(i, BukovFactory);
+       inside := inside + 1;
+       end;
+
+   veh := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_control, control_manual], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]) diff OmarRecycleList;
+
+   // czolgi bez kierowcy nie zajmuja miejsca w limicie
+   for b in veh do
+       if not IsDrivenBy(b) and not (b in FieldRepairUnits(OmarRepairing)) then
+          veh := veh diff b;
+
+   // ciezkie czolgi od 3. minuty po przejeciu bazy (OmarExpandUntil = 8 minut po przejeciu)
+   if (not OmarBuildQueue or GameTime > OmarExpandUntil - 5$0) and BuildingStatus(BukovFactory) = bs_idle and UnitsInside(BukovFactory) and Count(veh) < OmarMaxManual then
+      for b in OmarManualList do
+          if CanBeConstructed(BukovFactory, b[1], b[2], b[3], b[4]) then
+             begin
+             ComConstruct(BukovFactory, b[1], b[2], b[3], b[4]);
+             break;
+             end;
+   end;
+
 if fac then
    begin
    inside := Count(UnitsInside(fac));
@@ -543,41 +605,16 @@ if fac then
           j := UnitFilter(mech, [[f_not, [f_inside]], [f_not, [f_hastask]]]);
 
           if j then
-             ComEnterUnit(j[1], b);
+             ComEnterUnit(j[1], b)
+          else if not UnitFilter(mech, [[f_not, [f_inside]], [f_hastask]]) then // ktos juz idzie - nie wysylamy kolejnego
+             for i in UnitsInside(depot) do
+                 if GetClass(i) = class_mechanic and not HasTask(i) then
+                    begin
+                    ComExitBuilding(i);
+                    AddComEnterUnit(i, b);
+                    break;
+                    end;
           end;
-
-   // reszta mechanikow do rosyjskiej fabryki Kujbyszewa (reczne ciezkie czolgi)
-   if IsOk(BukovFactory) and GetSide(BukovFactory) = 5 then
-      begin
-      inside := Count(UnitsInside(BukovFactory));
-
-      for i in UnitFilter(mech, [f_not, [f_hastask]]) do
-          begin
-          if inside >= 3 or Count(towers) < OmarMaxTowers or Count(UnitsInside(fac)) < 3 then
-             break;
-
-          if IsInUnit(i) then
-             begin
-             if IsInUnit(i) in [fac, BukovFactory] or GetType(IsInUnit(i)) = unit_vehicle then
-                continue;
-
-             ComExitBuilding(i);
-             end;
-
-          AddComEnterUnit(i, BukovFactory);
-          inside := inside + 1;
-          end;
-
-      veh := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_control, control_manual], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]);
-
-      if (not OmarBuildQueue or GameTime > OmarExpandUntil) and BuildingStatus(BukovFactory) = bs_idle and UnitsInside(BukovFactory) and Count(veh) < OmarMaxManual then
-         for b in OmarManualList do
-             if CanBeConstructed(BukovFactory, b[1], b[2], b[3], b[4]) then
-                begin
-                ComConstruct(BukovFactory, b[1], b[2], b[3], b[4]);
-                break;
-                end;
-      end;
 
    // produkcja: najpierw wieze kontrolne (do 3), potem (po rozbudowie bazy) zdalne pojazdy
    if BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
@@ -611,20 +648,23 @@ if fac then
                 end;
              end;
       end;
-   end
-else
-   // bez warsztatu mechanicy czekaja w skladzie
-   for i in mech do
-       if not IsInUnit(i) and not HasTask(i) then
-          ComEnterUnit(i, depot);
+   end;
 
-// wieze stoja w bazie
+// mechanicy bez zajecia (takze ci, ktorzy stracili pojazd w ataku) wracaja do skladu i tam czekaja
+for i in mech do
+    if not IsInUnit(i) and not HasTask(i) and PathTurn(i) then
+       if not UnitFilter(depot, [f_full]) then
+          ComEnterUnit(i, depot)
+       else if GetDistUnits(i, depot) > 8 then
+          ComMoveXY(i, GetX(depot), GetY(depot) - 4);
+
+// wieze stoja za skladem
 for b in towers do
-    if not HasTask(b) and GetDistUnitXY(b, 330, 228) > 8 then
-       ComMoveXY(b, 330, 228);
+    if not HasTask(b) and GetDistUnitXY(b, OmarParkXY[1], OmarParkXY[2]) > 4 then
+       ComMoveXY(b, OmarParkXY[1], OmarParkXY[2]);
 
-// niepodlaczone zdalne pojazdy
-for i in FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_control, control_remote]]) do
+// niepodlaczone zdalne pojazdy (bez czerwonych <250 HP - te celowo odlacza Functions.src)
+for i in FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_control, control_remote], [f_lives, 251]]) do
     if not IsControledBy(i) then
        Connect(i);
 
@@ -655,43 +695,139 @@ End;
 
 Export OmarLastTarget;
 
-// wszystkie pojazdy bojowe od razu w grupie atakujacej; przy mniej niz 3 wiezach - rozkazy anulowane
+// Reczne czolgi (HG z fabryki Kujbyszewa) atakuja w kupie: czekaja na skraju bazy (318,222), az fabryka zrobi
+// wszystkie sztuki (OmarMaxManual), potem jada cala grupa (AttackPathGroup). Nastepna grupa rusza, gdy z poprzedniej
+// zostal najwyzej 1 czolg. Niepelna rusza tylko, gdy fabryka stracona albo przez 5 minut nic nie doszlo.
+Export OmarHGWave, OmarHGLeft, OmarHGState, OmarHGCount, OmarHGTime;
+
+Export Function OmarHGAttack(manual, target);
+var i, alive, active, wait_units;
+begin
+     // czolg bez kierowcy (kierowca zginal) nie liczy sie do grupy; naprawianych przy drodze nie ma w manual
+     for i in manual do
+         if not IsDrivenBy(i) then
+            begin
+            manual := manual diff i;
+            OmarHGWave := OmarHGWave diff i;
+            end;
+
+     alive := [];
+
+     for i in OmarHGWave do
+         if not IsDead(i) then
+            if GetSide(i) = 5 then
+               alive := Join(alive, i);
+
+     OmarHGWave := alive;
+
+     if not OmarHGLeft then
+        OmarHGLeft := [];
+
+     wait_units := manual diff (OmarHGWave union OmarHGLeft);
+
+     // 5 minut liczymy tylko, gdy fabryka nic nie robi
+     if Count(wait_units) <> OmarHGCount or BuildingStatus(BukovFactory) <> bs_idle then
+        begin
+        OmarHGCount := Count(wait_units);
+        OmarHGTime := tick;
+        end;
+
+     if wait_units and Count(OmarHGWave) <= 1 then
+        if Count(wait_units) + Count(OmarHGWave) >= OmarMaxManual or not IsOk(BukovFactory) or GetSide(BukovFactory) <> 5 or tick > OmarHGTime + 5$0 then
+           begin
+           // ostatni z poprzedniej grupy walczy dalej sam
+           for i in OmarHGWave do
+               SetTag(i, PathTagFrom(i, target[2]));
+
+           OmarHGLeft := OmarHGLeft union OmarHGWave;
+           OmarHGWave := wait_units;
+           OmarHGState := 0;
+           wait_units := [];
+           end;
+
+     if wait_units then
+        HoldUnits(wait_units, [318, 222]);
+
+     active := [];
+
+     // bez tych, ktore sie naprawiaja przy drodze (OmarRepairing)
+     for i in OmarHGWave do
+         if i in manual then
+            active := Join(active, i);
+
+     if active then
+        begin
+        // start, zmiana celu, powrot z obrony bazy - od najblizszego punktu trasy
+        if not OmarHGState then
+           OmarHGState := [PathTagFrom(active[1], target[2]) + 1, tick];
+
+        OmarHGState := AttackPathGroup(active, OmarHGState, target[2], target[1], [], 8);
+        end;
+
+     active := [];
+
+     for i in OmarHGLeft do
+         if i in manual then
+            active := Join(active, i);
+
+     AttackPathArea(active, target[2], target[1], [], 8);
+End;
+
+// Zdalne pojazdy tez w kupie, jak u Heike: zbiorka na 310,220, fala rusza, gdy jest pelna (OmarWaveSize);
+// niepelna dopiero po 8 minutach czekania. Resztki poprzedniej fali walcza dalej.
+Export OmarRemWave, OmarRemLeft, OmarRemState, OmarRemSince;
+
+Export Function OmarRemoteAttack(remote, target);
+var i, ready;
+begin
+     if not remote then
+        exit;
+
+     OmarRemWave := remote diff (remote diff OmarRemWave);
+     OmarRemLeft := remote diff (remote diff OmarRemLeft);
+     ready := remote diff (OmarRemWave union OmarRemLeft);
+
+     if not ready then
+        OmarRemSince := 0
+     else if not OmarRemSince then
+        OmarRemSince := GameTime;
+
+     if Count(ready) >= OmarWaveSize or (Count(ready) >= 2 and GameTime > OmarRemSince + 8$0) then
+        begin
+        for i in OmarRemWave do
+            SetTag(i, PathTagFrom(i, target[2]));
+
+        OmarRemLeft := OmarRemLeft union OmarRemWave;
+        OmarRemWave := ready;
+        OmarRemState := 0;
+        OmarRemSince := 0;
+        end
+     else if ready then
+        HoldUnits(ready, [310, 220]);
+
+     if OmarRemWave then
+        begin
+        if not OmarRemState then
+           OmarRemState := [PathTagFrom(OmarRemWave[1], target[2]) + 1, tick];
+
+        OmarRemState := AttackPathGroup(OmarRemWave, OmarRemState, target[2], target[1], [], 8);
+        end;
+
+     AttackPathArea(OmarRemLeft, target[2], target[1], [], 8);
+End;
+
+// zdalne (OmarRemoteAttack, przy mniej niz 3 wiezach stoja) i reczne (OmarHGAttack) atakuja w osobnych grupach
 Every 0$1 trigger OmarAIActive do
 var i, target, idx, enemy, towers, veh;
 begin
 enable;
 
-OmarAttackers := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]) diff ([OmarMastodont] union OmarBurner union OmarRecycleList union OmarFlamers);
+OmarAttackers := FilterAllUnits([[f_side, 5], [f_type, unit_vehicle], [f_not, [f_weapon, ar_control_tower]], [f_not, [f_weapon, ar_cargo_bay]]]) diff (OmarBurner union OmarRecycleList union OmarFlamers);
 
-// reczne czolgi ponizej 700 HP wycofuja sie pod fabryke Bukowa i kierowca je naprawia;
-// do atakow wracaja dopiero naprawione do pelna
-for i in UnitFilter(OmarAttackers, [[f_control, control_manual], [f_not, [f_lives, 700]]]) do
-    if not (i in OmarRepairing) then
-       OmarRepairing := OmarRepairing ^ i;
-
-veh := [];
-
-for i in OmarRepairing do
-    begin
-    if IsDead(i) or GetSide(i) <> 5 or GetLives(i) >= 1000 then
-       begin
-       SetTag(i, 0);
-       continue;
-       end;
-
-    veh := veh ^ i;
-
-    if IsDrivenBy(i) and not HasTask(IsDrivenBy(i)) then
-       begin
-       if GetDistUnitXY(i, 330, 232) > 5 then
-          ComMoveXY(IsDrivenBy(i), 330, 232)
-       else
-          AddComRepairVehicleAndReturn(IsDrivenBy(i));
-       end;
-    end;
-
-OmarRepairing := veh;
-OmarAttackers := OmarAttackers diff OmarRepairing;
+// reczne czolgi z zoltym HP (<600) zjezdzaja z drogi w krzaki, kierowca je naprawia i wracaja do ataku
+// (FieldRepair w Soviet_Functions) - nie jada przez pol mapy do bazy; zdalne walcza do konca
+OmarRepairing := FieldRepair(OmarRepairing, OmarAttackers, OmarTargets[OmarCurrentTarget][2], 600);
+OmarAttackers := OmarAttackers diff FieldRepairUnits(OmarRepairing);
 
 if not OmarAttackers then
    exit;
@@ -723,69 +859,48 @@ else
 idx := OmarCurrentTarget;
 target := OmarTargets[idx];
 
-// zmiana celu - trasa od poczatku
+// zmiana celu (np. zniszczony posterunek): pojazdy jada dalej od najblizszego punktu nowej trasy,
+// a nie wracaja na jej poczatek pod baze
 if idx <> OmarLastTarget then
    begin
    OmarLastTarget := idx;
+   OmarHGState := 0;
+   OmarRemState := 0;
 
    for i in OmarAttackers do
-       SetTag(i, 0);
+       SetTag(i, PathTagFrom(i, target[2]));
    end;
 
-enemy := FilterUnitsInArea(BukovBaseArea, [[f_enemy, 5], [f_ok], [f_not, [f_side, 0]]]);
+enemy := ActiveEnemies(FilterUnitsInArea(BukovBaseArea, [[f_enemy, 5], [f_ok], [f_not, [f_side, 0]]]));
 
 // przegrupowanie w Leninie - bez atakow (obrona wlasnej bazy dalej dziala)
 if BotsHold and not enemy then
    begin
+   OmarHGState := 0;
+   OmarRemState := 0;
    OmarHoldNow;
    exit;
    end;
 
 if enemy then
-   AttackPathArea(OmarAttackers, [], BukovBaseArea, [], 8)
+   begin
+   OmarHGState := 0;
+   OmarRemState := 0;
+   AttackPathArea(OmarAttackers, [], BukovBaseArea, [], 8);
+   end
 else
-   AttackPathArea(OmarAttackers, target[2], target[1], [], 8);
+   begin
+   veh := UnitFilter(OmarAttackers, [f_control, control_manual]);
+   OmarRemoteAttack(OmarAttackers diff veh, target);
+   OmarHGAttack(veh, target);
+   end;
 End;
-
-// --------------------------------------------------------------------
-// 5. Kontratak na Kujbyszewa - Omar ucieka za mape
-// --------------------------------------------------------------------
-Every 0$1 trigger OmarCapturedBase and not OmarFled and (FilterUnitsInArea(BukovBaseArea, [f_side, 3]) or (LeninDefenceEnded and LeninTargetIndex >= 3)) do
-begin
-     OmarFled := True;
-
-     if IsInUnit(Omar) = OmarMastodont then
-        ComMoveXY(OmarMastodont, OmarFleeXY[1], OmarFleeXY[2])
-     else
-        begin
-        if IsInUnit(Omar) then
-           ComExitBuilding(Omar);
-
-        AddComMoveXY(Omar, OmarFleeXY[1], OmarFleeXY[2]);
-        end;
-End;
-
-Every 0$1 trigger OmarFled do
-begin
-     enable;
-
-     if IsOk(OmarMastodont) and GetDistUnitXY(OmarMastodont, OmarFleeXY[1], OmarFleeXY[2]) < 4 then
-        RemoveUnit(OmarMastodont);
-
-     if IsOk(Omar) and not IsInUnit(Omar) and GetDistUnitXY(Omar, OmarFleeXY[1], OmarFleeXY[2]) < 4 then
-        RemoveUnit(Omar);
-
-     if IsOk(OmarMastodont) and not HasTask(OmarMastodont) then
-        ComMoveXY(OmarMastodont, OmarFleeXY[1], OmarFleeXY[2]);
-End;
-
-
 
 // --------------------------------------------------------------------
 // Jednorazowe uzupelnienie po przejeciu Kujbyszewa: Omar dostaje ludzi w miejsce poleglych
 // podczas ataku i cutscenek (te same klasy, co w oddziale z ataku). Pozniej juz bez respawnu.
 // --------------------------------------------------------------------
-Every 0$1 trigger OmarAIActive and not OmarFled and OmarClasses do
+Every 0$1 trigger OmarAIActive and OmarClasses do
      RespawnLost(5, 2, OmarClasses, OmarAttack, [4, 5, 6][Difficulty], 99, Omar);
 
 

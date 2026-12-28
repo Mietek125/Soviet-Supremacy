@@ -16,32 +16,107 @@ case Difficulty of
 end;
 End;
 
-Export function RepairBuilding(side, building, area);
-var buildingsList, i, eng, engineerOkInside, engineerOkOutside;
+// Inzynierowie bazy: naprawiaja tylko budynki, przy ktorych nie ma wroga, a przed wrogiem cofaja sie
+// do skladu (gdy skladu juz nie ma - do healXY). Nigdy nie atakuja i nie wychodza poza baze.
+Export function EngineersInBase(side, depot, area, healXY);
+var i, engs, damaged, safe, b, enemy, hasDepot;
 begin
-engineerOkInside = UnitsInside(building);
-engineerOkOutside = FilterUnitsInArea(area,[[f_side, side], [f_class, 2], [f_lives, 1000], [f_not, [f_inside]]]);
-buildingsList = FilterUnitsInArea(area, [[[f_side, side], [f_type, unit_building], [f_not, [f_lives, 1000]]]]);
+engs := FilterAllUnits([[f_side, side], [f_type, unit_human], [f_class, class_engineer], [f_ok]]);
 
-if not buildingsList and not FilterAllUnits([[f_side, side], [f_class, 2], [f_lives, 250]]) then
+if not engs then
    exit;
 
-if buildingsList and engineerOkInside then
-   ComExitBuilding(UnitFilter(engineerOkInside, [f_class, 2]));
+enemy := FilterAllUnits([[f_side, 3], [f_ok], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]);
+damaged := FilterUnitsInArea(area, [[f_side, side], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_lives, 1000]]]);
+safe := [];
 
-if buildingsList and engineerOkOutside then
-   ComRepairBuilding(engineerOkOutside, buildingsList[1]);
+for b in damaged do
+    if not UnitFilter(enemy, [f_dist, b, 12]) then
+       safe := Join(safe, b);
 
-if buildingsList = 0 and engineerOkOutside then
-   ComEnterUnit(engineerOkOutside, building);
+hasDepot := False;
 
-eng := FilterUnitsInArea(area, [[f_side, side], [f_class, 2], [f_not, [f_lives, 650]]]);
-if eng then
-   for i in eng do
-   begin
-   //32, 23
-        ComMoveXY(i, 32, 23);
-   end;
+if IsOk(depot) then
+   hasDepot := GetSide(depot) = side;
+
+for i in engs do
+    begin
+    if IsInUnit(i) then
+       begin
+       if safe and GetLives(i) >= 650 then
+          ComExitBuilding(i);
+
+       continue;
+       end;
+
+    // odwrot: wrog blisko albo inzynier poza baza (tag 5 = juz sie cofa)
+    if UnitFilter(enemy, [f_dist, i, 12]) or not IsInArea(i, area) then
+       begin
+       if GetTag(i) <> 5 or not HasTask(i) then
+          begin
+          SetTag(i, 5);
+
+          if hasDepot then
+             ComEnterUnit(i, depot)
+          else
+             ComMoveXY(i, healXY[1], healXY[2]);
+          end;
+
+       continue;
+       end;
+
+    if GetTag(i) = 5 then
+       begin
+       SetTag(i, 0);
+       ComStop(i);
+       end;
+
+    // ranny czeka na naukowca
+    if GetLives(i) < 650 then
+       begin
+       if GetDistUnitXY(i, healXY[1], healXY[2]) > 4 and not HasTask(i) then
+          ComMoveXY(i, healXY[1], healXY[2]);
+
+       continue;
+       end;
+
+    if HasTask(i) then
+       continue;
+
+    if safe then
+       ComRepairBuilding(i, NearestUnitToUnit(safe, i))
+    else if hasDepot then
+       ComEnterUnit(i, depot);
+    end;
+End;
+
+// poludniowa baza: naukowcy z laboratorium lecza rannych przy skladzie, potem wracaja do laboratorium
+Export function HealSouthBase;
+var sci, hurt, i, tmp;
+begin
+sci := FilterUnitsInArea(AmSouthBaseArea, [[f_side, 4], [f_type, unit_human], [f_class, class_scientistic], [f_ok]]);
+
+if not sci then
+   exit;
+
+hurt := FilterUnitsInArea(AmSouthBaseArea, [[f_side, 4], [f_type, unit_human], [f_outside], [f_not, [f_lives, 1000]]]);
+
+for i in sci do
+    begin
+    tmp := hurt diff i;
+
+    if tmp then
+       begin
+       if IsInUnit(i) then
+          ComExitBuilding(i)
+       else if not HasTask(i) then
+          ComHeal(i, NearestUnitToUnit(tmp, i));
+       end
+    else if not IsInUnit(i) and not HasTask(i) then
+       if IsOk(AmLab2) then
+          if GetSide(AmLab2) = 4 then
+             ComEnterUnit(i, AmLab2);
+    end;
 End;
 
 Export function CraneRepairBuild(side, repairArea, destroyedBuildings);
@@ -117,22 +192,20 @@ if FilterAllUnits([[f_side, side], [f_type, unit_vehicle]]) <= vehCount then
        AddComConstruct(fabric, chassis, engine, control, weaponTab[Rand(1, weaponTab)]);
 End;
 
-Export function DefendDepot(side, build);
-var i, j, tmp, bunkers;
+// plonaca wiezyczka (zycie do 250) - zaloga wychodzi, zanim budynek sie zawali
+Export function LeaveBurningTowers(side);
+var b, inside;
 begin
-tmp := [];
-bunkers := FilterAllUnits([[f_side, side], [f_btype, b_bunker]]);
+for b in FilterAllUnits([[f_side, side], [f_or, [f_btype, b_breastwork], [f_btype, b_bunker], [f_btype, b_turret]], [f_not, [f_lives, 251]]]) do
+    begin
+    inside := UnitsInside(b);
 
-if bunkers then
-   for i in bunkers do
-       for j in UnitsInside(i) do
-           tmp := Replace(tmp, tmp + 1, j);
-
-if tmp then
-   begin
-   ComExitBuilding(tmp);
-   AddComAgressiveMove(tmp, GetX(build), GetY(build));
-   end;
+    if inside then
+       begin
+       ComExitBuilding(inside);
+       AddComAgressiveMove(inside, GetX(b), GetY(b));
+       end;
+    end;
 End;
 
 Export function EnterBunkerOrBarrack(side, area);
@@ -285,7 +358,7 @@ End;
 
 
 Export function RespawnConvoy(side, nation, soldierCount, vehCount, medCount, skill, spawnArea, targetArea);
-var i, j, un, soldiers, vehicles, medics, mechs;
+var i, j, un, soldiers, vehicles, medics, mechs, enemy;
 begin
 soldiers := [];
 medics := [];
@@ -347,7 +420,6 @@ for i = 1 to vehCount do
     ComAgressiveMove(j, 87, 58);
     AddComAgressiveMove(j, 127, 63);
     AddComAgressiveMove(j, 127, 40);
-    AddComAgressiveMove(un, 159, 98); //  159, 98
     end;
 
 // Jedna petla dla calego konwoju (wczesniej ranni mechanicy i medycy czekali, az zginie ostatni zolnierz).
@@ -381,8 +453,32 @@ repeat
               ComMoveToArea(i, targetArea);
               end;
            end
-        else if not HasTask(i) then
-           ComMoveToArea(IsInUnit(i), targetArea);
+        else
+           begin
+           // pojazd atakuje, dopoki ma 500 HP; dopiero potem ucieka do strefy (tag 1 = ucieka)
+           j := IsInUnit(i);
+
+           if GetFuel(j) < 10 then
+              SetFuel(j, 40);
+
+           if GetTag(j) = 1 then
+              begin
+              if not HasTask(j) then
+                 ComMoveToArea(j, targetArea);
+              end
+           else if GetLives(j) < 500 then
+              begin
+              SetTag(j, 1);
+              ComMoveToArea(j, targetArea);
+              end
+           else if not HasTask(j) then
+              begin
+              enemy := FilterAllUnits([f_side, 3]);
+
+              if enemy then
+                 ComAttackUnit(j, NearestUnitToUnit(enemy, j));
+              end;
+           end;
 
     for i in medics do
         if not HasTask(i) then
@@ -410,13 +506,18 @@ begin
  enable;
  filter := FilterUnitsInArea(EscapeArea, [ [f_or, [f_side, 1], [f_side, 4]], [f_or, [f_type, unit_human], [f_type, unit_vehicle] ]]);
 
+ // strefa to dwa rzedy heksow przy samej krawedzi mapy, duzy pojazd staje przed nia:
+ // uciekajace pojazdy (tag 1) licza sie juz 6 heksow od srodka strefy
+ for un in FilterAllUnits([[f_or, [f_side, 1], [f_side, 4]], [f_type, unit_vehicle], [f_tag, 1], [f_distxy, 159, 98, 6]]) do
+     filter := filter union un;
+
      for un in filter do
      begin
       // kierowca jest liczony razem z pojazdem
       if GetType(un) = unit_human and IsInUnit(un) then
          continue;
 
-      if IsInArea(un, EscapeArea) then
+      if IsPlaced(un) then
       begin
        ConvoyEscapedMembers := ConvoyEscapedMembers + 1;
        if GetType(un)=unit_vehicle then

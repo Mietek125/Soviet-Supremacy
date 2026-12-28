@@ -142,7 +142,7 @@ for b in FilterAllUnits([[f_side, 1], [f_btype, b_control_tower]]) do
     for i := 1 to 3 do
         begin
         InitHc;
-        PrepareMechanic(Rand(1, 2), skill + 2);
+        PrepareMechanic(Rand(1, 2), skill + 1);
         un := CreateHuman;
         PlaceHumanInUnit(un, b);
         amForces := Join(amForces, un);
@@ -524,7 +524,7 @@ End;
 // Wspolny skrypt bazy (strona 1 i strona 4)
 // ===================================================================
 Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
-var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, p, fullest, best, b, lvlB, going, blds;
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, canHeal, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, p, fullest, best, b, lvlB, going, blds;
 begin
 if not IsOk(depot) or GetSide(depot) <> side then
    exit;
@@ -551,6 +551,8 @@ engNo := 0;
 counted := false;
 engCount := Count(UnitFilter(forces, [f_or, [f_class, class_engineer], [f_class, class_apeman_engineer]]));
 wantedB := [];
+// bez zywego naukowca ranni inzynierowie nie czekaja na leczenie, tylko pracuja dalej
+canHeal := UnitFilter(forces, [f_class, class_scientistic]);
 
 // zolnierze: idacy do wiezyczki (max 1 naraz) i wolno stojacy
 soldiers := UnitFilter(forces, [[f_not, [f_class, class_engineer]], [f_not, [f_class, class_apeman_engineer]], [f_not, [f_class, class_scientistic]], [f_not, [f_class, class_mechanic]]]);
@@ -609,7 +611,10 @@ for i in forces do
     // ---------- inzynier ----------
     if GetClass(i) in [class_engineer, class_apeman_engineer] then
        begin
-       if GetLives(i) < 700 and GetTag(i) <> tHeal then
+       if GetTag(i) = tHeal and not canHeal then
+          SetTag(i, 0);
+
+       if canHeal and GetLives(i) < 700 and GetTag(i) <> tHeal then
           begin
           SetTag(i, tHeal);
           ComMoveXY(i, healXY[1], healXY[2]);
@@ -1508,9 +1513,9 @@ var i, j, un, veh, group, routes, skill, fullRoute, p;
 begin
 routes := [
    // polnoc
-   [[101, 12], [120, 30], [130, 50], [130, 70], [110, 50], [120, 30]],
+   [[98, 13], [120, 30], [127, 49], [130, 70], [110, 50], [120, 30]],
    // srodek
-   [[130, 70], [130, 90], [140, 110], [150, 130], [161, 130], [140, 110]],
+   [[130, 70], [128, 90], [140, 110], [150, 130], [161, 130], [140, 110]],
    // poludnie
    [[150, 130], [160, 150], [170, 170], [190, 190], [198, 205], [180, 190], [171, 150]]
 ];

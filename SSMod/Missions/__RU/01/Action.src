@@ -66,7 +66,9 @@ Begin
      DialogueOn;
      RevealFogArea(3,Cave);
      CenterOnXY(25,35);
-     Say(Yakotich,'DYak-Cave-01');
+     // po rozmowie o malpach ta kwestia (nie wchodzic im w droge) juz nie pasuje
+     if not CaveApesGiven then
+        Say(Yakotich,'DYak-Cave-01');
      CaveCheck = True;
      DialogueOff;
 
@@ -223,7 +225,8 @@ Begin
   Enable;
 end;
 
-Every 0$1 Trigger All_Techs_Done and Vehicle_Constructed and Recon_Done do Timer := 0$0;
+// wszystkie cele poboczne (badania, pojazd, malpy) i zwiad zrobione - od razu Stefan i koncowka
+Every 0$1 Trigger All_Techs_Done and Vehicle_Constructed and CaveApesDone and Recon_Done do Timer := 0$0;
 
 Every 0$1 trigger not Timer do
 begin
