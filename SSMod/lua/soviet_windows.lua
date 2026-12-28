@@ -28,9 +28,9 @@
 
 	Komendy do SAIL (OW_CUSTOM_COMMAND), 170-176 zajmuja oficerowie:
 	  180 dokumenty zamkniete, 181 pojazd z garazu (pozycja, ile), 182 garaz zatwierdzony,
-	  183 test z konsoli, 184 maxexp, 185 syberytowka
+	  183 test z konsoli, 184 maxexp, 185 syberytowka, 187 invis, 188 reveal
 
-	Konsola: maxexp, syberytowka [wybuch], okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]  (misja musi miec
+	Konsola: invis, reveal [fog], maxexp, syberytowka [wybuch], okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]  (misja musi miec
 	biblioteke Soviet_Interface i Soviet_InterfaceCustomCommand w On CustomCommand).
 
 	Pierwowzor okien: RHM (autor: Gelwe).
@@ -42,6 +42,8 @@ SS_WIN_CMD_GARAGE_DONE = 182;
 SS_WIN_CMD_TEST        = 183;
 SS_WIN_CMD_MAXEXP      = 184;
 SS_WIN_CMD_ROCKET      = 185;
+SS_WIN_CMD_INVIS       = 187;
+SS_WIN_CMD_REVEAL      = 188;
 
 ssWin = {
 	keys = {},        -- okna, ktore trzymaja pauze
@@ -194,6 +196,54 @@ end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
 	OW_CONSOLE_ADD_COMMAND('syberytowka', ssWinConsole.syberytowka, ssWinConsole, 'Rakieta syberytowa na srodku ekranu: syberytowka [wybuch]', true);
+end;
+
+-- invis: ludzie i pojazdy gracza sa niesmiertelni, ponowne wpisanie wylacza; reveal: odkrywa graczowi cala mape;
+-- reveal fog: wylacza mgle wojny, ponowne wpisanie ja przywraca
+-- (InvisCommand, RevealCommand i RevealFogCommand w Soviet_Interface.src). Teksty: loci 15710-15718.
+function ssWinConsole:invis()
+	if not ssWin.inGame() then
+		OW_CONSOLE_CALL_CALLBACK(0, loc(15712));
+		return;
+	end;
+
+	OW_CUSTOM_COMMAND(SS_WIN_CMD_INVIS, 0, 0, 0, 0);
+	OW_CONSOLE_CALL_CALLBACK(0, loc(15713));
+end;
+
+function ssWinConsole:reveal(PARAMETERS)
+	if not ssWin.inGame() then
+		OW_CONSOLE_CALL_CALLBACK(0, loc(15712));
+		return;
+	end;
+
+	local name = PARAMETERS and PARAMETERS[1] and string.lower(PARAMETERS[1]) or '';
+
+	if name ~= '' and name ~= 'fog' then
+		OW_CONSOLE_CALL_CALLBACK(0, 'reveal [fog]');
+		return;
+	end;
+
+	OW_CUSTOM_COMMAND(SS_WIN_CMD_REVEAL, name == 'fog' and 1 or 0, 0, 0, 0);
+	OW_CONSOLE_CALL_CALLBACK(0, loc(15713));
+end;
+
+-- odpowiedzi z SAIL
+function ssInvis_Done(on, count)
+	OW_CONSOLE_CALL_CALLBACK(0, on and loc_format(15714, { count }) or loc(15715));
+end;
+
+function ssReveal_Done()
+	OW_CONSOLE_CALL_CALLBACK(0, loc(15716));
+end;
+
+function ssRevealFog_Done(on)
+	OW_CONSOLE_CALL_CALLBACK(0, loc(on and 15717 or 15718));
+end;
+
+if OW_CONSOLE_ADD_COMMAND ~= nil then
+	OW_CONSOLE_ADD_COMMAND('invis', ssWinConsole.invis, ssWinConsole, loc(15710), true);
+	OW_CONSOLE_ADD_COMMAND('reveal', ssWinConsole.reveal, ssWinConsole, loc(15711), true);
 end;
 
 -- ######################################################################

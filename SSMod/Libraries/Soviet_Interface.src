@@ -55,6 +55,7 @@ Export ssDocSerial, ssDocList, ssDocUnit;
 Export ssGarageSerial, ssGarageBudget, ssGarageItems, ssGarageBought, ssGarageOpen, ssGarageNation;
 Export ssLights, ssLightLast, ssLightsPower;
 Export ssInterfaceTest;
+Export ssInvisOn, ssInvisUnits, ssFogDisabled;
 
 // ---------- Napis filmowy ----------
 Export Function ShowCaption(place, hour, minute);
@@ -492,6 +493,82 @@ else
    ToLua('ssRocket_Done(false);');
 End;
 
+// ---------- Komendy konsoli: invis, reveal ----------
+// invis: ludzie i pojazdy gracza nie traca zdrowia; ponowne wpisanie wylacza.
+// Bez budynkow: flaga silnika blokuje kazda zmiane zdrowia, wiec budowa by nie ruszyla.
+// Nowe jednostki dostaja ochrone, a oddane innej stronie ja traca (Every nizej).
+Export Function UpdateInvulnerableUnits;
+var i, un;
+begin
+un := [];
+
+if ssInvisOn then
+   for i in FilterAllUnits([[f_side, your_side], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) do
+       if GetLives(i) > 0 then
+          un := un ^ [i];
+
+if not ssInvisUnits then
+   ssInvisUnits := [];
+
+for i in ssInvisUnits diff un do
+    if GetType(i) then   // 0 = jednostki juz nie ma; SetInvulnrability na takim numerze wywala gre
+       SetInvulnrability(i, false);
+
+// najpierw leczenie, bo z flaga zdrowia nie da sie juz podniesc; SetLives kasuje rozkazy, wiec tylko rannym
+for i in un diff ssInvisUnits do
+    begin
+    if GetLives(i) < 1000 then
+       SetLives(i, 1000);
+
+    SetInvulnrability(i, true);
+    end;
+
+ssInvisUnits := un;
+result := un + 0;
+End;
+
+Export Function InvisCommand;
+var count;
+begin
+ssInvisOn := not ssInvisOn;
+count := UpdateInvulnerableUnits;
+
+if ssInvisOn then
+   ToLua('ssInvis_Done(true, ' & count & ');')
+else
+   ToLua('ssInvis_Done(false, 0);');
+End;
+
+// reveal: cala mapa odkryta dla strony gracza (na stale; wrogow w szarej mgle nadal nie widac)
+Export Function RevealCommand;
+begin
+ClearAllFogForSide(your_side);
+ToLua('ssReveal_Done();');
+End;
+
+// reveal fog: bez mgly wojny, widac tez wrogow; ponowne wpisanie ja przywraca
+Export Function RevealFogCommand;
+begin
+ssFogDisabled := not ssFogDisabled;
+
+if ssFogDisabled then
+   begin
+   FogOff(true);
+   ToLua('ssRevealFog_Done(true);');
+   end
+else
+   begin
+   FogOff(false);
+   ToLua('ssRevealFog_Done(false);');
+   end;
+End;
+
+Every 0$1 trigger ssInvisOn do
+begin
+enable;
+UpdateInvulnerableUnits;
+End;
+
 // ---------- Rozkazy z Lua ----------
 Export Function Soviet_InterfaceCustomCommand(p1, p2, p3, p4, p5, p6);
 begin
@@ -509,6 +586,11 @@ case p2 of
      186: if IsLive(p3) and GetBType(p3) = b_ext_rocket then
              Soviet_RocketExtLevel2(p3);
      185: SiberiteRocketCommand(p3, p4, p5);
+     187: InvisCommand;
+     188: if p3 then
+             RevealFogCommand
+          else
+             RevealCommand;
      else
           result := false;
      end;
