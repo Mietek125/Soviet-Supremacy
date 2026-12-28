@@ -382,5 +382,5 @@ end;
 if OW_CONSOLE_ADD_COMMAND ~= nil and not SS_ACHIEV_CONSOLE_REGISTERED then
 	SS_ACHIEV_CONSOLE_REGISTERED = true;
 	OW_CONSOLE_ADD_COMMAND('acziwy', ssAchievConsole.acziwy, ssAchievConsole,
-		'Osiagniecia: acziwy [daj ID | postep ID n | kasuj ID | kasuj wszystko]');
+		'Osiagniecia: acziwy [daj ID | postep ID n | kasuj ID | kasuj wszystko]', true);
 end;

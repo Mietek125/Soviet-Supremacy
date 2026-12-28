@@ -123,7 +123,7 @@ function ssWinConsole:okna(PARAMETERS)
 end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
-	OW_CONSOLE_ADD_COMMAND('okna', ssWinConsole.okna, ssWinConsole, 'Test okien: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]');
+	OW_CONSOLE_ADD_COMMAND('okna', ssWinConsole.okna, ssWinConsole, 'Test okien: okna [napis|dziennik|dokumenty|garaz|swiatla|punkty]', true);
 end;
 
 -- maxexp: ludzie strony gracza dostaja exp do limitu misji (GiveMaxExperience w Soviet_Interface.src)
@@ -143,7 +143,7 @@ function ssMaxExp_Done(count)
 end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
-	OW_CONSOLE_ADD_COMMAND('maxexp', ssWinConsole.maxexp, ssWinConsole, 'Max exp do limitu misji dla ludzi gracza');
+	OW_CONSOLE_ADD_COMMAND('maxexp', ssWinConsole.maxexp, ssWinConsole, 'Max exp do limitu misji dla ludzi gracza', true);
 end;
 
 -- syberytowka: pojazd z rakieta syberytowa na srodku ekranu; syberytowka wybuch: samo uderzenie rakiety
@@ -178,5 +178,5 @@ function ssRocket_Done(ok)
 end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
-	OW_CONSOLE_ADD_COMMAND('syberytowka', ssWinConsole.syberytowka, ssWinConsole, 'Rakieta syberytowa na srodku ekranu: syberytowka [wybuch]');
+	OW_CONSOLE_ADD_COMMAND('syberytowka', ssWinConsole.syberytowka, ssWinConsole, 'Rakieta syberytowa na srodku ekranu: syberytowka [wybuch]', true);
 end;

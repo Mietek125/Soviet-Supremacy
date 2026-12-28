@@ -959,6 +959,6 @@ if OW_CONSOLE_ADD_COMMAND ~= nil and not SS_PROD_CONSOLE_REGISTERED then
 
 	local help = T('USAGE');
 
-	OW_CONSOLE_ADD_COMMAND('produkcja', ssProdConsole.produkcja, ssProdConsole, help);
-	OW_CONSOLE_ADD_COMMAND('production', ssProdConsole.produkcja, ssProdConsole, help);
+	OW_CONSOLE_ADD_COMMAND('produkcja', ssProdConsole.produkcja, ssProdConsole, help, true);
+	OW_CONSOLE_ADD_COMMAND('production', ssProdConsole.produkcja, ssProdConsole, help, true);
 end;

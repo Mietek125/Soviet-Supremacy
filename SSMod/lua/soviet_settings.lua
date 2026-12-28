@@ -523,6 +523,6 @@ if OW_CONSOLE_ADD_COMMAND ~= nil and not SS_SETTINGS_CONSOLE_REGISTERED then
 
 	local help = 'Dodatki moda: ustawienia [test]';
 
-	OW_CONSOLE_ADD_COMMAND('ustawienia', ssSettingsConsole.ustawienia, ssSettingsConsole, help);
-	OW_CONSOLE_ADD_COMMAND('settings', ssSettingsConsole.ustawienia, ssSettingsConsole, help);
+	OW_CONSOLE_ADD_COMMAND('ustawienia', ssSettingsConsole.ustawienia, ssSettingsConsole, help, true);
+	OW_CONSOLE_ADD_COMMAND('settings', ssSettingsConsole.ustawienia, ssSettingsConsole, help, true);
 end;

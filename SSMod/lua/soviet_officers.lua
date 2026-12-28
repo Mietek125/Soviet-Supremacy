@@ -1053,5 +1053,5 @@ function ssOfficersConsole:oficer(PARAMETERS)
 end;
 
 if OW_CONSOLE_ADD_COMMAND ~= nil then
-	OW_CONSOLE_ADD_COMMAND('oficer', ssOfficersConsole.oficer, ssOfficersConsole, 'System oficerow: oficer [task|send|return|support|refill|unlock|points|loyalty|grade|split|reload]');
+	OW_CONSOLE_ADD_COMMAND('oficer', ssOfficersConsole.oficer, ssOfficersConsole, 'System oficerow: oficer [task|send|return|support|refill|unlock|points|loyalty|grade|split|reload]', true);
 end;
