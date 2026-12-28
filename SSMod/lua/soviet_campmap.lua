@@ -263,6 +263,11 @@ end;
 	AFTER = numer misji, po ktorej ta sie odblokowuje; bez wpisu poprzedni numer
 	(potrzebne tylko przy rozgalezieniach, np. misja 16 po misji 11).
 
+	MISJE, KTORYCH NIE MA
+	Punkt mozna wpisac na zapas: pokaze sie dopiero, gdy w modzie jest skompilowana misja
+	(np. Missions/__RU/06/code.bin). Lua nie umie odczytac headers.wri, dlatego sprawdzany
+	jest folder misji.
+
 	ODBLOKOWYWANIE I WYNIKI
 	Misja 1 jest dostepna zawsze, kazda nastepna po ukonczeniu poprzedniej. Klikniecie misji
 	pokazuje wyniki, ktore gracz w niej zdobyl, i przycisk "Zagraj".
@@ -420,6 +425,51 @@ function ssCampMap.collect(first, last)
 	end;
 
 	return results, found;
+end;
+
+-- folder misji: 6 -> '06', 16 -> '12a', 20 -> '12b' (odwrotnosc numeracji z parse)
+function ssCampMap.folder(mission)
+	if mission >= 20 then
+		return string.format('%02db', mission - 8);
+	elseif mission >= 16 then
+		return string.format('%02da', mission - 4);
+	end;
+
+	return string.format('%02d', mission);
+end;
+
+-- czy w modzie jest skompilowana misja
+function ssCampMap.hasFiles(mission)
+	local files = OW_FILELIST('Missions/__' .. ssCampMap.camp .. '/' .. ssCampMap.folder(mission), 'bin');
+
+	if type(files) == 'table' then
+		for _, file in pairs(files) do
+			if string.lower(tostring(file)) == 'code.bin' then
+				return true;
+			end;
+		end;
+	end;
+
+	return false;
+end;
+
+-- punkty z tabeli, ktorych misje istnieja. OW_FILELIST nie widzi paczek .owp, wiec gdy nie ma
+-- zadnego pliku (mod spakowany), zostaja wszystkie punkty zamiast pustej mapy
+function ssCampMap.existing()
+	local all = SS_CAMPMAP_MISSIONS[ssCampMap.camp];
+	local found = {};
+
+	for mission, def in pairs(all) do
+		if ssCampMap.hasFiles(mission) then
+			found[mission] = def;
+		end;
+	end;
+
+	if next(found) == nil then
+		return all;
+	end;
+
+	return found;
 end;
 
 -- skad mozna zaczac misje: poczatek kampanii albo kazdy wynik poprzedniej misji
@@ -767,7 +817,7 @@ function ssCampMap.drawMap()
 	});
 	setBorder(ssCampMap.caption, BORDER_TYPE_OUTER, 1, FRAME);
 
-	for mission, def in pairs(SS_CAMPMAP_MISSIONS[ssCampMap.camp]) do
+	for mission, def in pairs(ssCampMap.existing()) do
 		if #ssCampMap.startsOf(mission) > 0 or ssCampMap.results[mission] ~= nil then
 			ssCampMap.addMarker(mission, def, s, ox, oy);
 		end;
