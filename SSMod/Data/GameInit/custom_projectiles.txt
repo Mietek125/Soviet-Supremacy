@@ -134,5 +134,9 @@ GAMEINIT
     NAME "missiles\cryo_snow3"
     ID 67
     NAME "missiles\cryo_snow4"
+    ID 90
+    NAME "missiles\liquid_siberite2"
+    ID 91
+    NAME "missiles\liquid_siberite3"
   END_OF_CUSTOM_PROJECTILES
 END_OF_GAMEINIT
