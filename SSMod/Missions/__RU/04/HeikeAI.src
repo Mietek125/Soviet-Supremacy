@@ -703,12 +703,39 @@ End;
 // Jesli posterunek Gajdara przetrwal do tego momentu, Gajdar wycofuje sie razem z nami.
 Export RetreatOrdered;
 
+// razem z nami wycofuja sie wszystkie rozowe posterunki (ludzie i czolgi spoza baz Lenina) - LeninGather, Functions.src
+Export Function PostsRetreat;
+var i, place, units;
+begin
+     units := [];
+
+     for i in FilterAllUnits([[f_side, 6], [f_type, unit_human]]) diff NorthLeninTeam diff SouthLeninTeam
+              diff [Gaydar, Morozov, Platonov, Popov, Bukov, Pompa, Mielnik, Petrov, Konajev, Radenko, IvanBerezov] do
+         begin
+         place := IsInUnit(i);
+
+         if not place then
+            place := i;
+
+         if IsInArea(place, NorthLeninArea) or IsInArea(place, SouthLeninArea) then
+            continue;
+
+         units := Join(units, i);
+         end;
+
+     if LeninGathering then
+        units := units diff LeninGathering;
+
+     LeninGather(units);
+End;
+
 // rozkaz odwrotu (EscapeStarted, 40 minuta, po rozmowie z Platonowem): Gajdar wycofuje sie 2 s pozniej,
 // zeby acziw SS_04_GAYDAR (Achievs.src) zdazyl sprawdzic, ze posterunek jeszcze stal
 Every 0$1 trigger EscapeStarted and not RetreatOrdered do
 begin
      Wait(0$2);
      RetreatOrdered := True;
+     PostsRetreat;
 End;
 
 Every 0$1 trigger StartEnded and not GaydarEscaped and ((GaydarLostTurrets >= 2 and GaydarGunTankDead) or RetreatOrdered or YakotichEscaped) do

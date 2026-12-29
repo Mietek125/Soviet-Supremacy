@@ -402,6 +402,8 @@ begin
 
      ComMoveToArea(PompaTeam, RadenkoEscape);
 
+     BukovPostsRetreat; // zolnierze z umocnien SouthB1-3 wycofuja sie razem z Pompa (Functions.src)
+
 end;
 
 Every 0$1 Trigger PompaTeam do

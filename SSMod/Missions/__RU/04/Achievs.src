@@ -7,9 +7,10 @@
 //   SS_04_VEHICLES    50 pojazdow wroga zniszczonych przez gracza
 //   SS_04_NOLOSSES    zaden czlowiek gracza nie zginal
 //   SS_04_NOHEAVYGUNS misja bez zbudowania ciezkiego dziala (pojazd ani wiezyczka)
+//   SS_04_ALLIES      zginelo najwyzej 10 rozowych (strona 6) przez cala misje
 //   SS_04_JANUSZ, SS_04_JAKES  sekrety (przyznaje Functions.src)
 // ===================================================================
-Export AchEnemyVehicles, AchBlitzTime, AchHeavyGunBuilt;
+Export AchEnemyVehicles, AchBlitzTime, AchHeavyGunBuilt, AchAlliesLost;
 
 Export Function InitAchievs;
 begin
@@ -18,6 +19,7 @@ SetMissionAchievs(4);
 AchEnemyVehicles := 0;
 AchBlitzTime := 0$0;
 AchHeavyGunBuilt := False;
+AchAlliesLost := 0;
 End;
 
 // ciezkie dziala: USA 6, Rosja 46, Arabowie 85 (vehicles.txt)
@@ -42,6 +44,10 @@ End;
 
 On UnitDestroyed_Extra(un, killerSide, killerUnit) do
 begin
+// rozowi ludzie, niezaleznie od tego, kto ich zabil
+if GetType(un) = unit_human and GetSide(un) = 6 then
+   AchAlliesLost := AchAlliesLost + 1;
+
 if GetType(un) = unit_vehicle and killerSide = 3 and GetSide(un) in [1, 2, 5, 8] then
    begin
    AchEnemyVehicles := AchEnemyVehicles + 1;
@@ -83,4 +89,7 @@ if PlayerLosses = 0 then
 
 if not AchHeavyGunBuilt then
    GiveAchiev('SS_04_NOHEAVYGUNS');
+
+if AchAlliesLost <= 10 then
+   GiveAchiev('SS_04_ALLIES');
 End;

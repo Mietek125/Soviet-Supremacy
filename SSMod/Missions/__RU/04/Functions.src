@@ -1081,7 +1081,8 @@ End;
 
 // --------------------------------------------------------------------
 // Rozowi spoza Lenina dolaczaja do obslugi polnocnego Lenina (LeninJoin):
-//  - zolnierze z bunkrow na poludniu (SouthB1-3): 3 minuty po przyjsciu Omara (wyzwalacz w OmarAI.src)
+//  - zolnierze z umocnien kolo Kujbyszewa (SouthB1-3): razem z Pompa (29 minuta, wywolanie w Action.src)
+//  - wszystkie posterunki: razem z naszym odwrotem (PostsRetreat w HeikeAI.src)
 //  - resztki ze wszystkich innych posterunkow: 5 minut po naszym odwrocie (YakotichEscaped)
 // --------------------------------------------------------------------
 Export LeninGathering;
@@ -1162,6 +1163,22 @@ begin
          end;
 
      LeninGathering := keep;
+End;
+
+// zolnierze z umocnien kolo Kujbyszewa ruszaja od razu, bez czekania na kolejke w LeninGathering
+Export Function BukovPostsRetreat;
+var i, b, units;
+begin
+     units := [];
+
+     for b in [SouthB1, SouthB2, SouthB3] do
+         if IsOk(b) then
+            units := units ^ UnitFilter(UnitsInside(b), [[f_side, 6], [f_type, unit_human]]);
+
+     LeninGather(units);
+
+     for i in units do
+         AddComMoveXY(i, 102, 155);
 End;
 
 Every 0$1 trigger YakotichEscaped do

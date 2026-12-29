@@ -991,18 +991,4 @@ begin
         HoldUnits(OmarAttackers, [GetX(BukovBase), GetY(BukovBase) - 4]);
 End;
 
-// zolnierze z bunkrow na poludniu (SouthB1-3) dolaczaja do polnocnego Lenina 3 minuty po przyjsciu Omara (LeninGather w Functions.src)
-Every 0$1 trigger PompaEscaped and OmarAttackForce do
-var i, units;
-begin
-     Wait(3$0);
-
-     units := [];
-
-     for i in [SouthB1, SouthB2, SouthB3] do
-         if IsOk(i) then
-            units := units ^ UnitFilter(UnitsInside(i), [[f_side, 6], [f_type, unit_human]]);
-
-     LeninGather(units);
-End;
 
