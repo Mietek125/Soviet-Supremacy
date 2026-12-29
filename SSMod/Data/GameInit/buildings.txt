@@ -1961,5 +1961,24 @@ GAMEINIT
       ICON 3FE_Advanced
       IDENT r-advancedext
       TECHNOLOGY 160
+    BUILDING  110 
+      NAME "E(Am. heavy turret S3)C(Am. heavy turret S3)"
+      NATION 1
+      KIND 32
+      OIL 0
+      SIBERIUM 0
+      CANS 30
+      TIME 80
+      POWER 15
+      ATTACK 0
+      DEFENSE 110
+      HUMANS 1
+      OBSTACLE 1
+      SHAPE 7   -1 -1  0 -1  -1 0  0 0  1 0  0 1  1 1
+      FLEK_TYPE 1
+      ENTRANCES 3   -1 -2  0 -2  1 -1
+      ICON 1BunkerS3
+      IDENT u-bunker-s3
+      TECHNOLOGY 48
    END_OF_BUILDINGS
 END_OF_GAMEINIT

@@ -7,7 +7,7 @@ tech_StaticCrane, tech_CalliopeRocketry, tech_RocketExtLevel2, tech_SiberiteRock
 tech_SalvoGun, tech_IonLaser, tech_Minesweeper, tech_MineDetector, tech_Miner, tech_PowerOptimizer, tech_ReinforcedPumps, tech_SiberiteOreProcessing, tech_DevastatorGun, tech_TeslaPower, tech_TeslaEngine,
 tech_Cryogenics, tech_ChemUpgrade1, tech_ChemUpgrade2, tech_ChemUpgrade3, tech_LiquidSiberite, tech_Automation, tech_ReinforcedStructure, tech_LongBarreledGuns, tech_SuperheavyChassis, tech_PlasmaLance;
 Export b_AdvancedTech_Ext, b_Hovercraft_Ext, b_RemoteTurret, b_MiningFacility, b_Rocket_Ext_2,
-b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_Criogenic_Ext;
+b_TeslaTower, b_LabChemical, b_SiberiumPower_2, b_Criogenic_Ext, b_HeavyTurret_S3;
 Export class_sapper, class_officer, class_spy, class_militia;
 
 Export Function InitGlobalVariables;
@@ -108,6 +108,7 @@ b_LabChemical                 := 53; // lab module, buildings 107 (ar), 108 (ru)
 b_Rocket_Ext_2                := -105; // building number, only for bc_type; GetBType returns b_ext_rocket (18) for both levels
 b_SiberiumPower_2             := -102; // building number, only for bc_type; GetBType returns b_siberium_power (28) for both levels
 b_Criogenic_Ext               := 50; // factory extension, building 104 (water tower)
+b_HeavyTurret_S3              := -110; // building number, only for bc_type; GetBType returns b_bunker (32) as for the normal turret
 
 { ===== CLASSES ===== }
 //all nations
