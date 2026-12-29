@@ -1875,6 +1875,8 @@ GAMEINIT
         ROTATE_TYPE Limited
         SIGHT 10
         WEIGHT  3  3 
+        DENY_CHASSIS 23 24
+        DENY_CHASSIS_HINT 25060
         BARRELUSEED 1
         ATTACK
           MINMAX_RANGE  7  17 

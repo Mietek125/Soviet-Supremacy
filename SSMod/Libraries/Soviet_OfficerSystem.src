@@ -4,7 +4,7 @@
 // ocena wyboru na starcie nastepnej misji i wyprowadzenie wsparcia na mape.
 // Oficera na zadanie wysyla gracz w konsoli radiowej (Lua), tam tez wzywa wsparcie.
 //
-// Wymaga bibliotek: Soviet_GlobalVars (ru_radar, ru_devastator_gun, ru_big_cargo_bay), Soviet_Functions (PrepareVehicle).
+// Wymaga bibliotek: Soviet_GlobalVars (ru_radar, ru_devastator_gun, ru_superheavy_chassis, ru_big_cargo_bay), Soviet_Functions (PrepareVehicle).
 //
 // ===== Podpiecie w misji (od 5. w gore) =====
 // 1. librarysources.txt:  ENABLED Soviet_OfficerSystem
@@ -433,7 +433,7 @@ if req[7] <= tick then
 End;
 
 Export Function Soviet_OfficerDeliverSupport(req);
-var i, j, item, weapon, chassis, engine, un, depot, flags, keepCargo, mat, amount, load, cls;
+var i, j, item, weapon, chassis, engine, vehEngine, un, depot, flags, keepCargo, mat, amount, load, cls;
 begin
 if not ssOfficerSupportArea then
    exit;
@@ -454,12 +454,14 @@ uc_nation := nation_russian;
 for item in req[2] do
     begin
     chassis := ru_heavy_tracked;
+    vehEngine := engine;
 
     case item[1] of
          1: weapon := ru_heavy_gun;
          2: begin weapon := ru_rocket_launcher; chassis := ru_medium_tracked; end;
          3: weapon := ru_rocket;
-         4: weapon := ru_devastator_gun;
+         // dewastator jezdzi tylko na superciezkim podwoziu, a ono nie ma silnika spalinowego
+         4: begin weapon := ru_devastator_gun; chassis := ru_superheavy_chassis; vehEngine := engine_siberite; end;
          5: begin weapon := ru_radar; chassis := ru_medium_tracked; end;
          6: begin weapon := ru_cargo_bay; chassis := ru_medium_tracked; end;
          7: begin weapon := ru_crane; chassis := ru_medium_tracked; end;
@@ -467,7 +469,7 @@ for item in req[2] do
 
     for j := 1 to item[2] do
         begin
-        PrepareVehicle(chassis, engine, control_computer, weapon, 100);
+        PrepareVehicle(chassis, vehEngine, control_computer, weapon, 100);
         un := CreateVehicle;
         PlaceUnitArea(un, ssOfficerSupportArea, false);
         end;
