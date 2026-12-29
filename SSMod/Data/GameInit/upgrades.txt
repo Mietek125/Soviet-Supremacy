@@ -551,10 +551,10 @@ GAMEINIT
        TECH 157 158 159
        UVP UBP
      UPGRADE 120
-       LEVEL  0  105
-       LEVEL  1  70
-       LEVEL  2  35
-       LEVEL  3  18
+       LEVEL  0  175
+       LEVEL  1  140
+       LEVEL  2  105
+       LEVEL  3  70
        TECH 157 158 159
   END_OF_UPGRADES 
 END_OF_GAMEINIT

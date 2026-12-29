@@ -2101,7 +2101,7 @@ SETTING_CRYO_SLOW_COOLDOWN = 35;  -- co ile tickow odnawiac je na tym samym heks
 -- przez chwile nie da sie jej zamrozic drugi raz. To wlasny efekt (SpecWeap_CryoFreeze, WeaponList[212]),
 -- a nie spowalniacz czasu: bez jego iskier i bez odpornosci z jego technologii.
 -- Czas bezruchu w tickach to UPGRADE 120 (upgrades.txt) strony zamrazanego: kazde rozwiniecie technologii
--- chemicznych skraca go, 105 / 70 / 35 / 18 = 3 / 2 / 1 / 0,5 s.
+-- chemicznych skraca go, 175 / 140 / 105 / 70 = 5 / 4 / 3 / 2 s.
 SETTING_CRYO_FREEZE_HITS     = 6;   -- po ilu trafieniach zamarza (seria to 20 strzalow, w sam cel trafia srednio 8)
 SETTING_CRYO_FREEZE_BREAK    = 90;  -- po takiej przerwie w trafieniach (ticki) liczy sie od nowa; przeladowanie trwa 60
 SETTING_CRYO_THAW_PERCENT    = 100; -- spowolnienie po odmrozeniu w % czasu bezruchu, wiec tez skracaja je technologie
@@ -2153,12 +2153,12 @@ function cryoSlow(X, Y, DURATION, ID)
 	OW_REGISTER_SPECIAL_ATTACK(DURATION,WEAPONTYPE_SUPPRESSION,X,Y,0,0);
 
 	if ID ~= nil then
-		cryoSnow(ID,X,Y,DURATION);
+		cryoSnow(ID,X,Y,DURATION+2); -- zapas, zeby snieg nie rwal sie miedzy odnowieniami
 	end;
 
 	local units = OW_GET_UNITS_WITHIN_RANGE(CRYO_SLOW_RANGE,X,Y);
 	for i = 1,units.COUNT do
-		cryoSnow(units.UNITS[i].ID,X,Y,DURATION);
+		cryoSnow(units.UNITS[i].ID,X,Y,DURATION+2);
 	end;
 end;
 
