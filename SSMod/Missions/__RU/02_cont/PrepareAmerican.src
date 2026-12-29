@@ -21,7 +21,12 @@ begin
      Hc_Face_Number := 3;
      Mike := CreateHuman;
 
+     // Phillips dowodzi poludniowa baza (strona 4, cyjan); InitHc - bez pozostalosci po poprzednich postaciach
+     InitHc;
+     Uc_Side := 4;
+     Uc_Nation := nation_american;
      Hc_Sex := sex_female;
+     Hc_Class := class_soldier;
      Hc_Name := 'Julia Phillips';
      Hc_Gallery := 'SecondCharsGal';
      Hc_Face_Number := 82;

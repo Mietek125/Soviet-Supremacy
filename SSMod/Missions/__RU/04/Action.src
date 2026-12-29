@@ -268,14 +268,11 @@ begin
      ComExitBuilding(gatlingsold);
      ComMoveXY(gatlingsold, 72, 102);
 
-
+     Wait(0$15); // Bieriezow broni sie jeszcze ok. 20 s od poczatku ataku, dopiero potem ucieka
      SayRadio(Platonov, 'DPlat-04-02');
-
-     Wait(0$20); // Bieriezow broni sie jeszcze ok. 20 s od poczatku ataku, dopiero potem ucieka
-
      ComEnterUnit(IvanBerezov,BerezovTank);
      AddComMoveXY(IvanBerezov, 79, 109);
-     AddComMoveXY(IvanBerezov, 79, 114);
+     AddComMoveXY(IvanBerezov, 79, 114); 
      SayRadio(IvanBerezov, 'DBer-04-03');
 
 
@@ -617,6 +614,8 @@ begin
      Say(Platonov,'DPlat-09-09');
      Say(Platonov,'DPlat-09-10');
 
+     BerezovTeamLeave; // oddzial Bieriezowa (bez niego) rusza na zachod i znika w RadenkoEscape (LeninAI.src)
+
      ComEnterUnit(Platonov,MorozovBase);
      ComMoveXY(IvanBerezov,67,95);
      AddComTurnUnit(IvanBerezov,Yakotich);
@@ -695,12 +694,17 @@ begin
      InGameOn;
 
      InitYashin;
+     CenterOnXY(GetX(Yashin), GetY(Yashin)); // Jaszin wjezdza na mape
      SetAreaMapShow(YashinEvacPoint, 1); // gdzie jechac z Jaszinem i Sewim
 
      Say(Yashin, 'DYas-11-07');
      Say(Sevi, 'DSevi-11-08');
 
      ChangeMissionObjectives('ObYas');
+
+     // pokaz, dokad ich zaprowadzic (YashinEvacPoint przed Centrum Operacyjnym)
+     CenterOnXY(GetX(MorozovBase), GetY(MorozovBase));
+     YashinQuery([1]);
 
      DialogueOff;
      InGameOff;

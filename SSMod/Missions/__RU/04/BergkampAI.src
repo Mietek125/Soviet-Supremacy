@@ -12,12 +12,14 @@
 // =====================================================================
 
 Export BergkampAIActive, BergkampLabCandidates, BergkampLabIndex, BergkampLabTime,
-       BergkampConstructList, BergkampConstructIndex, BergkampVehicles, BergkampAttackers,
+       BergkampConstructList, BergkampVehicles, BergkampAttackers,
        BergkampMaxVehicles, BergkampWaveSize, BergkampWaveDelay, BergkampLastWave, BergkampAttackPath,
-       BergkampBuildQueue, BergkampBuildTime, BergkampRecycleUntil, BergkampBuildCand,
+       BergkampBuildQueue, BergkampBuildTime, BergkampBuildCand,
        BergkampRecycling, BergkampRecycleMech, BergkampGroupState, BergkampLeftovers, BergkampApeTime,
-       BergkampApePath, BergkampSkip, BergkampTry, BergkampPlaced, BergkampRetreat, BergkampClasses, BergkampRespawnTime, BergkampGatherSince, BergkampSpared,
-       BergkampTurretSpots, BergkampCraneSite, BergkampCraneTime, BergkampCraneSkip;
+       BergkampApePath, BergkampSkip, BergkampTry, BergkampPlaced, BergkampRetreat, BergkampClasses, BergkampRespawnTime, BergkampGatherSince, BergkampGatherCount, BergkampSpared,
+       BergkampTurretSpots, BergkampCraneSite, BergkampCraneTime, BergkampCraneSkip,
+       BergkampRecycleBusy, BergkampRecycleSkip, BergkampRecycleIgnore, BergkampRecycleStart, BergkampRecycleDist,
+       BergkampRecycleCount, BergkampRecycleSince, BergkampRecycleLimit, BergkampRemoving, BergkampRemoveTime;
 
 Export Function InitBergkampAI;
 var i;
@@ -29,18 +31,11 @@ begin
      BergkampLabIndex := 1;
      BergkampLabTime := 0;
 
-     BergkampConstructIndex := 1;
-     // gasienice wjezdzaja na wzgorze Lenina podjazdem od wschodu (ok. 60 hexow); kola musialyby
-     // objezdzac pol mapy przez poludniowego Lenina (ok. 170 hexow)
-     BergkampConstructList := [
-        [ru_medium_tracked, engine_combustion, control_computer, ru_rocket_launcher],
-        [ru_medium_tracked, engine_combustion, control_computer, ru_heavy_gun],
-        // zapasowe, gdy gasienic nie da sie zbudowac
-        [ru_heavy_wheeled, engine_combustion, control_computer, ru_rocket_launcher],
-        [ru_heavy_wheeled, engine_combustion, control_computer, ru_heavy_gun],
-        [ru_medium_wheeled, engine_combustion, control_computer, ru_rocket_launcher],
-        [ru_medium_wheeled, engine_combustion, control_computer, ru_gun]
-     ];
+     // czolgi tylko na ciezkim podwoziu, na kazde 3 ciezkie dziala 5 wyrzutni rakiet; komora i dzwig moga
+     // byc na srednim (Mietek). Gasienice wjezdzaja na wzgorze Lenina podjazdem od wschodu (ok. 60 hexow);
+     // kola musialyby objezdzac pol mapy przez poludniowego Lenina (ok. 170 hexow), wiec sa zapasowe
+     // (tylko bez rozbudowy gasienicowej - TrackChassis w Functions.src)
+     BergkampConstructList := [ru_heavy_tracked, ru_heavy_wheeled];
 
      BergkampVehicles := [];
      BergkampAttackers := [];
@@ -49,7 +44,8 @@ begin
      BergkampApes := [];
      BergkampApeTime := 0;
      BergkampMaxVehicles := [10, 12, 15][Difficulty];
-     BergkampWaveSize := [4, 5, 6][Difficulty];
+     BergkampWaveSize := 8; // 3 HG + 5 wyrzutni jada razem (Mietek), na kazdym poziomie trudnosci
+     BergkampGatherCount := 0;
      BergkampWaveDelay := [4$0, 3$30, 3$0][Difficulty];
      BergkampLastWave := GameTime;
 
@@ -80,6 +76,13 @@ begin
      // rosyjski dzwig (technologia Crane)
      SetTech(85, 8, state_researched); // tech_Crane
 
+     // ciezkie dzialo i gasienice pewne od poczatku, niezaleznie od badan Bieriezowa
+     SetTech(39, 8, state_researched); // dzialo
+     SetTech(34, 8, state_researched); // zaawansowana metalurgia (ciezkie dzialo)
+     SetTech(40, 8, state_researched); // rakiety (rozbudowe rakietowa 87,40 stawia Bieriezow)
+     SetTech(84, 8, state_researched); // gasienice
+     SetTech(27, 8, state_researched); // sterowanie komputerowe - bez niego nie zrobi zadnego czolgu z listy
+
      BergkampBuildTime := 0;
      BergkampSkip := [];
      BergkampTry := [0, 0, 0];
@@ -99,8 +102,19 @@ begin
      BergkampPlaced := True;
 
      // najpierw rozbiorka wszystkich starych pojazdow z ataku, dopiero potem produkcja
-     // (10 minut tylko na wypadek, gdyby ktorys utknal i nigdy nie dojechal)
-     BergkampRecycleUntil := GameTime + 10$0;
+     // (gdy przez 5 minut nie ubyl zaden, zablokowany pojazd znika - AI bazy nizej)
+     BergkampRecycleBusy := True;
+     BergkampRecycling := 0;
+     BergkampRecycleMech := 0;
+     BergkampRecycleSkip := [];
+     BergkampRecycleIgnore := [];
+     BergkampRecycleStart := GameTime;
+     BergkampRecycleDist := 0;
+     BergkampRecycleCount := 0;
+     BergkampRecycleSince := GameTime;
+     BergkampRecycleLimit := 5$0;
+     BergkampRemoving := 0;
+     BergkampRemoveTime := 0$0;
 
      // trasa z Zinowjewa na polnocna kondygnacje Lenina: podjazd dla gasienic ok. 94,104 -> 84,101
      // (stare punkty 76,78 i 70,88 leza po dwoch stronach klifu, a 65,93 pod budynkiem)
@@ -258,7 +272,7 @@ End;
 // --------------------------------------------------------------------
 Every 0$2 trigger BergkampAIActive do
 var team, depot, fac, rulab, arlab, labs, eng, sci, mech, sol, i, b, j, n,
-    undone, damaged, empty, enemy, hurt, cand, veh, cr, crOk;
+    undone, damaged, empty, enemy, hurt, cand, veh, cr, crOk, drv;
 begin
 enable;
 
@@ -430,46 +444,148 @@ for i in sci do
 
 // ---------- mechanicy: stare pojazdy z ataku na rozbiorke, potem wszyscy do fabryki ----------
 mech := UnitFilter(team, [f_class, class_mechanic]);
-veh := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_manual]]);
+// stare reczne pojazdy do rozbiorki; reczny dzwig i komora do nich nie naleza
+veh := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_manual], [f_not, [f_weapon, ru_crane]],
+                       [f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]]]) diff BergkampRecycleIgnore;
 
 if IsOk(fac) and GetSide(fac) = 8 then
    begin
-   // rozbiorka po jednym pojezdzie (kilka naraz blokowalo sie pod fabryka)
-   if not BergkampRecycling or IsDead(BergkampRecycling) or GetSide(BergkampRecycling) <> 8 or not IsDrivenBy(BergkampRecycling) then
+   // porzucone daleko od bazy (bez kierowcy) nie wstrzymuja produkcji
+   for i in veh do
+       if not IsDrivenBy(i) and GetDistUnits(i, fac) > 40 then
+          veh := veh diff [i];
+
+   BergkampRecycleBusy := veh;
+
+   // licznik postepu: od ostatniego ubytku starego pojazdu
+   if Count(veh) < BergkampRecycleCount then
       begin
-      BergkampRecycling := 0;
-      j := UnitFilter(veh, [f_ok]);
+      BergkampRecycleSince := GameTime;
+      BergkampRecycleLimit := 5$0;
+      end;
 
-      for i in j do
-          if not IsDrivenBy(i) then
-             j := j diff i;
+   BergkampRecycleCount := Count(veh);
 
-      if j then
+   // za dlugo nie ubyl zaden pojazd: kierowca wysiada, a pojazd znika (po jednym), zeby fabryka nie stala na zawsze
+   // (rozbiorka w fabryce to czynnosc 52: BuildingStatus pokazuje wtedy bs_idle, widzi ja tylko IsBusy)
+   if IsBusy(fac) and GetUnitActivity(fac) = 52 and GameTime > BergkampRecycleSince + 5$0 then
+      SetNoActivity(fac); // rozbiorka stoi w miejscu
+
+   if veh and not IsBusy(fac) and GameTime > BergkampRecycleSince + BergkampRecycleLimit then
+      begin
+      if not BergkampRemoving in veh then
          begin
-         BergkampRecycling := NearestUnitToUnit(j, fac);
-         ComRecycle(IsDrivenBy(BergkampRecycling), fac);
+         j := veh diff (veh diff BergkampRecycleSkip); // najpierw te, ktore utknely
+
+         if not j then
+            j := veh;
+
+         BergkampRemoving := NearestUnitToUnit(j, fac);
+         BergkampRemoveTime := GameTime;
+         end;
+
+      drv := IsDrivenBy(BergkampRemoving);
+
+      if not drv then
+         begin
+         RemoveUnit(BergkampRemoving);
+         BergkampRecycleIgnore := BergkampRecycleIgnore union [BergkampRemoving];
+         veh := veh diff [BergkampRemoving];
+         BergkampRemoving := 0;
+         BergkampRecycleCount := Count(veh);
+         BergkampRecycleSince := GameTime;
+         BergkampRecycleLimit := 2$0; // nastepny zablokowany szybciej
          end
-      else if not BergkampRecycleMech or IsDead(BergkampRecycleMech) or not HasTask(BergkampRecycleMech) then
+      else if GameTime > BergkampRemoveTime + 0$30 then
          begin
-         // zostaly tylko pojazdy bez kierowcy - mechanik wsiada, w nastepnym kroku jedzie na rozbiorke
-         BergkampRecycleMech := 0;
-         j := UnitFilter(veh, [[f_ok], [f_dist, fac, 40]]);
+         // kierowca nie moze wysiasc - pojazd juz nie wstrzymuje fabryki
+         BergkampRecycleIgnore := BergkampRecycleIgnore union [BergkampRemoving];
+         veh := veh diff [BergkampRemoving];
+         BergkampRemoving := 0;
+         end
+      else
+         ComExitVehicle(drv);
+      end
+   else
+      BergkampRemoving := 0;
+
+   // rozbiorka po jednym pojezdzie i tylko przy wolnej fabryce
+   if IsBusy(fac) or BuildingStatus(fac) <> bs_idle then
+      BergkampRecycleStart := GameTime
+   else
+      begin
+      if BergkampRecycling then
+         if IsDead(BergkampRecycling) or not BergkampRecycling in veh or BergkampRecycling = BergkampRemoving or not IsDrivenBy(BergkampRecycling) then
+            BergkampRecycling := 0;
+
+      if BergkampRecycling then
+         begin
+         n := GetDistUnits(BergkampRecycling, fac);
+
+         // zbliza sie do fabryki - czas liczony od nowa
+         if n < BergkampRecycleDist then
+            begin
+            BergkampRecycleDist := n;
+            BergkampRecycleStart := GameTime;
+            end;
+
+         // 1,5 minuty bez postepu - na razie pomijany, kolej na nastepny
+         if GameTime > BergkampRecycleStart + 1$30 then
+            begin
+            ComStop(IsDrivenBy(BergkampRecycling));
+            BergkampRecycleSkip := BergkampRecycleSkip union [BergkampRecycling];
+            BergkampRecycling := 0;
+            end
+         else if not HasTask(IsDrivenBy(BergkampRecycling)) then
+            ComRecycle(IsDrivenBy(BergkampRecycling), fac);
+         end;
+
+      if not BergkampRecycling then
+         begin
+         j := [];
+
+         for i in UnitFilter(veh diff [BergkampRemoving], [f_ok]) do
+             if IsDrivenBy(i) then
+                j := j union [i];
+
+         // zostaly tylko pominiete - jeszcze raz od poczatku
+         if j and not (j diff BergkampRecycleSkip) then
+            BergkampRecycleSkip := [];
+
+         j := j diff BergkampRecycleSkip;
 
          if j then
-            for i in mech do
-                if not HasTask(i) then
-                   begin
-                   if IsInUnit(i) then
-                      ComExitBuilding(i);
+            begin
+            BergkampRecycling := NearestUnitToUnit(j, fac);
+            BergkampRecycleStart := GameTime;
+            BergkampRecycleDist := GetDistUnits(BergkampRecycling, fac);
 
-                   AddComEnterUnit(i, NearestUnitToUnit(j, fac));
-                   BergkampRecycleMech := i;
-                   break;
-                   end;
+            // z pustym bakiem nie dojechalby do fabryki
+            if GetFuel(BergkampRecycling) < 15 then
+               SetFuel(BergkampRecycling, 30);
+
+            ComRecycle(IsDrivenBy(BergkampRecycling), fac);
+            end
+         else if not BergkampRecycleMech or IsDead(BergkampRecycleMech) or not HasTask(BergkampRecycleMech) then
+            begin
+            // zostaly tylko pojazdy bez kierowcy - mechanik wsiada, w nastepnym kroku jedzie na rozbiorke
+            BergkampRecycleMech := 0;
+            j := UnitFilter(veh diff [BergkampRemoving], [f_ok]);
+
+            if j then
+               for i in mech do
+                   if not HasTask(i) then
+                      begin
+                      if IsInUnit(i) then
+                         ComExitBuilding(i);
+
+                      AddComEnterUnit(i, NearestUnitToUnit(j, fac));
+                      BergkampRecycleMech := i;
+                      break;
+                      end;
+            end;
          end;
-      end
-   else if not HasTask(IsDrivenBy(BergkampRecycling)) then
-      ComRecycle(IsDrivenBy(BergkampRecycling), fac);
+      end;
 
    for i in mech do
        begin
@@ -482,21 +598,13 @@ if IsOk(fac) and GetSide(fac) = 8 then
           BergkampShelter(i, depot);
        end;
 
-   // produkcja czeka na rozbiorke: pojazdy z kierowca (gdziekolwiek sa) i puste przy fabryce;
-   // wraki do 250 HP i porzucone daleko od bazy nie blokuja
-   veh := UnitFilter(veh, [f_lives, 251]);
-
-   for i in veh do
-       if not IsDrivenBy(i) and GetDistUnits(i, fac) > 40 then
-          veh := veh diff i;
-
    // produkcja rosyjskich czolgow komputerowych - dopiero po rozbiorce starych pojazdow
    BergkampVehicles := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_control, control_computer]]);
 
    // najpierw komora komputerowa do zbierania skrzyn (jesli jej nie ma), potem czolgi
    n := FilterAllUnits([[f_side, 8], [f_type, unit_vehicle], [f_or, [f_weapon, ru_cargo_bay], [f_weapon, ru_big_cargo_bay]]]);
 
-   if (not veh or GameTime > BergkampRecycleUntil) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and not n then
+   if not veh and not IsBusy(fac) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and not n then
       begin
       for b in [[ru_medium_wheeled, ru_cargo_bay], [ru_medium_tracked, ru_cargo_bay], [ru_heavy_wheeled, ru_big_cargo_bay]] do
           if CanBeConstructed(fac, b[1], engine_combustion, control_computer, b[2]) then
@@ -517,34 +625,28 @@ if IsOk(fac) and GetSide(fac) = 8 then
              ComMoveXY(i, GetX(depot), GetY(depot) + 4);
           end;
 
-   if (not veh or GameTime > BergkampRecycleUntil) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(BergkampVehicles) < BergkampMaxVehicles then
-      for j = 1 to Count(BergkampConstructList) do
-          begin
-          b := BergkampConstructList[BergkampConstructIndex];
-          BergkampConstructIndex := BergkampConstructIndex + 1;
+   if not veh and not IsBusy(fac) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(UnitFilter(BergkampVehicles, [[f_not, [f_weapon, ru_cargo_bay]], [f_not, [f_weapon, ru_big_cargo_bay]], [f_not, [f_weapon, ru_crane]]])) < BergkampMaxVehicles then
+      begin
+      // proporcja 3 HG : 5 wyrzutni liczona z czolgow czekajacych na nastepna fale; bez rozbudowy rakietowej robi HG
+      cand := BergkampVehicles diff (BergkampAttackers union BergkampLeftovers);
+      n := Count(UnitFilter(cand, [f_weapon, ru_heavy_gun]));
+      j := Count(UnitFilter(cand, [f_weapon, ru_rocket_launcher]));
 
-          // na zmiane rakiety i ciezkie dzialo; zapasowe tylko gdy glowne niedostepne
-          if BergkampConstructIndex > 2 then
-             BergkampConstructIndex := 1;
+      if n * 5 <= j * 3 then
+         cand := [ru_heavy_gun, ru_rocket_launcher]
+      else
+         cand := [ru_rocket_launcher, ru_heavy_gun];
 
-          if CanBeConstructed(fac, b[1], b[2], b[3], b[4]) then
-             begin
-             ComConstruct(fac, b[1], b[2], b[3], b[4]);
-             break;
-             end;
+      undone := False;
 
-          if j = 2 then
-             begin
-             // gasienice nie wchodza - probujemy zapasowych
-             for b in [BergkampConstructList[3], BergkampConstructList[4], BergkampConstructList[5], BergkampConstructList[6]] do
-                 if CanBeConstructed(fac, b[1], b[2], b[3], b[4]) then
-                    begin
-                    ComConstruct(fac, b[1], b[2], b[3], b[4]);
-                    break;
-                    end;
-             break;
-             end;
-          end;
+      for i in cand do
+          for b in [TrackChassis(fac, BergkampConstructList[1], BergkampConstructList[2])] do
+              if not undone and CanBeConstructed(fac, b, engine_combustion, control_computer, i) then
+                 begin
+                 ComConstruct(fac, b, engine_combustion, control_computer, i);
+                 undone := True;
+                 end;
+      end;
    end;
 
 // ---------- piechota: mozdzierze do zbrojowni, zolnierze najpierw do bunkrow (ArInfantry w Functions.src) ----------
@@ -575,7 +677,7 @@ End;
 
 // ataki GRUPOWE (jak u Heike): nowe czolgi zbieraja sie przy pierwszym punkcie trasy, a gdy jest ich
 // BergkampWaveSize, rusza cala fala (AttackPathGroup). Resztki starej fali walcza dalej w strefie celu.
-// Wrog w bazie - wszystkie czolgi bronia bazy.
+// Wrog w bazie - bronia jej czolgi czekajace na zbiorce, pelna fala rusza mimo to (jak u Heike).
 Every 0$1 trigger BergkampAIActive do
 var enemy, allveh, ready, i;
 begin
@@ -594,20 +696,17 @@ begin
      // wiecznie "bronily bazy" i staly pod wiezyczkami
      enemy := ActiveEnemies(FilterAllUnits([[f_enemy, 8], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(BerezovBase), GetY(BerezovBase), 22]]));
 
-     if enemy then
-        for i in allveh diff (BergkampAttackers union BergkampLeftovers) do
-            if not HasTask(i) and PathTurn(i) then
-               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
-
      ready := allveh diff (BergkampAttackers union BergkampLeftovers);
 
-     if not ready then
-        BergkampGatherSince := 0
-     else if not BergkampGatherSince then
+     // czas liczony od ostatniej zmiany liczby czekajacych czolgow
+     if Count(ready) <> BergkampGatherCount then
+        begin
+        BergkampGatherCount := Count(ready);
         BergkampGatherSince := GameTime;
+        end;
 
-     // fala rusza, gdy jest pelna albo gdy co najmniej 2 czolgi czekaja juz 1,5 minuty
-     if not enemy and (Count(ready) >= BergkampWaveSize or (Count(ready) >= 2 and GameTime > BergkampGatherSince + 1$30)) then
+     // fala rusza, gdy jest pelna (8); niepelna tylko po stracie fabryki albo gdy przez 10 minut nie doszedl zaden czolg
+     if Count(ready) >= BergkampWaveSize or (not enemy and Count(ready) >= 2 and (GameTime > BergkampGatherSince + 10$0 or (not IsOk(BerezovFac) and GameTime > BergkampGatherSince + 1$0))) then
         begin
         BergkampGatherSince := 0;
         for i in BergkampAttackers do
@@ -617,7 +716,13 @@ begin
         BergkampAttackers := ready;
         BergkampGroupState := 0;
         end
-     else if not enemy then
+     else if enemy then
+        begin
+        for i in ready do
+            if not HasTask(i) and PathTurn(i) then
+               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+        end
+     else
         for i in ready do
             if not HasTask(i) and PathTurn(i) and GetDistUnitXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]) > 6 then
                ComMoveXY(i, BergkampAttackPath[1][1], BergkampAttackPath[1][2]);
@@ -832,10 +937,10 @@ begin
      fac := BerezovFac;
      cr := BergkampCrane;
 
-     // brak dzwigu - fabryka robi go przed czolgami
+     // brak dzwigu - fabryka robi go przed czolgami, ale po rozbiorce starych pojazdow
      if not cr then
         begin
-        if IsOk(fac) and GetSide(fac) = 8 and BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
+        if not BergkampRecycleBusy and IsOk(fac) and GetSide(fac) = 8 and not IsBusy(fac) and BuildingStatus(fac) = bs_idle and UnitsInside(fac) then
            for c in [ru_medium_tracked, ru_medium_wheeled, ru_heavy_wheeled, ru_heavy_tracked] do
                begin
                ctl := 0;
@@ -903,12 +1008,11 @@ begin
         end;
 
      if not HasTask(cr) then
-        ComBuild(cr, e[1], e[2], e[3], e[4]);
+        ComCraneBuild(cr, e[1], e[2], e[3], e[4]); // ComBuild dziala tylko dla ludzi
 End;
 
-// po naszym odwrocie (YakotichEscaped) fale Bergkampa wieksze o 2 pojazdy (limit pojazdow tez +2)
+// po naszym odwrocie (YakotichEscaped) limit czolgow Bergkampa +2 (fala zostaje 8)
 Every 0$1 trigger YakotichEscaped and BergkampWaveSize do
 begin
-     BergkampWaveSize := BergkampWaveSize + 2;
      BergkampMaxVehicles := BergkampMaxVehicles + 2;
 End;

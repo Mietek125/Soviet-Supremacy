@@ -102,23 +102,24 @@ Side1Buildings := [[b_bunker, 74, 92, 0],
                   [b_bunker, 95, 91, 4],
                   [b_bunker, 90, 81, 4],
                   [b_workshop, 80, 85, 2],
-                  [b_oil_power, 73, 95, 2],
-                  [b_ext_noncombat, 80, 89, 0],
-                  [b_ext_track, 77, 85, 1],
-                  [b_ext_radar, 76, 81, 2],
+                  [b_oil_power, 74, 86, 2],
+                  [b_ext_track, 80, 89, 0],
+                  [b_ext_gun, 84, 85, 4],
                   [b_ext_radio, 80, 82, 3],
-                  [b_ext_gun, 84, 85, 4]];
+                  [b_ext_radar, 76, 81, 2],
+                  [b_ext_noncombat, 77, 85, 1],
+                  [b_bunker, 87, 83, 4]]; // wiezyczka radarowa (AmAI_IsRadarSpot)
 
 Side4Buildings := [[b_workshop, 109, 85, 4],
+                  [b_oil_power, 102, 90, 2],
+                  [b_oil_power, 125, 117, 2],
+                  [b_oil_power, 135, 126, 2],
                   [b_ext_gun, 109, 82, 3],
                   [b_bunker, 127, 131, 0],
                   [b_bunker, 131, 134, 5],
                   [b_bunker, 135, 132, 5],
                   [b_bunker, 122, 126, 1],
                   [b_armoury, 128, 115, 3],
-                  [b_oil_power, 125, 117, 2],
-                  [b_oil_power, 135, 126, 2],
-                  [b_oil_power, 102, 90, 2],
                   [b_siberite_mine, 136, 123, 3]];
 
 end;

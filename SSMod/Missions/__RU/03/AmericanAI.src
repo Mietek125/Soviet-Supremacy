@@ -17,7 +17,7 @@ Export amTerminalLost, amDefenders;
 Export amNoEnter, ovsStage2, ovsList;
 Export amUpgTried, amUpgTarget, amFacOrder, amFacBad, amFacLast;
 Export amPending;
-Export amTowerGo;
+Export amTowerGo, amWeaponOrdered;
 
 // malpa strony side w danej klasie (poziom 5); przywraca nacje amerykanska
 Export Function AmAI_CreateApe(side, class);
@@ -68,6 +68,7 @@ amFacBad := [];
 amFacLast := [];
 amPending := [];
 amTowerGo := [];
+amWeaponOrdered := [];
 
 // strefy baz: [x, y, promien]
 amZones := [[58, 66, 24], [84, 88, 16]];
@@ -75,7 +76,8 @@ ovsZones := [[126, 123, 13], [106, 87, 9]];
 
 // technologie potrzebne AI
 for i in [tech_tech1, tech_tech2, tech_gun, tech_gatling, tech_advchassis, tech_remcont, tech_radar, tech_oileng, tech_oilpow,
-          tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_SibDet] do
+          tech_BasicTools, tech_Cargo, tech_Track, tech_Crane, tech_Bulldozer, tech_SibDet,
+          tech_AdvMet] do // tech_AdvMet (34) - ciezkie dzialo
     begin
     SetTech(i, 1, state_researched);
     SetTech(i, 4, state_researched);
@@ -210,13 +212,25 @@ if IsOk(Delta) and GetSide(Delta) = 1 and GetBase(Delta) <> GetBase(usFac) then
    AddResourceType(GetBase(Delta), mat_oil, n);
 End;
 
+// Tylko prawdziwi przeciwnicy: porzucone pojazdy (np. ciezarowki Dimitrija przy Owsiejence) nie moga
+// wstrzymywac budowy bazy.
 Function AmAI_EnemyInZones(side, zones);
-var z;
+var z, i;
 begin
 result := [];
 
 for z in zones do
-    result := result union FilterAllUnits([[f_side, 3], [f_ok], [f_distxy, z[1], z[2], z[3]]]);
+    result := result union FilterAllUnits([[f_side, 3], [f_ok], [f_not, [f_type, unit_building]], [f_not, [f_inside]], [f_distxy, z[1], z[2], z[3]]]);
+
+for i in result do
+    if GetType(i) = unit_vehicle then
+       begin
+       if GetControl(i) = control_manual and not IsDrivenBy(i) then
+          result := result diff i;
+
+       if GetControl(i) = control_remote and not IsControledBy(i) then
+          result := result diff i;
+       end;
 End;
 
 // pierwszy budynek z listy, ktorego jeszcze nie ma; [] jesli nic do zrobienia
@@ -228,6 +242,34 @@ result := false;
 
 for k in amSkip do
     if k[1] = side and k[2] = x and k[3] = y then
+       begin
+       result := true;
+       exit;
+       end;
+End;
+
+// Budynek nalezy do bazy (i ma z niej surowce) tylko blisko skladu: 28 hexow od skladu, 40 od magazynu
+// (MAX_DISTANCE i MAX_DISTANCE_BONUS w game.txt). Dalej budowa w ogole nie rusza.
+Function AmAI_InReach(depot, x, y);
+begin
+// w trakcie ulepszania typ to juz b_warehouse, ale zasieg jest jeszcze jak dla skladu
+if GetBType(depot) = b_warehouse and IsOk(depot) and not IsConstructed(depot) and BuildingStatus(depot) = bs_idle then
+   result := GetDistUnitXY(depot, x, y) <= 40
+else
+   result := GetDistUnitXY(depot, x, y) <= 28;
+End;
+
+// czy na liscie sa miejsca, do ktorych siega dopiero magazyn
+Function AmAI_NeedWarehouse(list, depot);
+var e;
+begin
+result := false;
+
+if GetBType(depot) <> b_depot then
+   exit;
+
+for e in list do
+    if not AmAI_InReach(depot, e[2], e[3]) then
        begin
        result := true;
        exit;
@@ -259,9 +301,10 @@ for e in list do
           exit;
           end;
 
-       // plac pod warsztat zajety albo zalesiony - czekamy (buldozer), nie bierzemy nastepnych budynkow
-       if b > 0 or IsEnvironment(e[2], e[3]) then
-          exit;
+       // plac pod warsztat zajety, zalesiony, za daleko od skladu albo budowa nie ruszyla -
+       // w tym czasie powstaje reszta listy
+       if b > 0 or IsEnvironment(e[2], e[3]) or AmAI_IsSkipped(side, e[2], e[3]) or not AmAI_InReach(depot, e[2], e[3]) then
+          continue;
 
        result := e;
        exit;
@@ -275,7 +318,7 @@ for e in list do
        continue;
 
     // miejsce, na ktorym budowa nie ruszyla (zla pozycja/kierunek) - pomijane
-    if AmAI_IsSkipped(side, e[2], e[3]) then
+    if AmAI_IsSkipped(side, e[2], e[3]) or not AmAI_InReach(depot, e[2], e[3]) then
        continue;
 
     // rozszerzenie wymaga fabryki obok
@@ -415,10 +458,43 @@ enable;
 amUpgTried := [];
 End;
 
-// bron na wiezyczkach bez broni: HG / DG z fabryki (rozkaz co 15 s); jesli po ~2 min dalej brak - bron stawiana skryptem
+// bron na wiezyczkach bez broni: HG / DG z fabryki, wybrana raz na wiezyczke (z pozycji). Rozkaz idzie tylko raz:
+// ponowny zaczyna bron od zera, a po zadaniach wiezyczki (HasTask) nie widac, ze bron juz sie robi.
+// Po 3 minutach bez broni zamowienie jest kasowane i bron stawia skrypt
 Function AmAI_TowersWithoutWeapon(side, zones);
 begin
 result := AmAI_InZones(side, zones, [[f_ok], [f_not, [f_constructed]], [f_bweapon, 0], [f_or, [f_btype, b_bunker], [f_btype, b_turret]]]);
+End;
+
+// miejsce wiezyczki radarowej (Side1Buildings, przy drugiej fabryce) - zawsze dostaje radar zamiast dziala
+Function AmAI_IsRadarSpot(x, y);
+begin
+result := x = 87 and y = 83;
+End;
+
+// gotowa rozbudowa danego rodzaju przy fabryce (miejsca na rozbudowy sa do 4 hexow od niej)
+Function AmAI_FacHasExt(fac, ext);
+begin
+result := FilterAllUnits([[f_side, GetSide(fac)], [f_btype, ext], [f_ok], [f_not, [f_constructed]], [f_distxy, GetX(fac), GetY(fac), 5]]);
+End;
+
+// fabryka tej samej bazy, ktora ma rozbudowe do broni wiezyczki
+Function AmAI_FactoryForWeapon(t, weapon);
+var fac, ext;
+begin
+result := 0;
+
+if weapon = us_radar then
+   ext := b_ext_radar
+else
+   ext := b_ext_gun;
+
+for fac in FilterAllUnits([[f_side, GetSide(t)], [f_btype, b_factory], [f_ok], [f_not, [f_constructed]]]) do
+    if GetBase(fac) = GetBase(t) and AmAI_FacHasExt(fac, ext) then
+       begin
+       result := fac;
+       exit;
+       end;
 End;
 
 Function AmAI_PlaceWeapons(side, zones);
@@ -426,37 +502,50 @@ var t, weapon;
 begin
 for t in AmAI_TowersWithoutWeapon(side, zones) do
     begin
-    if Rand(1, 2) = 1 then
+    // bez fabryki zadnej broni (rowniez awaryjnej)
+    if not FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_factory]]) then
+       exit;
+
+    if (GetX(t) + GetY(t)) mod 2 = 0 then
        weapon := us_heavy_gun
     else
        weapon := us_double_gun;
 
-    // bez fabryki zadnej broni (rowniez awaryjnej)
-    if not FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_factory]]) then
-       continue;
+    if AmAI_IsRadarSpot(GetX(t), GetY(t)) then
+       weapon := us_radar;
 
-    if GetTag(t) >= 120 then
+    // skrypt bazy dziala co 0$2, tag = sekundy bez broni
+    SetTag(t, GetTag(t) + 2);
+
+    // najpierw skasowane zamowienie, bron dopiero w nastepnym obiegu - inaczej fabryka zalozylaby ja drugi raz
+    if GetTag(t) > 180 then
        begin
+       if t in amWeaponOrdered then
+          begin
+          ComCancel(t);
+          amWeaponOrdered := amWeaponOrdered diff t;
+          continue;
+          end;
+
        PlaceWeaponTurret(t, weapon);
        SetTag(t, 0);
        continue;
        end;
 
-    // skrypt bazy dziala co 0$2, tag = sekundy
-    SetTag(t, GetTag(t) + 2);
-
-    if GetTag(t) mod 14 <> 2 then
+    // zamowiona - nic jej nie rusza
+    if t in amWeaponOrdered then
        continue;
 
-    // bron robi tylko fabryka; dopoki w bazie stoi warsztat do ulepszenia, nie blokujemy go produkcja
-    if not FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_factory]]) then
-       continue;
-
+    // dopoki w bazie stoi warsztat do ulepszenia, nie blokujemy go produkcja
     if AmAI_InZones(side, zones, [[f_ok], [f_btype, b_workshop]]) then
        continue;
 
+    // bez rozbudowy dzialowej (radarowej) czeka na nia
+    if not AmAI_FactoryForWeapon(t, weapon) then
+       continue;
+
     ComPlaceWeapon(t, weapon);
-    exit;
+    amWeaponOrdered := amWeaponOrdered union t;
     end;
 End;
 
@@ -524,9 +613,10 @@ End;
 // Wspolny skrypt bazy (strona 1 i strona 4)
 // ===================================================================
 Function AmAI_BaseScript(side, depot, forces, zones, cratesArea, buildList, canBuild, healXY);
-var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, canHeal, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, p, fullest, best, b, lvlB, going, blds;
+var i, tmp, hurt, damaged, undone, cr, wantedB, engNo, engCount, counted, hasBuild, canHeal, soldiers, walking, freeOutside, enemy, towers, emptyTowers, barracks, labs, facs, ct, p, fullest, best, b, lvlB, going, blds, danger;
 begin
-if not IsOk(depot) or GetSide(depot) <> side then
+// (IsDead, nie IsOk - sklad w trakcie ulepszania ktos musi dokonczyc)
+if IsDead(depot) or GetSide(depot) <> side then
    exit;
 
 forces := UnitFilter(forces, [f_ok]);
@@ -569,6 +659,24 @@ for i in going do
 
 if canBuild then
    wantedB := AmAI_NextBuilding(side, buildList, depot);
+
+
+
+// budowe wstrzymuje tylko wrog blisko placu budowy albo skladu, a nie gdziekolwiek w bazie
+danger := UnitFilter(enemy, [f_dist, depot, 8]);
+
+// najpierw magazyn, jesli czesc listy lezy za daleko od skladu (warsztat Owsiejenki: 33 hexy). Do tego czasu
+// nic innego nie powstaje, zeby bunkry nie zabraly na niego surowcow
+if canBuild and AmAI_NeedWarehouse(buildList, depot) then
+   begin
+   wantedB := [];
+
+   if not danger and IsOk(depot) and BuildingStatus(depot) = bs_idle and CanBeBuiltOnlyResources(depot, b_warehouse) then
+      ComUpgrade(depot);
+   end;
+
+if wantedB then
+   danger := danger union UnitFilter(enemy, [f_distxy, wantedB[2], wantedB[3], 10]);
 
 // koszary z najwieksza liczba ludzi - tylko z nich zolnierze wychodza do wolnych wiezyczek
 fullest := 0;
@@ -632,6 +740,17 @@ for i in forces do
        if HasTask(i) then
           continue;
 
+       // ulepszanie skladu na magazyn - pierwsza robota, przed naprawami i reszta budowy
+       if IsConstructed(depot) and not danger then
+          begin
+          if IsInUnit(i) then
+             ComExitBuilding(i)
+          else
+             ComComplete(i, depot);
+
+          continue;
+          end;
+
        if damaged then
           begin
           if IsInUnit(i) then
@@ -642,7 +761,7 @@ for i in forces do
           continue;
           end;
 
-       if undone and not enemy then
+       if undone and not UnitFilter(enemy, [f_dist, undone[1], 10]) then
           begin
           if IsInUnit(i) then
              ComExitBuilding(i)
@@ -658,7 +777,7 @@ for i in forces do
        // (pozostali dopiero, gdy nie ma czego budowac)
        hasBuild := false;
 
-       if canBuild and not enemy and wantedB then
+       if canBuild and not danger and wantedB then
           if CanBeBuiltOnlyResources(depot, wantedB[1]) then
              hasBuild := true;
 
@@ -667,6 +786,10 @@ for i in forces do
 
        if cratesArea and GetClass(i) = class_apeman_engineer then
           cr := GetListOfCratesInArea(cratesArea);
+
+       // malpa jest jedynym inzynierem - najpierw buduje, skrzynie dopiero, gdy nie ma czego
+       if hasBuild and not UnitFilter(forces, [f_class, class_engineer]) then
+          cr := [];
 
        if cr and not enemy then
           if not FilterAllUnits([[f_side, 3], [f_ok], [f_distxy, cr[1], cr[2], 12]]) and ValidHex(cr[1], cr[2]) then
@@ -906,7 +1029,7 @@ if not ovsList then
    ovsList := Side4Buildings;
 
 // koniec rozbudowy: rozbiorka rosyjskich bunkrow i 2 dodatkowe wiezyczki
-if not ovsStage2 and not AmAI_NextBuilding(4, Side4Buildings, Ovsyenko) and FilterAllUnits([[f_side, 4], [f_ok], [f_btype, b_factory]]) then
+if not ovsStage2 and not AmAI_NeedWarehouse(Side4Buildings, Ovsyenko) and not AmAI_NextBuilding(4, Side4Buildings, Ovsyenko) and FilterAllUnits([[f_side, 4], [f_ok], [f_btype, b_factory]]) then
    if not AmAI_InZones(4, ovsZones, [[f_type, unit_building], [f_constructed]]) then
       begin
       ovsStage2 := true;
@@ -1075,9 +1198,9 @@ Function AmAI_WaveSize;
 begin
 // po zbudowaniu fabryki na poludniu atak jest wiekszy
 if FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_distxy, 80, 85, 4]]) then
-   result := [5, 7, 8, 8][Difficulty]
+   result := [6, 8, 10, 10][Difficulty]
 else
-   result := [3, 4, 5, 5][Difficulty];
+   result := [4, 5, 6, 7][Difficulty];
 End;
 
 // ile zdalnych pojazdow strona moze jeszcze podlaczyc: suma (umiejetnosc mechaniczna - podlaczone)
@@ -1095,6 +1218,31 @@ for b in FilterAllUnits([[f_side, side], [f_ok], [f_btype, b_control_tower]]) do
         if k > 0 then
            result := result + k;
         end;
+End;
+
+// czy fabryka ma rozbudowy do tego pojazdu. Nie CanBeConstructed: us_heavy_tracked ma w vehicles.txt WEIGHT 4,
+// a zdalne sterowanie i dziala sa do wagi 3, wiec dla ciezkiego zawsze zwraca falsz (ComConstruct tego nie sprawdza)
+Function AmAI_FacCanMake(fac, chassis, control, weapon);
+begin
+result := false;
+
+if chassis in [us_heavy_tracked, us_medium_tracked] then
+   if not AmAI_FacHasExt(fac, b_ext_track) then
+      exit;
+
+if control = control_remote then
+   if not AmAI_FacHasExt(fac, b_ext_radio) then
+      exit;
+
+if weapon in [us_heavy_gun, us_double_gun] then
+   if not AmAI_FacHasExt(fac, b_ext_gun) then
+      exit;
+
+if weapon in [us_bulldozer, us_cargo_bay] then
+   if not AmAI_FacHasExt(fac, b_ext_noncombat) then
+      exit;
+
+result := true;
 End;
 
 // buduje w pierwszej fabryce strony 1, ktora moze to zrobic
@@ -1126,7 +1274,7 @@ for fac in list do
         if k[1] = fac and k[2] = weapon then
            bad := true;
 
-    if bad then
+    if bad or not AmAI_FacCanMake(fac, chassis, control, weapon) then
        continue;
 
     ComConstruct(fac, chassis, engine, control, weapon);
@@ -1174,9 +1322,11 @@ for veh in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_ok]]) do
        end;
     end;
 
-// 0. najpierw bron na wiezyczkach - fabryki nie zaczynaja pojazdow, dopoki wiezyczki jej nie maja
+// 0. najpierw bron na wiezyczkach (najwyzej 3 minuty, potem wstawia ja skrypt - AmAI_PlaceWeapons).
+// Po rozbudowie bazy (dwie fabryki) druga fabryka robi pojazdy caly czas
 if AmAI_TowersWithoutWeapon(1, amZones) then
-   exit;
+   if Count(FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_not, [f_constructed]]])) < 2 then
+      exit;
 
 // buldozer i komora tylko po jednym: nie zlecamy, gdy ktoras fabryka juz cos produkuje
 busy := FilterAllUnits([[f_side, 1], [f_btype, b_factory], [f_ok], [f_not, [f_constructed]]]);
@@ -1193,8 +1343,9 @@ if not IsOk(amBulldozer) and not amBulldozerDone and i then
 
 if not IsOk(amBulldozer) and not amBulldozerDone then
    begin
-   AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, us_bulldozer);
-   exit;
+   // gdy buldozera nie da sie teraz zrobic, fabryka nie czeka, tylko robi reszte
+   if AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, us_bulldozer) then
+      exit;
    end;
 
 // 2. zdalna komora transportowa do zbierania skrzyn
@@ -1203,18 +1354,21 @@ if not IsOk(amCargo) and i then
 
 if not IsOk(amCargo) then
    begin
-   AmAI_TryConstruct(us_medium_tracked, engine_combustion, control_remote, us_cargo_bay);
-   exit;
+   if AmAI_TryConstruct(us_medium_tracked, engine_combustion, control_remote, us_cargo_bay) then
+      exit;
    end;
 
-// 3. pojazdy szturmowe (ciezkie podwozie, zdalne sterowanie, losowa bron)
-if Count(UnitFilter(amAttackReserve, [f_ok])) >= AmAI_WaveSize then
+// 3. pojazdy szturmowe (ciezkie podwozie, zdalne sterowanie, losowa bron); razem z walczacymi 3 ponad fale
+if Count(UnitFilter(amAttackReserve union amAttackVehicles, [f_ok])) >= AmAI_WaveSize + 3 then
    exit;
 
 weapons := [us_heavy_gun, us_double_gun, us_gatling_gun];
-w := weapons[Rand(1, 3)];
+i := Rand(1, 3);
 
-AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, w);
+// tylko ciezkie podwozie; gdy fabryka nie ma rozbudowy do wylosowanej broni, nastepna (bez dzialowej - gatling)
+for w in [weapons[i], weapons[i mod 3 + 1], weapons[(i + 1) mod 3 + 1]] do
+    if AmAI_TryConstruct(us_heavy_tracked, engine_combustion, control_remote, w) then
+       exit;
 End;
 
 // ---------- podlaczanie zdalnych pojazdow do wiezy kontrolnej (z AI Heike, RU 04) ----------
@@ -1294,15 +1448,28 @@ for i in FilterAllUnits([[f_side, 1], [f_type, unit_vehicle], [f_engine, engine_
 End;
 
 // ===================================================================
-// Ataki: pierwszy w 8 minucie, potem co 5 minut
+// Ataki: pierwszy w 8 minucie, potem co ok. 5 minut; fala czeka na komplet pojazdow (najwyzej 3 minuty)
 // ===================================================================
 Every 0$1 trigger PlayerGotControl do
-var tmp, i;
+var tmp, i, secs;
 begin
 wait(8$00);
 
 repeat
- tmp := UnitFilter(amAttackReserve, [f_ok]);
+ secs := 0;
+
+ while Count(UnitFilter(amAttackReserve, [f_ok])) < AmAI_WaveSize and secs < 180 do
+       begin
+       wait(0$5);
+       secs := secs + 5;
+       end;
+
+ // najwyzej AmAI_WaveSize pojazdow, reszta zostaje na nastepna fale
+ tmp := [];
+
+ for i in UnitFilter(amAttackReserve, [f_ok]) do
+     if Count(tmp) < AmAI_WaveSize then
+        tmp := Join(tmp, i);
 
  if tmp then
     begin
@@ -1315,10 +1482,13 @@ repeat
 
  // doplata na kolejna fale
  if IsOk(Delta) and GetSide(Delta) = 1 then
-    AmAI_AddCans([150, 200, 250, 300][Difficulty]);
+    begin
+    AmAI_AddCans([300, 400, 500, 600][Difficulty]);
+    AmAI_AddOil(150);
+    end;
 
- wait(5$00);
-until not IsOk(usFac) or GetSide(usFac) <> 1 or EndOfMission;
+ wait(4$00);
+until not FilterAllUnits([[f_side, 1], [f_ok], [f_btype, b_factory]]) or EndOfMission;
 End;
 
 Every 0$1 trigger amAttackVehicles do

@@ -83,6 +83,17 @@ begin
      GaydarTurrets := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_turret], [f_btype, b_bunker]]]);
      GaydarGunTank := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_vehicle], [f_weapon, ru_gun]]);
 
+     // obsada posterunkow zbierana tutaj, a nie po StartEnded: Heike atakuje juz w czasie scenki poczatkowej i kto
+     // wtedy stracil bunkier, nie trafial na liste i zostawal na posterunku bez rozkazu
+     PostCrewsInit;
+
+     // inzynierowie Gajdara niesmiertelni przez scenke poczatkowa (do StartEnded)
+     GaydarSceneEng := FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_type, unit_human], [f_class, class_engineer]])
+                       union UnitFilter(UnitsInside(GaydarDepot), [[f_side, 6], [f_class, class_engineer]]);
+
+     for un in GaydarSceneEng do
+         SetInvulnrability(un, True);
+
      HeikeAIActive := True;
      HeikeRetreat := False;
      HeikeAttackers := [];
@@ -271,12 +282,9 @@ else if fac and Count(veh) < HeikeMaxVehicles and HeikeFreeLinks > Count(HeikePe
           if HeikeConstructIndex > Count(HeikeWeapons) then
              HeikeConstructIndex := 1;
 
-          // na wzgorze Lenina kola musza objezdzac przez poludniowego Lenina (ok. 130 hexow zamiast 55),
-          // wiec po upadku posterunku Gajdara tylko polgasienice
-          ch := [ar_half_tracked, ar_medium_trike][Rand(1, 2)];
-
-          if not HeikeCheckpointAlive and CanBeConstructed(fac, ar_half_tracked, engine_combustion, control_remote, w) then
-             ch := ar_half_tracked;
+          // do ataku tylko polgasienice (Mietek): na wzgorze Lenina kola musza objezdzac przez poludniowego
+          // Lenina (ok. 130 hexow zamiast 55); trojkolowiec tylko po stracie rozbudowy gasienicowej (nikt jej nie odbuduje)
+          ch := TrackChassis(fac, ar_half_tracked, ar_medium_trike);
 
           if CanBeConstructed(fac, ch, engine_combustion, control_remote, w) then
              begin
@@ -788,6 +796,28 @@ End;
 Export GaydarCrewReady, GaydarCrew; // [[czlowiek, bunkier albo pojazd], ...]
 Export GaydarSpareTank, GaydarTankman; // czolg po zabitym mechaniku i zolnierz, ktory odwozi go do rozbiorki
 
+// [[czlowiek, bunkier albo pojazd], ...]
+Export Function PostCrew(posts);
+var b, i;
+begin
+     result := [];
+
+     for b in posts do
+         for i in UnitsInside(b) do
+             result := Join(result, [i, b]);
+End;
+
+Export Function PostCrewsInit;
+begin
+     GaydarCrewReady := True;
+     GaydarCrew := PostCrew(FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_turret], [f_btype, b_bunker], [f_btype, b_breastwork], [f_type, unit_vehicle]]]) diff GaydarTank);
+
+     NorthPostsReady := True;
+     NorthPostsCrew := PostCrew([NorthB1, NorthB2, NorthB3, NorthB4, SouthB1, SouthB2, SouthB3]
+                 union FilterUnitsInArea(SouthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]]])
+                 union FilterAllUnits([[f_side, 6], [f_type, unit_vehicle], [f_or, [f_distxy, 138, 96, 14], [f_distxy, 178, 107, 14]]]));
+End;
+
 Export Function GaydarFlee(units);
 var i, fresh;
 begin
@@ -809,20 +839,9 @@ begin
 End;
 
 Every 0$1 trigger StartEnded and not GaydarEscaped do
-var b, i, p, keep, flee;
+var p, keep, flee;
 begin
      enable;
-
-     // obsada z poczatku misji
-     if not GaydarCrewReady then
-        begin
-        GaydarCrewReady := True;
-        GaydarCrew := [];
-
-        for b in FilterUnitsInArea(NorthCheckpointArea, [[f_side, 6], [f_or, [f_btype, b_turret], [f_btype, b_bunker], [f_btype, b_breastwork], [f_type, unit_vehicle]]]) diff GaydarTank do
-            for i in UnitsInside(b) do
-                GaydarCrew := Join(GaydarCrew, [i, b]);
-        end;
 
      keep := [];
      flee := [];
@@ -853,7 +872,9 @@ begin
 
          if IsDead(p[2]) then
             flee := flee union p[1]
-         else if GetSide(p[2]) <> 6 or (IsInUnit(p[1]) <> p[2] and (GetType(p[2]) = unit_vehicle or not IsOk(p[2]))) then // gra wyrzuca obsade przy ok. 25% zycia
+         // gra wyrzuca obsade przy ok. 25% zycia; inzynierowie zdaza czasem naprawic bunkier, zanim to zauwazymy,
+         // dlatego nie patrzymy na stan bunkra - kto jest na zewnatrz, ten ucieka
+         else if GetSide(p[2]) <> 6 or IsInUnit(p[1]) <> p[2] then
             flee := flee union p[1]
          else
             keep := Join(keep, p);
@@ -969,24 +990,12 @@ End;
 
 // Dwa polnocne posterunki przy drodze Heike (NorthB1-2 i NorthB3-4, po 3 czolgi): kto straci bunkier
 // albo czolg, wraca pieszo do polnocnego Lenina i dolacza do jego AI, tak jak u Gajdara.
+// Tak samo zolnierze z bunkrow przy Kujbyszewie (SouthB1-3) i z bunkrow poludniowego posterunku.
 Export NorthPostsReady, NorthPostsCrew; // [[czlowiek, bunkier albo pojazd], ...]
 
 Every 0$1 trigger StartEnded do
-var b, i, p, keep, flee, posts;
+var p, keep, flee;
 begin
-     // obsada z poczatku misji
-     if not NorthPostsReady then
-        begin
-        NorthPostsReady := True;
-        NorthPostsCrew := [];
-        posts := [NorthB1, NorthB2, NorthB3, NorthB4]
-                 union FilterAllUnits([[f_side, 6], [f_type, unit_vehicle], [f_or, [f_distxy, 138, 96, 14], [f_distxy, 178, 107, 14]]]);
-
-        for b in posts do
-            for i in UnitsInside(b) do
-                NorthPostsCrew := Join(NorthPostsCrew, [i, b]);
-        end;
-
      keep := [];
      flee := [];
 
@@ -997,7 +1006,7 @@ begin
 
          if IsDead(p[2]) then
             flee := flee union p[1]
-         else if GetSide(p[2]) <> 6 or (IsInUnit(p[1]) <> p[2] and (GetType(p[2]) = unit_vehicle or not IsOk(p[2]))) then
+         else if GetSide(p[2]) <> 6 or IsInUnit(p[1]) <> p[2] then
             flee := flee union p[1]
          else
             keep := Join(keep, p);
@@ -1033,6 +1042,16 @@ begin
      HeikeMaxVehicles := HeikeMaxVehicles + 2;
 End;
 
+
+// koniec niesmiertelnosci inzynierow Gajdara ze scenki poczatkowej (ustawiana w InitHeike)
+Export GaydarSceneEng;
+
+Every 0$1 trigger StartEnded do
+var i;
+begin
+     for i in GaydarSceneEng do
+         SetInvulnrability(i, False);
+End;
 
 // --------------------------------------------------------------------
 // Inzynierowie posterunku Gajdara: tylko naprawiaja budynki posterunku, bez wybiegania przed wieze;

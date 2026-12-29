@@ -121,16 +121,17 @@ LeninHGPhase := False;
 LeninDefenceEnded := False;
 BotsHold := False; // przegrupowanie w Leninie (ucieczka Jakoticza) - boty nie atakuja
 CounterStrikeStarted := False;
-DontGoPause := 0$0;        // Functions.src, cel DontGoFar
+DontGoInit;                // Functions.src, cel DontGoFar (granice, przerwa)
 HoldForce := False;        // Functions.src, HoldUnits
 FinishPairs := [];         // Functions.src, dobijanie czerwonych pojazdow
 FinishUnits := [];
+LeninGathering := [];
 BerezovClearing := False;  // Action.src, wyprowadzanie gracza z bazy Zinowjewa przed atakiem
 BerezovCleared := False;
 PopovTalkWait := False;    // Action.src, rozmowa z Platonowem
 
 
-Side7Buildings := [[b_ext_rocket, 87, 40, 4],
+Side7Buildings := [[b_ext_rocket, 87, 40, 1],
                   [b_turret, 78, 38, 2],
                   [b_turret, 104, 64, 5],
                   [b_turret, 99, 59, 5],
@@ -148,10 +149,10 @@ Side8Buildings := [[b_armoury, 68,48, 1],
                   [b_breastwork, 93, 32, 3]];
 
 Side5Buildings := [[b_workshop, 341, 240, 5],
+                  [b_ext_track, 344, 240, 4],
                   [b_ext_rocket, 337, 240, 1],
                   [b_ext_gun, 341, 243, 0],
                   [b_ext_radio, 345, 244, 5],
-                  [b_ext_track, 344, 240, 4],
                   [b_ext_stitch, 341, 236, 3],
                   [b_armoury, 340, 247, 5],
                   [b_lab, 325, 241, 3],
@@ -165,7 +166,7 @@ Side6Buildings := [[b_bunker, 46, 74, 3], // reczny gatling przy elektrowniach (
                   [b_armoury, 67, 111, 5],
                   [b_armoury, 55, 85, 2],
                   [b_ext_computer, 56, 101, 0],
-                  [b_ext_rocket, 61, 103, 5],
+                  [b_ext_rocket, 60, 102, 5],
                   [b_turret, 61, 75, 3],
                   [b_turret, 69, 83, 3],
                   [b_turret, 92, 115, 4],
@@ -174,12 +175,12 @@ Side6Buildings := [[b_bunker, 46, 74, 3], // reczny gatling przy elektrowniach (
                   [b_armoury, 56, 106, 1]];
 
 Side1Buildings := [[b_workshop, 175, 241, 5],
+                  [b_ext_track, 178, 241, 4],
                   [b_lab, 153, 241, 0],
                   [b_oil_power, 148, 235, 3],
                   [b_ext_rocket, 179, 245, 5],
                   [b_ext_radio, 175, 244, 0],
                   [b_ext_gun, 171, 241, 1],
-                  [b_ext_track, 178, 241, 4],
                   [b_ext_stitch, 175, 237, 3],
                   [b_oil_power, 163, 245, 5],
                   [b_oil_power, 161, 239, 2],

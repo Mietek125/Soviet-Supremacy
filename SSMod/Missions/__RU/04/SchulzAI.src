@@ -95,12 +95,24 @@ begin
          if GetTech(i, 2) = state_researched then
             SetTech(i, 1, state_researched);
 
+     // ulepszenia 1-3: podstawowe (48-50), uzbrojenie (51-53), optoelektronika (60-62) -
+     // od razu tylko na trudnym, na latwym i srednim badaja je w labach
+     if Difficulty >= 3 then
+        for i in [48, 49, 50, 51, 52, 53, 60, 61, 62] do
+            SetTech(i, 1, state_researched);
+
+     // podstawa 1 i 2 na kazdym poziomie - bez nich nie postawi zbrojowni i bunkrow (48) ani fabryki (49)
+     SetTech(48, 1, state_researched);
+     SetTech(49, 1, state_researched);
+
+     SetTech(84, 1, state_researched); // gasienice (polgasienice)
+
      // personel Schulza
      skill := [4, 5, 6][Difficulty];
      uc_side := 1;
      uc_nation := 2;
 
-     for i = 1 to 4 do
+     for i = 1 to 6 do
          begin
          InitHc;
          PrepareEngineer(Rand(1, 2), skill);
@@ -108,10 +120,12 @@ begin
          PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
 
-     for i = 1 to 6 do
+     // 3 do wiez kontrolnych + 6 do fabryki
+     for i = 1 to 9 do
          begin
          InitHc;
          PrepareMechanic(Rand(1, 2), skill);
+         hc_skills := Replace(hc_skills, 3, [5, 6, 7][Difficulty] + Rand(0, 1)); // wiecej pojazdow na wieze: 5-6 / 6-7 / 7-8
          un := CreateHuman;
          PlaceUnitXYR(un, GetX(YakotichBase), GetY(YakotichBase) - 3, 6, False); // przy skladzie
          end;
@@ -442,7 +456,7 @@ for i in sci do
     SchulzShelter(i, depot);
     end;
 
-// ---------- mechanicy: wolni wsiadaja do pustych wiez, do 3 w warsztacie/fabryce ----------
+// ---------- mechanicy: wolni wsiadaja do pustych wiez, do 6 w warsztacie/fabryce ----------
 mech := UnitFilter(team, [f_class, class_mechanic]);
 towers := SchulzTowers;
 
@@ -471,7 +485,7 @@ if fac then
           if GetType(IsInUnit(i)) = unit_vehicle or IsInUnit(i) = fac then
              continue;
 
-       if n < 3 then
+       if n < 6 then
           begin
           if IsInUnit(i) then
              ComExitBuilding(i);
@@ -520,7 +534,7 @@ if fac then
                 if SchulzConstructIndex > Count(SchulzWeapons) then
                    SchulzConstructIndex := 1;
 
-                ch := [ar_half_tracked, ar_medium_trike][Rand(1, 2)];
+                ch := ar_half_tracked; // do ataku tylko polgasienice
 
                 if CanBeConstructed(fac, ch, engine_combustion, control_remote, w) then
                    begin
@@ -629,14 +643,7 @@ begin
         if not SchulzTowersLow then
            begin
            SchulzTowersLow := True;
-           ComStop(allveh);
-
-           for i in allveh do
-               SetTag(i, 0);
-
-           SchulzAttackers := [];
-           SchulzLeftovers := [];
-           SchulzGroupState := 0;
+           ComStop(allveh); // jak u Heike: grupa zostaje i po odzyskaniu wiezy jedzie dalej
            end;
         exit;
         end;
@@ -645,11 +652,6 @@ begin
 
      enemy := ActiveEnemies(FilterAllUnits([[f_enemy, 1], [f_ok], [f_not, [f_side, 0]], [f_distxy, GetX(YakotichBase), GetY(YakotichBase), 20]]));
 
-     if enemy then
-        for i in allveh diff (SchulzAttackers union SchulzLeftovers) do
-            if not HasTask(i) and PathTurn(i) then
-               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
-
      ready := allveh diff (SchulzAttackers union SchulzLeftovers);
 
      if not ready then
@@ -657,7 +659,8 @@ begin
      else if not SchulzGatherSince then
         SchulzGatherSince := GameTime;
 
-     if not enemy and (Count(ready) >= SchulzWaveSize or (Count(ready) >= 2 and GameTime > SchulzGatherSince + 8$0)) then
+     // pelna fala rusza zawsze (jak u Heike), niepelna tylko, gdy przy bazie nie ma wroga
+     if Count(ready) >= SchulzWaveSize or (not enemy and Count(ready) >= 2 and GameTime > SchulzGatherSince + 8$0) then
         begin
         SchulzGatherSince := 0;
 
@@ -675,7 +678,13 @@ begin
                SchulzSortie := Join(SchulzSortie, i);
                end;
         end
-     else if not enemy then
+     else if enemy then
+        begin
+        for i in ready do
+            if not HasTask(i) and PathTurn(i) then
+               ComAttackUnit(i, NearestUnitToUnit(enemy, i));
+        end
+     else
         for i in ready do
             if not HasTask(i) and PathTurn(i) and GetDistUnitXY(i, SchulzAttackPath[1][1], SchulzAttackPath[1][2]) > 6 then
                ComMoveXY(i, SchulzAttackPath[1][1], SchulzAttackPath[1][2]);

@@ -25,7 +25,7 @@ HEXES
   LINE 5 3 242
     t4r6v3sR t2v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3s8 v3s8 v3s8 v3s8 v4 v4s9 v5 v5 v5 v5 v5 v5 v5 v5 v5sA v5sB v5 v4sD v4s8 v4s8 v5 v5s9 v6s8 v5sL v5 v5s8 v6 v5sD v5 v5s9 v6sA v4sS v3sC v3sK v5 v4s8 v4 v4s9 v5s8 v4sL v4 v4 v4 v4s8 v4sD v4 v4 v4s9 v5 v5s9 v6 v4sK v4 v4 v4sA v4sA v5 v5 v5sA v5sA r6v6sI r6v6sY r6v9sQ r6vAso r6vGso r6vJso r6vNso r6vPsg r6vUs8 r6vQsj r6vOsb r6vKsj r6vHsS r6vCsi r6v7si r6v6sT v6sT v6sT v6sL v5sL v5sL r6v1sj r6sC "" r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8s8h3 s8 r6v1sW v4sG v4sG v5s8 v6 v4sK v4 v4 v4 v4s9 v5 v5sH v7 v7 v7 v7s9 v8s9 r6v9sP r6vCsn r6vIsX r6vMsn r6vRs9 r6vMsq r6vHsi r6vH r6vDsa r6vD r6vDse r6vDsj r6v9sa r6v8s8 r6v8s8 r6v9sn r6vFsn r6vHsa r6vBsq r6v7sa r6v5sK v3sK v3 v3 v3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v4 v4 v4 v4 v4 v4 v4 v3sC v3 r6v3sf r6v8sn r6vE r6vEsH r6vGs9 r6vHsP r6vKsn r6vQsX r6vU r6vOsq r6vKsa r6vIsK r6vHsC r7vEsR r6vEsB r6vCsJ r6vAsK r6v5si v5 v3sK v3sL v3 v3 v3 r7v3s9 r7v4sA r7v2sR r7sZ r7sJ r7 r7 r7 r7 r7 r6 r6sY r6so r6v6 r6v5sC r6v2sS r6v2 v2 r8sKh3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 t2r8h3 t4r8h3
   LINE 6 3 242
-    t4r6v6 t2r6v3sR v3sB v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3s8 v3s8 v3sG v3sG v3sG v4s8 v5 v5 v5 v4sD v4sI v6 v5sC v4sC v4 v4 v4s9 v5s9 v6 v5sC v5 v5 v5s8 v4sL v4s8 v5 v5sH v7 v3sa v3 v3sK v5 v4s9 v4s9 v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s8 v4sG v4 v4sA v4sA v5 v5 v5 v5sA v6 r6v6sI r6v8sQ r6vAsY r6vCso r6vGso r6vMsg r6vPso r6vTsI r6vU r6vPsj r6vNsT r6vJsj r6vFsj r6vBsr r6v6sr r6v6sD v4sL v4sL v4sL v4sL v4sD r6v1sb r6sC "" r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 s8 v1sO v1sO v4s8 v5s8 v4sK v4 v4 v4 v4 v4s9 v5s9 v6s9 v7 v7 v7 v7sH v9s9 r6vAsn r6vGsn r6vMsn r6vSso r6vSsp r6vMsq r6vHsh r6vGsK r6vCsa r6v8sj r6v8se r6v9sb r6v6sT r6v6sG r6v8sf r6vDsn r6vJsH r6vHsZ r6vBsq r6v7sa r6v4sS v3sC v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v3sD v3s8 v4 v4 v4sI v4sJ v4 v4 v3sC v3 r6v3sf r6v8sn r6vE r6vEsH r6vGs9 r6vHsP r6vKsn r6vQsX r6vTs9 r6vOsi r6vKsa r6vHsS r6vH r7vFsJ r6vEsC r6vBsS r6vAsC r6v5si v3sK v3 v3 v3 v3 v3s9 r7v4s9 r7v5 r7v4sC r7v2sJ r7sR r7 r7 r7 r6 r6sI r6sY r6v4sI r6v6 r6v2sb r6v2sT r6v2 v2 r8sKh3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 t2r8h3 t4r8h3
+    t4r6v6 t2r6v3sR v3sB v3 v3 v3 v3 v3 v3 v3S v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3s8 v3s8 v3sG v3sG v3sG v4s8 v5 v5 v5 v4sD v4sI v6 v5sC v4sC v4 v4 v4s9 v5s9 v6 v5sC v5 v5 v5s8 v4sL v4s8 v5 v5sH v7 v3sa v3 v3sK v5 v4s9 v4s9 v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v5s8 v4sG v4 v4sA v4sA v5 v5 v5 v5sA v6 r6v6sI r6v8sQ r6vAsY r6vCso r6vGso r6vMsg r6vPso r6vTsI r6vU r6vPsj r6vNsT r6vJsj r6vFsj r6vBsr r6v6sr r6v6sD v4sL v4sL v4sL v4sL v4sD r6v1sb r6sC "" r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 s8 v1sO v1sO v4s8 v5s8 v4sK v4 v4 v4 v4 v4s9 v5s9 v6s9 v7 v7 v7 v7sH v9s9 r6vAsn r6vGsn r6vMsn r6vSso r6vSsp r6vMsq r6vHsh r6vGsK r6vCsa r6v8sj r6v8se r6v9sb r6v6sT r6v6sG r6v8sf r6vDsn r6vJsH r6vHsZ r6vBsq r6v7sa r6v4sS v3sC v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v3sD v3s8 v4 v4 v4sI v4sJ v4 v4 v3sC v3 r6v3sf r6v8sn r6vE r6vEsH r6vGs9 r6vHsP r6vKsn r6vQsX r6vTs9 r6vOsi r6vKsa r6vHsS r6vH r7vFsJ r6vEsC r6vBsS r6vAsC r6v5si v3sK v3 v3 v3 v3 v3s9 r7v4s9 r7v5 r7v4sC r7v2sJ r7sR r7 r7 r7 r6 r6sI r6sY r6v4sI r6v6 r6v2sb r6v2sT r6v2 v2 r8sKh3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 t2r8h3 t4r8h3
   LINE 7 4 243
     t4r6v6sZ t2r6v4sp v3sJ v3sB v3sB v3sB v3sB v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4s8 v5 v5sA v4sI v4 v4sI v5sC v4sC v4 v4 v4s9 v5s9 v6 v5sC v5 v5sA v5sC v4sC v4 v4s9 v5s9 v6s8 v4sS v3sC v3 v3sI v4sB v4 v4s9 v5 v4sC v4 v4 v4 v4 v4 v4 v4 v4s9 v5 v4sD v4s8 v4s8 v4sA v5sA v5sB v5 v5 v5sA v6 r6v6sg r6v8sY r6vBso r6vEsg r6vIso r6vMsg r6vRsY r6vV r6vQsj r6vPsj r6vMsT r6vIsj r6vDsr r6v9sr r6v6sj v4sL v4sL v4 v4 v4 v4 r6v4 r6v1sS sC r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 s8 s8 v1sO v1sW v5 v4sC v4 v4 v4 v4s9 v5s9 v6s9 v7 v7 v7 v7 v7sP r6vAsn r6vGsn r6vMsn r6vSsn r6vY r6vSsq r6vMsq r6vIsa r6vCsq r6v8sa r6v5sT r6v5sW r6v5sb r6v5sD r6v5sX r6v9sn r6vFsn r6vL r6vFsq r6vAsi r6v7sS r6v3sa v3 v3 v3 v3 rAv3 rAv3 rAv3 rAv3 rAv3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3s9 v4 v3sC v3 v3s9 v4 v4sH v6 v4sK v4 v3sC v3 v3 r6v3sf r6v8sn r6vEs9 r6vFs8 r6vFsP r6vIsP r6vLsn r6vRsH r6vTs9 r6vOsp r6vKsZ r6vHsR r6vH r7vEsS r7vE r6vBsS r6v8sS r6v5sS v3sK v3 v3 v3 v3 v3s8 r7v4s8 r7v4s8 r7v4sB r7v3sJ r7sR r7sA r7sQ r6sQ r6sQ r6v2sI r6v4sH r6v6 r6v2sb r6v2 r6v2 v2 r6sKh3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 r8h3 t2r8h3 t4r8h3
   LINE 8 4 243
@@ -8032,7 +8032,7 @@ RESTRICTS
   T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
-  T T T T T T T T T T
+  F F F F F F F F F F
   T T T T T T T T T T
   T T T T T T T T T T
   T T T F T T T T T T
@@ -8188,26 +8188,26 @@ END_OF_BASES
 RANDOMS
   MICROLOGIC 2 0 1
   RANDOM_SEED 1 -1273370618
-  RANDOM_SEED 2 1758212321
-  RANDOM_SEED 3 -253146345
+  RANDOM_SEED 2 1239955415
+  RANDOM_SEED 3 -1010470649
   RANDOM_SEED 4 898151057
   RANDOM_SEED 5 -18222789
   RANDOM_SEED 6 1882865670
-  RANDOM_SEED 7 272709967
+  RANDOM_SEED 7 -613694721
   RANDOM_SEED 8 1751026996
   RANDOM_SEED 9 -1051396069
-  RANDOM_SEED 10 -1341272200
+  RANDOM_SEED 10 734319682
   RANDOM_SEED 11 -443074555
   RANDOM_SEED 12 911650
   RANDOM_SEED 13 975979706
   RANDOM_SEED 14 378023
-  RANDOM_SEED 15 662268684
+  RANDOM_SEED 15 -78118204
   RANDOM_SEED 16 907772
   RANDOM_SEED 17 -652005513
   RANDOM_SEED 18 1234038047
   RANDOM_SEED 19 797399756
   RANDOM_SEED 20 1221242998
-  RANDOM_SEED 21 -1735034048
+  RANDOM_SEED 21 385368832
   RANDOM_SEED 22 1828787413
   WIND_TIME 782845 782873 782934
   WIND_STRENGTH 36.7606167791381 52.0 53.3803083895691
@@ -8857,7 +8857,7 @@ NEW_UNITS
     END_OF_GAME_STATE
   UNIT 177 BUILDING
     DEFINITION
-      POS 91 109 4
+      POS 91 109 5
       SIDE 6
       NATION 3
       HP 1000
@@ -8866,11 +8866,11 @@ NEW_UNITS
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
-      MOVE 91 109 4 6 F
+      MOVE 91 109 5 6 F
       UNITMODE F 91 109
       STATE 4 24
       WEAPON_LOADING 0 0
-      ATTACK 0 6 F 0
+      ATTACK 0 12 F 0
       PLAN 0 T
       ANIM_STATES 0 0 0 0
       MASHA_FLAG 0 DYING 0
@@ -9177,7 +9177,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 364498371
     END_OF_DEFINITION
     GAME_STATE
@@ -9218,7 +9218,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -906868967
     END_OF_DEFINITION
     GAME_STATE
@@ -9259,7 +9259,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -606855617
     END_OF_DEFINITION
     GAME_STATE
@@ -9300,7 +9300,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED -75005771
     END_OF_DEFINITION
     GAME_STATE
@@ -9382,7 +9382,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -484802159
     END_OF_DEFINITION
     GAME_STATE
@@ -9423,7 +9423,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED -410878217
     END_OF_DEFINITION
     GAME_STATE
@@ -9464,7 +9464,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED -1981905491
     END_OF_DEFINITION
     GAME_STATE
@@ -9505,7 +9505,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -88864973
     END_OF_DEFINITION
     GAME_STATE
@@ -9669,7 +9669,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 3
         RANDOM_SEED 1185928043
     END_OF_DEFINITION
     GAME_STATE
@@ -9710,7 +9710,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED -2088256127
     END_OF_DEFINITION
     GAME_STATE
@@ -9751,7 +9751,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 5
+        VOICE 1
         RANDOM_SEED 894373735
     END_OF_DEFINITION
     GAME_STATE
@@ -9874,7 +9874,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 3
+        VOICE 5
         RANDOM_SEED 1972273813
     END_OF_DEFINITION
     GAME_STATE
@@ -9915,7 +9915,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED 1818241755
     END_OF_DEFINITION
     GAME_STATE
@@ -9956,7 +9956,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -205181583
     END_OF_DEFINITION
     GAME_STATE
@@ -9997,7 +9997,7 @@ NEW_UNITS
         COLOR_CODE 8BM
         FACE 0
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED -658426921
     END_OF_DEFINITION
     GAME_STATE
@@ -10039,7 +10039,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 14
         SPEAKER A
-        VOICE 11
+        VOICE 13
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -12461,7 +12461,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 11
+        VOICE 13
         RANDOM_SEED 364498371
     END_OF_DEFINITION
     GAME_STATE
@@ -12595,7 +12595,7 @@ NEW_UNITS
         COLOR_CODE 1BMY
         FACE 0
         SPEAKER A
-        VOICE 11
+        VOICE 13
         RANDOM_SEED -32330184
     END_OF_DEFINITION
     GAME_STATE
@@ -12811,7 +12811,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 0
         SPEAKER A
-        VOICE 11
+        VOICE 13
         RANDOM_SEED 2104602319
     END_OF_DEFINITION
     GAME_STATE
@@ -13779,7 +13779,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 25
         SPEAKER A
-        VOICE 1
+        VOICE 3
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -13861,7 +13861,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 45
         SPEAKER A
-        VOICE 1
+        VOICE 5
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -14216,7 +14216,7 @@ SIDE 9 10
 END_OF_DEBRIEFING
 
 AREAS
-  ACTIVE 29
+  ACTIVE 28
   LAST 68
   AREA 1
     NAME #SND#frogs.wav
@@ -15620,7 +15620,6 @@ AREAS
   AREA 29
     NAME DontGoArea2
     COLOR 73FFF6
-    VISIBLE
     SHORTCUT 1
     LINES 17 23 331 205
     ---++++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

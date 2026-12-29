@@ -8,7 +8,7 @@ begin
 
      for i = 1 to 5 do
      begin
-          PrepareVehicle(rand(ar_medium_trike, ar_half_tracked), engine_combustion, control_remote, weapons[Rand(1, weapons)], 100);
+          PrepareVehicle(ar_half_tracked, engine_combustion, control_remote, weapons[Rand(1, weapons)], 100);
           veh := CreateVehicle;
           SetDir(veh, 4);
           PlaceUnitArea(veh, FirstAttackArea, False);
@@ -27,7 +27,7 @@ begin
 
      for i = 1 to 5 do
      begin
-          PrepareVehicle(rand(ar_medium_trike, ar_half_tracked), engine_combustion, control_manual, ar_gun, 100);
+          PrepareVehicle(ar_half_tracked, engine_combustion, control_manual, ar_gun, 100);
           veh := CreateVehicle;
           SetDir(veh, 4);
           PlaceUnitArea(veh, BergkampAttack, False);

@@ -801,7 +801,7 @@ CHARACTERS 109
       LAST_MISSION 1
       CHAR @ 0 0
       RANDSEED 0
-      VOICE 1 GALLERY YakotichMod 13
+      VOICE 1 GALLERY YakotichMod_Male 13
     END_OF_DEFINE
   Stefan 1
     DEFINE

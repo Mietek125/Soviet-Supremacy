@@ -2,7 +2,7 @@ MAIN_DEFINITIONS
   SIZE 116 240
   TICK 0
   PLAYER_NUMBER 3
-  FOG_TYPE 2
+  FOG_TYPE 0
   FOGSIDES 1 2 3 4 5 6 7 8
   MAP_GBI 03.gbi
   MUCHY_RECT 0 0 0 0
@@ -183,7 +183,7 @@ HEXES
   LINE 84 42 157
     t4vS t2vS vS vS vS vS vS vS vS vS vS vS vS vS vS vS vS vS vSsA vT vT r6vNsr r6vIsj r7vHsb r7vFsb r7vFsb r7vDsL vDsO vFsD vF vFsG vHsG vJ vJ vHsK vH vH vH vHsG vHsG vJ vJ vJ vHsJ vH vFsK vDsK vD vD vBsK vB vB v8sS v5sS v3sK v2sC v2 v2 v2 v2 v2s9 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3 v3sH r6v5sn r6vBsn r6vHsn r6vNsf r6vSsf r6vX r6vTsa r6vNsq r6vHsq r7vEsS vE vCsJ vCsI r6vCsg r6vEso vJsB r6vFsa r6vEsC vE vCsK vAsK v6sa v6 v6 v6 v6 v6 v6 v6 v6 v6sY vA r6vA r6vAsI r6vCsQ r6vDsJ r6vCsR r6vCsR r6vCsR vAsR vAsR t2v6sZ t4v6sZ
   LINE 85 43 158
-    t4vS t2vS vS vS vS vS vS vS vSf2 vS vS vS vS vS vS vS vS vSs9f2 vT vT r6vNsr r6vHsr r6vHsD r7vDsb r7vDsL r7vDsL r7vD vDsH vF vF vFsG vHsG vJ vHsK vHf2 vH vHsI vHsIf2 vJS vJ vJ vJf2 vJ vHsK vFsK vF vDsK vD vD vBsK vB v9sK v6sS v3sS v2sC v2 v2 v2 v1sD v1s8 v2s8 v3 v3 v2sD v2sD v2sD v2sD v2sD v2sD v2sD v2sD v2s8 v2sO r6v5sn r6vBsn r6vHsn r6vNse r6vRsm r6vUsT r6vOsq r6vIsq vHsC r7vEsS vEsQ vEsQ r6vEsQ r6vHso vKsR vGsa r6vFsB vEsJ vDsC vBsK vAsC v6sa v6 v6 v6 v6 v6 v6 v6 v6sY vA r6vAsQ r6vAsY r6vCsQ r6vF r6vF r6vF r6vF r6vDsJ vDsJ r6vAsR t2r6vAsJ t4r6v6sZ
+    t4vS t2vS vS vS vS vS vS vS vSf2 vS vS vS vS vS vS vS vS vSs9f2 vT vT r6vNsr r6vHsr r6vHsD r7vDsb r7vDsL r7vDsL r7vD vDsH vF vF vFsG vHsG vJ vHsK vHf2 vH vHsI vHsIf2 vJ vJ vJ vJf2 vJ vHsK vFsK vF vDsK vD vD vBsK vB v9sK v6sS v3sS v2sC v2 v2 v2 v1sD v1s8 v2s8 v3 v3 v2sD v2sD v2sD v2sD v2sD v2sD v2sD v2sD v2s8 v2sO r6v5sn r6vBsn r6vHsn r6vNse r6vRsm r6vUsT r6vOsq r6vIsq vHsC r7vEsS vEsQ vEsQ r6vEsQ r6vHso vKsR vGsa r6vFsB vEsJ vDsC vBsK vAsC v6sa v6 v6 v6 v6 v6 v6 v6 v6sY vA r6vAsQ r6vAsY r6vCsQ r6vF r6vF r6vF r6vF r6vDsJ vDsJ r6vAsR t2r6vAsJ t4r6v6sZ
   LINE 86 43 158
     t4vS t2vS vS vS vS vS vS vS vS vS vS vS vS vS vS vS vS vSs9 vT r6vQsT r6vNsr r6vHsr r6vBsr r6vBsr r7vAsT r7vAsT r7vAsO vDsH vF vF vF vFsH vHsH vJ vHsJ vHsI vHsI vJ vJ vJ vJ vJ vJ vHsK vH vFsK vF vDsK vD vBsKf2 vB vB v8sS v5sS v2sS v2 v2 v1sD v1sD v1 v1s9 v2s8 v2s8 v2s8 v2 v2 v2 v2 v2 v2 v2 v2 v2 v2sO r6v5sn r6vBsn r6vHsm r6vMse r6vRsO r6vPsj r6vJsq vHsK r7vEsS vEsS vH vH r6vHso vN vKsR r6vGsp vGsh vEsK vCsK vAsK v6sa v6 v6 v6 v6 v6 v6 v6 v6sY r6vAsI r6vAsQ r6vDsA r6vE r6vEs8 r6vEs8 r6vEs8 r6vEs8 r6vF r6vF r6vDsJ t2r6vCsJ t4r6vAsJ
   LINE 87 44 159
@@ -1584,8 +1584,6 @@ ENVIROMENT
     sFiL
   ON_HEX 94 92
     sMi3
-  ON_HEX 119 92
-    sbi7
   ON_HEX 130 92
     sii7
   ON_HEX 134 92
@@ -1602,8 +1600,6 @@ ENVIROMENT
     sMi5
   ON_HEX 95 93
     sMi4
-  ON_HEX 109 93
-    sbi5
   ON_HEX 122 93
     sii8
   ON_HEX 123 93
@@ -1618,12 +1614,6 @@ ENVIROMENT
     sMi3
   ON_HEX 106 94
     sii4
-  ON_HEX 111 94
-    sii4
-  ON_HEX 112 94
-    sii6
-  ON_HEX 118 94
-    sbi3
   ON_HEX 122 94
     sbi2
   ON_HEX 123 94
@@ -1642,8 +1632,6 @@ ENVIROMENT
     sbi3
   ON_HEX 108 95
     sii5
-  ON_HEX 116 95
-    sbi6
   ON_HEX 126 95
     sii8
   ON_HEX 128 95
@@ -1656,12 +1644,6 @@ ENVIROMENT
     sMi2
   ON_HEX 108 96
     sbi6
-  ON_HEX 114 96
-    sii1
-  ON_HEX 119 96
-    sbi5
-  ON_HEX 120 96
-    sbi7
   ON_HEX 123 96
     sbi6
   ON_HEX 130 96
@@ -1674,8 +1656,6 @@ ENVIROMENT
     sbi3
   ON_HEX 107 97
     sbi7
-  ON_HEX 113 97
-    sii9
   ON_HEX 148 97
     sMi2
   ON_HEX 57 98
@@ -4018,7 +3998,7 @@ ATTITUDES
 END_OF_ATTITUDES
 
 TECHS
-  PARAMS 106 9
+  PARAMS 165 9
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
@@ -4125,36 +4105,74 @@ TECHS
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
   F T F T T F T T F F F F T T F T T F T T F T T F T T F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F F F T F F T F F T F F T F F T F F T F F T F F T F F T F F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
+  F T F T T F T T F T T F T T F T T F T T F T T F T T F T T F
 END_OF_TECHS
 
 RESTRICTS
   PARAMS 0 90 9
   T T T F T T T T T T
-  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T T T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
-  T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
@@ -4166,6 +4184,12 @@ RESTRICTS
   T T T F T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T F T T T T T T
+  T T T T T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
@@ -4173,16 +4197,31 @@ RESTRICTS
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T T T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
+  T T T F T T T T T T
   T T T F T T T T T T
   T T T F T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
+  F F F F F F F F F F
   T T T T T T T T T T
   T T T T T T T T T T
+  F F F F F F F F F F
   T T T T T T T T T T
   T T T T T T T T T T
-  T T T T T T T T T T
+  F F F F F F F F F F
   T T T T T T T T T T
   T T T T T T T T T T
   T T T T T T T T T T
@@ -4250,12 +4289,12 @@ BASES
     SIBERIUM 10
   POOL 2
   POOL 3
+    CANS 600
+    OIL 250
+  POOL 4
     CANS 300
     OIL 250
     SIBERIUM 25
-  POOL 4
-    CANS 600
-    OIL 250
 
   BASE 1
     POOL_NUM 1
@@ -4267,12 +4306,12 @@ BASES
     UNIT 88
   BASE 3
     POOL_NUM 3
-    SIDE 9
-    UNIT 74
-  BASE 4
-    POOL_NUM 4
     SIDE 6
     UNIT 150
+  BASE 4
+    POOL_NUM 4
+    SIDE 9
+    UNIT 74
 END_OF_BASES
 
 
@@ -4281,25 +4320,25 @@ RANDOMS
   MICROLOGIC 2 0 1
   RANDOM_SEED 1 1918979369
   RANDOM_SEED 2 1094579236
-  RANDOM_SEED 3 -1094115495
+  RANDOM_SEED 3 1480638389
   RANDOM_SEED 4 857944668
   RANDOM_SEED 5 -361675186
   RANDOM_SEED 6 1283126848
-  RANDOM_SEED 7 1966501065
+  RANDOM_SEED 7 1294269267
   RANDOM_SEED 8 1751026996
   RANDOM_SEED 9 -722287904
-  RANDOM_SEED 10 845399096
+  RANDOM_SEED 10 -1481156090
   RANDOM_SEED 11 1243301773
   RANDOM_SEED 12 911650
   RANDOM_SEED 13 975979706
   RANDOM_SEED 14 378023
-  RANDOM_SEED 15 769232807
+  RANDOM_SEED 15 -45012191
   RANDOM_SEED 16 907772
   RANDOM_SEED 17 1931189875
   RANDOM_SEED 18 353399119
   RANDOM_SEED 19 -423323973
   RANDOM_SEED 20 758098213
-  RANDOM_SEED 21 -1315004343
+  RANDOM_SEED 21 2105035475
   RANDOM_SEED 22 2016646415
   WIND_TIME 811490 811553 811576
   WIND_STRENGTH 36.7606167791381 52.0 53.3803083895691
@@ -4326,7 +4365,7 @@ NEW_UNITS
         COLOR_CODE 1BMYO
         FACE 0
         SPEAKER E
-        VOICE 15
+        VOICE 11
         RANDOM_SEED -1802328903
     END_OF_DEFINITION
     GAME_STATE
@@ -4357,7 +4396,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 64 LEVEL 10 BASE 3
+        TYPE 64 LEVEL 20 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
@@ -4384,7 +4423,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 88 LEVEL 1 BASE 3
+        TYPE 88 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 400 1
@@ -5311,7 +5350,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 89 LEVEL 1 BASE 3
+        TYPE 89 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
@@ -5338,7 +5377,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 89 LEVEL 1 BASE 3
+        TYPE 89 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
@@ -5365,7 +5404,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 89 LEVEL 1 BASE 3
+        TYPE 89 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
@@ -5392,7 +5431,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 87 LEVEL 1 BASE 3
+        TYPE 87 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 111 1
@@ -5430,7 +5469,7 @@ NEW_UNITS
         COLOR_CODE 1BM
         FACE 10
         SPEAKER A
-        VOICE 3
+        VOICE 1
         RANDOM_SEED 0
     END_OF_DEFINITION
     GAME_STATE
@@ -5461,7 +5500,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 64 LEVEL 5 BASE 4
+        TYPE 64 LEVEL 5 BASE 3
     END_OF_DEFINITION
     GAME_STATE
       ACTION 0 T 1 1
@@ -5550,7 +5589,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 85 LEVEL 1 BASE 3
+        TYPE 85 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 31 T 125 1
@@ -5577,7 +5616,7 @@ NEW_UNITS
       NATION 3
       HP 1000
       BUILDING
-        TYPE 85 LEVEL 1 BASE 3
+        TYPE 85 LEVEL 1 BASE 4
     END_OF_DEFINITION
     GAME_STATE
       ACTION 31 T 125 1
@@ -5688,7 +5727,7 @@ LASER_EFECTS
 END_OF_LASER_EFECTS
 
 USER_INTERFACE
-  VIEW -56 632 2180 1204 1
+  VIEW 1110 830 2180 1204 1
   MASHA_FLAG 2 F F
 END_OF_USER_INTERFACE
 

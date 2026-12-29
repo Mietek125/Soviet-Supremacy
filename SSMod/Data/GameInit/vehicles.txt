@@ -1811,7 +1811,7 @@ GAMEINIT
       WEAPON_TYPE  93 
         NAME "E(Static Crane)C(Static Crane)"
         NATION Russian
-        SYMBOL n-r-crane
+        SYMBOL n-r-repair
         OIL 0
         SIBERIUM 0
         CANS 30
@@ -1867,7 +1867,7 @@ GAMEINIT
         SYMBOL w-r-devastator
         OIL 0
         SIBERIUM 0
-        CANS 90
+        CANS 120
         TIME 125
         SOUND_NAME devastator
         SOUND_TYPE 0
@@ -1881,8 +1881,8 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  7  17 
           FREQUENCY  4  254
-          DAMAGE 350 750 500
-          EFF 35 75 50
+          DAMAGE 250 500 350
+          EFF 250 50 35
           ANIM  4  2  3 
         END_OF_ATTACK
         PRODUCED_IN 17
@@ -1971,8 +1971,8 @@ GAMEINIT
         ATTACK
           MINMAX_RANGE  4  14 
           FREQUENCY  105  245
-          DAMAGE 500 1250 750
-          EFF 50 125 75
+          DAMAGE 750 2000 1000
+          EFF 75 200 100
           ANIM  1  32  0 
           LUA_ID 210
           LUA_WEAPONRANGETYPE 1

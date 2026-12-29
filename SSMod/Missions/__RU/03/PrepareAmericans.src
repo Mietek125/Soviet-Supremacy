@@ -49,6 +49,10 @@ Begin
      Hc_Skills := [2,2,5,6];
      Walker := CreateHuman;
 
+     // Jillian i Turner to jedyni inzynierowie strony 4 i maja kwestie w scence - nie gina do jej konca
+     SetInvulnrability(Jillian, True);
+     SetInvulnrability(Turner, True);
+
      SikorskyCrew := SikorskyCrew ^ Gary ^ Cyrus ^ Bobby ^ Lynch ^ Jillian ^ Turner ^ McCreery ^ Walker;
 
      Uc_Side = 1;
@@ -169,6 +173,8 @@ begin
           Say(Yakotich, 'DYak-02-28');
           Say(Kostyliev, 'DBog-02-29');
 
+          SetInvulnrability(Jillian, False);
+          SetInvulnrability(Turner, False);
           PlayerGotControl := True;
           CutsceneOn := False;
 

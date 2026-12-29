@@ -10,6 +10,8 @@
 // =====================================================================
 
 Export LeninProfUnits, LeninProfBusy, LeninConverted; // zmiana zawodu (koniec pliku)
+Export LeninTankDrivers; // [[czolg dowodzenia, kierowca], ...]
+Export LeninManning; // [[zolnierz, bunkier], ...] - ida obsadzic wolny bunkier
 Export LeninParking, LeninMaxVehicles, LeninConstructList, LeninConstructIndex,
        LeninTargets, LeninTargetIndex, LeninAttackers, LeninWaveSize, LeninCommandTanks,
        LeninWounded, LeninHealTargets, LeninPosts, LeninPostUnits, LeninDepotsSeen, LeninDepotsTime, LeninLastTarget, LeninRepairing;
@@ -159,7 +161,7 @@ End;
 
 Export Function InitLeninAI;
 begin
-     LeninParking := [63, 102];
+     LeninParking := [69, 103]; // z dala od miejsca na rozbudowe rakietowa fabryki (60,102)
      LeninMaxVehicles := 4; // obrona; w czasie kontrataku dwa razy tyle
 
      // przed podjazdem, po obu stronach drogi (podjazd: x 90-96, y 105-106); pierwsze 4 wystarcza na obrone
@@ -192,9 +194,120 @@ begin
      LeninProfUnits := [];
      LeninProfBusy := [];
      LeninConverted := [];
+     LeninManning := [];
+     LeninTankDrivers := [];
+
+     BerezovLeaving := [];
 
      // lista budowy/odbudowy (budynki ze startu + Side6Buildings)
      LeninInitBuildList;
+End;
+
+// --------------------------------------------------------------------
+// Oddzial Bieriezowa (BerezovTeam, bez niego samego) wyrusza na zachod do Caricyna: po rozmowie z Platonowem
+// po odwrocie (Action.src, DPlat-09-08..10) idzie do strefy RadenkoEscape i tam znika z mapy.
+// Bieriezow zostaje i dowodzi polnocnym Leninem.
+// --------------------------------------------------------------------
+Export BerezovLeaving, BerezovLeaveTime;
+
+Export Function BerezovTeamLeave;
+var i, p, keep;
+begin
+     BerezovLeaving := [];
+
+     for i in BerezovTeam do
+         if not IsDead(i) and GetSide(i) = 6 and i <> IvanBerezov then
+            BerezovLeaving := Join(BerezovLeaving, i);
+
+     BerezovLeaveTime := GameTime;
+
+     // AI polnocnego Lenina nie wydaje im juz rozkazow
+     NorthLeninTeam := NorthLeninTeam diff BerezovLeaving;
+
+     if LeninWounded then
+        LeninWounded := LeninWounded diff BerezovLeaving;
+
+     if LeninGathering then
+        LeninGathering := LeninGathering diff BerezovLeaving;
+
+     keep := [];
+
+     for p in LeninManning do
+         if not (p[1] in BerezovLeaving) then
+            keep := Join(keep, p);
+
+     LeninManning := keep;
+     keep := [];
+
+     for p in LeninTankDrivers do
+         if not (p[2] in BerezovLeaving) then
+            keep := Join(keep, p);
+
+     LeninTankDrivers := keep;
+     keep := [];
+
+     for p in LeninProfBusy do
+         if not (p[1] in BerezovLeaving) then
+            keep := Join(keep, p);
+
+     LeninProfBusy := keep;
+     LeninProfUnits := LeninProfUnits diff BerezovLeaving;
+     keep := [];
+
+     for p in LeninConverted do
+         if not (p[1] in BerezovLeaving) then
+            keep := Join(keep, p);
+
+     LeninConverted := keep;
+
+     // wychodza od razu, marsz rusza po 4 naraz (wyzwalacz nizej); pojazdy zostaja w Leninie
+     for i in BerezovLeaving do
+         if IsInUnit(i) then
+            ComExit(i)
+         else
+            ComStop(i);
+End;
+
+Every 0$1 trigger BerezovLeaving do
+var i, n, keep;
+begin
+     enable;
+
+     keep := [];
+     n := 0;
+
+     for i in BerezovLeaving do
+         begin
+         if IsDead(i) then
+            continue;
+
+         if IsInUnit(i) then
+            begin
+            ComExit(i);
+            keep := Join(keep, i);
+            continue;
+            end;
+
+         // w RadenkoEscape da sie stanac tylko na 62,120 (reszta to brzeg mapy) - znika tez ten, kto stoi obok.
+         // Kto nie doszedl w 4 minuty, znika, gdy gracz go nie widzi, a po 6 minutach zawsze.
+         if IsInArea(i, RadenkoEscape) or GetDistUnitXY(i, 62, 120) <= 2
+            or (GameTime > BerezovLeaveTime + 4$0 and not See(3, i)) or GameTime > BerezovLeaveTime + 6$0 then
+            begin
+            RemoveUnit(i);
+            continue;
+            end;
+
+         keep := Join(keep, i);
+
+         // najwyzej 4 na raz szukaja drogi
+         if n < 4 and not HasTask(i) then
+            begin
+            n := n + 1;
+            ComMoveXY(i, 62, 120);
+            end;
+         end;
+
+     BerezovLeaving := keep;
 End;
 
 // Lista budowy Lenina = budynki stojace na starcie w NorthLeninArea (odbudowa po stracie) + Side6Buildings (Main.src).
@@ -243,7 +356,7 @@ begin
 End;
 
 Export Function LeninNextBuild(busy);
-var b, k, blds;
+var b, k, blds, kind, req;
 begin
      result := 0;
 
@@ -275,6 +388,24 @@ begin
               continue;
               end;
 
+           // bez wolnych zolnierzy zamiast recznego bunkra stawiamy wiezyczke komputerowa
+           kind := b[1];
+
+           if kind = b_bunker then
+              if not LeninFreeSoldiers and not LeninGatlingSpot(b[2], b[3]) then
+                 kind := b_turret;
+
+           // bez zbadanej technologii gra nie przyjmie budowy - nastepna pozycja, a ta wroci po zbadaniu
+           // (budynek bez wymaganej technologii ma 0; pole jest 16-bitowe bez znaku, stad gorna granica)
+           req := GetBuildingTechReq(kind, nation_russian);
+
+           if req > 0 and req < 1000 then
+              if GetTech(req, 6) <> state_researched then
+                 begin
+                 k := k + 1;
+                 continue;
+                 end;
+
            if LeninBuildIndex <> k or not LeninBuildTime then
               begin
               LeninBuildIndex := k;
@@ -288,12 +419,7 @@ begin
               continue;
               end;
 
-           result := b;
-
-           // bez wolnych zolnierzy zamiast recznego bunkra stawiamy wiezyczke komputerowa
-           if b[1] = b_bunker and not LeninFreeSoldiers and not LeninGatlingSpot(b[2], b[3]) then
-              result := Replace(b, 1, b_turret);
-
+           result := Replace(b, 1, kind);
            exit;
            end;
 End;
@@ -314,6 +440,60 @@ begin
                   continue;
 
          result := Join(result, i);
+         end;
+End;
+
+// Obsadzanie pustych bunkrow i okopow polnocnego Lenina. LeninManning - kto juz idzie; wpis znika, gdy
+// zolnierz doszedl, zginal albo stanal bez zadania. Jeden zolnierz na bunkier.
+Export Function LeninMan(sol);
+var p, keep, b, free, un, cur, i;
+begin
+     keep := [];
+
+     for p in LeninManning do
+         if IsOk(p[1]) and IsOk(p[2]) then
+            if GetSide(p[2]) = 6 and HasTask(p[1]) and IsInUnit(p[1]) <> p[2] and not UnitsInside(p[2]) then
+               keep := Join(keep, p);
+
+     LeninManning := keep;
+     free := [];
+
+     for i in UnitFilter(sol, [[f_ok], [f_not, [f_hastask]]]) do
+         begin
+         cur := IsInUnit(i);
+
+         if cur then
+            if GetType(cur) <> unit_building or not (GetBType(cur) in [b_armoury, b_barracks]) then
+               continue;
+
+         free := Join(free, i);
+         end;
+
+     for p in LeninManning do
+         free := free diff p[1];
+
+     for b in FilterAllUnits([[f_side, 6], [f_ok], [f_empty], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork]], [f_or, [f_inarea, NorthLeninArea], [f_distxy, 46, 74, 1]]]) do
+         begin
+         if not free then
+            exit;
+
+         cur := False;
+
+         for p in LeninManning do
+             if p[2] = b then
+                cur := True;
+
+         if cur then
+            continue;
+
+         un := NearestUnitToUnit(free, b);
+         free := free diff un;
+
+         if IsInUnit(un) then
+            ComExitBuilding(un);
+
+         AddComEnterUnit(un, b);
+         LeninManning := Join(LeninManning, [un, b]);
          end;
 End;
 
@@ -434,6 +614,13 @@ bq := 0;
 
 if BerezovEscaped then
    bq := LeninNextBuild(undone or damaged or crOk);
+
+// pojazdy stojace na miejscu rozbudowy fabryki zjezdzaja na parking (puste reczne nie maja jak)
+if bq and not enemy then
+   if bq[1] >= b_ext_track and bq[1] <= b_ext_laser then
+      for i in FilterAllUnits([[f_side, 6], [f_type, unit_vehicle], [f_ok], [f_not, [f_hastask]], [f_distxy, bq[2], bq[3], 3]]) do
+          if IsDrivenBy(i) or GetControl(i) = control_computer then
+             ComMoveXY(i, LeninParking[1], LeninParking[2]);
 
 // na koncu zadan: ulepszanie budynkow
 if not enemy and not undone and not damaged and not crOk and not bq then
@@ -558,13 +745,17 @@ for i in sci do
 
     if not IsInUnit(i) or LeninWaiting(i) then
        begin
-       empty := UnitFilter(labs, [f_not, [f_full]]);
+       // do labu z najmniejsza obsada (nowy albo wlasnie rozbudowany tez dostaje ludzi)
+       empty := SciLeastLab(labs, 0);
 
        if empty then
-          LeninShelter(i, NearestUnitToUnit(empty, i))
+          LeninShelter(i, empty)
        else
           LeninShelter(i, depot);
-       end;
+       end
+    // ze skladu (chowa sie tam, gdy nie bylo labu) tez przechodzi, gdy jest gotowy lab z wolnym miejscem
+    else if IsInUnit(i) in labs or IsInUnit(i) = depot then
+       SciAssign(i, labs); // drugi lab prawie pusty - ktos z pelniejszego przechodzi (Functions.src)
     end;
 
 // ---------- pojazdy ----------
@@ -603,6 +794,17 @@ for i in veh diff (LeninAttackers union FinishUnits) do
        LeninGuardVehicle(i, tmp);
        continue;
        end;
+
+    // ranny kierowca: do bazy, wysiada i idzie przed lab (LeninWounded); do czolgu wsiada zdrowy mechanik
+    if IsDrivenBy(i) and not enemy then
+       if GetLives(IsDrivenBy(i)) < 700 then
+          begin
+          if GetDistUnitXY(i, LeninParking[1], LeninParking[2]) <= 8 then
+             ComExitVehicle(IsDrivenBy(i))
+          else if MayOrder(i) then
+             ComMoveXY(i, LeninParking[1], LeninParking[2]);
+          continue;
+          end;
 
     if GetLives(i) < 600 then
        begin
@@ -661,7 +863,7 @@ else
    n := LeninMaxVehicles;
 
 // pojazdy obronne dopiero po naszej ucieczce do Lenina (YakotichEscaped = LeninHGPhase)
-if LeninHGPhase and IsOk(fac) and GetSide(fac) = 6 and BuildingStatus(fac) = bs_idle and UnitsInside(fac) and Count(veh) < n and not enemy then
+if LeninHGPhase and IsOk(fac) and GetSide(fac) = 6 and BuildingStatus(fac) = bs_idle and not IsBusy(fac) and UnitsInside(fac) and Count(veh) < n and not enemy then
    begin
    // reczne pojazdy tylko wtedy, gdy zadnego komputerowego nie da sie zbudowac
    comp := False;
@@ -692,6 +894,15 @@ if LeninHGPhase and IsOk(fac) and GetSide(fac) = 6 and BuildingStatus(fac) = bs_
 // ---------- zolnierze ----------
 sol := UnitFilter(team, [[f_type, unit_human], [f_or, [f_class, class_soldier], [f_class, class_sniper], [f_class, class_bazooker], [f_class, class_mortar]]]) diff (LeninWounded union LeninProfUnits);
 empty := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_not, [f_full]], [f_not, [f_constructed]], [f_or, [f_btype, b_bunker], [f_btype, b_breastwork], [f_btype, b_armoury], [f_btype, b_barracks]]]);
+
+// wolny bunkier (takze reczny gatling 46,74) obsadza najblizszy wolny zolnierz - rowniez czekajacy w koszarach/zbrojowni
+LeninMan(sol);
+
+for j in LeninManning do
+    begin
+    sol := sol diff j[1];
+    empty := empty diff j[2];
+    end;
 
 for i in sol do
     begin
@@ -818,7 +1029,7 @@ End;
 
 // czolgi dowodzenia Bieriezowa, Bukowa i Gajdara po ucieczce dowodcow
 Export Function LeninCommandTanksUpdate(team);
-var pairs, p, tank, mech, best, i, sk;
+var pairs, p, tank, mech, best, i, sk, drv, keep;
 begin
      pairs := [[BerezovTank, BerezovEscaped, IvanBerezov], [BukovTank, BukovEscaped, Bukov], [GaydarTank, GaydarEscaped, Gaydar]];
 
@@ -828,7 +1039,8 @@ begin
      // wolni mechanicy (nie kierowcy, bez zadania), od najlepszego
      mech := [];
 
-     for i in UnitFilter(team, [[f_type, unit_human], [f_class, class_mechanic], [f_not, [f_hastask]]]) do
+     // (bez rannych - ci najpierw do leczenia, inaczej krecili sie miedzy labem a czolgiem)
+     for i in UnitFilter(team, [[f_type, unit_human], [f_class, class_mechanic], [f_lives, 700], [f_not, [f_hastask]]]) diff (LeninWounded union LeninProfUnits) do
          if not (IsInUnit(i) and GetType(IsInUnit(i)) = unit_vehicle) then
             mech := Replace(mech, mech + 1, i);
 
@@ -852,7 +1064,28 @@ begin
             LeninJoin(tank);
             end;
 
-         if IsDrivenBy(tank) or not mech then
+         // kierowca czolgu: siedzi w srodku, naprawia go albo dopiero do niego idzie - wtedy nikogo nie wysylamy
+         // (wczesniej co 2 s szedl kolejny mechanik, zajmowal miejsce i ludzie krecili sie wokol czolgu)
+         drv := 0;
+         keep := [];
+
+         for i in LeninTankDrivers do
+             if i[1] = tank then
+                drv := i[2]
+             else
+                keep := Join(keep, i);
+
+         if IsDrivenBy(tank) then
+            begin
+            LeninTankDrivers := Join(keep, [tank, IsDrivenBy(tank)]);
+            continue;
+            end;
+
+         if drv then
+            if IsOk(drv) and HasTask(drv) and not (drv in LeninWounded) then
+               continue;
+
+         if not mech then
             continue;
 
          best := mech[1];
@@ -866,6 +1099,7 @@ begin
                 end;
 
          mech := mech diff best;
+         LeninTankDrivers := Join(keep, [tank, best]);
 
          if IsInUnit(best) then
             ComExitBuilding(best);
@@ -906,9 +1140,36 @@ begin
 End;
 
 Every 0$3 trigger StartEnded do
-var labs, lab, k, other, sci, mods, i;
+var labs, lab, k, other, sci, mods, i, n, taken, undone;
 begin
 enable;
+
+// lab w rozbudowie wyrzuca obsade i nikogo nie wpuszcza - wolni naukowcy najpierw go koncza
+// (przed "not labs", bo taki lab moze byc jedyny)
+undone := FilterUnitsInArea(SouthLeninArea, [[f_side, 6], [f_constructed], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
+
+if undone and not EscapeArrived then
+   begin
+   n := 0; // naukowcy na zewnatrz, takze ci, ktorzy juz pracuja
+
+   for sci in SouthLeninTeam do
+       if not IsDead(sci) and GetSide(sci) = 6 and GetClass(sci) = class_scientistic and not IsInUnit(sci) then
+          begin
+          n := n + 1;
+
+          if not HasTask(sci) then
+             ComComplete(sci, undone[1]);
+          end;
+
+   // wszyscy siedza w drugim labie - dwoch wychodzi, a rozkaz budowy dostaje w nastepnym przebiegu
+   if n = 0 then
+      for sci in SouthLeninTeam do
+          if n < 2 and not IsDead(sci) and GetSide(sci) = 6 and GetClass(sci) = class_scientistic and IsInUnit(sci) then
+             begin
+             n := n + 1;
+             ComExitBuilding(sci);
+             end;
+   end;
 
 labs := FilterUnitsInArea(SouthLeninArea, [[f_side, 6], [f_ok], [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]]);
 
@@ -924,11 +1185,13 @@ for k = 1 to Count(labs) do
     if BuildingStatus(lab) <> bs_idle then
        continue;
 
-    // rozbudowa: lab polowkowy dostaje swoj modul (proba co 2 minuty, czas w tagu labu)
-    if k <= 2 and GetBType(lab) in [b_lab, b_lab_half] and (not GetTag(lab) or tick > GetTag(lab) + 2$0) then
+    // rozbudowa: lab polowkowy dostaje swoj modul (proba co 2 minuty, czas w tagu labu);
+    // po jednym labie na raz, zeby w drugim mozna bylo badac
+    if not undone and k <= 2 and GetBType(lab) in [b_lab, b_lab_half] and (not GetTag(lab) or tick > GetTag(lab) + 2$0) then
        begin
        SetTag(lab, tick + 1);
        ComUpgradeLab(lab, mods[k]);
+       undone := [lab];
        continue;
        end;
 
@@ -940,16 +1203,62 @@ for k = 1 to Count(labs) do
        begin
        other := [];
 
-       for i in UnitFilter(labs diff lab, [f_not, [f_full]]) do
+       for i in UnitFilter(labs diff lab, [[f_not, [f_full]], [f_not, [f_constructed]]]) do
            if SouthLeninCanResearch(i) then
               other := other ^ i;
 
+       // tylko tylu, ilu sie zmiesci (6 miejsc) - reszta zostaje, zeby nie stala przed drugim labem
        if other then
+          begin
+          n := 6 - Count(UnitsInside(other[1]));
+
           for sci in UnitsInside(lab) do
-              begin
-              ComExitBuilding(sci);
-              AddComEnterUnit(sci, other[1]);
-              end;
+              if n > 0 then
+                 begin
+                 n := n - 1;
+                 ComExitBuilding(sci);
+                 AddComEnterUnit(sci, other[1]);
+                 end;
+          end;
+       end;
+    end;
+
+// scena odwrotu - naukowcy maja stac na zewnatrz
+if EscapeArrived then
+   exit;
+
+// najpierw rozbudowa, wejscie dopiero po niej
+if undone then
+   exit;
+
+// naukowcy na zewnatrz (np. po rozbudowie labu, z ktorego musieli wyjsc) wracaja do labu: najpierw tam, gdzie jest
+// co badac, potem do dowolnego wolnego; na raz jeden na lab, zeby nikt nie odbil sie od pelnego
+taken := [];
+
+for sci in SouthLeninTeam do
+    begin
+    if IsDead(sci) or GetSide(sci) <> 6 or GetClass(sci) <> class_scientistic or IsInUnit(sci) or HasTask(sci) then
+       continue;
+
+    other := UnitFilter(labs, [[f_ok], [f_not, [f_full]], [f_not, [f_constructed]]]) diff taken;
+
+    if not other then
+       exit;
+
+    lab := 0;
+
+    for i in other do
+        if SouthLeninCanResearch(i) then
+           if not lab or Count(UnitsInside(i)) < Count(UnitsInside(lab)) then
+              lab := i;
+
+    if not lab then
+       lab := SciLeastLab(other, 0);
+
+    if lab then
+       begin
+       taken := Join(taken, lab);
+       ComEnterUnit(sci, lab);
        end;
     end;
 End;
@@ -1082,60 +1391,88 @@ End;
 
 
 // --------------------------------------------------------------------
-// Nadmiar inzynierow / naukowcow (wiecej niz 6) idzie do koszar i zmienia zawod na zolnierza
-// (dalej zwykla logika zolnierzy: wolne wiezyczki, koszary). Gdy danej klasy jest mniej niz 6,
-// przerobieni wracaja do koszar i do swojego pierwotnego zawodu.
-// LeninConverted = [[jednostka, pierwotna klasa]], LeninProfBusy = [[jednostka, klasa docelowa]]
+
+// Gdy nie ma wolnych zolnierzy, nadmiar inzynierow / naukowcow (wiecej niz 6) idzie do koszar albo zbrojowni
+// i zmienia zawod na zolnierza (dalej zwykla logika zolnierzy: wolne bunkry, koszary, zbrojownie).
+// Gdy danej klasy jest mniej niz 6, przerobieni wracaja do pierwotnego zawodu:
+// inzynier w skladzie, naukowiec w labie (w koszarach mozna zostac tylko zolnierzem).
+// LeninConverted = [[jednostka, pierwotna klasa]], LeninProfBusy = [[jednostka, klasa docelowa, czas rozkazu]]
 // --------------------------------------------------------------------
-Export Function LeninProfGo(un, bar, cls);
+Export Function LeninProfPlace(un, cls);
+var list;
 begin
-     LeninProfBusy := Join(LeninProfBusy, [un, cls]);
+     result := 0;
+     list := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_type, unit_building], [f_not, [f_constructed]], [f_not, [f_full]]]);
 
-     if IsInUnit(un) = bar then
-        ComChangeProfession(un, cls)
+     if cls = class_soldier then
+        list := UnitFilter(list, [f_or, [f_btype, b_armoury], [f_btype, b_barracks]])
+     else if cls = class_engineer then
+        list := UnitFilter(list, [f_or, [f_btype, b_depot], [f_btype, b_warehouse]])
      else
-        begin
-        if IsInUnit(un) then
-           ComExitBuilding(un);
+        list := UnitFilter(list, [f_or, [f_btype, b_lab], [f_btype, b_lab_half], [f_btype, b_lab_full]]);
 
-        AddComEnterUnit(un, bar);
-        AddComChangeProfession(un, cls);
-        end;
+     if list then
+        result := NearestUnitToUnit(list, un);
+End;
+
+Export Function LeninProfGo(un, cls);
+var b;
+begin
+     result := False;
+     b := LeninProfPlace(un, cls);
+
+     if not b then
+        exit;
+
+     if IsInUnit(un) then
+        ComExitBuilding(un);
+
+     AddComEnterUnit(un, b);
+     AddComChangeProfession(un, cls);
+     LeninProfBusy := Join(LeninProfBusy, [un, cls, GameTime]);
+     LeninProfUnits := Join(LeninProfUnits, un);
+     result := True;
 End;
 
 Every 0$3 trigger StartEnded and LeninParking do
-var team, bar, c, list, n, e, keep, back, k;
+var team, c, list, n, e, keep, back, k, noSoldiers;
 begin
      enable;
 
      team := LeninAlive;
 
-     // zakonczone/nieudane zmiany zawodu
+     // zakonczone/nieudane zmiany zawodu (najdluzej 1$30, potem nowa proba)
      keep := [];
 
      for e in LeninProfBusy do
-         if IsOk(e[1]) and GetSide(e[1]) = 6 and GetClass(e[1]) <> e[2] and (HasTask(e[1]) or IsInUnit(e[1])) then
-            keep := Join(keep, e);
+         if IsOk(e[1]) then
+            if GetSide(e[1]) = 6 and GetClass(e[1]) <> e[2] and HasTask(e[1]) and GameTime < e[3] + 1$30 then
+               keep := Join(keep, e);
 
      LeninProfBusy := keep;
-
-     keep := [];
-
-     for e in LeninConverted do
-         if IsOk(e[1]) and GetSide(e[1]) = 6 then
-            keep := Join(keep, e);
-
-     LeninConverted := keep;
-
      LeninProfUnits := [];
 
      for e in LeninProfBusy do
          LeninProfUnits := Join(LeninProfUnits, e[1]);
 
-     bar := FilterUnitsInArea(NorthLeninArea, [[f_side, 6], [f_ok], [f_btype, b_barracks], [f_not, [f_constructed]]]);
+     // zostaja tylko ci, ktorzy naprawde sa zolnierzami (albo sa w trakcie zmiany)
+     keep := [];
 
-     if not bar or not team then
+     for e in LeninConverted do
+         if IsOk(e[1]) then
+            if GetSide(e[1]) = 6 and (GetClass(e[1]) <> e[2] or e[1] in LeninProfUnits) then
+               keep := Join(keep, e);
+
+     LeninConverted := keep;
+
+     if not team then
         exit;
+
+     noSoldiers := not LeninFreeSoldiers;
+
+     for e in LeninProfBusy do
+         if e[2] = class_soldier then
+            noSoldiers := False;
 
      for c in [class_engineer, class_scientistic] do
          begin
@@ -1146,37 +1483,28 @@ begin
              if e[2] = c then
                 n := n + 1;
 
-         if n > 6 then
+         if n > 6 and noSoldiers then
             begin
-            // nadmiar -> zolnierze
+            // nadmiar -> zolnierze (ranni najpierw sie lecza)
             k := n - 6;
 
-            while k > 0 and list do
-                  begin
-                  LeninProfGo(list[1], NearestUnitToUnit(bar, list[1]), class_soldier);
-                  LeninConverted := Join(LeninConverted, [list[1], c]);
-                  LeninProfUnits := Join(LeninProfUnits, list[1]);
-                  list := Delete(list, 1);
-                  k := k - 1;
-                  end;
+            for e in UnitFilter(list, [f_lives, 700]) diff LeninWounded do
+                if k > 0 then
+                   if LeninProfGo(e, class_soldier) then
+                      begin
+                      LeninConverted := Join(LeninConverted, [e, c]);
+                      k := k - 1;
+                      end;
             end
          else if n < 6 then
             begin
             // brakuje -> przerobieni zolnierze wracaja do zawodu
             k := 6 - n;
-            keep := [];
 
             for e in LeninConverted do
                 if k > 0 and e[2] = c and GetClass(e[1]) = class_soldier and not (e[1] in LeninProfUnits) then
-                   begin
-                   LeninProfGo(e[1], NearestUnitToUnit(bar, e[1]), c);
-                   LeninProfUnits := Join(LeninProfUnits, e[1]);
-                   k := k - 1;
-                   end
-                else
-                   keep := Join(keep, e);
-
-            LeninConverted := keep;
+                   if LeninProfGo(e[1], c) then
+                      k := k - 1;
             end;
          end;
 End;

@@ -77,6 +77,13 @@ begin
      end;
 end;
 
+// dokad zaprowadzic Jaszina i Sewiego (Action.src, 53 minuta)
+Export Function YashinQuery(q);
+var dec;
+begin
+     dec = SelectiveQuery('YashinQuery', q);
+end;
+
 Every 0$01 trigger StartEnded do
 var crates, oil, i;
 begin
@@ -397,6 +404,10 @@ for p in FinishPairs do
     if not IsOk(p[1]) then
        continue;
 
+    // zaczal odwrot z posterunku albo odwozi czolg - nie dobija wrakow, idzie dalej
+    if p[1] in LeninGathering or p[1] = GaydarTankman then
+       continue;
+
     // (odleglosc osobno: "and" nie jest skracane, a wrak moze juz nie istniec)
     k := False;
 
@@ -430,6 +441,16 @@ allies := FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok],
           ^ FilterAllUnits([[f_or, [f_side, 4], [f_side, 6], [f_side, 7]], [f_ok], [f_not, [f_constructed]], [f_or, [f_btype, b_turret], [f_btype, b_bunker]], [f_not, [f_bweapon, 0]]]);
 
 allies := allies diff FinishUnits;
+
+// wycofujacy sie z posterunkow (LeninGather, GaydarFlee) nie sa zawracani do walki
+if LeninGathering then
+   allies := allies diff LeninGathering;
+
+if BerezovLeaving then
+   allies := allies diff BerezovLeaving;
+
+if GaydarTankman then
+   allies := allies diff GaydarTankman;
 
 if not BukovEscaped then
    allies := allies diff BukovTank;
@@ -874,14 +895,14 @@ begin
 End;
 
 
-// Jednostki gracza w strefie, ktore naprawde moga z niej wyjechac: ludzie na zewnatrz i pojazdy
-// z kierowca / sterowane. Budynki, ludzie w srodku i puste pojazdy sie nie licza.
-Export Function PlayerMovable(area);
+// Z listy units te, ktore naprawde moga odjechac: ludzie na zewnatrz i pojazdy z kierowca / sterowane.
+// Budynki, ludzie w srodku i puste pojazdy sie nie licza.
+Export Function PlayerCanMove(units);
 var i;
 begin
      result := [];
 
-     for i in FilterUnitsInArea(area, [[f_side, 3], [f_ok], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]) do
+     for i in units do
          begin
          if GetType(i) = unit_human then
             begin
@@ -901,15 +922,71 @@ begin
          end;
 End;
 
+// Jednostki gracza w strefie, ktore naprawde moga z niej wyjechac
+Export Function PlayerMovable(area);
+begin
+     result := PlayerCanMove(FilterUnitsInArea(area, [[f_side, 3], [f_ok], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]]));
+End;
+
 
 // --------------------------------------------------------------------
-// Cel DontGoFar (do Ob7): jednostki gracza, ktore weszly do DontGoArea (poza Jaszinem i Sewim
-// oraz ich pojazdami), sa zawracane do poludniowego Lenina. InGameOn na 3 s, potem gracz znow steruje.
-// Nastepne zawrocenie najwczesniej po 0$15 (jednostka, ktora nie moze wyjechac, nie zabiera gry w petli).
-// Puste pojazdy i budynki sie nie licza; w czasie ataku na Zinowjewa i odwrotu do Lenina wylaczone,
+// Cel DontGoFar (do Ob7): jednostki gracza (poza Jaszinem i Sewim oraz ich pojazdami), ktore przekrocza granice,
+// sa zawracane do poludniowego Lenina. Zakazane jest wszystko na prawo od granicy, a nie sam pas DontGoArea:
+// pas mial ok. 19 hexow i po zawroceniu dalo sie go przejechac w czasie przerwy.
+// Rozkaz powrotu idzie co 0$2, dopoki jednostka jest za granica. Kamera i InGameOn na 3 s tylko dla jednostki,
+// ktora wlasnie przekroczyla granice, najwyzej raz na 0$18.
+// Puste pojazdy, budynki i ludzie w srodku sie nie licza; w czasie ataku na Zinowjewa i odwrotu do Lenina wylaczone,
 // zeby InGameOff nie przerwal tamtych scen.
 // --------------------------------------------------------------------
-Export Function DontGoUnits(area);
+Export DontGoPause, DontGoSeen, DontGoLine1, DontGoLine2;
+
+// granice: [y, x], lewa krawedz DontGoArea (1) i DontGoArea2 (2); po zmianie tych stref na mapie poprawic tutaj
+Export Function DontGoInit;
+begin
+     DontGoPause := 0$0;
+     DontGoSeen := [];
+     DontGoLine1 := [[118, 214], [120, 210], [124, 209], [134, 218], [144, 227], [154, 236], [164, 246], [170, 254],
+                     [177, 259], [192, 258], [209, 261], [220, 264], [230, 267], [240, 273], [249, 278]];
+     DontGoLine2 := [[23, 20], [28, 17], [32, 25], [40, 37], [48, 47], [56, 59], [64, 67], [72, 75], [80, 84], [88, 93],
+                     [96, 98], [104, 103], [112, 109], [120, 115], [128, 119], [136, 123], [144, 127], [152, 131],
+                     [160, 137], [168, 139], [184, 142], [188, 143], [189, 138], [200, 136], [210, 135], [213, 132],
+                     [214, 126], [217, 129], [222, 136], [227, 141]];
+End;
+
+// x granicy w wierszu y (miedzy punktami liniowo)
+Export Function DontGoEdge(line, y);
+var pts, i, p, q;
+begin
+     if line = 1 then
+        begin
+        pts := DontGoLine1;
+        result := 228; // na polnoc od pasa: bez bazy Heike
+        end
+     else
+        begin
+        pts := DontGoLine2;
+        result := 1000; // bez zakazu
+        end;
+
+     if y < pts[1][1] then
+        exit;
+
+     result := pts[Count(pts)][2];
+
+     for i := 2 to Count(pts) do
+         begin
+         q := pts[i];
+
+         if y <= q[1] then
+            begin
+            p := pts[i - 1];
+            result := p[2] + ((q[2] - p[2]) * (y - p[1])) div (q[1] - p[1]);
+            exit;
+            end;
+         end;
+End;
+
+Export Function DontGoUnits(line);
 var i, excl;
 begin
      result := [];
@@ -922,7 +999,7 @@ begin
         excl := Join(excl, Sevi);
 
      // ludzie w pojazdach/budynkach - jedzie caly pojazd (albo zostaja w budynku)
-     for i in PlayerMovable(area) do
+     for i in PlayerCanMove(FilterAllUnits([[f_side, 3], [f_ok], [f_or, [f_type, unit_human], [f_type, unit_vehicle]]])) do
          begin
          if i in excl then
             continue;
@@ -932,48 +1009,49 @@ begin
             if Count(UnitsInside(i) diff excl) < Count(UnitsInside(i)) then
                continue;
 
-         result := Join(result, i);
+         if GetX(i) >= DontGoEdge(line, GetY(i)) then
+            result := Join(result, i);
          end;
 End;
 
-Export DontGoPause;
-
-Every 0$1 trigger StartEnded and not CounterStrikeStarted and not BotsHold and not BerezovClearing
-          and (BerezovEscaped or GameTime < 25$0) and GameTime >= DontGoPause and DontGoUnits(DontGoArea) do
-var un;
+Export Function DontGoBack(line);
+var un, entered;
 begin
-     enable;
+     un := DontGoUnits(line);
+     entered := un diff DontGoSeen;
+     DontGoSeen := un;
 
-     un := DontGoUnits(DontGoArea);
+     if not un then
+        exit;
+
+     if line = 1 then
+        ComMoveToArea(un, SouthLeninArea)
+     else
+        ComMoveXY(un, 99, 165); // przed skladem poludniowego Lenina
+
+     if not entered or GameTime < DontGoPause then
+        exit;
+
      DontGoPause := GameTime + 0$18; // 3 s przejecia sterowania + 15 s przerwy
 
      InGameOn;
-     CenterOnUnits(un[1]);
-
-     ComMoveToArea(un, SouthLeninArea);
-
+     CenterOnUnits(entered[1]);
      Wait(0$3);
      InGameOff;
 End;
 
-// DontGoArea2: po odwrocie do Lenina (YakotichEscaped) do kontrataku (Ob7) nie wolno przekroczyc tej strefy;
-// zawracani sa pod sklad poludniowego Lenina. Zasady jak wyzej (Jaszin, Sewi i ich pojazd moga przejechac).
-Every 0$1 trigger YakotichEscaped and not CounterStrikeStarted and not BotsHold
-          and GameTime >= DontGoPause and DontGoUnits(DontGoArea2) do
-var un;
+Every 0$2 trigger StartEnded and not YakotichEscaped and not CounterStrikeStarted and not BotsHold and not BerezovClearing
+          and (BerezovEscaped or GameTime < 25$0) do
 begin
      enable;
+     DontGoBack(1);
+End;
 
-     un := DontGoUnits(DontGoArea2);
-     DontGoPause := GameTime + 0$18;
-
-     InGameOn;
-     CenterOnUnits(un[1]);
-
-     ComMoveXY(un, 99, 165); // przed skladem poludniowego Lenina
-
-     Wait(0$3);
-     InGameOff;
+// po odwrocie do Lenina (YakotichEscaped) do kontrataku (Ob7) granica jest tuz przed Leninem
+Every 0$2 trigger YakotichEscaped and not CounterStrikeStarted and not BotsHold do
+begin
+     enable;
+     DontGoBack(2);
 End;
 
 
@@ -1019,6 +1097,16 @@ begin
 End;
 
 
+// Podwozie czolgu z fabryki fac: gasienicowe, dopoki stoi przy niej rozbudowa gasienicowa (takze budowana albo
+// uszkodzona - wtedy czekamy), kolowe dopiero, gdy jej nie ma. Miejsca na rozbudowy sa do 4 hexow od fabryki.
+Export Function TrackChassis(fac, tracked, wheeled);
+begin
+     if FilterAllUnits([[f_side, GetSide(fac)], [f_btype, b_ext_track], [f_distxy, GetX(fac), GetY(fac), 5]]) then
+        result := tracked
+     else
+        result := wheeled;
+End;
+
 // --------------------------------------------------------------------
 // Naukowcy AI (Omar, Schulz, Bergkamp): do labu z najmniejsza obsada; czekajacy w skladzie/zbrojowni
 // wychodza, gdy jest wolny lab; gdy jeden lab ma o 2+ naukowcow wiecej niz drugi - jeden przechodzi
@@ -1031,7 +1119,8 @@ var b;
 begin
      result := 0;
 
-     for b in UnitFilter(labs, [[f_ok], [f_not, [f_full]]]) do
+     // lab w trakcie rozbudowy nikogo nie wpuszcza
+     for b in UnitFilter(labs, [[f_ok], [f_not, [f_full]], [f_not, [f_constructed]]]) do
          if b <> skip and (not result or Count(UnitsInside(b)) < Count(UnitsInside(result))) then
             result := b;
 End;
@@ -1111,6 +1200,11 @@ begin
          // odwozi czolg do rozbiorki, dolaczy pozniej (HeikeAI.src)
          if i = GaydarTankman then
             continue;
+
+         // oddzial Bieriezowa opuszcza mape (LeninAI.src)
+         if BerezovLeaving then
+            if i in BerezovLeaving then
+               continue;
 
          v := IsInUnit(i);
 

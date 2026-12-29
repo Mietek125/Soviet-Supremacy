@@ -352,8 +352,9 @@ end;
 Every 0$1 Trigger MaximTime = 0$0 and Maxim_Coming do
 Begin
 
-     if not GetSide(Stefan) = 3 then
-     SetLives(Stefan, 1);
+     // nieodnaleziony na czas - umiera (malpy go nie ruszaja, Events.src)
+     if GetSide(Stefan) <> 3 then
+        KillUnit(Stefan);
 
      PlaceUnitArea(Maxim, NewcomersArea, False);
      PlaceUnitArea(Rybakov, NewcomersArea, False);

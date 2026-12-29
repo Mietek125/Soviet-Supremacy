@@ -316,6 +316,20 @@ GAMEINIT
       CLASS 12 
         NAME "E(Wild Apeman)C(Divoký opièák)"
         CLASS_TYPE 6 
+        NATION American
+        SYMBOLS
+          n-origin-czapka
+          n-origin-czapka
+        FALL_DIRECTIONS
+           3 
+           3 
+        NATION Russian
+        SYMBOLS
+          n-origin-uszanka
+          n-origin-uszanka
+        FALL_DIRECTIONS
+           3 
+           3 
         NATION Nature
         SYMBOLS
           n-origin
@@ -337,6 +351,20 @@ GAMEINIT
       CLASS 15 
         NAME "E(Soldier Apeman)C(Opièák voják)"
         CLASS_TYPE 6 
+        NATION American
+        SYMBOLS
+          n-origin-czapka
+          n-origin-czapka
+        FALL_DIRECTIONS
+           3 
+           3 
+        NATION Russian
+        SYMBOLS
+          n-origin-uszanka
+          n-origin-uszanka
+        FALL_DIRECTIONS
+           3 
+           3 
         NATION Nature
         SYMBOLS
           n-origin
@@ -358,6 +386,20 @@ GAMEINIT
       CLASS 16 
         NAME "E(Engineer Apeman)C(Opièák dìlník)"
         CLASS_TYPE 6 
+        NATION American
+        SYMBOLS
+          n-origin-czapka
+          n-origin-czapka
+        FALL_DIRECTIONS
+           3 
+           3 
+        NATION Russian
+        SYMBOLS
+          n-origin-uszanka
+          n-origin-uszanka
+        FALL_DIRECTIONS
+           3 
+           3 
         NATION Nature
         SYMBOLS
           n-origin
@@ -381,6 +423,20 @@ GAMEINIT
         CLASS_TYPE 6 
         ARMOR_BONUS 2 5
         SPEED_BONUS 6 3
+        NATION American
+        SYMBOLS
+          n-origin-czapka
+          n-origin-czapka
+        FALL_DIRECTIONS
+           3 
+           3 
+        NATION Russian
+        SYMBOLS
+          n-origin-uszanka
+          n-origin-uszanka
+        FALL_DIRECTIONS
+           3 
+           3 
         NATION Nature
         SYMBOLS
           n-origin
